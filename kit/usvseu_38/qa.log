@@ -1,0 +1,7 @@
+[frame0] RESULT: PASS
+[voice] 3 abrupt drops NOT in raw take (compared to aligned raw, offset 0.051s): [] -> PASS
+[motion] RESULT: PASS
+[loudness] -15.0 LUFS -> PASS
+[audio] 44100 Hz -> PASS
+[length] 26.7s -> PASS
+QA_ALL: FAIL — do not upload

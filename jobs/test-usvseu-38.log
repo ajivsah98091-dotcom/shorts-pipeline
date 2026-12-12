@@ -1,0 +1,48 @@
+/tmp/v.tgz: OK
+WARN S27: value 'CHANCELLOR<br>SPEECH' is long - keep it to 1-2 words
+WARN S31: item 1 starts at 3.07s - the open line must be <= 9 words (item 1 by ~2.6 s)
+ok 57 words A 26.11 D 26.51 OPEN B items [3.07, 6.19, 9.31, 12.31, 15.95, 19.15] TQ 26.51 T_END 26.51 BAND_T 23.11
+endcard ok band usvseu T 23.11 D 26.51 REASON WHO GETS YOUR GERMAN PARCELS 45
+
+  ⚠ duplicate_media_discovery_risk: Detected 6 matching img entries with the same source/start/duration.
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/index.html:262:43] gsap_callback_dom_measurement: Timeline callback reaches DOM measurement (getBoundingClientRect/getTotalLength/getComputedStyle/...). The renderer seeks with suppressEvents=false, so callbacks re-fire on every seek, and a cold render worker runs them against whatever DOM state its own non-linear seek order produced. Measured geometry is seek-order-dependent, and values measured at build time (before the callback ran) are stale or zero.
+    Fix: Do all measurement and DOM setup synchronously at build time, before registering the timeline, or derive geometry from fixed composition coordinates instead of measuring.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/index.html:140:3] nested_structure_needs_subcomposition [bg]: <div id="bg"> is a timeline element that contains nested <div id="mesh">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="bg"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/index.html:141:3] nested_structure_needs_subcomposition [cam]: <div id="cam"> is a timeline element that contains nested <div id="world">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="cam"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/index.html:145:3] nested_structure_needs_subcomposition [hud]: <div id="hud"> is a timeline element that contains nested <div id="pill">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="hud"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/index.html:151:3] nested_structure_needs_subcomposition [ebandc]: <div id="ebandc"> is a timeline element that contains nested <div id="eband">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="ebandc"> and its contents into a sub-composition file and mount it with data-composition-src.
+
+◇  0 error(s), 6 warning(s)
+SNAP_TIMES 0.00,4.37,10.61,20.45,23.71,26.46
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/snap/frame-03-at-20.45s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/snap/frame-04-at-23.71s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/snap/frame-05-at-26.46s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/snap/frame-06-at-26.26s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/snap/contact-sheet.jpg (grid view for AI review)
+SNAP_OK BAND_T 23.11 -> /home/runner/kit/usvseu_38/snap.jpg
+RENDER_SECS 134
+MIX_STD OK /home/runner/kit/usvseu_38/final.mp4
+[frame0] RESULT: PASS
+[voice] 3 abrupt drops NOT in raw take (compared to aligned raw, offset 0.051s): [] -> PASS
+[motion] RESULT: PASS
+[loudness] -15.0 LUFS -> PASS
+[audio] 44100 Hz -> PASS
+[length] 26.7s -> PASS
+QA_ALL: FAIL — do not upload
+motion: mean change 11.53, still share 0%, longest still 0.00s -> PASS
+RESULT: PASS
+[mjpeg @ 0x7187c8013e80] Non full-range YUV is non-standard, set strict_std_compliance to at most unofficial to use it.
+[mjpeg @ 0x587ee4f04080] ff_frame_thread_encoder_init failed
+[vost#0:0/mjpeg @ 0x587ee4eb7e40] [enc:mjpeg @ 0x587ee4e90c40] Error while opening encoder - maybe incorrect parameters such as bit_rate, rate, width or height.
+[vf#0:0 @ 0x587ee4e8abc0] Error sending frames to consumers: Invalid argument
+[vf#0:0 @ 0x587ee4e8abc0] Task finished with error code: -22 (Invalid argument)
+[vf#0:0 @ 0x587ee4e8abc0] Terminating thread with return code -22 (Invalid argument)
+[vost#0:0/mjpeg @ 0x587ee4eb7e40] [enc:mjpeg @ 0x587ee4e90c40] Could not open encoder before EOF
+[vost#0:0/mjpeg @ 0x587ee4eb7e40] Task finished with error code: -22 (Invalid argument)
+[vost#0:0/mjpeg @ 0x587ee4eb7e40] Terminating thread with return code -22 (Invalid argument)
+[out#0/image2 @ 0x587ee4e91000] Nothing was written into output file, because at least one of its streams received no packets.
