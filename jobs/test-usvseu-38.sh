@@ -5,3 +5,4 @@ echo "f6649f6679a8aa554f18be50dc74fa4367b9365357604310298ec50bb15ddd62  /tmp/v.t
 mkdir -p /tmp/v && tar xzf /tmp/v.tgz -C /tmp/v && cp /tmp/v/kit/usvseu_38/*.mp3 ~/kit/usvseu_38/
 bash ~/kit/usvseu_snap.sh 38 "WHO GETS YOUR GERMAN PARCELS"
 bash ~/kit/usvseu_render.sh 38
+# try 2: ubuntu-24.04, qa details

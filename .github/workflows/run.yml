@@ -15,7 +15,7 @@ permissions:
   contents: write
 jobs:
   run:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # ffmpeg 6.1 like the old sandbox (ubuntu-latest has ffmpeg 8: mjpeg range errors)
     timeout-minutes: 60
     env:
       DO_NOT_TRACK: '1'

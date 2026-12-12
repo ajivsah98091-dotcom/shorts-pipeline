@@ -29,6 +29,6 @@ PY
 fi
 echo "SNAP_TIMES $TIMES"; rm -rf snap
 npx --no-install hyperframes snapshot --at "$TIMES" -o snap 2>&1 | tail -5
-ls snap/*.png | sort -V > /tmp/snaps.txt
-montage $(cat /tmp/snaps.txt) -tile 3x2 -geometry 360x640+6+6 -background '#222' "$K/snap.jpg"
+ls snap/frame-*.png | sort -V | head -6 > /tmp/snaps.txt
+montage $(cat /tmp/snaps.txt) -tile 3x2 -geometry 360x640+6+6 -background '#222' "$K/snap.jpg"; rm -f "$K"/snap-[0-9].jpg
 echo "SNAP_OK BAND_T $BT -> $K/snap.jpg"
