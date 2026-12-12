@@ -7,7 +7,7 @@ SHA=$(git rev-parse HEAD); END=$(( $(date +%s) + T*60 ))
 while [ "$(date +%s)" -lt "$END" ]; do
   git fetch -q origin main 2>/dev/null
   if git show FETCH_HEAD:jobs/$ID.status 2>/dev/null | grep -q "trigger=$SHA"; then
-    git pull -q --rebase origin main
+    git pull -q --rebase --autostash origin main || { echo "WARN: pull failed - showing the remote copy"; git checkout FETCH_HEAD -- "jobs/$ID.status" "jobs/$ID.log" "jobs/$ID.urls" 2>/dev/null; }
     echo "== status"; cat "jobs/$ID.status"; echo "== urls"; cat "jobs/$ID.urls" 2>/dev/null
     echo "== log (tail)"; tail -n 40 "jobs/$ID.log"
     grep -q " rc=0 " "jobs/$ID.status"; exit $?
