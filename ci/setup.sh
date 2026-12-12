@@ -4,7 +4,7 @@ set -e
 R="$GITHUB_WORKSPACE"
 sudo apt-get update -qq >/dev/null
 sudo apt-get install -y -qq ffmpeg imagemagick sox fonts-noto-color-emoji fonts-dejavu-core >/dev/null
-pip install -q faster-whisper numpy pillow matplotlib
+pip install -q "faster-whisper==1.2.1" "av==18.1.0" "ctranslate2==4.8.2" "numpy==2.4.6" "pillow==12.3.0" matplotlib   # same versions as the old sandbox
 sudo mkdir -p /home/user && sudo chown "$USER" /home/user
 mkdir -p "$R/kit/anim" "$R/hf"
 for d in kit hf; do ln -sfn "$R/$d" "/home/user/$d"; ln -sfn "$R/$d" "$HOME/$d"; done

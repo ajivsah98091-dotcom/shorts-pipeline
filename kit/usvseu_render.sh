@@ -20,7 +20,7 @@ set -e
 ffmpeg -v error -y -ss 0 -i final.mp4 -frames:v 1 -q:v 2 cover.jpg
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 final.mp4)
 rm -rf /tmp/fr && mkdir -p /tmp/fr; i=0
-for t in $(python3 -c "d=$D;print(' '.join(f'{x:.2f}' for x in [0,d*0.2,d*0.45,d*0.7,d-2.2,d-0.04]))"); do
+for t in $(python3 -c "d=$D;print(' '.join(f'{x:.2f}' for x in [0,d*0.2,d*0.45,d*0.7,d-2.2,d-0.15]))"); do
   ffmpeg -v error -y -ss "$t" -i final.mp4 -frames:v 1 -q:v 3 "/tmp/fr/f$i.jpg"; i=$((i+1)); done
 montage /tmp/fr/f0.jpg /tmp/fr/f1.jpg /tmp/fr/f2.jpg /tmp/fr/f3.jpg /tmp/fr/f4.jpg /tmp/fr/f5.jpg -tile 3x2 -geometry 360x640+6+6 -background '#222' frames.jpg
 echo "$K/cover.jpg" >> "$PUBLISH"

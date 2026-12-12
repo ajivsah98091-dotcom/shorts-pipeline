@@ -6,3 +6,4 @@ mkdir -p /tmp/v && tar xzf /tmp/v.tgz -C /tmp/v && cp /tmp/v/kit/usvseu_38/*.mp3
 bash ~/kit/usvseu_snap.sh 38 "WHO GETS YOUR GERMAN PARCELS"
 bash ~/kit/usvseu_render.sh 38
 # try 2: ubuntu-24.04, qa details
+# try 3: pinned whisper/av
