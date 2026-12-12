@@ -1,3 +1,10 @@
+# S34 WEEKLY APPROVAL - US vs EU (Ajiv 2026-12-12: no daily "post it" -> chose "One yes per week"). OVERRIDES the daily-approval parts of S30.
+#   vidIQ publishes only after Ajiv approves the shown drafts; YouTube locks uploads from an unaudited own API project as private, so a yes
+#   is needed - but one per week is enough. Daily builder (09:47) makes ONE video for the next free date (tomorrow .. today+7) and leaves a
+#   vidIQ draft for that date 18:30 (queue line "DRAFTED vidIQ <postId> for <date> 18:30 (awaiting weekly yes)"); it never publishes.
+#   Thursday 12:13 approval run lists all waiting drafts, one yes -> publishes them (vidIQ free plan: max 3 YouTube uploads/day, resets 09:00
+#   Berlin; the rest via send_later 09:05 next days). Captions' "Tomorrow at 18:30" = the next date's queued topic. Backlog #32-#38 approved
+#   2026-12-12 for 12-12..12-18; #39 parcels is 12-19.
 # S33 GITHUB PIPELINE - BOTH CHANNELS (Ajiv 2026-12-12 "as planned lets put everthing on github to reduce cost"). OVERRIDES every
 #   Higgsfield-sandbox instruction below (sandbox_exec, ~/kit restore from cloudfront, media_upload/cloudfront URLs).
 #   Home of the kit = public GitHub repo ajivsah98091-dotcom/shorts-pipeline (kit/ = ~/kit, hf/ = ~/hf). Renders run FREE on GitHub Actions
