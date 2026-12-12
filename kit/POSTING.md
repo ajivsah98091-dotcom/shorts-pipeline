@@ -1,5 +1,5 @@
 # POSTING (S30, since 2026-12-01) - vidIQ, one approval per post. Metricool is NOT paid: never call it.
-Flow: autopilot builds + QA -> vidiq_video_upload (cloudfront URL) -> ONE vidiq_social_post_draft_create for 18:30 Europe/Berlin
+Flow: autopilot builds + QA on GitHub Actions (S33) -> vidiq_video_upload (GitHub Release URL from jobs/<id>.urls) -> ONE vidiq_social_post_draft_create for 18:30 Europe/Berlin
 -> report + "Reply post it" -> Ajiv replies in that run -> vidiq_social_post_publish {postId, revision} -> vidiq_social_post_status.
 
 ## Accounts (vidIQ platformAccountId; check live with vidiq_social_account_list, canPublish true only)

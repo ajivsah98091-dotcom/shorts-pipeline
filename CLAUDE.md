@@ -1,0 +1,30 @@
+# shorts-pipeline: notes for Claude sessions
+
+This repo is Ajiv's Shorts kit for two channels, 10,000 Futures (10KF) and US vs Europe (US vs EU). Rules live in `kit/FORMAT.md`; read its first 60 lines, starting with S33. Posting rules and account ids are in `kit/POSTING.md`.
+
+## Where things run
+
+**In this session (local):**
+- Text edits and the git work.
+- Pure-Python gates: `python3 kit/qa_script.py <script.txt>` and `python3 kit/qa_topic.py ...`.
+- For identical paths, run `ln -sfn $PWD/kit ~/kit; ln -sfn $PWD/hf ~/hf` once.
+
+**On the GitHub runner (anything that needs the toolchain: voice download, whisper, HyperFrames, ffmpeg QA):**
+1. Write `jobs/<id>.sh`, usually one line:
+   - US vs EU: `bash ~/kit/usvseu_job.sh <NN> "<REASON>" "<voice url>"`
+   - 10KF: `bash ~/kit/tenkf_job.sh <topic>_<MMDD> "<REASON>" "<voice url>" auto`
+2. Commit, then `git pull --rebase` and `git push`.
+3. Run `bash ci/wait.sh <id>`.
+4. Look at `kit/<episode>/snap.jpg` and `frames.jpg` with the Read tool.
+5. Take the mp4 URL from `jobs/<id>.urls`.
+
+## Job ids
+
+`usvseu-<NN>-r1`, `usvseu-<NN>-r2` and so on; `10kf-<topic>_<MMDD>-r1`. Use a new id for every attempt.
+
+## Never
+
+- Use the Higgsfield sandbox or Higgsfield uploads for this pipeline.
+- Commit secrets.
+- Commit mp4 files; they go to Releases.
+- Make a second ElevenLabs take for a re-run; the first take is in git.

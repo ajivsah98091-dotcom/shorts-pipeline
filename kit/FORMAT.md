@@ -1,3 +1,17 @@
+# S33 GITHUB PIPELINE - BOTH CHANNELS (Ajiv 2026-12-12 "as planned lets put everthing on github to reduce cost"). OVERRIDES every
+#   Higgsfield-sandbox instruction below (sandbox_exec, ~/kit restore from cloudfront, media_upload/cloudfront URLs).
+#   Home of the kit = public GitHub repo ajivsah98091-dotcom/shorts-pipeline (kit/ = ~/kit, hf/ = ~/hf). Renders run FREE on GitHub Actions
+#   (public repo = unlimited minutes); nothing runs in the paid Higgsfield sandbox any more. Never use Higgsfield for this pipeline.
+#   Session: add_repo (push) -> git clone --depth 1 -> edit text files (script.txt, story.md, build.py EDIT block, ledgers, queue) and run the
+#   pure-Python gates locally (qa_script.py, qa_topic.py) -> write jobs/<id>.sh -> commit + push -> `bash ci/wait.sh <id>` (~5-7 min) ->
+#   read jobs/<id>.log + look at kit/<ep>/snap.jpg and frames.jpg with the Read tool -> the public mp4 URL is in jobs/<id>.urls.
+#   One-line jobs:  US vs EU  `bash ~/kit/usvseu_job.sh <NN> "<S23 REASON>" "<ElevenLabs full_res_url>"`
+#                   10KF      `bash ~/kit/tenkf_job.sh <topic>_<MMDD> "<S23 REASON>" "<ElevenLabs full_res_url>" [T|auto]`
+#   Each does: voice_in.sh (raw.mp3 untouched, voice.mp3 = leading-silence trim only, words.json) -> build -> end card/band -> lint ->
+#   6 snapshots (snap.jpg) -> render (~2 min) -> mix_std -> every QA gate -> cover.jpg + frames.jpg -> final.mp4 + cover.jpg as GitHub
+#   Release assets. Exit/rc 0 + "RENDER_QA: PASS" = postable. Re-run after a fix: new job id with -r2/-r3 and "" as the URL (the take
+#   is already in git; NEVER a second ElevenLabs take for a re-run). vidIQ takes the Release URL directly (tested 2026-12-12, #38).
+#   Runner = ubuntu-24.04 (ffmpeg 6.1), faster-whisper 1.2.1 / av 18.1.0 pinned like the sandbox; parity test #38: same frames, QA_ALL PASS.
 # S32 PAPERCRAFT LOOK - BOTH CHANNELS (Ajiv 2026-12-01 "Can we use papercraft? ... Use this from tomorrow's automation").
 #   Look: construction-paper world in the brand colours - navy paper background with torn paper hills, cream paper strips for titles and the
 #   hook, blue paper (#8FA6FF) = USA / gold paper (#FFD166) = Germany, green (#5EF0B0) and red (#FF5C6C) paper chips, every object cut out like a
