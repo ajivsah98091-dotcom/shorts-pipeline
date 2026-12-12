@@ -6,7 +6,7 @@ ID="$1"; T="${2:-25}"; cd "$(git rev-parse --show-toplevel)" || exit 2
 SHA=$(git rev-parse HEAD); END=$(( $(date +%s) + T*60 ))
 while [ "$(date +%s)" -lt "$END" ]; do
   git fetch -q origin main 2>/dev/null
-  if git show origin/main:jobs/$ID.status 2>/dev/null | grep -q "trigger=$SHA"; then
+  if git show FETCH_HEAD:jobs/$ID.status 2>/dev/null | grep -q "trigger=$SHA"; then
     git pull -q --rebase origin main
     echo "== status"; cat "jobs/$ID.status"; echo "== urls"; cat "jobs/$ID.urls" 2>/dev/null
     echo "== log (tail)"; tail -n 40 "jobs/$ID.log"

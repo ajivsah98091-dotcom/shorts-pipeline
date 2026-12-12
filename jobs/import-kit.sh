@@ -5,3 +5,4 @@ echo "e1ae3fdb14736384afc6b4ffadad2c77a158090df5c52bb067ab2a939f13aaa8  /tmp/k.t
 tar xzf /tmp/k.tgz -C "$REPO"
 echo "imported $(tar tzf /tmp/k.tgz | wc -l) files"
 du -sh "$REPO/kit" "$REPO/hf"
+# trigger 2

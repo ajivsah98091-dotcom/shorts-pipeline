@@ -24,11 +24,14 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - name: Which jobs
         id: which
         run: |
           if [ -n "$INPUT_JOB" ]; then J="$INPUT_JOB"; else
-            J=$(jq -r '[.commits[] | (.added[], .modified[])] | unique | .[]' "$GITHUB_EVENT_PATH" | grep -E '^jobs/[A-Za-z0-9._-]+\.sh$' | sed -E 's#^jobs/(.*)\.sh$#\1#' | tr '\n' ' ')
+            # files of every pushed commit (event payload) + the head commit itself (a new-branch push has an empty commit list)
+            F=$( { jq -r '[.commits[]? | (.added[], .modified[])] | .[]' "$GITHUB_EVENT_PATH"; git diff-tree --root -r --no-commit-id --name-only --diff-filter=AM HEAD; } | sort -u)
+            J=$(echo "$F" | grep -E '^jobs/[A-Za-z0-9._-]+\.sh$' | sed -E 's#^jobs/(.*)\.sh$#\1#' | tr '\n' ' ')
           fi
           for j in $J; do [[ "$j" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad job id $j"; exit 1; }; done
           echo "jobs=$J" >> "$GITHUB_OUTPUT"; echo "jobs: $J"
