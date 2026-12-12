@@ -1,3 +1,9 @@
+# S35 THREE US vs EU VIDEOS A DAY (Ajiv 2026-12-12 "plan 3 uploads a day on this channel"). OVERRIDES S34's one-per-day + Thursday.
+#   From 2026-12-19: slots 14:30 / 18:30 / 23:30 Berlin (US morning / EU evening + US lunch / US evening) = vidIQ free plan's 3 YouTube
+#   uploads a day. Builder runs 09:47, 11:47, 13:47, 20:47 (one video per run, earliest free slot up to today+7, claims it with a BUILDING
+#   queue line first). Captions: "Next at HH:MM (Berlin): <next slot's list>"; follow band = next slot. Weekly yes: Wednesday 19:13 run lists
+#   Thu..Wed drafts; after the yes it publishes each date's 3 drafts at 09:05 that date (send_later). Variety: never two videos in a row on
+#   the same room/theme. Performance check once a day (09:47). Cost: ~3 ElevenLabs takes a day (~200 credits each).
 # S34 WEEKLY APPROVAL - US vs EU (Ajiv 2026-12-12: no daily "post it" -> chose "One yes per week"). OVERRIDES the daily-approval parts of S30.
 #   vidIQ publishes only after Ajiv approves the shown drafts; YouTube locks uploads from an unaudited own API project as private, so a yes
 #   is needed - but one per week is enough. Daily builder (09:47) makes ONE video for the next free date (tomorrow .. today+7) and leaves a
