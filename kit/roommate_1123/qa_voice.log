@@ -1,0 +1,6 @@
+1 voice length 28.13s vs raw 28.19s -> PASS
+2 final 28.79s vs voice 28.13s -> PASS
+3 abrupt drops NOT in raw take (compared to aligned raw, offset 0.059s): [] -> PASS
+4 raw-take words heard in final: 100% -> PASS
+5 script words (numbers excluded) heard in final: 95% -> PASS
+RESULT: PASS

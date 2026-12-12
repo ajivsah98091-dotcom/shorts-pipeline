@@ -1,0 +1,4 @@
+frame t=0.00s: hook pixels=112362 (min 7000), height=830px (min 90) -> PASS
+frame t=0.10s: hook pixels=111833 (min 7000), height=830px (min 90) -> PASS
+duration 28.8s (main video without outro should be <= 32s): OK
+RESULT: PASS
