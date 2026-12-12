@@ -1,8 +1,8 @@
 /tmp/v.tgz: OK
 WARN S27: value 'CHANCELLOR<br>SPEECH' is long - keep it to 1-2 words
 WARN S31: item 1 starts at 3.07s - the open line must be <= 9 words (item 1 by ~2.6 s)
-ok 57 words A 26.11 D 26.51 OPEN B items [3.07, 6.19, 9.31, 12.31, 15.95, 19.15] TQ 26.51 T_END 26.51 BAND_T 23.11
-endcard ok band usvseu T 23.11 D 26.51 REASON WHO GETS YOUR GERMAN PARCELS 45
+ok 57 words A 26.15 D 26.55 OPEN B items [3.07, 6.19, 9.31, 12.31, 15.95, 19.15] TQ 26.55 T_END 26.55 BAND_T 23.15
+endcard ok band usvseu T 23.15 D 26.55 REASON WHO GETS YOUR GERMAN PARCELS 45
 
   ⚠ duplicate_media_discovery_risk: Detected 6 matching img entries with the same source/start/duration.
     Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
@@ -18,31 +18,41 @@ endcard ok band usvseu T 23.11 D 26.51 REASON WHO GETS YOUR GERMAN PARCELS 45
     Fix: Move <div id="ebandc"> and its contents into a sub-composition file and mount it with data-composition-src.
 
 ◇  0 error(s), 6 warning(s)
-SNAP_TIMES 0.00,4.37,10.61,20.45,23.71,26.46
+SNAP_TIMES 0.00,4.37,10.61,20.45,23.75,26.50
    /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/snap/frame-03-at-20.45s.png
-   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/snap/frame-04-at-23.71s.png
-   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/snap/frame-05-at-26.46s.png
-   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/snap/frame-06-at-26.26s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/snap/frame-04-at-23.75s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/snap/frame-05-at-26.5s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/snap/frame-06-at-26.3s.png
    /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu38L/snap/contact-sheet.jpg (grid view for AI review)
-SNAP_OK BAND_T 23.11 -> /home/runner/kit/usvseu_38/snap.jpg
-RENDER_SECS 134
+SNAP_OK BAND_T 23.15 -> /home/runner/kit/usvseu_38/snap.jpg
+RENDER_SECS 126
 MIX_STD OK /home/runner/kit/usvseu_38/final.mp4
 [frame0] RESULT: PASS
 [voice] 3 abrupt drops NOT in raw take (compared to aligned raw, offset 0.051s): [] -> PASS
 [motion] RESULT: PASS
 [loudness] -15.0 LUFS -> PASS
 [audio] 44100 Hz -> PASS
-[length] 26.7s -> PASS
+[length] 26.6s -> PASS
 QA_ALL: FAIL — do not upload
-motion: mean change 11.53, still share 0%, longest still 0.00s -> PASS
+== qa details
+-- qa_firstframe.py /home/runner/kit/usvseu_38/final.mp4 32
+frame t=0.00s: hook pixels=438811 (min 7000), height=796px (min 90) -> PASS
+frame t=0.10s: hook pixels=438906 (min 7000), height=796px (min 90) -> PASS
+duration 26.6s (main video without outro should be <= 32s): OK
 RESULT: PASS
-[mjpeg @ 0x7187c8013e80] Non full-range YUV is non-standard, set strict_std_compliance to at most unofficial to use it.
-[mjpeg @ 0x587ee4f04080] ff_frame_thread_encoder_init failed
-[vost#0:0/mjpeg @ 0x587ee4eb7e40] [enc:mjpeg @ 0x587ee4e90c40] Error while opening encoder - maybe incorrect parameters such as bit_rate, rate, width or height.
-[vf#0:0 @ 0x587ee4e8abc0] Error sending frames to consumers: Invalid argument
-[vf#0:0 @ 0x587ee4e8abc0] Task finished with error code: -22 (Invalid argument)
-[vf#0:0 @ 0x587ee4e8abc0] Terminating thread with return code -22 (Invalid argument)
-[vost#0:0/mjpeg @ 0x587ee4eb7e40] [enc:mjpeg @ 0x587ee4e90c40] Could not open encoder before EOF
-[vost#0:0/mjpeg @ 0x587ee4eb7e40] Task finished with error code: -22 (Invalid argument)
-[vost#0:0/mjpeg @ 0x587ee4eb7e40] Terminating thread with return code -22 (Invalid argument)
-[out#0/image2 @ 0x587ee4e91000] Nothing was written into output file, because at least one of its streams received no packets.
+-- qa_voice.py /home/runner/kit/usvseu_38/final.mp4 /home/runner/kit/usvseu_38/voice.mp3 /home/runner/kit/usvseu_38/raw.mp3 /home/runner/kit/usvseu_38/script.txt
+                  ^^^^^^^^^^^
+  File "/home/runner/kit/qa_voice.py", line 34, in hear
+    segs,_ = m.transcribe('/tmp/_qa.wav', language='en'); return " ".join(x.text for x in segs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "generated/av/container/core.py", line 482, in av.container.core.open
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+motion: mean change 11.60, still share 0%, longest still 0.00s -> PASS
+RESULT: PASS
+montage-im6.q16: unable to open image `/tmp/fr/f5.jpg': No such file or directory @ error/blob.c/OpenBlob/2964.
