@@ -1,0 +1,53 @@
+# Runs job scripts (jobs/<id>.sh) on a free GitHub runner with the same layout the old Higgsfield
+# sandbox had (/home/user/kit, /home/user/hf, ~/kit, ~/hf), then commits the results back and
+# publishes the files listed in $PUBLISH as public GitHub Release assets.
+name: run
+on:
+  push:
+    branches: [main]
+    paths: ['jobs/*.sh']
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'job id (jobs/<id>.sh)'
+        required: true
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DO_NOT_TRACK: '1'
+      HYPERFRAMES_TELEMETRY_DISABLED: '1'
+      INPUT_JOB: ${{ github.event.inputs.job }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which jobs
+        id: which
+        run: |
+          if [ -n "$INPUT_JOB" ]; then J="$INPUT_JOB"; else
+            J=$(jq -r '[.commits[] | (.added[], .modified[])] | unique | .[]' "$GITHUB_EVENT_PATH" | grep -E '^jobs/[A-Za-z0-9._-]+\.sh$' | sed -E 's#^jobs/(.*)\.sh$#\1#' | tr '\n' ' ')
+          fi
+          for j in $J; do [[ "$j" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad job id $j"; exit 1; }; done
+          echo "jobs=$J" >> "$GITHUB_OUTPUT"; echo "jobs: $J"
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+            ~/.cache/hyperframes
+            ~/.cache/puppeteer
+            hf/node_modules
+          key: kit-v1-${{ hashFiles('hf/package-lock.json') }}
+          restore-keys: kit-v1-
+      - name: Setup
+        run: bash ci/setup.sh
+      - name: Run
+        run: bash ci/run_jobs.sh ${{ steps.which.outputs.jobs }}
