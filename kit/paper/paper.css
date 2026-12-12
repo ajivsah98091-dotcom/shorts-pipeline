@@ -1,0 +1,36 @@
+/* ---- S32 PAPERCRAFT LOOK (Ajiv 2026-12-01 "use this from tomorrow's automation") ----
+   Construction-paper world in the brand colours: navy paper background with torn hills, cream paper strips for titles,
+   blue (#8FA6FF = USA) and gold (#FFD166 = Germany) paper cards, green/red paper chips, objects cut out like stickers
+   (white edge + drop shadow). Stop-motion "boil" jitter comes from boil.js (8 steps/s). No AI images, no credits. */
+:root{--cream:#F5F0E6;--ink:#0B1020;
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+ --grainw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+ --cut:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 12px 10px rgba(0,0,0,.42))}
+#bg{background:#12204a}
+#mesh{filter:none;opacity:1;left:0;top:0;width:1080px;height:1920px;background:var(--grainw),linear-gradient(#152657,#0f1a3d)}
+#vig{background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.45) 100%)}
+#vig::before,#vig::after{content:'';position:absolute;left:-20px;width:1120px}
+#vig::before{bottom:0;height:560px;background:var(--grainw),#1b2c66;clip-path:polygon(0 22%,7% 18%,14% 24%,22% 15%,31% 21%,40% 13%,49% 20%,58% 12%,67% 19%,76% 14%,85% 22%,93% 16%,100% 20%,100% 100%,0 100%)}
+#vig::after{bottom:0;height:380px;background:var(--grainw),#22377d;clip-path:polygon(0 30%,9% 22%,18% 29%,27% 20%,37% 27%,47% 18%,57% 26%,66% 19%,76% 27%,86% 20%,94% 28%,100% 23%,100% 100%,0 100%)}
+.dust{border-radius:2px;width:9px;height:6px;background:rgba(245,240,230,.25)}
+#ground{height:20px;background:var(--grain),#2a3f8a;box-shadow:0 10px 14px rgba(0,0,0,.45)}
+#refl{display:none}
+#pill{background:var(--grain),var(--cream);color:var(--ink);border:none;border-radius:6px;box-shadow:0 8px 10px rgba(0,0,0,.4)}
+#pill b{color:#FF5C6C}
+#dots i{border-radius:3px;box-shadow:0 4px 5px rgba(0,0,0,.35)}
+.ps{display:inline-block;padding:4px 26px 8px;background:var(--grain),var(--cream);color:var(--ink);text-shadow:none;box-shadow:0 12px 12px rgba(0,0,0,.42);transform:rotate(-1.2deg)}
+#t1,#t1s,#t1u{text-shadow:none}
+#t1s .ps{background:var(--grain),#FFD166;transform:rotate(1.4deg);margin-top:8px}
+#t1u .ps{background:var(--grain),#5EF0B0;padding:2px 20px 4px;transform:rotate(-.8deg);margin-top:16px}
+.rt{text-shadow:none}
+.rt .ps{transform:rotate(-1.5deg)}
+.rt b{border:6px solid #fff;box-shadow:0 8px 10px rgba(0,0,0,.4);vertical-align:2px}
+.pan{border:none;border-radius:6px;box-shadow:0 0 0 9px var(--cream),0 22px 24px rgba(0,0,0,.5)}
+.pan.u{background:var(--grain),#8FA6FF}.pan.e{background:var(--grain),#FFD166}
+.pan.u .vl,.pan.e .vl{color:var(--ink)}
+.pan img.ob{filter:var(--cut)}
+.pan>div:not(.vl){filter:var(--cut)}
+.fl{color:var(--cream);text-shadow:0 4px 6px rgba(0,0,0,.5)}
+.why{background:var(--grain),#5EF0B0;color:var(--ink);border:none;border-radius:4px;box-shadow:0 10px 10px rgba(0,0,0,.4)}
+.wst{background:var(--grain),#FF5C6C;color:#fff;border:none;border-radius:4px;box-shadow:0 10px 10px rgba(0,0,0,.45)}
+[id^=rx]{filter:var(--cut)!important}

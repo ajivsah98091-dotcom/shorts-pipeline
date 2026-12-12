@@ -1,0 +1,5 @@
+{"start": 1000000, "spend": 5000, "safe_spend": 3083, "years": 30, "mu": 0.045, "vol": 0.11, "seed": 11,
+ "question": "So how much would you spend?", "voice": "voice.mp3", "pop_gain": 0.55,
+ "footer": "Simulation, not financial advice. Sources: Morningstar 2025, Trinity study.",
+ "safe_label": "Morningstar safe rate: 3.7%",
+ "timing": {"move_start": 0.0, "sim_start": 6.56, "y15": 13.04, "y20": 16.10, "y30": 19.9, "result": 20.3, "safe": 24.16, "question": 28.96, "end": 31.2}}

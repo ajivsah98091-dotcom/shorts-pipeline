@@ -1,0 +1,2 @@
+Hooks (score /10): 1 "Same six hundred thousand saved: retire at 55, or at 65?" 8.6 PICKED | 2 "Retire at 55 with $600K: how long does it last?" 7.4 | 3 "Ten more years of work: worth $1.5 million?" 7.0 | 4 "$600K at 55 vs at 65: one runs out at 68" 6.8 (gives answer) | 5 "Early retirement or ten more years?" 6.1 (no number)
+Tomorrow (#30) scoring: lunch habit hook 8, share 9 (coworker), reward 7, retention 7, originality 6, follow 7.

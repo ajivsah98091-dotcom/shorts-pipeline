@@ -1,0 +1,1 @@
+note: take1 34.48s vs est 28.1 -> estimator x1.23 for this voice/date

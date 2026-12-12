@@ -1,0 +1,17 @@
+# POSTING (S30, since 2026-12-01) - vidIQ, one approval per post. Metricool is NOT paid: never call it.
+Flow: autopilot builds + QA -> vidiq_video_upload (cloudfront URL) -> ONE vidiq_social_post_draft_create for 18:30 Europe/Berlin
+-> report + "Reply post it" -> Ajiv replies in that run -> vidiq_social_post_publish {postId, revision} -> vidiq_social_post_status.
+
+## Accounts (vidIQ platformAccountId; check live with vidiq_social_account_list, canPublish true only)
+10kf   : YOUTUBE UCiqwQJDjz8FD1004QviSJjA | FACEBOOK_PAGES 1386564847868558 (MANDATORY when connected) | INSTAGRAM / TIKTOK / THREADS username containing "10000futures"
+usvseu : YOUTUBE UChxVTXK3LqhlAtsX_dwUm_g (connected, canPublish) | INSTAGRAM usvseurope.numbers | TIKTOK usvseu7 | FACEBOOK_PAGES 1520151517841151
+NOT ours for these channels: INSTAGRAM lena.history.teller.ai (History with Lena) - never post 10KF/US vs EU there.
+vidIQ plan limit (2026-12-01): 1 Instagram account (slot held by lena.history.teller.ai, inactive); other platforms may also be limited per platform.
+
+## Ajiv's standing creator choices (vidIQ: creator decides; never fill in yourself)
+youtube_privacy: public   (Ajiv 2026-12-01, both channels)
+tiktok_privacy: PUBLIC_TO_EVERYONE   (Ajiv 2026-12-01)
+tiktok_allow_comments: true   (Ajiv 2026-12-01)
+tiktok_music_usage_confirmed: true   (Ajiv 2026-12-01: "Yes, I accept" TikTok's Music Usage Confirmation)
+If a choice is NOT GIVEN: leave that destination out of the draft and ask for it in the report.
+Note (2026-12-01): vidiq_social_post_draft_update with new media CLEARS the planned time - always send publishAt again right after a media swap.

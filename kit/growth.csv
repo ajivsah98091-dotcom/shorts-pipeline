@@ -1,0 +1,5 @@
+date,channel,scope,yt_views,ig_views,tt_views,fb_views,total_views,followers_total,followers_per_1k,note
+2026-11-07,10kf,since_launch_2026-10-22,5533,11236,5247,1851,23867,27,1.13,baseline (Metricool+vidIQ; Threads excluded)
+2026-11-07,usvseu,since_launch_2026-10-28,9891,5168,5895,17,20971,8,0.38,baseline (Metricool+vidIQ; Threads excluded)
+2026-11-10,usvseu,48h_check,YT #13=17 #14(24h)=1453 | old ceiling 1.1-1.3k,IG #13=3123 #14(24h)=1473 | old best 1.8k,n/a,n/a,n/a,subs 6->7 (Metricool),n/a,"verdict: IG new format 1.5-3.1k vs old 110-150 typical; YT lottery (17 vs 1453, same look); #15 posted 18:30 11-10 (YT 172 @~1h)"
+2026-11-10,10kf,48h_check,YT #21=1011 #22(24h)=11 | old best 1222,IG #21=1483 #22(24h)=1525 | old best 1.8k,n/a,n/a,n/a,subs flat 9 (Metricool),n/a,"verdict: below targets (YT>1300, IG>1800); popcorn Pocket Pickers #1 posted 18:30 11-10 (IG 106, YT 21 @~1h)"
