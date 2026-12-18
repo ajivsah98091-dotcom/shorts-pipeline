@@ -14,17 +14,17 @@ Every item needs ONE sourced fact; sources in the caption."""
 import json,re,subprocess,os,urllib.request
 from PIL import Image
 # ---------- EDIT PER VIDEO ----------
-EP=38; KIT='/home/user/kit/usvseu_38k'
+EP=37; KIT='/home/user/kit/usvseu_37k'
 PART=''
-OPEN='B'                     # S31 A/B test: #38 = B (cold open on the weirdest room: Dinner for One)
-HOOK=('GERMANS WATCH','A BUTLER ON NYE?','US vs GERMAN NEW YEAR’S EVE · 6 DIFFERENCES')
+OPEN='A'                     # S31 A/B test: #37 = A (title card over room 1)
+HOOK=('AMERICAN INTERNET & TV','VS GERMAN','6 DIFFERENCES')
 ITEMS=[
- dict(k='fireworks',k2='germany',name='FIREWORKS SALE',us='STATE<br>RULES',eu='DEC 29–31<br>ONLY',ico_us='1f9e8',ico_eu='1f6d2',why='49 US STATES ALLOW SOME'),
- dict(k='lighting',k2='german',name='LIGHTING',us='LOCAL<br>RULES',eu='DEC 31 +<br>JAN 1',ico_us='1f386',ico_eu='1f387',why='ADULTS 18+ ONLY'),
- dict(k='luck',k2='germans',name='LUCK',us='NO SET<br>GIFT',eu='MARZIPAN<br>PIGS',ico_us='1f937',ico_eu='1f437',why='ALSO CHIMNEY SWEEPS'),
- dict(k='fortune',k2='germans',name='FORTUNE',us='NOT A<br>CUSTOM',eu='POUR<br>HOT WAX',ico_us='1f6ab',ico_eu='1f56f',why='LEAD BANNED SINCE 2018'),
- dict(k='speech',k2='german',name='LEADER ON TV',us='NO TV<br>TRADITION',eu='CHANCELLOR<br>SPEECH',ico_us='1f4fa',ico_eu='1f399',why='ON TV EVERY DEC 31'),
- dict(k='countdown',k2='germans',name='COUNTDOWN TV',us='BALL<br>DROP',eu='1963<br>SKETCH',ico_us='1f52e',ico_eu='1f935',why='GUINNESS: MOST REPEATED'),
+ dict(k='contracts',k2='germany',name='CONTRACTS',us='NO FEDERAL<br>CAP',eu='24 MONTHS<br>MAX',ico_us='1f4dc',ico_eu='23f3',why='THEN 1 MONTH NOTICE'),
+ dict(k='speed',k2='german',name='MINIMUM SPEED',us='NO LEGAL<br>MINIMUM',eu='15 MBIT/S<br>BY LAW',ico_us='1f937',ico_eu='26a1',why='A RIGHT TO BASIC INTERNET'),
+ dict(k='too',k2='germans',name='TOO SLOW',us='PROVIDER’S<br>TERMS',eu='BILL CUT<br>BY LAW',ico_us='1f40c',ico_eu='2702',why='PROVEN WITH THE REGULATOR’S APP'),
+ dict(k='outage',k2='german',name='OUTAGE',us='NOT<br>BY LAW',eu='$5–11<br>A DAY',ico_us='1f4f5',ico_eu='1f4b6',why='€5–10 FROM DAY 3, ON REQUEST'),
+ dict(k='ads',k2='german',name='TV ADS',us='ADS<br>ANY TIME',eu='NONE<br>AFTER 8 PM',ico_us='1f4fa',ico_eu='1f319',why='ARD & ZDF · SUNDAYS TOO'),
+ dict(k='fee',k2='german',name='TV FEE',us='NO TV<br>FEE',eu='$20<br>A MONTH',ico_us='1f4fa',ico_eu='1f9fe',why='€18.36 PER HOME, TV OR NOT'),
 ]
 QK=None
 QT=''

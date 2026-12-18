@@ -18,6 +18,9 @@ if [ ! -s "$K/raw.mp3" ]; then
   esac
 fi
 [ -s "$K/voice.mp3" ] || ffmpeg -v error -y -i "$K/raw.mp3" -af "silenceremove=start_periods=1:start_threshold=-60dB" "$K/voice.mp3"
-[ -s "$K/words.json" ] || python3 ~/kit/words.py "$K/voice.mp3" "$K/words.json"
+if [ ! -s "$K/words.json" ]; then
+  python3 ~/kit/words.py "$K/voice.mp3" "$K/words.json"
+  if grep -qs "^kokoro" "$K/voice_source.txt"; then python3 ~/kit/words_fix.py "$K/words.json" "$K/script.txt"; fi
+fi
 echo "VOICE_OK raw $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$K/raw.mp3")s voice $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$K/voice.mp3")s words $(python3 -c "import json;print(len(json.load(open('$K/words.json'))))")"
 python3 -c "import json;print('WORDS', ' '.join(f\"{w['w']}@{w['s']:.2f}\" for w in json.load(open('$K/words.json'))))"
