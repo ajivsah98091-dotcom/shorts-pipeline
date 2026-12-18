@@ -18,6 +18,8 @@ This repo is Ajiv's Shorts kit for two channels, 10,000 Futures (10KF) and US vs
 4. Look at `kit/<episode>/snap.jpg` and `frames.jpg` with the Read tool.
 5. Take the mp4 URL from `jobs/<id>.urls`.
 
+**Voice (S37):** pass `kokoro` instead of the voice URL to use the free open-source voice. From 2026-12-23 19:00 Berlin this is the only voice; ElevenLabs is cancelled.
+
 ## Job ids
 
 `usvseu-<NN>-r1`, `usvseu-<NN>-r2` and so on; `10kf-<topic>_<MMDD>-r1`. Use a new id for every attempt.

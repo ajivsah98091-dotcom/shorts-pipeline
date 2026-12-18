@@ -1,3 +1,13 @@
+# S37 FREE OPEN-SOURCE VOICE (Ajiv 2026-12-18: ElevenLabs cancelled, "replace the fall back to open source for voice"). OVERRIDES the
+#   voice rules of S1/S3/S33 and every "ElevenLabs refuses -> draft nothing" line.
+#   From 2026-12-23 19:00 Berlin: ONLY Kokoro. Never call ElevenLabs speech after that (free-plan audio has no commercial licence).
+#   Before that: Theo as usual; if ElevenLabs fails, is out of credits or asks for payment, use Kokoro in the same run.
+#   HOW: write script.txt, then pass "kokoro" where the voice URL goes: `bash ~/kit/usvseu_job.sh <NN> "<REASON>" "kokoro"`. No take, URL or
+#   credits needed. Voice bm_george (Kokoro-82M, Apache 2.0); "kokoro:<voice>" picks another. voice_source.txt records which one was used.
+#   New wording: delete raw.mp3, voice.mp3, words.json and voice_source.txt in the episode folder, then run a new job id.
+#   [tags] do nothing. Scripts stay 45-60 words (about 25-27 s). Caption disclosure: "Voice AI-generated (Kokoro, open source).
+#   Music AI-generated (ElevenLabs)." The music track stays: it was made while the plan was paid.
+#   Tested 2026-12-18 on scripts #37 and #38: QA_ALL PASS on both.
 # S35 THREE US vs EU VIDEOS A DAY (Ajiv 2026-12-12 "plan 3 uploads a day on this channel"). OVERRIDES S34's one-per-day + Thursday.
 #   From 2026-12-19: slots 14:30 / 18:30 / 23:30 Berlin (US morning / EU evening + US lunch / US evening) = vidIQ free plan's 3 YouTube
 #   uploads a day. Builder runs 09:47, 11:47, 13:47, 20:47 (one video per run, earliest free slot up to today+7, claims it with a BUILDING

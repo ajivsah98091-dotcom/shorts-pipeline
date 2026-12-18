@@ -18,7 +18,7 @@ if [ "$QA" != 0 ]; then echo "== qa details"; for q in "qa_firstframe.py $K/fina
 python3 ~/kit/qa_motion.py "$K/final.mp4" | tee qa_motion.log; QM=${PIPESTATUS[0]}
 set -e
 ffmpeg -v error -y -ss 0 -i final.mp4 -frames:v 1 -q:v 2 cover.jpg
-D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 final.mp4)
+D=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 final.mp4)   # picture length: the audio can run 0.2 s longer, and a grab after the last frame is empty
 rm -rf /tmp/fr && mkdir -p /tmp/fr; i=0
 for t in $(python3 -c "d=$D;print(' '.join(f'{x:.2f}' for x in [0,d*0.2,d*0.45,d*0.7,d-2.2,d-0.15]))"); do
   ffmpeg -v error -y -ss "$t" -i final.mp4 -frames:v 1 -q:v 3 "/tmp/fr/f$i.jpg"; i=$((i+1)); done

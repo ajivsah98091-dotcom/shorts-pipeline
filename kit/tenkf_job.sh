@@ -1,6 +1,6 @@
 #!/bin/bash
 # GitHub-runner: a whole 10,000 Futures motion episode in one job. Usage (the only line of jobs/10kf-<name>-<try>.sh):
-#   bash ~/kit/tenkf_job.sh <name e.g. lunch_1119> "<S23 REASON>" "<ElevenLabs voice URL or empty on re-runs>" [T|auto] [snapshot times]
+#   bash ~/kit/tenkf_job.sh <name e.g. lunch_1119> "<S23 REASON>" "<kokoro | ElevenLabs voice URL | empty on re-runs>" [T|auto] [snapshot times]
 # Project ~/hf/<name> (copied from ~/hf/motion_mortgage or the latest 10KF project; build.py reads /home/user/kit/<name>/words.json and
 # assets/voice.mp3), episode files ~/kit/<name> (script.txt, story.md ...).
 # T = end-card start (S21/S23) = start of the spoken "Tomorrow" minus 0.2 s; "auto" finds it in words.json.
