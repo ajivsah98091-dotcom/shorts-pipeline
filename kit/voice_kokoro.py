@@ -1,0 +1,33 @@
+"""Free open-source voice (S37, 2026-12-18): python3 voice_kokoro.py script.txt raw.mp3 [voice=am_michael]
+Kokoro-82M v1.0 (Apache 2.0, commercial use OK) on the CPU via kokoro-onnx. No account, key or credits.
+Writes one untouched take: no speed change, no cuts. [tags] from ElevenLabs prompts are dropped (Kokoro would read them aloud).
+Default am_michael: reads script #38 in 26.15 s, the same length as the old Theo take, so the 45-60 word script rule still holds.
+The other male voices read it 6-27% faster."""
+import sys, os, re, hashlib, subprocess, urllib.request
+script, out = sys.argv[1:3]; voice = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] else "am_michael"
+BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+DIR = os.path.expanduser("~/.cache/huggingface/kokoro"); os.makedirs(DIR, exist_ok=True)
+FILES = {"kokoro-v1.0.onnx": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",
+         "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"}
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
+    return h.hexdigest()
+for name, want in FILES.items():
+    p = os.path.join(DIR, name)
+    for _ in range(3):
+        if os.path.exists(p) and sha(p) == want: break
+        try: urllib.request.urlretrieve(BASE + name, p)
+        except OSError as e: print("download retry:", e)
+    else:
+        if not (os.path.exists(p) and sha(p) == want): sys.exit(f"FAIL: Kokoro model file {name} missing or wrong checksum")
+from kokoro_onnx import Kokoro
+text = re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]", " ", open(script, encoding="utf-8").read())).strip()
+if not text: sys.exit("FAIL: empty script")
+k = Kokoro(os.path.join(DIR, "kokoro-v1.0.onnx"), os.path.join(DIR, "voices-v1.0.bin"))
+if voice not in k.get_voices(): sys.exit(f"FAIL: unknown Kokoro voice {voice}")
+audio, sr = k.create(text, voice=voice, speed=1.0, lang="en-gb" if voice.startswith("b") else "en-us")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-ar", "44100", "-b:a", "128k", out],
+               input=audio.astype("float32").tobytes(), check=True)
+print(f"KOKORO_OK {voice} {len(audio)/sr:.2f}s")
