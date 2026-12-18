@@ -23,11 +23,14 @@ for name, want in FILES.items():
     else:
         if not (os.path.exists(p) and sha(p) == want): sys.exit(f"FAIL: Kokoro model file {name} missing or wrong checksum")
 from kokoro_onnx import Kokoro
+# Tone only (no cuts, no speed change): matches Theo's spectrum, so the standard music bed does not cover the voice.
+# Without it the voice gate failed on the mixed video (85% of words heard): Kokoro has ~4 dB more bass and ~5 dB less 1-3 kHz.
+TONE = "highpass=f=80,bass=g=-6:f=220:w=0.7,equalizer=f=2200:t=q:w=0.8:g=4,treble=g=-3:f=5000,volume=-2dB"
 text = re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]", " ", open(script, encoding="utf-8").read())).strip()
 if not text: sys.exit("FAIL: empty script")
 k = Kokoro(os.path.join(DIR, "kokoro-v1.0.onnx"), os.path.join(DIR, "voices-v1.0.bin"))
 if voice not in k.get_voices(): sys.exit(f"FAIL: unknown Kokoro voice {voice}")
 audio, sr = k.create(text, voice=voice, speed=1.0, lang="en-gb" if voice.startswith("b") else "en-us")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-ar", "44100", "-b:a", "128k", out],
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", TONE, "-ar", "44100", "-b:a", "128k", out],
                input=audio.astype("float32").tobytes(), check=True)
 print(f"KOKORO_OK {voice} {len(audio)/sr:.2f}s")
