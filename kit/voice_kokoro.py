@@ -1,10 +1,10 @@
-"""Free open-source voice (S37, 2026-12-18): python3 voice_kokoro.py script.txt raw.mp3 [voice=am_michael]
+"""Free open-source voice (S37, 2026-12-18): python3 voice_kokoro.py script.txt raw.mp3 [voice=bm_george]
 Kokoro-82M v1.0 (Apache 2.0, commercial use OK) on the CPU via kokoro-onnx. No account, key or credits.
 Writes one untouched take: no speed change, no cuts. [tags] from ElevenLabs prompts are dropped (Kokoro would read them aloud).
-Default am_michael: reads script #38 in 26.15 s, the same length as the old Theo take, so the 45-60 word script rule still holds.
-The other male voices read it 6-27% faster."""
+Default bm_george: clearest of 6 voices on scripts #35, #37, #38 (whisper heard 96-98% of the words; am_michael 87-100%, it swallowed
+one-word item openers such as "Luck?"). It reads 45-60 words in about 23-25 s, slightly faster than the old Theo take."""
 import sys, os, re, hashlib, subprocess, urllib.request
-script, out = sys.argv[1:3]; voice = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] else "am_michael"
+script, out = sys.argv[1:3]; voice = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] else "bm_george"
 BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 DIR = os.path.expanduser("~/.cache/huggingface/kokoro"); os.makedirs(DIR, exist_ok=True)
 FILES = {"kokoro-v1.0.onnx": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",

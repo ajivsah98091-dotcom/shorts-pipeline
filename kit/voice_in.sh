@@ -9,7 +9,7 @@ if [ ! -s "$K/raw.mp3" ]; then
   case "$U" in
   ""|kokoro|kokoro:*)
     [ -s "$K/script.txt" ] || { echo "FAIL: no raw.mp3 and no script.txt for Kokoro"; exit 1; }
-    V="am_michael"; case "$U" in kokoro:?*) V="${U#kokoro:}";; esac
+    V="bm_george"; case "$U" in kokoro:?*) V="${U#kokoro:}";; esac
     python3 -c "import kokoro_onnx" 2>/dev/null || pip install -q "kokoro-onnx==0.4.9"
     python3 ~/kit/voice_kokoro.py "$K/script.txt" "$K/raw.mp3" "$V"; echo "kokoro $V" > "$K/voice_source.txt";;
   *)
