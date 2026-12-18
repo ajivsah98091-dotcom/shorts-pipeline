@@ -1,8 +1,8 @@
 """Free open-source voice (S37, 2026-12-18): python3 voice_kokoro.py script.txt raw.mp3 [voice=bm_george]
 Kokoro-82M v1.0 (Apache 2.0, commercial use OK) on the CPU via kokoro-onnx. No account, key or credits.
-Writes one untouched take: no speed change, no cuts. [tags] from ElevenLabs prompts are dropped (Kokoro would read them aloud).
+Writes one take: never cut, stretched or sped up afterwards. [tags] from ElevenLabs prompts are dropped (Kokoro would read them aloud).
 Default bm_george: clearest of 6 voices on scripts #35, #37, #38 (whisper heard 96-98% of the words; am_michael 87-100%, it swallowed
-one-word item openers such as "Luck?"). It reads 45-60 words in about 23-25 s, slightly faster than the old Theo take."""
+one-word item openers such as "Luck?"). At PACE 0.93 it reads 45-60 words in about 25-27 s, like the old Theo take."""
 import sys, os, re, hashlib, subprocess, urllib.request
 script, out = sys.argv[1:3]; voice = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] else "bm_george"
 BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
@@ -25,12 +25,13 @@ for name, want in FILES.items():
 from kokoro_onnx import Kokoro
 # Tone only (no cuts, no speed change): matches Theo's spectrum, so the standard music bed does not cover the voice.
 # Without it the voice gate failed on the mixed video (85% of words heard): Kokoro has ~4 dB more bass and ~5 dB less 1-3 kHz.
+PACE = 0.93   # Kokoro's own speaking pace while it generates (not audio stretching): about Theo's 26 s for script #38
 TONE = "highpass=f=80,bass=g=-6:f=220:w=0.7,equalizer=f=2200:t=q:w=0.8:g=4,treble=g=-3:f=5000,volume=-2dB"
 text = re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]", " ", open(script, encoding="utf-8").read())).strip()
 if not text: sys.exit("FAIL: empty script")
 k = Kokoro(os.path.join(DIR, "kokoro-v1.0.onnx"), os.path.join(DIR, "voices-v1.0.bin"))
 if voice not in k.get_voices(): sys.exit(f"FAIL: unknown Kokoro voice {voice}")
-audio, sr = k.create(text, voice=voice, speed=1.0, lang="en-gb" if voice.startswith("b") else "en-us")
+audio, sr = k.create(text, voice=voice, speed=PACE, lang="en-gb" if voice.startswith("b") else "en-us")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", TONE, "-ar", "44100", "-b:a", "128k", out],
                input=audio.astype("float32").tobytes(), check=True)
 print(f"KOKORO_OK {voice} {len(audio)/sr:.2f}s")
