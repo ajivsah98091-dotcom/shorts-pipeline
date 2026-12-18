@@ -156,13 +156,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#070B16;font-fam
 <audio id="fx3" class="clip" data-start="8.09" data-duration="1.00" data-track-index="15" data-volume="0.3" src="assets/sfx_whoosh.wav"></audio>
 <audio id="fx4" class="clip" data-start="10.73" data-duration="1.00" data-track-index="16" data-volume="0.3" src="assets/sfx_whoosh.wav"></audio>
 <audio id="fx5" class="clip" data-start="13.75" data-duration="1.00" data-track-index="17" data-volume="0.3" src="assets/sfx_whoosh.wav"></audio>
-<audio id="fx6" class="clip" data-start="17.13" data-duration="1.00" data-track-index="18" data-volume="0.3" src="assets/sfx_whoosh.wav"></audio>
-<audio id="fx7" class="clip" data-start="18.11" data-duration="1.00" data-track-index="19" data-volume="0.075" src="assets/sfx_impact.wav"></audio>
+<audio id="fx6" class="clip" data-start="17.07" data-duration="1.00" data-track-index="18" data-volume="0.3" src="assets/sfx_whoosh.wav"></audio>
+<audio id="fx7" class="clip" data-start="18.09" data-duration="1.00" data-track-index="19" data-volume="0.075" src="assets/sfx_impact.wav"></audio>
 </div>
 <script>
 (function(){
 const q=s=>document.querySelector(s), qa=s=>Array.from(document.querySelectorAll(s));
-const WORDS=[{"w": "Why", "s": 0.0, "e": 0.08}, {"w": "do", "s": 0.08, "e": 0.2}, {"w": "Germans", "s": 0.2, "e": 0.44}, {"w": "watch", "s": 0.44, "e": 0.82}, {"w": "a", "s": 0.82, "e": 1.0}, {"w": "butler", "s": 1.0, "e": 1.28}, {"w": "every", "s": 1.28, "e": 1.56}, {"w": "new", "s": 1.56, "e": 1.78}, {"w": "year's?", "s": 1.78, "e": 2.26, "brk": 1}, {"w": "Fireworks,", "s": 2.8, "e": 3.02}, {"w": "Germany", "s": 3.42, "e": 3.66}, {"w": "sells", "s": 3.66, "e": 4.0}, {"w": "them", "s": 4.0, "e": 4.28}, {"w": "just", "s": 4.28, "e": 4.5}, {"w": "three", "s": 4.5, "e": 4.78}, {"w": "days.", "s": 4.78, "e": 5.02, "brk": 1}, {"w": "Lighting,", "s": 5.58, "e": 5.72}, {"w": "German", "s": 6.54, "e": 6.54}, {"w": "law", "s": 6.54, "e": 6.78}, {"w": "allows", "s": 6.78, "e": 7.24}, {"w": "only", "s": 7.24, "e": 7.48}, {"w": "two", "s": 7.48, "e": 7.68}, {"w": "days.", "s": 7.68, "e": 7.94, "brk": 1}, {"w": "Luck,", "s": 8.44, "e": 8.54}, {"w": "Germans", "s": 9.24, "e": 9.24}, {"w": "gift", "s": 9.24, "e": 9.54}, {"w": "Marzipan", "s": 9.54, "e": 10.14}, {"w": "pigs.", "s": 10.14, "e": 10.38, "brk": 1}, {"w": "Fortune,", "s": 11.08, "e": 11.08}, {"w": "Germans", "s": 11.58, "e": 11.92}, {"w": "poor", "s": 11.92, "e": 12.26}, {"w": "wax,", "s": 12.26, "e": 12.54}, {"w": "lead", "s": 13.16, "e": 13.16}, {"w": "is", "s": 13.16, "e": 13.32}, {"w": "banned.", "s": 13.32, "e": 13.56, "brk": 1}, {"w": "Speech,", "s": 14.1, "e": 14.1}, {"w": "the", "s": 14.62, "e": 14.76}, {"w": "German", "s": 14.76, "e": 15.04}, {"w": "chancellor", "s": 15.04, "e": 15.32}, {"w": "addresses", "s": 15.32, "e": 16.06}, {"w": "the", "s": 16.06, "e": 16.42}, {"w": "nation.", "s": 16.42, "e": 16.58, "brk": 1}, {"w": "Countdown,", "s": 17.48, "e": 17.48}, {"w": "Germans", "s": 18.04, "e": 18.32}, {"w": "watch", "s": 18.32, "e": 18.72}, {"w": "a", "s": 18.72, "e": 18.88}, {"w": "British", "s": 18.88, "e": 19.12}, {"w": "butler", "s": 19.12, "e": 19.54}, {"w": "from", "s": 19.54, "e": 19.74}, {"w": "1963.", "s": 19.74, "e": 20.1, "brk": 1}, {"w": "In", "s": 21.46, "e": 21.56}, {"w": "1997,", "s": 21.56, "e": 22.1}, {"w": "the", "s": 22.84, "e": 22.94}, {"w": "butler", "s": 22.94, "e": 23.2}, {"w": "beat", "s": 23.2, "e": 23.42}, {"w": "the", "s": 23.42, "e": 23.62}, {"w": "chancellor.", "s": 23.62, "e": 23.8, "brk": 1}], D=24.88;
+const WORDS=[{"w": "Why", "s": 0.0, "e": 0.08}, {"w": "do", "s": 0.08, "e": 0.2}, {"w": "Germans", "s": 0.2, "e": 0.42}, {"w": "watch", "s": 0.42, "e": 0.82}, {"w": "a", "s": 0.82, "e": 1.0}, {"w": "butler", "s": 1.0, "e": 1.28}, {"w": "every", "s": 1.28, "e": 1.56}, {"w": "new", "s": 1.56, "e": 1.78}, {"w": "year's?", "s": 1.78, "e": 2.26, "brk": 1}, {"w": "Fireworks,", "s": 2.8, "e": 3.02}, {"w": "Germany", "s": 3.4, "e": 3.66}, {"w": "sells", "s": 3.66, "e": 4.0}, {"w": "them", "s": 4.0, "e": 4.28}, {"w": "just", "s": 4.28, "e": 4.5}, {"w": "three", "s": 4.5, "e": 4.78}, {"w": "days.", "s": 4.78, "e": 5.02, "brk": 1}, {"w": "Lighting,", "s": 5.58, "e": 5.76}, {"w": "German", "s": 6.28, "e": 6.5}, {"w": "law", "s": 6.5, "e": 6.78}, {"w": "allows", "s": 6.78, "e": 7.22}, {"w": "only", "s": 7.22, "e": 7.48}, {"w": "two", "s": 7.48, "e": 7.68}, {"w": "days.", "s": 7.68, "e": 7.94, "brk": 1}, {"w": "Luck,", "s": 8.44, "e": 8.56}, {"w": "Germans", "s": 8.98, "e": 9.22}, {"w": "gift", "s": 9.22, "e": 9.54}, {"w": "Marzipan", "s": 9.54, "e": 10.16}, {"w": "pigs.", "s": 10.16, "e": 10.38, "brk": 1}, {"w": "Fortune,", "s": 11.08, "e": 11.08}, {"w": "Germans", "s": 11.56, "e": 11.92}, {"w": "poor", "s": 11.92, "e": 12.26}, {"w": "wax,", "s": 12.26, "e": 12.54}, {"w": "lead", "s": 13.14, "e": 13.16}, {"w": "is", "s": 13.16, "e": 13.32}, {"w": "banned.", "s": 13.32, "e": 13.56, "brk": 1}, {"w": "Speech,", "s": 14.1, "e": 14.1}, {"w": "the", "s": 14.6, "e": 14.76}, {"w": "German", "s": 14.76, "e": 15.04}, {"w": "chancellor", "s": 15.04, "e": 15.32}, {"w": "addresses", "s": 15.32, "e": 16.06}, {"w": "the", "s": 16.06, "e": 16.4}, {"w": "nation.", "s": 16.4, "e": 16.58, "brk": 1}, {"w": "Countdown,", "s": 17.42, "e": 17.48}, {"w": "Germans", "s": 18.02, "e": 18.32}, {"w": "watch", "s": 18.32, "e": 18.72}, {"w": "a", "s": 18.72, "e": 18.88}, {"w": "British", "s": 18.88, "e": 19.1}, {"w": "butler", "s": 19.1, "e": 19.54}, {"w": "from", "s": 19.54, "e": 19.74}, {"w": "1963.", "s": 19.74, "e": 20.1, "brk": 1}, {"w": "In", "s": 21.46, "e": 21.56}, {"w": "1997,", "s": 21.56, "e": 22.12}, {"w": "the", "s": 22.86, "e": 22.94}, {"w": "butler", "s": 22.94, "e": 23.2}, {"w": "beat", "s": 23.2, "e": 23.42}, {"w": "the", "s": 23.42, "e": 23.62}, {"w": "chancellor.", "s": 23.62, "e": 23.8, "brk": 1}], D=24.88;
 qa('.hf-number-wheel').forEach(el=>{const v=el.dataset.value;el.textContent='';for(const ch of v){if(!/\d/.test(ch)){el.append(document.createTextNode(ch));continue;}
   const stops=10+Number(ch),f=document.createElement('span');f.className='hf-number-wheel-digit';const s=document.createElement('span');s.className='hf-number-wheel-strip';s.dataset.ty=(-stops)+'em';
   for(let i=0;i<=stops;i++){const d=document.createElement('span');d.textContent=String(i%10);s.appendChild(d);}f.appendChild(s);el.appendChild(f);}});
@@ -179,7 +179,7 @@ const BOIL=Array.from(document.querySelectorAll('.pan,.ps,.rt b,.why,.wst,[id^=r
 function boil(t){const st=Math.floor(t*8);BOIL.forEach((el,i)=>{const a=Math.sin(st*12.9898+i*78.233)*43758.5453,f=a-Math.floor(a);
   const b=Math.sin(st*39.346+i*11.135)*24634.6345,g=b-Math.floor(b);el.style.rotate=((f-.5)*1.4).toFixed(2)+'deg';el.style.translate=((g-.5)*4).toFixed(1)+'px '+((f-.5)*4).toFixed(1)+'px';});}
 
-const ST={t:0}; const WHIP=[2.65, 2.7, 5.48, 8.34, 10.98, 14.0, 17.38];
+const ST={t:0}; const WHIP=[2.65, 2.7, 5.48, 8.34, 10.98, 14.0, 17.32];
 const hm=m=>Math.floor(m/60)+':'+String(Math.floor(m%60)).padStart(2,'0');
 function render(){const t=ST.t;
   let bl=0;WHIP.forEach(w=>{const d=Math.abs(t-w);if(d<0.3)bl=Math.max(bl,18*Math.pow(1-d/0.3,2));});q('#mbn').setAttribute('stdDeviation',bl.toFixed(2)+' 0');q('#cam').style.filter=bl>0.05?'url(#mblur)':'none';
@@ -207,54 +207,54 @@ gsap.set(['#vus5','#veu5'],{opacity:1,scale:1});
 tl.to('#world',{...cam(8040,800,1.06,820),duration:2.40,ease:'sine.inOut'},0);
 tl.to('#world',{...cam(540,790,1.0,780),duration:.5,ease:'power3.inOut'},2.40);
 out(['#t1','#t1s','#t1u'],2.50,.2);
-tl.to('#world',{...cam(380,790,1.12,780),duration:0.52,ease:'sine.inOut'},2.95);
-tl.to('#world',{...cam(700,790,1.12,780),duration:.45,ease:'power2.inOut'},3.22);
-tl.to('#world',{...cam(540,790,1.0,780),duration:1.61,ease:'sine.inOut'},3.67);
+tl.to('#world',{...cam(380,790,1.12,780),duration:0.50,ease:'sine.inOut'},2.95);
+tl.to('#world',{...cam(700,790,1.12,780),duration:.45,ease:'power2.inOut'},3.20);
+tl.to('#world',{...cam(540,790,1.0,780),duration:1.63,ease:'sine.inOut'},3.65);
 pop('#rt0',2.75); tl.to('#d0',{background:'#8FA6FF',scaleY:1.5,duration:.25},2.80);
-pop('#vus0',3.05); tl.fromTo('#pus0',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},3.00);
-pop('#veu0',3.47); tl.fromTo('#peu0',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},3.42);
-pop('#why0',4.32);
+pop('#vus0',3.04); tl.fromTo('#pus0',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},2.99);
+pop('#veu0',3.45); tl.fromTo('#peu0',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},3.40);
+pop('#why0',4.30);
 tl.to('#world',{...cam(2040,790,1.0,780),duration:.5,ease:'power3.inOut'},5.23);
-tl.to('#world',{...cam(1880,790,1.12,780),duration:0.86,ease:'sine.inOut'},5.73);
-tl.to('#world',{...cam(2200,790,1.12,780),duration:.45,ease:'power2.inOut'},6.34);
-tl.to('#world',{...cam(2040,790,1.0,780),duration:1.35,ease:'sine.inOut'},6.79);
+tl.to('#world',{...cam(1880,790,1.12,780),duration:0.60,ease:'sine.inOut'},5.73);
+tl.to('#world',{...cam(2200,790,1.12,780),duration:.45,ease:'power2.inOut'},6.08);
+tl.to('#world',{...cam(2040,790,1.0,780),duration:1.61,ease:'sine.inOut'},6.53);
 pop('#rt1',5.53); tl.to('#d1',{background:'#5EF0B0',scaleY:1.5,duration:.25},5.58);
-pop('#vus1',5.93); tl.fromTo('#pus1',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},5.88);
-pop('#veu1',6.59); tl.fromTo('#peu1',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},6.54);
-pop('#why1',7.44);
+pop('#vus1',5.86); tl.fromTo('#pus1',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},5.81);
+pop('#veu1',6.33); tl.fromTo('#peu1',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},6.28);
+pop('#why1',7.18);
 tl.to('#world',{...cam(3540,790,1.0,780),duration:.5,ease:'power3.inOut'},8.09);
-tl.to('#world',{...cam(3380,790,1.12,780),duration:0.70,ease:'sine.inOut'},8.59);
-tl.to('#world',{...cam(3700,790,1.12,780),duration:.45,ease:'power2.inOut'},9.04);
-tl.to('#world',{...cam(3540,790,1.0,780),duration:1.29,ease:'sine.inOut'},9.49);
+tl.to('#world',{...cam(3380,790,1.12,780),duration:0.44,ease:'sine.inOut'},8.59);
+tl.to('#world',{...cam(3700,790,1.12,780),duration:.45,ease:'power2.inOut'},8.78);
+tl.to('#world',{...cam(3540,790,1.0,780),duration:1.55,ease:'sine.inOut'},9.23);
 pop('#rt2',8.39); tl.to('#d2',{background:'#FFD166',scaleY:1.5,duration:.25},8.44);
-pop('#vus2',8.76); tl.fromTo('#pus2',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},8.71);
-pop('#veu2',9.29); tl.fromTo('#peu2',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},9.24);
-pop('#why2',10.14);
+pop('#vus2',8.66); tl.fromTo('#pus2',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},8.61);
+pop('#veu2',9.03); tl.fromTo('#peu2',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},8.98);
+pop('#why2',9.88);
 tl.to('#world',{...cam(5040,790,1.0,780),duration:.5,ease:'power3.inOut'},10.73);
-tl.to('#world',{...cam(4880,790,1.12,780),duration:0.40,ease:'sine.inOut'},11.23);
-tl.to('#world',{...cam(5200,790,1.12,780),duration:.45,ease:'power2.inOut'},11.38);
-tl.to('#world',{...cam(5040,790,1.0,780),duration:1.97,ease:'sine.inOut'},11.83);
+tl.to('#world',{...cam(4880,790,1.12,780),duration:0.38,ease:'sine.inOut'},11.23);
+tl.to('#world',{...cam(5200,790,1.12,780),duration:.45,ease:'power2.inOut'},11.36);
+tl.to('#world',{...cam(5040,790,1.0,780),duration:1.99,ease:'sine.inOut'},11.81);
 pop('#rt3',11.03); tl.to('#d3',{background:'#FF5C6C',scaleY:1.5,duration:.25},11.08);
-pop('#vus3',11.28); tl.fromTo('#pus3',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},11.23);
-pop('#veu3',11.63); tl.fromTo('#peu3',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},11.58);
-pop('#why3',12.48);
+pop('#vus3',11.27); tl.fromTo('#pus3',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},11.22);
+pop('#veu3',11.61); tl.fromTo('#peu3',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},11.56);
+pop('#why3',12.46);
 tl.to('#world',{...cam(6540,790,1.0,780),duration:.5,ease:'power3.inOut'},13.75);
 tl.to('#world',{...cam(6380,790,1.12,780),duration:0.56,ease:'sine.inOut'},14.25);
 tl.to('#world',{...cam(6700,790,1.12,780),duration:.45,ease:'power2.inOut'},14.56);
-tl.to('#world',{...cam(6540,790,1.0,780),duration:2.17,ease:'sine.inOut'},15.01);
+tl.to('#world',{...cam(6540,790,1.0,780),duration:2.11,ease:'sine.inOut'},15.01);
 pop('#rt4',14.05); tl.to('#d4',{background:'#8FA6FF',scaleY:1.5,duration:.25},14.10);
 pop('#vus4',14.36); tl.fromTo('#pus4',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},14.31);
 pop('#veu4',14.81); tl.fromTo('#peu4',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},14.76);
 pop('#why4',15.66);
-tl.to('#world',{...cam(8040,790,1.0,780),duration:.5,ease:'power3.inOut'},17.13);
-tl.to('#world',{...cam(7880,790,1.12,780),duration:0.46,ease:'sine.inOut'},17.63);
-tl.to('#world',{...cam(8200,790,1.12,780),duration:.45,ease:'power2.inOut'},17.84);
-tl.to('#world',{...cam(8040,790,1.0,780),duration:5.86,ease:'sine.inOut'},18.29);
-pop('#rt5',17.43); tl.to('#d5',{background:'#FFD166',scaleY:1.5,duration:.25},17.48);
-pop('#vus5',17.70); tl.fromTo('#pus5',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},17.65);
-pop('#veu5',18.09); tl.fromTo('#peu5',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},18.04);
-pop('#why5',18.94);
-pop('#wst',17.58); flash('#fl',18.09,.3); shake(18.11,1.4);
+tl.to('#world',{...cam(8040,790,1.0,780),duration:.5,ease:'power3.inOut'},17.07);
+tl.to('#world',{...cam(7880,790,1.12,780),duration:0.50,ease:'sine.inOut'},17.57);
+tl.to('#world',{...cam(8200,790,1.12,780),duration:.45,ease:'power2.inOut'},17.82);
+tl.to('#world',{...cam(8040,790,1.0,780),duration:5.88,ease:'sine.inOut'},18.27);
+pop('#rt5',17.37); tl.to('#d5',{background:'#FFD166',scaleY:1.5,duration:.25},17.42);
+pop('#vus5',17.66); tl.fromTo('#pus5',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},17.61);
+pop('#veu5',18.07); tl.fromTo('#peu5',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},18.02);
+pop('#why5',18.92);
+pop('#wst',17.52); flash('#fl',18.07,.3); shake(18.09,1.4);
 tl.to('#world',{...cam(8040,800,1.0,820),duration:.3,ease:'sine.inOut'},24.50);
 out(['#wst','#rt5','#why5'],24.50,.2);
 tl.to(['#t1','#t1s','#t1u'],{opacity:1,duration:.22},24.58); tl.to('#dots i',{background:'transparent',scaleY:1,duration:.2},24.50); tl.to('#caps',{opacity:0,duration:.15},24.50);

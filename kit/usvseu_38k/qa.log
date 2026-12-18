@@ -1,7 +1,7 @@
 [frame0] RESULT: PASS
 [voice] RESULT: FAIL
 [motion] RESULT: PASS
-[loudness] -14.9 LUFS -> PASS
+[loudness] -15.0 LUFS -> PASS
 [audio] 44100 Hz -> PASS
 [length] 25.1s -> PASS
 QA_ALL: FAIL — do not upload
@@ -14,6 +14,6 @@ RESULT: PASS
 1 voice length 24.48s vs raw 24.50s -> PASS
 2 final 25.08s vs voice 24.48s -> PASS
 3 abrupt drops NOT in raw take (compared to aligned raw, offset 0.043s): [] -> PASS
-4 raw-take words heard in final: 87% -> FAIL (words lost vs raw take)
-5 script words (numbers excluded) heard in final: 85% -> FAIL
+4 raw-take words heard in final: 93% -> FAIL (words lost vs raw take)
+5 script words (numbers excluded) heard in final: 91% -> PASS
 RESULT: FAIL
