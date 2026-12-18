@@ -1,0 +1,11 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+[0;93m2026-12-18 10:21:20.537609133 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+KOKORO_OK am_michael 26.15s
+words: 55
+VOICE_OK raw 26.200816s voice 26.148571s words 55
+WORDS Why@0.00 do@0.12 Germans@0.24 watch@0.50 a@0.94 butler@1.10 every@1.42 new@1.68 years?@1.94 Fireworks.@2.76 Germany@4.00 sells@4.12 them@4.54 just@4.82 three@5.08 days.@5.36 Lighting.@6.26 German@7.24 law@7.24 allows@7.50 only@8.00 two@8.30 days.@8.52 Germans@10.30 gift@10.30 Marsapan@10.52 pigs.@11.12 Germans@12.84 poor@12.84 wacks.@13.08 Lead@14.06 is@14.06 banned.@14.26 The@15.86 German@15.88 chancellor@16.16 addresses@16.72 the@17.34 nation.@17.68 Germans@19.58 watch@19.70 a@20.14 British@20.36 butler@20.58 from@21.06 1963.@21.30 In@23.10 1997,@23.22 the@24.48 butler@24.56 beat@24.88 the@25.10 chancellor.@25.30 And@25.50 seller.@25.62
+WARN S27: value 'CHANCELLOR<br>SPEECH' is long - keep it to 1-2 words
+word "luck" not found after 7.24s - fix k/k2/QK
+FAIL: no BAND_T in build output
