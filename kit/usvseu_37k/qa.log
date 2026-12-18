@@ -1,7 +1,0 @@
-[frame0] RESULT: PASS
-[voice] RESULT: PASS
-[motion] RESULT: PASS
-[loudness] -15.0 LUFS -> PASS
-[audio] 44100 Hz -> PASS
-[length] 25.5s -> PASS
-QA_ALL: PASS
