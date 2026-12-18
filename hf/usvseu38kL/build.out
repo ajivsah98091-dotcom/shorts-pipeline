@@ -1,1 +1,3 @@
 WARN S27: value 'CHANCELLOR<br>SPEECH' is long - keep it to 1-2 words
+WARN S31: item 1 starts at 2.80s - the open line must be <= 9 words (item 1 by ~2.6 s)
+ok 57 words A 24.48 D 24.88 OPEN B items [2.8, 5.58, 8.44, 11.08, 14.1, 17.48] TQ 24.88 T_END 24.88 BAND_T 21.48
