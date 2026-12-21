@@ -1,0 +1,2 @@
+WARN S31: item 1 starts at 3.20s - the open line must be <= 9 words (item 1 by ~2.6 s)
+ok 62 words A 27.35 D 27.75 OPEN A items [3.2, 6.76, 10.48, 14.54, 18.02, 22.44] TQ 27.75 T_END 27.75 BAND_T 24.35
