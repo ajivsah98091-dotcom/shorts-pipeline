@@ -1,0 +1,14 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+KOKORO_OK bm_george 27.35s
+words: 63
+WORDS_FIXED Fliers,->Flyers?, parcels->parcel
+VOICE_OK raw 27.376327s voice 27.350204s words 63
+WORDS American@0.00 mail@0.30 versus@0.56 German@0.98 mail,@1.34 six@1.96 differences.@2.18 Mailboxes,@3.20 blue@4.50 in@4.68 America,@4.88 yellow@5.40 in@5.64 Germany,@5.90 home@6.76 mailbox,@6.80 a@7.86 flag@7.88 sends@8.10 letters,@8.42 Germany@8.88 has@9.30 none.@9.60 Flyers?@10.48 banned@11.08 from@11.22 US@11.52 mailboxes,@11.70 Germany@12.64 needs@12.90 a@13.14 sticker.@13.32 Sunday,@14.54 Amazon@14.86 parcels@15.02 arrive,@15.46 Germany@16.26 delivers@16.56 nothing.@16.84 Lockers,@18.02 porches@18.56 in@18.84 America,@19.08 15@20.14 ,000@20.14 German@20.66 parcel@20.96 stations,@21.26 not@22.44 home,@22.54 your@23.28 German@23.38 parcel@23.68 goes@24.00 to@24.38 the@24.66 neighbor.@24.76 Your@25.66 neighbor@25.70 knows@25.88 what@26.24 you@26.52 ordered.@26.68
+word "fifteen" not found after 18.02s - fix k/k2/QK
+WARN S27: value 'FLAG SENDS<br>LETTERS' is long - keep it to 1-2 words
+WARN S27: value 'BANNED IN<br>MAILBOXES' is long - keep it to 1-2 words
+WARN S27: value 'STOPPED BY<br>A STICKER' is long - keep it to 1-2 words
+WARN S27: value 'GOES TO THE<br>NEIGHBOR' is long - keep it to 1-2 words
+FAIL: no BAND_T in build output

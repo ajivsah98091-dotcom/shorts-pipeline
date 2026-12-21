@@ -1,0 +1,4 @@
+WARN S27: value 'FLAG SENDS<br>LETTERS' is long - keep it to 1-2 words
+WARN S27: value 'BANNED IN<br>MAILBOXES' is long - keep it to 1-2 words
+WARN S27: value 'STOPPED BY<br>A STICKER' is long - keep it to 1-2 words
+WARN S27: value 'GOES TO THE<br>NEIGHBOR' is long - keep it to 1-2 words
