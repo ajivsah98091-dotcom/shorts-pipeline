@@ -23,7 +23,7 @@ ITEMS=[
  dict(k='home',k2='germany',name='HOME MAILBOX',us='FLAG<br>UP',eu='NO<br>FLAG',ico_us='1f4eb',ico_eu='1f4ea',why='FLAG UP = PICK UP MAIL'),
  dict(k='flyers',k2='germany',name='FLYERS',us='BANNED',eu='STICKER',ico_us='1f4c4',ico_eu='1f6ab',why='BGH RULING SINCE 1988'),
  dict(k='sunday',k2='germany',name='SUNDAY',us='AMAZON',eu='NOTHING',ico_us='1f4e6',ico_eu='1f4a4',why='USPS DELIVERS FOR AMAZON'),
- dict(k='lockers',k2='15',name='PICKUP',us='PORCH',eu='15,000<br>STATIONS',ico_us='1f3e0',ico_eu='1f5c4',why='DHL PACKSTATION + POSTSTATION'),
+ dict(k='lockers',k2='german',name='PICKUP',us='PORCH',eu='15,000<br>STATIONS',ico_us='1f3e0',ico_eu='1f5c4',why='DHL PACKSTATION + POSTSTATION'),
  dict(k='not',k2='german',name='NOT HOME?',us='DOORSTEP',eu='NEIGHBOR',ico_us='1f6aa',ico_eu='1f64b',why='ALLOWED BY DHL TERMS'),
 ]
 QK=None
