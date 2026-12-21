@@ -20,11 +20,11 @@ OPEN='A'                     # S31 A/B test: odd episode = A (title card)
 HOOK=('AMERICAN MAIL','VS GERMAN MAIL','6 DIFFERENCES')
 ITEMS=[
  dict(k='mailboxes',k2='yellow',name='POST BOX',us='BLUE',eu='YELLOW',ico_us='1f7e6',ico_eu='1f7e8',why='DEUTSCHE POST IS YELLOW'),
- dict(k='home',k2='germany',name='HOME MAILBOX',us='FLAG SENDS<br>LETTERS',eu='NO<br>FLAG',ico_us='1f4eb',ico_eu='1f4ea',why='GERMANS USE A POST BOX'),
- dict(k='flyers',k2='germany',name='FLYERS',us='BANNED IN<br>MAILBOXES',eu='STOPPED BY<br>A STICKER',ico_us='1f4c4',ico_eu='1f6ab',why='BGH RULING SINCE 1988'),
- dict(k='sunday',k2='germany',name='SUNDAY',us='AMAZON<br>PARCELS',eu='NO<br>DELIVERY',ico_us='1f4e6',ico_eu='1f4a4',why='USPS DELIVERS FOR AMAZON'),
- dict(k='lockers',k2='fifteen',name='PICKUP',us='ON THE<br>PORCH',eu='15,000<br>STATIONS',ico_us='1f3e0',ico_eu='1f5c4',why='DHL PACKSTATION + POSTSTATION'),
- dict(k='not',k2='german',name='NOT HOME?',us='LEFT AT<br>THE DOOR',eu='GOES TO THE<br>NEIGHBOR',ico_us='1f6aa',ico_eu='1f64b',why='ALLOWED BY DHL TERMS'),
+ dict(k='home',k2='germany',name='HOME MAILBOX',us='FLAG<br>UP',eu='NO<br>FLAG',ico_us='1f4eb',ico_eu='1f4ea',why='FLAG UP = PICK UP MAIL'),
+ dict(k='flyers',k2='germany',name='FLYERS',us='BANNED',eu='STICKER',ico_us='1f4c4',ico_eu='1f6ab',why='BGH RULING SINCE 1988'),
+ dict(k='sunday',k2='germany',name='SUNDAY',us='AMAZON',eu='NOTHING',ico_us='1f4e6',ico_eu='1f4a4',why='USPS DELIVERS FOR AMAZON'),
+ dict(k='lockers',k2='15',name='PICKUP',us='PORCH',eu='15,000<br>STATIONS',ico_us='1f3e0',ico_eu='1f5c4',why='DHL PACKSTATION + POSTSTATION'),
+ dict(k='not',k2='german',name='NOT HOME?',us='DOORSTEP',eu='NEIGHBOR',ico_us='1f6aa',ico_eu='1f64b',why='ALLOWED BY DHL TERMS'),
 ]
 QK=None
 QT=''
