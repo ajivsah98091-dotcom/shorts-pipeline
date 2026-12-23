@@ -1,0 +1,19 @@
+name: lab3d-collect
+on:
+  push:
+    branches: ['test-3d-*']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', RUN: '51209976185', TAG: test-3d-bedroom-r1 }
+    steps:
+      - run: |
+          gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --prerelease --target ${{ github.sha }} -t "3D bedroom test (frames)" -n "Test render only."
+          for i in $(seq 1 100); do [ "$(gh api repos/$GH_REPO/actions/runs/$RUN --jq .status)" = completed ] && break; sleep 20; done
+          mkdir all && cd all && gh run download $RUN
+          mkdir f voice2; find . -name 'f_*.jpg' -exec mv {} f/ \;; find . -name '*.mp3' -exec cp {} voice2/ \;
+          ls f | wc -l; zip -q0 -r ../frames.zip f voice2; cd ..; gh release upload $TAG frames.zip --clobber

@@ -1,7 +1,6 @@
 name: lab3d
 on:
-  push:
-    branches: ['test-3d-*']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
