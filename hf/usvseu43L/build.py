@@ -57,7 +57,7 @@ ITEMS=[
 QK=None
 QT=''
 TEASE=None
-MAP={}
+MAP={'and':('An A',''),'cones,':('cones.','')}
 # ---------- END EDIT ----------
 A=round(float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','assets/voice.mp3'],capture_output=True,text=True).stdout),2); D=round(A+0.4,2)
 def emo(c):
