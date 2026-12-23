@@ -51,4 +51,4 @@ usvseu | 2026-12-22 18:30 | vidIQ 4db6a336-c33c-4bc0-85c7-c0892c6cc922 SCHEDULED
 
 # S35 (2026-12-12): from 2026-12-19 three US vs EU slots a day: 14:30 / 18:30 / 23:30 Berlin. Line format: "usvseu | <date> <HH:MM> | <status> | list6 | <topic>". Builder claims a slot with BUILDING, then DRAFTED vidIQ <postId> (awaiting weekly yes); the Wednesday 19:13 approval run publishes each date's 3 drafts at 09:05 that day.
 
-usvseu | 2026-12-23 18:30 | list6 | #40 US bedroom vs German bedroom: 6 differences (box spring vs slatted frame, top sheet vs none, closet vs wardrobe, ... NOT two duvets (#18), NOT shutters/pillows if in #21) | reason "GERMAN BEDS: NO TOP SHEET?"
+usvseu | 2026-12-23 14:30 | BUILDING (run 01:22) | list6 | #40 US bedroom vs German bedroom: 6 differences (moved up from 18:30)
