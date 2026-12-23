@@ -1,0 +1,18 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+[0;93m2026-12-23 13:06:25.334777959 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+KOKORO_OK bm_george 27.65s
+words: 60
+WORDS_FIXED are->a
+VOICE_OK raw 27.689796s voice 27.637551s words 60
+WORDS American@0.00 versus@0.26 German@0.58 elementary@1.08 school.@1.42 Bag,@2.52 Americans@3.74 carry@3.74 backpacks,@4.02 Germans@4.86 boxy@5.00 satchels,@5.60 shoes,@6.42 Americans@7.40 wear@7.76 sneakers,@8.10 many@8.84 Germans@8.88 wear@9.18 slippers.@9.56 Writing,@10.70 Americans@11.16 use@11.66 pencils,@11.96 Germans@12.70 often@12.88 fountain@13.28 pens.@13.52 Swimming,@14.80 rare@15.32 in@15.46 America,@15.74 a@15.98 class@16.34 in@16.52 Germany.@16.76 Best@17.58 grade,@17.64 Americans@18.52 get@18.82 an@19.16 A,@19.28 Germans@19.62 a@19.82 one.@20.08 First@20.80 day,@20.80 Americans@21.46 bring@21.92 supplies,@22.28 Germans@23.22 get@23.32 giant@23.72 candy@24.02 cones.@24.38 No@25.58 opening@25.66 until@26.02 school@26.48 ends.@26.82
+MIX_STD OK /tmp/f43.mp4
+RAW |  American versus German Elementary School.  Bag, Americans carry backpacks, Germans boxy satchels,  shoes, Americans wear sneakers, many Germans wear slippers.  Writing, Americans use pencils, Germans often fountain pens.  Swimming, rare in America, a class in Germany.  Best grade, Americans get an A, Germans are one.  First day, Americans bring supplies,  Germans get giant candy cones.  No opening until school ends.
+FINAL |  American vs. German Elementary School  Back Americans carry backpacks, Germans boxy satchels, shoes  Americans wear sneakers, many Germans wear slippers  Writing Americans use pencils, Germans often fountain pens  Swimming, rare in America, a class in Germany, best grade  Americans get an A, Germans are one, first day  Americans bring supplies, Germans get giant candy cones  No opening until school ends
+1 voice length 27.64s vs raw 27.69s -> PASS
+2 final 28.10s vs voice 27.64s -> PASS
+3 abrupt drops NOT in raw take (compared to aligned raw, offset 0.036s): [] -> PASS
+4 raw-take words heard in final: 97% -> PASS
+5 script words (numbers excluded) heard in final: 97% -> PASS
+RESULT: PASS
