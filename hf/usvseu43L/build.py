@@ -47,9 +47,9 @@ DAY_US=SVG(R(60,80,130,190,'#8a5a2b',6).replace('#8a5a2b','#5EF0B0')+R(80,105,90
 CANDY=lambda x,y,c:P(f'M{x-17} {y} l-20 -13 v26 z M{x+17} {y} l20 -13 v26 z',c,4)+C(x,y,18,c)
 DAY_DE=SVG(CANDY(150,45,'#FF5C6C')+CANDY(270,42,'#5EF0B0')+C(210,34,26,'#FFFFFF')+P('M210 34 q12 0 12 -10 q-14 -12 -26 2 q-6 24 20 26','none',4)+P('M112 62 q24 -26 49 0 q24 -26 49 0 q24 -26 49 0 q24 -26 49 0 L300 90 H120 z','#FFB3BC')+P('M112 82 H308 L216 290 q-6 8 -12 0 z','#2447D8')+P('M137 138 H283 L262 186 H158 z','#FFD166')+T(210,176,38,'ABC')+C(210,222,11,'#FF5C6C')+C(150,108,9,'#5EF0B0')+C(210,110,9,'#FF5C6C')+C(270,108,9,'#5EF0B0'))
 ITEMS=[
- dict(k='bag',k2='germany',name='SCHOOL BAG',us='BACKPACK',eu='BOXY<br>SATCHEL',ico_us='',ico_eu='',html_us=BAG_US,html_eu=BAG_DE),
- dict(k='classroom',k2='germany',name='CLASS SHOES',us='SNEAKERS',eu='SLIPPERS',ico_us='',ico_eu='',html_us=SHO_US,html_eu=SHO_DE,why='AT MANY SCHOOLS'),
- dict(k='writing',k2='germany',name='WRITING',us='PENCIL',eu='FOUNTAIN<br>PEN',ico_us='',ico_eu='',html_us=WRI_US,html_eu=WRI_DE,why='OFTEN FROM 2ND GRADE'),
+ dict(k='bag',k2='germans',name='SCHOOL BAG',us='BACKPACK',eu='BOXY<br>SATCHEL',ico_us='',ico_eu='',html_us=BAG_US,html_eu=BAG_DE),
+ dict(k='classroom',k2='germans',name='CLASS SHOES',us='SNEAKERS',eu='SLIPPERS',ico_us='',ico_eu='',html_us=SHO_US,html_eu=SHO_DE,why='AT MANY SCHOOLS'),
+ dict(k='writing',k2='germans',name='WRITING',us='PENCIL',eu='FOUNTAIN<br>PEN',ico_us='',ico_eu='',html_us=WRI_US,html_eu=WRI_DE,why='OFTEN FROM 2ND GRADE'),
  dict(k='swimming',k2='germany',name='SWIMMING',us='RARE',eu='A CLASS',ico_us='',ico_eu='',html_us=SWI_US,html_eu=SWI_DE),
  dict(k='best',k2='germany',name='BEST GRADE',us='A',eu='1',ico_us='',ico_eu='',html_us=GRA_US,html_eu=GRA_DE,why='6 IS THE WORST'),
  dict(k='first',k2='germans',name='FIRST DAY',us='SUPPLIES',eu='CANDY<br>CONE',ico_us='',ico_eu='',html_us=DAY_US,html_eu=DAY_DE,why='DON\'T OPEN IT YET'),
