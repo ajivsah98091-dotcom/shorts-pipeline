@@ -3,16 +3,16 @@
 [motion] RESULT: PASS
 [loudness] -15.0 LUFS -> PASS
 [audio] 44100 Hz -> PASS
-[length] 28.1s -> PASS
+[length] 28.4s -> PASS
 QA_ALL: FAIL — do not upload
 -- qa_firstframe.py /home/runner/kit/usvseu_43/final.mp4 32
-frame t=0.00s: hook pixels=449530 (min 7000), height=796px (min 90) -> PASS
-frame t=0.10s: hook pixels=449662 (min 7000), height=796px (min 90) -> PASS
-duration 28.1s (main video without outro should be <= 32s): OK
+frame t=0.00s: hook pixels=449564 (min 7000), height=796px (min 90) -> PASS
+frame t=0.10s: hook pixels=449717 (min 7000), height=796px (min 90) -> PASS
+duration 28.4s (main video without outro should be <= 32s): OK
 RESULT: PASS
 -- qa_voice.py /home/runner/kit/usvseu_43/final.mp4 /home/runner/kit/usvseu_43/voice.mp3 /home/runner/kit/usvseu_43/raw.mp3 /home/runner/kit/usvseu_43/script.txt
-1 voice length 27.64s vs raw 27.69s -> PASS
-2 final 28.13s vs voice 27.64s -> PASS
+1 voice length 27.92s vs raw 27.98s -> PASS
+2 final 28.45s vs voice 27.92s -> PASS
 3 abrupt drops NOT in raw take (compared to aligned raw, offset 0.037s): [] -> PASS
 4 raw-take words heard in final: 95% -> FAIL (words lost vs raw take)
 5 script words (numbers excluded) heard in final: 95% -> PASS

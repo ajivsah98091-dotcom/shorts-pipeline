@@ -1,0 +1,59 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+[0;93m2026-12-23 12:59:58.955072553 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+KOKORO_OK bm_george 27.93s
+words: 59
+WORDS_FIXED German->Germans
+VOICE_OK raw 27.977143s voice 27.924898s words 59
+WORDS American@0.00 versus@0.26 German@0.62 elementary@1.10 school.@1.52 Bag,@2.62 Americans@3.84 carry@3.84 backpacks,@4.12 Germans@4.98 boxy@5.10 satchels,@5.70 classroom@6.82 shoes,@6.82 Americans@7.78 wear@8.20 sneakers,@8.52 many@9.20 Germans@9.32 slippers.@9.58 Writing,@10.66 Americans@11.28 use@11.80 pencils,@12.08 Germans@12.82 often@13.00 fountain@13.40 pens.@13.66 Swimming,@14.92 rare@15.46 at@15.64 American@15.86 schools,@16.08 a@16.78 class@16.86 in@17.02 Germany.@17.26 Best@18.12 grade,@18.20 in@19.14 America,@19.14 one@19.82 in@19.88 Germany.@20.02 First@21.00 day,@21.08 Americans@21.64 bring@22.24 supplies,@22.58 Germans@23.54 get@23.62 giant@24.00 candy@24.28 cones.@24.66 No@25.94 peeking@25.96 until@26.36 school@26.72 ends.@27.08
+ok 59 words A 27.92 D 28.32 OPEN A items [2.62, 6.82, 10.66, 14.92, 18.12, 21.0] TQ 28.32 T_END 28.32 BAND_T 24.92
+endcard ok band usvseu T 24.92 D 28.32 REASON WHO JOINS YOUR GERMAN DINNER 45
+
+  ⚠ duplicate_media_discovery_risk: Detected 6 matching img entries with the same source/start/duration.
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/index.html:258:43] gsap_callback_dom_measurement: Timeline callback reaches DOM measurement (getBoundingClientRect/getTotalLength/getComputedStyle/...). The renderer seeks with suppressEvents=false, so callbacks re-fire on every seek, and a cold render worker runs them against whatever DOM state its own non-linear seek order produced. Measured geometry is seek-order-dependent, and values measured at build time (before the callback ran) are stale or zero.
+    Fix: Do all measurement and DOM setup synchronously at build time, before registering the timeline, or derive geometry from fixed composition coordinates instead of measuring.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/index.html:140:3] nested_structure_needs_subcomposition [bg]: <div id="bg"> is a timeline element that contains nested <div id="mesh">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="bg"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/index.html:141:3] nested_structure_needs_subcomposition [cam]: <div id="cam"> is a timeline element that contains nested <div id="world">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="cam"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/index.html:145:3] nested_structure_needs_subcomposition [hud]: <div id="hud"> is a timeline element that contains nested <div id="pill">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="hud"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/index.html:151:3] nested_structure_needs_subcomposition [ebandc]: <div id="ebandc"> is a timeline element that contains nested <div id="eband">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="ebandc"> and its contents into a sub-composition file and mount it with data-composition-src.
+
+◇  0 error(s), 6 warning(s)
+SNAP_TIMES 0.00,3.92,11.96,22.30,25.52,28.27
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/snap/frame-03-at-22.3s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/snap/frame-04-at-25.52s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/snap/frame-05-at-28.27s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/snap/frame-06-at-28.07s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/snap/contact-sheet.jpg (grid view for AI review)
+SNAP_OK BAND_T 24.92 -> /home/runner/kit/usvseu_43/snap.jpg
+RENDER_SECS 152
+MIX_STD OK /home/runner/kit/usvseu_43/final.mp4
+[frame0] RESULT: PASS
+[voice] RESULT: FAIL
+[motion] RESULT: PASS
+[loudness] -15.0 LUFS -> PASS
+[audio] 44100 Hz -> PASS
+[length] 28.4s -> PASS
+QA_ALL: FAIL — do not upload
+== qa details
+-- qa_firstframe.py /home/runner/kit/usvseu_43/final.mp4 32
+frame t=0.00s: hook pixels=449564 (min 7000), height=796px (min 90) -> PASS
+frame t=0.10s: hook pixels=449717 (min 7000), height=796px (min 90) -> PASS
+duration 28.4s (main video without outro should be <= 32s): OK
+RESULT: PASS
+-- qa_voice.py /home/runner/kit/usvseu_43/final.mp4 /home/runner/kit/usvseu_43/voice.mp3 /home/runner/kit/usvseu_43/raw.mp3 /home/runner/kit/usvseu_43/script.txt
+1 voice length 27.92s vs raw 27.98s -> PASS
+2 final 28.45s vs voice 27.92s -> PASS
+3 abrupt drops NOT in raw take (compared to aligned raw, offset 0.037s): [] -> PASS
+4 raw-take words heard in final: 95% -> FAIL (words lost vs raw take)
+5 script words (numbers excluded) heard in final: 95% -> PASS
+RESULT: FAIL
+motion: mean change 11.91, still share 0%, longest still 0.00s -> PASS
+RESULT: PASS
+LENGTH 28.333333
+RENDER_QA: FAIL (qa_all=1 qa_motion=0) - do not post
