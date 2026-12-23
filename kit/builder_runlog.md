@@ -6,3 +6,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-23 10:51 builder v2: started
 2026-12-23T11:02:26Z builder v2: drafted #42 for 2026-12-23 23:30
 2026-12-23 12:51 builder v2: started
+2026-12-23T13:12:39Z builder v2: STOPPED, nothing drafted. #43 for 2026-12-24 14:30: r1, r2, r3 all failed qa_voice check 4 (just under the 95% words-heard limit; whisper mishears 'Bag' and 'American' under the music, no audio is cut). All other gates PASS. Slot released to list6; details in kit/usvseu_43/sources.md
