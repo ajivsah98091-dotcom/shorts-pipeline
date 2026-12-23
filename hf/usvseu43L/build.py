@@ -51,7 +51,7 @@ ITEMS=[
  dict(k='shoes',k2='germans',name='CLASS SHOES',us='SNEAKERS',eu='SLIPPERS',ico_us='',ico_eu='',html_us=SHO_US,html_eu=SHO_DE,why='AT MANY SCHOOLS'),
  dict(k='writing',k2='germans',name='WRITING',us='PENCIL',eu='FOUNTAIN<br>PEN',ico_us='',ico_eu='',html_us=WRI_US,html_eu=WRI_DE,why='OFTEN FROM 2ND GRADE'),
  dict(k='swimming',k2='germany',name='SWIMMING',us='RARE',eu='A CLASS',ico_us='',ico_eu='',html_us=SWI_US,html_eu=SWI_DE),
- dict(k='best',k2='germans',name='BEST GRADE',us='A',eu='1',ico_us='',ico_eu='',html_us=GRA_US,html_eu=GRA_DE,why='6 IS THE WORST'),
+ dict(k='best',k2='germany',name='BEST GRADE',us='A',eu='1',ico_us='',ico_eu='',html_us=GRA_US,html_eu=GRA_DE,why='6 IS THE WORST'),
  dict(k='first',k2='germans',name='FIRST DAY',us='SUPPLIES',eu='CANDY<br>CONE',ico_us='',ico_eu='',html_us=DAY_US,html_eu=DAY_DE,why='DON\'T OPEN IT YET'),
 ]
 QK=None
