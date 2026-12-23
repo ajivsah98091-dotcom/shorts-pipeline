@@ -1,0 +1,47 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+[0;93m2026-12-23 10:58:52.103720513 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+KOKORO_OK bm_george 26.28s
+words: 60
+WORDS_FIXED German->Germans
+VOICE_OK raw 26.331429s voice 26.279184s words 60
+WORDS American@0.00 versus@0.26 German@0.62 birthdays.@1.10 Office@2.32 cake,@2.60 American@3.34 teams@3.68 bring@4.04 it,@4.44 Germans@4.74 bring@4.94 theirs.@5.34 Candles,@6.26 America@7.06 lights@7.38 a@7.70 cake,@7.88 Germany@8.24 often@8.56 a@8.86 wooden@9.02 ring.@9.20 Party@10.16 game,@10.40 Americans@11.16 hit@11.52 piñatas,@11.84 Germans@12.62 pots.@12.82 Song,@13.98 America@14.44 sings@14.64 happy@14.96 Germany@15.40 good@15.80 luck.@16.10 Single@17.10 at@17.10 30,@17.36 Americans@18.20 party@18.56 some@18.92 Germans@19.28 sweep@19.60 stairs.@19.96 Early@21.26 wishes,@21.26 fine@22.06 in@22.14 America,@22.46 bad@23.26 luck@23.32 in@23.52 Germany.@23.76 Germans@24.82 wait@24.96 for@25.38 the@25.64 day.@25.74
+WARN S27: value 'COWORKERS<br>BRING IT' is long - keep it to 1-2 words
+ok 60 words A 26.28 D 26.68 OPEN B items [2.32, 6.26, 10.16, 13.98, 17.1, 21.26] TQ 26.68 T_END 26.68 BAND_T 23.76
+endcard ok band usvseu T 23.76 D 26.68 REASON WHAT GERMAN KIDS CARRY 54
+
+  ⚠ duplicate_media_discovery_risk: Detected 6 matching img entries with the same source/start/duration.
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu42L/index.html:261:43] gsap_callback_dom_measurement: Timeline callback reaches DOM measurement (getBoundingClientRect/getTotalLength/getComputedStyle/...). The renderer seeks with suppressEvents=false, so callbacks re-fire on every seek, and a cold render worker runs them against whatever DOM state its own non-linear seek order produced. Measured geometry is seek-order-dependent, and values measured at build time (before the callback ran) are stale or zero.
+    Fix: Do all measurement and DOM setup synchronously at build time, before registering the timeline, or derive geometry from fixed composition coordinates instead of measuring.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu42L/index.html:140:3] nested_structure_needs_subcomposition [bg]: <div id="bg"> is a timeline element that contains nested <div id="mesh">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="bg"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu42L/index.html:141:3] nested_structure_needs_subcomposition [cam]: <div id="cam"> is a timeline element that contains nested <div id="world">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="cam"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu42L/index.html:145:3] nested_structure_needs_subcomposition [hud]: <div id="hud"> is a timeline element that contains nested <div id="pill">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="hud"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu42L/index.html:151:3] nested_structure_needs_subcomposition [ebandc]: <div id="ebandc"> is a timeline element that contains nested <div id="eband">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="ebandc"> and its contents into a sub-composition file and mount it with data-composition-src.
+
+◇  0 error(s), 6 warning(s)
+SNAP_TIMES 0.00,3.62,11.46,22.56,24.36,26.63
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu42L/snap/frame-03-at-22.56s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu42L/snap/frame-04-at-24.36s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu42L/snap/frame-05-at-26.63s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu42L/snap/frame-06-at-26.43s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu42L/snap/contact-sheet.jpg (grid view for AI review)
+SNAP_OK BAND_T 23.76 -> /home/runner/kit/usvseu_42/snap.jpg
+RENDER_SECS 115
+MIX_STD OK /home/runner/kit/usvseu_42/final.mp4
+[frame0] RESULT: PASS
+[voice] RESULT: PASS
+[motion] RESULT: PASS
+[loudness] -14.9 LUFS -> PASS
+[audio] 44100 Hz -> PASS
+[length] 26.9s -> PASS
+QA_ALL: PASS
+motion: mean change 12.38, still share 0%, longest still 0.00s -> PASS
+RESULT: PASS
+LENGTH 26.700000
+RENDER_QA: PASS
