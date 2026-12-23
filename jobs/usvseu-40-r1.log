@@ -1,0 +1,46 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+KOKORO_OK bm_george 27.33s
+words: 62
+WORDS_FIXED centimetres->centimeters
+VOICE_OK raw 27.376327s voice 27.324082s words 62
+WORDS American@0.00 versus@0.26 German@0.62 bedrooms,@1.02 six@1.92 differences.@2.16 Base,@3.26 Americans@4.00 know@4.46 box@4.78 springs,@5.02 Germans@5.52 use@5.90 wooden@6.18 slats.@6.46 Size,@7.54 Queen@8.38 in@8.42 America,@8.60 centimeters@9.18 in@9.76 Germany.@9.92 Firmness,@10.96 words@11.56 in@11.78 America,@12.10 numbers@12.64 in@12.78 Germany.@13.10 Clothes,@14.02 America@14.86 builds@15.10 closets,@15.44 Germany@16.16 buys@16.40 a@16.68 wardrobe,@16.90 top@17.70 sheet,@17.78 common@18.58 in@18.76 America@18.96 missing@19.30 in@19.68 Germany@19.98 and@20.38 double@20.96 beds.@21.14 German@22.20 couples@22.28 often@22.56 get@23.08 two@23.28 mattresses.@23.52 Germans@25.02 joke@25.02 that@25.38 guests@25.74 sleep@25.96 in@26.48 the@26.70 gap.@26.82
+WARN S31: item 1 starts at 3.26s - the open line must be <= 9 words (item 1 by ~2.6 s)
+ok 62 words A 27.32 D 27.72 OPEN B items [3.26, 7.54, 10.96, 14.02, 17.7, 20.96] TQ 27.72 T_END 27.72 BAND_T 24.32
+endcard ok band usvseu T 24.32 D 27.72 REASON THE 38-LETTER EGG TOOL 54
+
+  ⚠ duplicate_media_discovery_risk: Detected 6 matching img entries with the same source/start/duration.
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu40L/index.html:260:43] gsap_callback_dom_measurement: Timeline callback reaches DOM measurement (getBoundingClientRect/getTotalLength/getComputedStyle/...). The renderer seeks with suppressEvents=false, so callbacks re-fire on every seek, and a cold render worker runs them against whatever DOM state its own non-linear seek order produced. Measured geometry is seek-order-dependent, and values measured at build time (before the callback ran) are stale or zero.
+    Fix: Do all measurement and DOM setup synchronously at build time, before registering the timeline, or derive geometry from fixed composition coordinates instead of measuring.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu40L/index.html:140:3] nested_structure_needs_subcomposition [bg]: <div id="bg"> is a timeline element that contains nested <div id="mesh">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="bg"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu40L/index.html:141:3] nested_structure_needs_subcomposition [cam]: <div id="cam"> is a timeline element that contains nested <div id="world">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="cam"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu40L/index.html:145:3] nested_structure_needs_subcomposition [hud]: <div id="hud"> is a timeline element that contains nested <div id="pill">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="hud"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu40L/index.html:151:3] nested_structure_needs_subcomposition [ebandc]: <div id="ebandc"> is a timeline element that contains nested <div id="eband">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="ebandc"> and its contents into a sub-composition file and mount it with data-composition-src.
+
+◇  0 error(s), 6 warning(s)
+SNAP_TIMES 0.00,4.56,12.26,22.26,24.92,27.67
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu40L/snap/frame-03-at-22.26s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu40L/snap/frame-04-at-24.92s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu40L/snap/frame-05-at-27.67s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu40L/snap/frame-06-at-27.47s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu40L/snap/contact-sheet.jpg (grid view for AI review)
+SNAP_OK BAND_T 24.32 -> /home/runner/kit/usvseu_40/snap.jpg
+RENDER_SECS 104
+MIX_STD OK /home/runner/kit/usvseu_40/final.mp4
+[frame0] RESULT: PASS
+[voice] RESULT: PASS
+[motion] RESULT: PASS
+[loudness] -15.0 LUFS -> PASS
+[audio] 44100 Hz -> PASS
+[length] 27.9s -> PASS
+QA_ALL: PASS
+motion: mean change 12.04, still share 0%, longest still 0.00s -> PASS
+RESULT: PASS
+LENGTH 27.733333
+RENDER_QA: PASS
