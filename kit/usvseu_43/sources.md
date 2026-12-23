@@ -10,3 +10,5 @@
 No audio is missing (voice length, drops and tail checks PASS). In r3 whisper hears "Bag" as "Back" and "American" as "Americans" once the music is mixed in.
 A voice + music check without sfx passed at 97%, the full render did not. Next try (new take, job id usvseu-43-r4): avoid the one-word opener "Bag?"
 (e.g. "School bag?") and "a one" (heard as "are one"). Drawings, build.py and follow band are ready; update k/k2 in ITEMS if the words change.
+
+FIXED in r4/r5 (20:51 run): "School bag?" and "An A in America, number one in Germany" passed the voice gate; whisper hears "An A" as "and" -> MAP in build.py corrects the caption.
