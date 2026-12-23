@@ -1,0 +1,52 @@
+VOICE_OK raw 27.689796s voice 27.637551s words 60
+WORDS American@0.00 versus@0.26 German@0.58 elementary@1.08 school.@1.42 Bag,@2.52 Americans@3.74 carry@3.74 backpacks,@4.02 Germans@4.86 boxy@5.00 satchels,@5.60 shoes,@6.42 Americans@7.40 wear@7.76 sneakers,@8.10 many@8.84 Germans@8.88 wear@9.18 slippers.@9.56 Writing,@10.70 Americans@11.16 use@11.66 pencils,@11.96 Germans@12.70 often@12.88 fountain@13.28 pens.@13.52 Swimming,@14.80 rare@15.32 in@15.46 America,@15.74 a@15.98 class@16.34 in@16.52 Germany.@16.76 Best@17.58 grade,@17.64 Americans@18.52 get@18.82 an@19.16 A,@19.28 Germans@19.62 a@19.82 one.@20.08 First@20.80 day,@20.80 Americans@21.46 bring@21.92 supplies,@22.28 Germans@23.22 get@23.32 giant@23.72 candy@24.02 cones.@24.38 No@25.58 opening@25.66 until@26.02 school@26.48 ends.@26.82
+ok 60 words A 27.64 D 28.04 OPEN A items [2.52, 6.42, 10.7, 14.8, 17.58, 20.8] TQ 28.04 T_END 28.04 BAND_T 24.64
+endcard ok band usvseu T 24.64 D 28.04 REASON WHO JOINS YOUR GERMAN DINNER 45
+
+  ⚠ duplicate_media_discovery_risk: Detected 6 matching img entries with the same source/start/duration.
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/index.html:258:43] gsap_callback_dom_measurement: Timeline callback reaches DOM measurement (getBoundingClientRect/getTotalLength/getComputedStyle/...). The renderer seeks with suppressEvents=false, so callbacks re-fire on every seek, and a cold render worker runs them against whatever DOM state its own non-linear seek order produced. Measured geometry is seek-order-dependent, and values measured at build time (before the callback ran) are stale or zero.
+    Fix: Do all measurement and DOM setup synchronously at build time, before registering the timeline, or derive geometry from fixed composition coordinates instead of measuring.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/index.html:140:3] nested_structure_needs_subcomposition [bg]: <div id="bg"> is a timeline element that contains nested <div id="mesh">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="bg"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/index.html:141:3] nested_structure_needs_subcomposition [cam]: <div id="cam"> is a timeline element that contains nested <div id="world">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="cam"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/index.html:145:3] nested_structure_needs_subcomposition [hud]: <div id="hud"> is a timeline element that contains nested <div id="pill">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="hud"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/index.html:151:3] nested_structure_needs_subcomposition [ebandc]: <div id="ebandc"> is a timeline element that contains nested <div id="eband">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="ebandc"> and its contents into a sub-composition file and mount it with data-composition-src.
+
+◇  0 error(s), 6 warning(s)
+SNAP_TIMES 0.00,3.82,12.00,22.10,25.24,27.99
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/snap/frame-03-at-22.1s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/snap/frame-04-at-25.24s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/snap/frame-05-at-27.99s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/snap/frame-06-at-27.79s.png
+   /home/runner/work/shorts-pipeline/shorts-pipeline/hf/usvseu43L/snap/contact-sheet.jpg (grid view for AI review)
+SNAP_OK BAND_T 24.64 -> /home/runner/kit/usvseu_43/snap.jpg
+RENDER_SECS 99
+MIX_STD OK /home/runner/kit/usvseu_43/final.mp4
+[frame0] RESULT: PASS
+[voice] RESULT: FAIL
+[motion] RESULT: PASS
+[loudness] -15.0 LUFS -> PASS
+[audio] 44100 Hz -> PASS
+[length] 28.1s -> PASS
+QA_ALL: FAIL — do not upload
+== qa details
+-- qa_firstframe.py /home/runner/kit/usvseu_43/final.mp4 32
+frame t=0.00s: hook pixels=449530 (min 7000), height=796px (min 90) -> PASS
+frame t=0.10s: hook pixels=449662 (min 7000), height=796px (min 90) -> PASS
+duration 28.1s (main video without outro should be <= 32s): OK
+RESULT: PASS
+-- qa_voice.py /home/runner/kit/usvseu_43/final.mp4 /home/runner/kit/usvseu_43/voice.mp3 /home/runner/kit/usvseu_43/raw.mp3 /home/runner/kit/usvseu_43/script.txt
+1 voice length 27.64s vs raw 27.69s -> PASS
+2 final 28.13s vs voice 27.64s -> PASS
+3 abrupt drops NOT in raw take (compared to aligned raw, offset 0.036s): [] -> PASS
+4 raw-take words heard in final: 95% -> FAIL (words lost vs raw take)
+5 script words (numbers excluded) heard in final: 95% -> PASS
+RESULT: FAIL
+motion: mean change 11.65, still share 0%, longest still 0.00s -> PASS
+RESULT: PASS
+LENGTH 28.066667
+RENDER_QA: FAIL (qa_all=1 qa_motion=0) - do not post
