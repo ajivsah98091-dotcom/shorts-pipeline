@@ -51,5 +51,5 @@ usvseu | 2026-12-22 18:30 | vidIQ 4db6a336-c33c-4bc0-85c7-c0892c6cc922 SCHEDULED
 
 # S35 (2026-12-12): from 2026-12-19 three US vs EU slots a day: 14:30 / 18:30 / 23:30 Berlin. Line format: "usvseu | <date> <HH:MM> | <status> | list6 | <topic>". Builder claims a slot with BUILDING, then DRAFTED vidIQ <postId> (awaiting weekly yes); the Wednesday 19:13 approval run publishes each date's 3 drafts at 09:05 that day.
 
-usvseu | 2026-12-23 14:30 | BUILDING (run 01:22) | list6 | #40 US bedroom vs German bedroom: 6 differences (moved up from 18:30)
+usvseu | 2026-12-23 14:30 | DRAFTED vidIQ ee7d4800-6680-4381-9858-eacd1e739e7c (awaiting weekly yes) | list6 | #40 One German Bed, Two Mattresses? (US bedroom vs German bedroom: 6 differences)
 usvseu | 2026-12-23 18:30 | list6 | #41 US breakfast vs German breakfast: 6 differences (PROMISED in #40 caption + band "THE 38-LETTER EGG TOOL"; pancakes vs bread rolls, scrambled egg vs egg cup, bacon vs cold cuts and cheese, peanut butter vs chocolate spread, plate vs wooden board; WEIRDEST LAST = the egg cracker "Eierschalensollbruchstellenverursacher", 38 letters counted in Python, Atlas Obscura) NOT eggs in the fridge (EP15), NOT raw minced pork (BVL/BfR hygiene warnings); qa_topic PASS 2026-12-23; verify each item before scripting
