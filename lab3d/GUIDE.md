@@ -36,6 +36,8 @@ One story a day, rendered in Blender. `lab3d/ep/01_box_springs/` is the referenc
 - Vary the sets: no two days in a row with the same room, colours or opening move.
 - Budget: under about 1,500 objects, no glass-heavy or volumetric scenes; small test stills should stay under 8 s each.
 
+- Set `S.render.resolution_x,S.render.resolution_y=720,1280` before `finish()`: without it labels are measured for a landscape picture and drift to the middle.
+
 ## Kit cheat sheet (kit3d.py)
 mat, bump, fabric, wood; M[...] materials; box, cyl, curve, rrect, empty, parent, mattress, text3d; puff (cushions, duvets), sheetcloth, collider, settle; room, sidewalls, nightstand(x,material,style), lamp, plant, bedroom_light, area, world; move, place, grow, spin, visible, ease, shots, finish. Curves and extruded profiles (`curve`, from_pydata) cover pipes, bottles (lathe a profile), signs and coils.
 
@@ -46,7 +48,7 @@ Say and show only what the Drive document says, with the sources listed there. N
 - vidiq_social_post_list does not show unpublished drafts and does not show the planned time of a published post. The post id in the queue line is the only way back to a draft: write it down at once. Which slots are taken is decided by the queue, not by that list.
 - One story = one post id. Calling vidiq_social_post_publish again with the same postId and revision is safe by vidIQ's own description (a destination that already started is returned as it is). A second draft or a second upload for the same story is what makes a double post.
 - After publishing, status "completed" with a postUrl counts as scheduled, although scheduledFor is null: vidIQ has uploaded the video and YouTube keeps it private until the slot. Never wait for the word "scheduled".
-- Before publishing, the draft must show the slot in scheduledFor, at least 30 minutes ahead. If it shows null, set publishAt again first: otherwise the video goes public at once. After every move of the slot, send the new publishAt.
+- The planned time (seen twice on 2026-12-24): only the answer of draft_create or draft_update shows scheduledFor; vidiq_social_post_draft_get and post_status can show null although the time is there. So: send vidiq_social_post_draft_update with the postId and publishAt = SLOT as the last step, read scheduledFor in THAT answer (it must be the slot, at least 30 minutes ahead), and publish at once with the revision of THAT answer. The revision contains the time: if the time were lost, vidIQ would refuse. Afterwards vidiq_user_videos (this channel, private, limit 5; 5 credits, claim the free daily credits first if needed) must show scheduledPublishAt = the slot in UTC. If the video is public or has no time: vidiq_update_video privacyStatus private at once, set the line to HELD and tell Ajiv.
 
 ## Instagram + Facebook (Ajiv, 2026-12-24; last slot 2027-01-23)
 Only for videos that are SCHEDULED on YouTube. `python3 lab3d/state.py meta` lists what is still missing. For each DUE line: look in Metricool (getScheduledPosts, brand 7740729, that day) first; if a post is there already, only save its id; otherwise create ONE post for that slot, then `python3 lab3d/state.py meta NN <id>`. A problem here never stops or delays YouTube.
