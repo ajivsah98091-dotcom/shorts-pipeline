@@ -18,3 +18,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-24T13:41Z 3D daily: scheduled #45 for 2026-12-25 18:30 (slot=2026-12-25 18:30; job=3d-07-paper-r1; post=40b86d5e-a301-4a3d-9567-532fe52b527e; minutes=236; attempts=3; fails=0; unknown=1; issue=labels drifted to the middle (fixed in kit3d))
 2026-12-24T13:45Z 3D: #44 published early at Ajiv's request (YouTube 14:45, Instagram + Facebook 14:52 Berlin instead of 18:30)
 2026-12-24T14:41Z 10K 3D: started
+2026-12-24T16:16Z 10K 3D: scheduled #35 for 2026-12-25 18:30 (slot=2026-12-25 18:30; job=10k-01-r2; post=484437260; minutes=94; attempts=10k-01-r1,10k-01-r2; fails=0; unknown=0; stills=6; issue=overlapping wall parts: rail across the window and dark seams, only seen in the full render)
