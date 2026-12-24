@@ -1,7 +1,7 @@
 # 3D queue: one story a day, top to bottom. Numbers = file numbers in the Drive folder "US vs Europe - Voice Library Jan 2027".
 # Written by lab3d/state.py (see its first lines for the stages). Do not edit a line by hand while a run is working on it.
 # Story 06 only for the slot of 2027-02-01.
-01 SCHEDULED slot=2026-12-24 job=3d-01-paper-r1 post=3867329a-bd5c-4db3-a7a7-588eacb194ab ep=44 url="https://www.youtube.com/watch?v=vc2r_3f26HI" title="Box Springs With No Springs?!" meta=484169681
+01 POSTED slot=2026-12-24 job=3d-01-paper-r1 post=3867329a-bd5c-4db3-a7a7-588eacb194ab ep=44 url="https://www.youtube.com/watch?v=vc2r_3f26HI" title="Box Springs With No Springs?!" meta=484228802
 07 SCHEDULED slot=2026-12-25 job=3d-07-paper-r1 post=40b86d5e-a301-4a3d-9567-532fe52b527e ep=45 title="The Invisible Fire Hydrant" url="https://www.youtube.com/watch?v=rqhemiXfCJk" meta=484222260
 04 open
 12 open
