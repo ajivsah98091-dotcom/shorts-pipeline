@@ -7,7 +7,7 @@ random.seed(4)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 addon_utils.enable("cycles")
 S=bpy.context.scene; FPS=24
-S.render.fps=FPS; S.frame_start=1
+S.render.fps=FPS; S.frame_start=1; S.render.resolution_x,S.render.resolution_y=720,1280   # portrait before anything is measured, else labels drift to the middle
 C=S.collection
 def fr(t): return int(round(t*FPS))+1
 

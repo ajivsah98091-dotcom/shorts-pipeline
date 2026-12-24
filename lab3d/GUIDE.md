@@ -36,7 +36,6 @@ One story a day, rendered in Blender. `lab3d/ep/01_box_springs/` is the referenc
 - Vary the sets: no two days in a row with the same room, colours or opening move.
 - Budget: under about 1,500 objects, no glass-heavy or volumetric scenes; small test stills should stay under 8 s each.
 
-- Set `S.render.resolution_x,S.render.resolution_y=720,1280` before `finish()`: without it labels are measured for a landscape picture and drift to the middle.
 
 ## Kit cheat sheet (kit3d.py)
 mat, bump, fabric, wood; M[...] materials; box, cyl, curve, rrect, empty, parent, mattress, text3d; puff (cushions, duvets), sheetcloth, collider, settle; room, sidewalls, nightstand(x,material,style), lamp, plant, bedroom_light, area, world; move, place, grow, spin, visible, ease, shots, finish. Curves and extruded profiles (`curve`, from_pydata) cover pipes, bottles (lathe a profile), signs and coils.
