@@ -10,7 +10,7 @@ while :; do
   # the run belongs to the commit with the job file or to a later one of the same push
   ST=$(gh api "repos/$R/actions/workflows/video3d.yml/runs?per_page=20" -q '.workflow_runs[]|[.head_sha,.status,(.conclusion//"-")]|@tsv' 2>/dev/null | while read -r h s c; do git merge-base --is-ancestor "$SHA" "$h" 2>/dev/null && echo "$s $c"; done | tail -1)
   case "$ST" in
-    completed*) N=$((N+1)); if [ $N -ge 4 ]; then echo "result=UNKNOWN the render ended ($ST) but left no result"; gh api "repos/$R/releases/tags/$ID" -q '.assets[].browser_download_url' 2>/dev/null | grep http; exit 4; fi;;
+    completed*) N=$((N+1)); if [ $N -ge 4 ]; then echo "result=UNKNOWN the render ended ($ST) but left no result"; gh api "repos/$R/releases/tags/$ID" -q '.assets[].browser_download_url' 2>/dev/null | grep '^https'; exit 4; fi;;
     "") MISS=$((MISS+1)); if [ $MISS -ge 9 ] && [ $(( $(date +%s)-AT )) -gt 300 ]; then echo "result=UNKNOWN GitHub started no render for $ID"; exit 5; fi;;
   esac
   [ "$(date +%s)" -ge "$END" ] && { echo "still rendering (${ST:-not started yet})"; exit 3; }
