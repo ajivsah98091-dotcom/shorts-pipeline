@@ -30,3 +30,7 @@ This repo is Ajiv's Shorts kit for two channels, 10,000 Futures (10KF) and US vs
 - Commit secrets.
 - Commit mp4 files; they go to Releases.
 - Make a second ElevenLabs take for a re-run; the first take is in git.
+
+## Since 2026-12-24: one 3D story a day
+
+New US vs EU videos are 3D (Blender) and follow `lab3d/GUIDE.md`; the order is in `lab3d/queue.md`. Pushing `lab3d/jobs/<id>.txt` starts the render (`.github/workflows/video3d.yml`). The voices were made in advance and are in Ajiv's Google Drive.
