@@ -4,6 +4,9 @@ import json,os,sys,re,glob,random,subprocess,difflib
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 E,FD,OUT=sys.argv[1:4]; ROOT=os.path.dirname(os.path.abspath(__file__)); K=os.path.join(ROOT,"..","kit"); W,H=1080,1920
 A=json.load(open(E+"/anchors.json")); sp=json.load(open(E+"/spec.json")); fps,N,an=A["fps"],A["frames"],A["anchors"]
+# Ajiv, 2026-12-24: "apply this new format on each and every video including the 10 futures"
+if not(1<=len(sp.get("head",[]))<=2): sys.exit('QA3D: FAIL spec.json has no paper headline: add "head" (one or two short lines) and "head_end", see "Paper look" in lab3d/GUIDE.md')
+if "where" not in sp and not os.path.basename(os.path.abspath(E)).startswith("10k_"): sys.exit('QA3D: FAIL spec.json has no country tags: add "where" [[0,"us"],[12.3,"de"],...], see "Paper look" in lab3d/GUIDE.md')
 def font(w,s):
     p=glob.glob(f"/usr/share/fonts/**/InterDisplay-{w}.otf",recursive=True)+glob.glob(f"/usr/share/fonts/**/Inter-{w}.otf",recursive=True)+["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
     return ImageFont.truetype(p[0],s)
