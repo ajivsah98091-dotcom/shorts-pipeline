@@ -261,7 +261,7 @@ plug=empty("PLUG",(0,LY,.0)); pl=lathe("plg",[(.52,.015),(.44,.050),(.33,.070),(
 rim=[];
 for i in range(46):
     a=i*2*math.pi/46; rim.append(ball("ri",(1.25*.285*math.cos(a)+R.uniform(-.02,.02),LY+.285*math.sin(a)+R.uniform(-.02,.02),.030),R.uniform(.035,.052),"snow",(1.3,1.3,.8),12))
-for o in rim: visible(o,[(34.95,36.7)]); grow(o,34.95,.001,1,.4)
+for o in rim: visible(o,[(34.8,36.7)]); grow(o,34.85,.001,1,.5)
 for x,z in[(-3.0,1.72),(.45,1.72)]: o=box("sws",(x,WY-.10,z-.755),(1.28,.19,.06),"snow",.028,4); visible(o,NIGHT)
 o=box("sgs",(SX,WY-.045,SZ+H_/2+.013),(.42,.05,.03),"snow",.014,4); visible(o,NIGHT)
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1); _o=bpy.context.object; IV=[tuple(q.co) for q in _o.data.vertices]; IF=[tuple(p.vertices) for p in _o.data.polygons]; bpy.data.objects.remove(_o)
@@ -290,7 +290,7 @@ for o in[*G1,*G2,A1,A2]: place(o,40.35,dz=-.085)
 seqgrow([*G0,*G1,*G2,A1,A2],40.4,.12,.038)
 XM=empty("XM",(0,LY,.03)); parent([box("x1",(0,0,0),(.42,.075,.02),"gold",.006,2,rot=(0,0,a)) for a in(.6,-.6)],XM)
 for o in XM.children[1:]: o.location.z=.004
-visible(XM,[(41.2,41.72)]); grow(XM,41.2,.001,1,.18); grow(XM,41.5,1,.001,.2)
+visible(XM,[(41.2,41.72)]); grow(XM,41.2,.001,1,.18); grow(XM,41.44,1,.001,.17)
 # ---------- people ----------
 F1=figure("FF","ffj","ffp",ff=True)
 visible(F1["root"],[(13.8,15.5),(20.65,24.45),(34.55,36.7)])
@@ -314,7 +314,10 @@ rot(F1["shR"],20.65,.62); rot(F1["elR"],20.65,.75); rot(F1["shL"],20.65,.15); ro
 for t,v in((21.6,-.35),(22.6,.40),(23.6,-.25),(24.4,.25)): rot(F1["head"],t,v,2)
 # 34.55 walks the last metres on the gold line and stops at the lid
 walk(F1,34.55,36.0,(0,2.75),(0,1.47),.035,stop=True); rot(F1["head"],34.5,0,2); F1["head"].rotation_euler=(-.35,0,0); F1["head"].keyframe_insert("rotation_euler",frame=fr(34.55))
-grow(plug,34.95,1,.001,.5)
+for f_,v_ in((fr(34.8),(1,1,1)),(fr(35.55),(.01,.01,.8))): plug.scale=v_; plug.keyframe_insert("scale",frame=f_)
+for fc in fcurves(plug):
+    if fc.data_path=="scale":
+        for k in fc.keyframe_points: k.interpolation="SINE"
 for i,t in enumerate((35.45,35.85,36.25)):
     rg=curve("ring%d"%i,[(x,y,0) for x,y in rrect(.62,.46,.12,10)],.008,"water",True); rg.location=(0,LY,.10); visible(rg,[(t,36.7)]); grow(rg,t,.75,2.6,1.1)
     for fc in fcurves(rg):
@@ -370,7 +373,7 @@ boxes("fence",fe,["frame"],.008)
 tree(UX+3.4,4.0,1.0,11); tree(UX-3.9,3.7,.9,12)
 UH=hydrant("USH",(UX,.72,0)); UH.scale=(1.18,)*3
 SH=empty("SHAKE")  # hydrant slams down
-place(UH,0,dz=2.6); 
+place(UH,0,dz=.80); 
 def drop(o,t0,t1,z):
     """fast fall with a small bounce (location only)"""
     b=_b(o)
@@ -379,7 +382,7 @@ def drop(o,t0,t1,z):
     o["cur"]=b
 import kit3d as K_
 def _b(o): return K_._base.setdefault(o.name,tuple(o.location))
-drop(UH,3.70,4.0,1.55)
+drop(UH,3.70,4.0,.80)
 for f,h in((5.80,0),(6.02,.20),(6.20,.22)): UH.location=(UX,.72,h); UH.keyframe_insert("location",frame=fr(f))
 drop(UH,6.21,6.36,.22)
 
