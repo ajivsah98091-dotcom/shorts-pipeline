@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Keeps the queue line of the current story up to date and saves safely. One line per story in lab3d/queue.md:
+  NN STAGE run=.. slot=YYYY-MM-DD job=.. upload=.. post=.. ep=.. start=.. seen=.. title="..."
+Stages: open > BUILDING > RENDERING > RENDERED > DRAFTED > PUBLISHING > SCHEDULED | UNKNOWN (result unclear) | HELD | FAILED | STOPPED | POSTED
+  state.py next <run>                 what this run must do: NEW, RESUME, BUSY or NONE (NEW and RESUME claim the story)
+  state.py check NN <run>             exit 0 only if the story still belongs to this run (use before render, draft, publish)
+  state.py slot NN <run>              keeps the slot, or moves it to the next free 18:30 if it has passed or is taken; prints it
+  state.py ep                         next free episode number
+  state.py set NN <run> STAGE k=v ..  new stage + details, committed and pushed at once
+  state.py save "message" path ..     commits only these paths (plus queue and logs) and pushes
+  state.py done NN <run> k=v ..       SCHEDULED + one row with the production numbers in kit/video_log.csv + run log"""
+import csv,datetime as D,io,os,re,shlex,subprocess,sys
+from zoneinfo import ZoneInfo
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); Q="lab3d/queue.md"; TZ=ZoneInfo("Europe/Berlin")
+LOGS=[Q,"lab3d/GUIDE.md","kit/usvseu_ledger.md","kit/video_log.csv","kit/builder_runlog.md"]
+OPEN_STAGES=("BUILDING","RENDERING","RENDERED","DRAFTED","PUBLISHING","UNKNOWN"); FIXED={"06":"2027-02-01"}
+now=lambda:D.datetime.now(TZ) if not os.environ.get("NOW") else D.datetime.fromisoformat(os.environ["NOW"]).replace(tzinfo=TZ)
+def git(*a,ok=False):
+    r=subprocess.run(["git",*a],capture_output=True,text=True,env={**os.environ,"GIT_EDITOR":"true"})
+    if r.returncode and not ok: sys.exit(f"git {a[0]} failed: {(r.stderr or r.stdout).strip()[-400:]}")
+    return r
+def parse(l):
+    if not re.match(r"\d\d \S",l): return None
+    p=shlex.split(l); return p[0],p[1],dict(x.split("=",1) for x in p[2:] if "=" in x)
+def fmt(n,s,k): return " ".join([n,s]+[f'{a}="{b}"' if re.search(r"[^\w.:#/+-]",b) else f"{a}={b}" for a,b in k.items() if b!=""])
+def load(): return open(Q).read().split("\n")
+def rows(): return [r for r in map(parse,load()) if r]
+def find(n):
+    for r in rows():
+        if r[0]==n: return r
+    sys.exit(f"story {n} is not in the queue")
+def write(n,s,k):
+    old=load(); new=[fmt(n,s,k) if (r:=parse(l)) and r[0]==n else l for l in old]
+    assert len(new)==len(old)>30 and sum(x!=y for x,y in zip(old,new))<=1,"queue would be damaged, nothing written"
+    open(Q+".tmp","w").write("\n".join(new)); os.replace(Q+".tmp",Q)
+def push(msg,paths,line=None):
+    """commit only these paths; on a clash take the newest version, put our own queue line back in, try again"""
+    git("add","--",*[p for p in paths if os.path.exists(p)])
+    if git("diff","--cached","--quiet",ok=True).returncode==0: return
+    big=[p for p in git("diff","--cached","--name-only").stdout.split("\n") if p and os.path.exists(p) and (os.path.getsize(p)>8_000_000 or re.search(r"\.(mp4|mov|blend1?|key|env|zip)$",p))]
+    if big: git("reset","-q"); sys.exit(f"not saved, these files do not belong in the public project: {big}")
+    git("commit","-qm",msg)
+    for i in range(4):
+        r=git("pull","-q","--rebase","--autostash","origin","main",ok=True)
+        if r.returncode:
+            bad=git("diff","--name-only","--diff-filter=U").stdout.split()
+            if bad==[Q] and line: git("checkout","--ours","--",Q); write(*line); git("add",Q); r=git("rebase","--continue",ok=True)
+            if r.returncode or bad!=[Q]:
+                git("rebase","--abort",ok=True); sys.exit(f"SAVE CLASH in {bad}: nothing is lost, the commit is local. Run git pull, redo that small change, save again.")
+        if git("push","-q","origin","HEAD:main",ok=True).returncode==0: return
+    sys.exit("PUSH FAILED four times: the commit is only local. Do not go on to publishing.")
+def owner(n,run):
+    git("pull","-q","--rebase","--autostash","origin","main",ok=True); r=find(n)
+    if r[2].get("run")!=run: sys.exit(f"NOT YOURS: story {n} belongs to run {r[2].get('run')}. Stop this run, change nothing.")
+    return r
+def taken(but=None): return {r[2]["slot"] for r in rows() if "slot" in r[2] and r[0]!=but and r[1] not in ("FAILED","STOPPED","open")}
+def free(first,but=None,days=3):
+    for i in range(days+1):
+        d=(first+D.timedelta(i)).isoformat()
+        if d not in taken(but) and D.datetime.fromisoformat(d+"T18:30").replace(tzinfo=TZ)>now()+D.timedelta(minutes=30): return d
+def stamp(k): k["seen"]=now().strftime("%Y-%m-%dT%H:%M"); return k
+def main(a):
+    c=a[0]
+    if c=="ep":
+        t=open("kit/usvseu_ledger.md").read(); print(max([int(x) for x in re.findall(r"^- EP(\d+)",t,re.M)]+[int(r[2]["ep"]) for r in rows() if r[2].get("ep","").isdigit()])+1); return
+    if c=="save": push(a[1],a[2:]+LOGS); print("saved"); return
+    if c=="next":
+        run=a[1]; git("pull","-q","--rebase","--autostash","origin","main",ok=True)
+        for n,s,k in rows():
+            if s in OPEN_STAGES:
+                age=(now()-D.datetime.fromisoformat(k.get("seen","2026-01-01T00:00")).replace(tzinfo=TZ)).total_seconds()/3600
+                if age<3 and k.get("run")!=run: print(f"BUSY: story {n} is {s}, touched {age:.1f} h ago by run {k.get('run')}. Stop."); return
+                k["run"]=run; stamp(k); write(n,s,k); push(f"3D {n}: resumed by {run}",[Q],(n,s,k)); print("RESUME",fmt(n,s,k)); return
+        slot=free((now()+D.timedelta(1)).date(),days=2)
+        if not slot: print("NONE: every slot of the next 3 days is taken"); return
+        for n,s,k in rows():
+            if s=="open" and FIXED.get(n,slot)==slot:
+                k={"run":run,"slot":slot,"start":now().strftime("%Y-%m-%dT%H:%M")}; stamp(k); write(n,"BUILDING",k); push(f"3D {n}: building for {slot}",[Q],(n,"BUILDING",k)); print("NEW",fmt(n,"BUILDING",k)); return
+        print("NONE: no open story left"); return
+    n,run=a[1],a[2]; _,s,k=owner(n,run)
+    if c=="check": print("yours:",fmt(n,s,k)); return
+    if c=="slot":
+        t=D.datetime.fromisoformat(k["slot"]+"T18:30").replace(tzinfo=TZ)
+        if t<now()+D.timedelta(minutes=30) or k["slot"] in taken(n):
+            new=free(now().date(),n,6) or sys.exit("no free slot in the next 6 days"); print("slot moved from",k["slot"]); k["slot"]=new; stamp(k); write(n,s,k); push(f"3D {n}: slot {new}",[Q],(n,s,k))
+        print(k["slot"]+"T18:30:00"+now().replace(year=int(k["slot"][:4]),month=int(k["slot"][5:7]),day=int(k["slot"][8:])).strftime("%z")[:3]+":00"); return
+    new=dict(x.split("=",1) for x in a[3:] if "=" in x)
+    if c=="set":
+        st=a[3]; assert st in OPEN_STAGES+("HELD","FAILED","STOPPED","POSTED"),"unknown stage"
+        if "post" in k and "post" in new and new["post"]!=k["post"]: sys.exit(f"story {n} already has post {k['post']}: use that one, never a second draft")
+        k.update(new); stamp(k); write(n,st,k); push(f"3D {n}: {st}",[Q],(n,st,k)); print(fmt(n,st,k)); return
+    if c=="done":
+        k.update({x:y for x,y in new.items() if x in("title","url","ep","post")}); mins=int((now()-D.datetime.fromisoformat(k["start"]).replace(tzinfo=TZ)).total_seconds()/60) if "start" in k else ""
+        for x in("run","seen","upload","start"): k.pop(x,None)
+        write(n,"SCHEDULED",k); note="; ".join([f"slot={k['slot']} 18:30",f"job={k.get('job','')}",f"post={k.get('post','')}",f"minutes={mins}"]+[f"{x}={y}" for x,y in new.items() if x not in("title","url","ep","post")])
+        b=io.StringIO(); csv.writer(b,lineterminator="\n").writerow([k["slot"],"usvseu",k.get("ep",""),k.get("title",""),"3d_story","","","","","","",note])
+        if f"post={k.get('post','-')}" not in open("kit/video_log.csv").read(): open("kit/video_log.csv","a").write(b.getvalue()); open("kit/builder_runlog.md","a").write(f"{D.datetime.now(D.timezone.utc):%Y-%m-%dT%H:%MZ} 3D daily: scheduled #{k.get('ep','')} for {k['slot']} 18:30 ({note})\n")
+        push(f"3D {n}: scheduled #{k.get('ep','')} for {k['slot']}",LOGS,(n,"SCHEDULED",k)); print(fmt(n,"SCHEDULED",k)); return
+    sys.exit(__doc__)
+main(sys.argv[1:] or sys.exit(__doc__))

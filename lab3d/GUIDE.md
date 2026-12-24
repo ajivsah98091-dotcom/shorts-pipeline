@@ -12,8 +12,14 @@ One story a day, rendered in Blender. `lab3d/ep/01_box_springs/` is the referenc
 1. Print the sentences with their start and end times. Write a shot list first: one shot per idea, 2 to 4.5 s each, 9 to 14 shots.
 2. Model the objects, then the action, then the camera. Everything is timed in seconds of the voice.
 3. `python3 scene.py` must print `SCENE ok`. Then small stills locally: `PCT=45 SAMPLES=10 python3 ../../render3d.py 0 1 1,13,61,...` (about 5 s each, two or more per shot, frame = second x 24 + 1), montage them, LOOK at them with Read and fix. Expect 3 to 5 rounds.
-4. Commit the episode folder and `lab3d/jobs/3d-<NN>-r1.txt` (one line: the folder name). The job file must be in the newest commit of the push. Then `bash lab3d/wait3d.sh 3d-<NN>-r1` (repeat while it says still rendering; about 40 min).
-5. The status must say `rc=0` and `QA3D: PASS`. Look at `lab3d/jobs/3d-<NN>-r1.jpg` (one picture per second). A fix gets a new id: -r2, -r3.
+4. Save the episode (`state.py save`, below) as soon as the scene works, and again when it is final. Then start the render: write `lab3d/jobs/3d-<NN>-r1.txt` (one line: the folder name), `state.py set <NN> <run> RENDERING job=3d-<NN>-r1`, `state.py save "render 3d-<NN>-r1" lab3d/ep/<folder> lab3d/jobs/3d-<NN>-r1.txt`, then `bash lab3d/wait3d.sh 3d-<NN>-r1` (repeat on exit 3; about 40 min).
+5. Read `result=`: PASS = go on. FAIL = the episode has a fault: fix it, new id -r2, -r3 (three FAILs = give up). UNKNOWN (also wait3d exit 4 or 5) = GitHub or a machine had a problem: the episode is not to blame and it does not count as one of the three; if a video link is printed, use it, otherwise start the same episode once more with a new id, at most twice.
+6. Look at `lab3d/jobs/<id>.jpg` (one picture per second) and `lab3d/jobs/<id>-motion.jpg` (flagged moments, then two pictures before and after every cut). Every "LOOK AT" moment is either meant that way or gets fixed: things must slide, drop or grow into view, never pop in or vanish inside a shot. (Episode 01 had such a pop at 15.6 s: `visible()` began before the object had moved out of the picture.)
+
+## Saving and recovery (lab3d/state.py)
+- The queue line is the memory of the run. Set the new stage right after each step, not at the end: an interrupted run is continued from that line the next day.
+- Never `git add -A`: save with `state.py save "<message>" <the paths of this episode>`; queue, guide and logs are always included. If it reports SAVE CLASH or PUSH FAILED, solve that first; never publish while the last save is not on GitHub.
+- "Failed" and "unknown" are different. Failed = there is a clear error. Unknown = no answer, a timeout, or an answer that doesn't say. After an unknown result look first (render status, post status), never repeat blindly.
 
 ## Look rules
 - Something big moves in the first 0.3 s, and the first picture already shows the subject. No empty opening, no logo, no title card.
@@ -35,5 +41,7 @@ mat, bump, fabric, wood; M[...] materials; box, cyl, curve, rrect, empty, parent
 Say and show only what the Drive document says, with the sources listed there. Neutral to both countries. If a picture would claim something the sources don't (a number, a place, a brand), leave it out.
 
 ## Posting notes
-- After vidiq_social_post_publish the status is "completed" with scheduledFor null, although the draft had a publish time: vidIQ has uploaded the video, and YouTube keeps it private until the slot (seen with #39 and #44). "completed" plus a postUrl counts as scheduled: do not wait for the word "scheduled" and never publish again.
-- Before publishing, the draft must show the slot in scheduledFor. If it shows null there, set publishAt again first: otherwise it goes public at once.
+- vidiq_social_post_list does not show unpublished drafts and does not show the planned time of a published post. The post id in the queue line is the only way back to a draft: write it down at once. Which slots are taken is decided by the queue, not by that list.
+- One story = one post id. Calling vidiq_social_post_publish again with the same postId and revision is safe by vidIQ's own description (a destination that already started is returned as it is). A second draft or a second upload for the same story is what makes a double post.
+- After publishing, status "completed" with a postUrl counts as scheduled, although scheduledFor is null: vidIQ has uploaded the video and YouTube keeps it private until the slot. Never wait for the word "scheduled".
+- Before publishing, the draft must show the slot in scheduledFor, at least 30 minutes ahead. If it shows null, set publishAt again first: otherwise the video goes public at once. After every move of the slot, send the new publishAt.

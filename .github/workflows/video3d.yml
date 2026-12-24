@@ -11,22 +11,28 @@ jobs:
   scene:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    outputs: { id: '${{ steps.w.outputs.id }}', ep: '${{ steps.w.outputs.ep }}' }
+    outputs: { id: '${{ steps.w.outputs.id }}', ep: '${{ steps.w.outputs.ep }}', why: '${{ steps.w.outputs.why || steps.b.outputs.why }}' }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
       - id: w
         run: |
-          F=$(git diff-tree --root -r --no-commit-id --name-only --diff-filter=AM HEAD | grep -E '^lab3d/jobs/[A-Za-z0-9._-]+\.txt$' | head -1); ID=$(basename "$F" .txt); EP=$(head -1 "$F" | tr -d '[:space:]')
-          [[ "$ID" =~ ^[A-Za-z0-9._-]+$ && "$EP" =~ ^[A-Za-z0-9_-]+$ && -f "lab3d/ep/$EP/scene.py" ]] || { echo "bad job: $ID / $EP"; exit 1; }
-          echo "id=$ID" >> "$GITHUB_OUTPUT"; echo "ep=$EP" >> "$GITHUB_OUTPUT"
+          # the job file of any commit in this push counts, not only of the newest one
+          F=$( { jq -r '[.commits[]? | (.added[], .modified[])] | .[]' "$GITHUB_EVENT_PATH"; git diff-tree --root -r --no-commit-id --name-only --diff-filter=AM HEAD; } | grep -E '^lab3d/jobs/[A-Za-z0-9._-]+\.txt$' | sort -u | tail -1); ID=$(basename "$F" .txt); EP=$(head -1 "$F" | tr -d '[:space:]')
+          [[ "$ID" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad job id: $ID"; exit 1; }
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          [[ "$EP" =~ ^[A-Za-z0-9_-]+$ && -f "lab3d/ep/$EP/scene.py" ]] || { echo "bad episode: $EP"; echo "why=no scene.py for this episode" >> "$GITHUB_OUTPUT"; exit 1; }
+          echo "ep=$EP" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - run: |
           (sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null) &
           pip install -q bpy==5.3.1; wait
-      - working-directory: lab3d/ep/${{ steps.w.outputs.ep }}
-        run: python scene.py 2>&1 | grep -vE '^Info|^$' | tail -20; test -s scene.blend && test -s anchors.json
+      - id: b
+        working-directory: lab3d/ep/${{ steps.w.outputs.ep }}
+        run: |
+          python scene.py > s.log 2>&1 || true; grep -vE '^Info|^$' s.log | tail -20 || true
+          test -s scene.blend && test -s anchors.json || { echo "why=scene.py stopped: $(grep -E 'Error' s.log | tail -1 | tr -cd '[:print:]' | cut -c1-200)" >> "$GITHUB_OUTPUT"; exit 1; }
       - uses: actions/upload-artifact@v4
         with: { name: scene, path: 'lab3d/ep/${{ steps.w.outputs.ep }}/scene.blend' }
       - uses: actions/upload-artifact@v4
@@ -53,27 +59,43 @@ jobs:
         with: { name: 'fr-${{ matrix.k }}', path: w/out }
   finish:
     needs: [scene, render]
-    if: always() && needs.scene.result == 'success'
+    if: always() && needs.scene.outputs.id != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 25
-    env: { GH_TOKEN: '${{ github.token }}', ID: '${{ needs.scene.outputs.id }}', EP: '${{ needs.scene.outputs.ep }}' }
+    env: { GH_TOKEN: '${{ github.token }}', ID: '${{ needs.scene.outputs.id }}', EP: '${{ needs.scene.outputs.ep }}', WHY: '${{ needs.scene.outputs.why }}', SCENE: '${{ needs.scene.result }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
+        if: needs.scene.result == 'success'
+        continue-on-error: true
         with: { pattern: 'fr-*', path: f, merge-multiple: true }
       - uses: actions/download-artifact@v4
+        if: needs.scene.result == 'success'
+        continue-on-error: true
         with: { name: anchors, path: 'lab3d/ep/${{ needs.scene.outputs.ep }}' }
       - run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null; pip install -q pillow
-          set +e; python3 lab3d/comp3d.py lab3d/ep/$EP f final.mp4 > log.txt 2>&1; RC=$?; cat log.txt
-          URL=none
-          if [ -s final.mp4 ]; then
-            gh release view "$ID" >/dev/null 2>&1 || gh release create "$ID" -t "$ID" -n "3D render of lab3d/ep/$EP" >/dev/null
-            gh release upload "$ID" final.mp4 --clobber && URL=https://github.com/$GITHUB_REPOSITORY/releases/download/$ID/final.mp4
-            ffmpeg -y -v error -i final.mp4 -vf "fps=1,scale=216:-1,tile=10x5" -frames:v 1 -q:v 3 lab3d/jobs/$ID.jpg
+          # result=PASS all good | FAIL the episode has a fault | UNKNOWN GitHub or a machine had a problem: the episode is not to blame
+          set +e; mkdir -p f; : > log.txt; URL=none; RC=1; RES=UNKNOWN; WANT=$(jq -r .frames "lab3d/ep/$EP/anchors.json" 2>/dev/null || echo 0); GOT=$(ls f | wc -l)
+          if [ "$SCENE" != success ]; then echo "${WHY:-the scene machine had a problem}" > log.txt; [ -n "$WHY" ] && RES=FAIL
+          elif [ "$GOT" -lt "${WANT:-0}" ] || [ "${WANT:-0}" -eq 0 ]; then echo "only $GOT of $WANT pictures arrived" > log.txt
+          else
+            sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null; pip install -q pillow
+            if command -v ffmpeg >/dev/null; then
+              python3 lab3d/comp3d.py "lab3d/ep/$EP" f final.mp4 > log.txt 2>&1; RC=$?; [ $RC -eq 0 ] && RES=PASS || RES=FAIL
+            else echo "ffmpeg could not be installed" > log.txt; fi
           fi
-          { echo "job=$ID ep=$EP rc=$RC frames=$(ls f | wc -l)"; echo "$URL"; tail -5 log.txt; } > lab3d/jobs/$ID.status
+          cat log.txt
+          if [ -s final.mp4 ]; then
+            python3 lab3d/motioncheck.py final.mp4 "lab3d/ep/$EP" "lab3d/jobs/$ID-motion.jpg" > motion.txt 2>&1; cat motion.txt
+            for i in 1 2 3; do
+              gh release view "$ID" >/dev/null 2>&1 || gh release create "$ID" -t "$ID" -n "3D render of lab3d/ep/$EP" >/dev/null
+              gh release upload "$ID" final.mp4 --clobber && URL=https://github.com/$GITHUB_REPOSITORY/releases/download/$ID/final.mp4 && break; sleep 10
+            done
+            [ "$URL" = none ] && [ $RES = PASS ] && RES=UNKNOWN && echo "the video is fine but could not be uploaded to the release" >> log.txt
+            ffmpeg -y -v error -i final.mp4 -vf "fps=1,scale=216:-1,tile=10x5" -frames:v 1 -q:v 3 "lab3d/jobs/$ID.jpg"
+          fi
+          { echo "job=$ID ep=$EP result=$RES rc=$RC frames=$GOT/$WANT"; echo "$URL"; tail -5 log.txt; cat motion.txt 2>/dev/null; } > "lab3d/jobs/$ID.status"
           git config user.name shorts-pipeline-bot; git config user.email shorts-pipeline-bot@users.noreply.github.com
-          git add lab3d/jobs/$ID.status; [ -f lab3d/jobs/$ID.jpg ] && git add lab3d/jobs/$ID.jpg; git commit -qm "3D result: $ID"
-          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*3)); done
-          exit $RC
+          git add lab3d/jobs/$ID.status; for x in "$ID.jpg" "$ID-motion.jpg"; do [ -f "lab3d/jobs/$x" ] && git add "lab3d/jobs/$x"; done; git commit -qm "3D result: $ID $RES"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*4)); done
+          [ $RES = PASS ]

@@ -275,6 +275,7 @@ cam=bpy.data.cameras.new("cam"); co=bpy.data.objects.new("cam",cam); C.objects.l
 tg=empty("tg"); _c=co.constraints.new("TRACK_TO"); _c.target=tg; _c.track_axis="TRACK_NEGATIVE_Z"; _c.up_axis="UP_Y"; cam.dof.focus_object=tg
 def shots(seq,end):
     """seq = [(start_s, cam_from, target_from, cam_to, target_to), ...]; hard cut at every start; never a static camera"""
+    global CUTS; CUTS=[round(x[0],2) for x in seq][1:]
     n=len(seq)
     for i,(t,a,ta,b,tb) in enumerate(seq):
         f0=fr(t); f1=(fr(seq[i+1][0]) if i<n-1 else fr(end)+1)-1
@@ -299,5 +300,5 @@ def finish(end,labels,exposure=-.28,look="AgX - High Contrast"):
     for f in range(1,N+1):
         S.frame_set(f)
         for k,(o,p) in labels.items(): q=w2c(S,co,o.matrix_world@Vector(p)); out[k].append([round(q.x,4),round(1-q.y,4),round(q.z,2)])
-    json.dump(dict(frames=N,fps=FPS,anchors=out),open("anchors.json","w")); S.frame_set(1)
+    json.dump(dict(frames=N,fps=FPS,cuts=globals().get("CUTS",[]),anchors=out),open("anchors.json","w")); S.frame_set(1)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("scene.blend"),compress=True); print("SCENE ok, frames:",N,"objects:",len(S.objects))

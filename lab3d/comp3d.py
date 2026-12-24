@@ -9,6 +9,7 @@ def font(w,s):
     return ImageFont.truetype(p[0],s)
 # --- captions: the script's own words, on the timing of the recording
 n=lambda x:re.sub(r"[^a-z0-9]","",x.lower()); S=open(E+"/script.txt").read().split(); T=json.load(open(E+"/words.json"))["words"]
+MATCH=difflib.SequenceMatcher(None,[n(x) for x in S],[n(x["w"]) for x in T],autojunk=False).ratio()
 st=[None]*len(S); en=[None]*len(S)
 for t,i,j,k,l in difflib.SequenceMatcher(None,[n(x) for x in S],[n(x["w"]) for x in T],autojunk=False).get_opcodes():
     if j==i: continue
@@ -73,5 +74,5 @@ subprocess.check_call(["ffmpeg","-y","-v","error",*inp,"-filter_complex",";".joi
 # --- checks
 info=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration,size:stream=codec_type,width,height","-of","json",OUT]))
 D=float(info["format"]["duration"]); v=float(subprocess.check_output(["ffprobe","-v","0","-show_entries","format=duration","-of","csv=p=0",E+"/voice.mp3"]))
-vs=[s for s in info["streams"] if s["codec_type"]=="video"][0]; ok=vs["width"]==1080 and vs["height"]==1920 and len(info["streams"])==2 and D>=en[-1]+.1 and 20<D<60
-print("QA3D:","PASS" if ok else "FAIL",f"video {D:.1f}s voice {v:.1f}s last word {en[-1]:.1f}s size {int(info['format']['size'])//1000000} MB captions {len(caps)}"); sys.exit(0 if ok else 1)
+vs=[s for s in info["streams"] if s["codec_type"]=="video"][0]; ok=vs["width"]==1080 and vs["height"]==1920 and len(info["streams"])==2 and D>=en[-1]+.1 and 20<D<60 and MATCH>.7   # below .7 the word timing belongs to another recording
+print("QA3D:","PASS" if ok else "FAIL",f"video {D:.1f}s voice {v:.1f}s last word {en[-1]:.1f}s size {int(info['format']['size'])//1000000} MB captions {len(caps)} words matched {MATCH:.2f}"); sys.exit(0 if ok else 1)

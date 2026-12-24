@@ -1,7 +1,7 @@
 # 3D queue: one story a day, top to bottom. Numbers = file numbers in the Drive folder "US vs Europe - Voice Library Jan 2027".
-# Status: open | BUILDING <date> | SCHEDULED <date of slot> <vidIQ postId> | DRAFTED | HELD <reason> | POSTED | FAILED <reason>
+# Written by lab3d/state.py (see its first lines for the stages). Do not edit a line by hand while a run is working on it.
 # Story 06 only for the slot of 2027-02-01.
-01 SCHEDULED 2026-12-24 3867329a-bd5c-4db3-a7a7-588eacb194ab #44 Box Springs With No Springs?!
+01 SCHEDULED slot=2026-12-24 job=3d-01-r1 post=3867329a-bd5c-4db3-a7a7-588eacb194ab ep=44 url="https://www.youtube.com/watch?v=n51zmzK5naA" title="Box Springs With No Springs?!"
 07 open
 04 open
 12 open
@@ -34,4 +34,4 @@
 22 open
 31 open
 09 open
-06 open 2027-02-01
+06 open
