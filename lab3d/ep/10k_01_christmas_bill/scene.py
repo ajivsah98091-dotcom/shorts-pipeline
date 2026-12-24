@@ -237,7 +237,7 @@ for f in range(fr(T0),fr(T2)+1):
     t=(f-1)/FPS; y=N1*(t-T0)/(T1-T0) if t<T1 else N1+(40-N1)*(t-T1)/(T2-T1); s=max(.0008,fv(max(0,min(40,y)))/fv(40)); mt.scale=(s,s,s); mt.keyframe_insert("scale",frame=f)
 s=.44; mt.scale=(1,1,1); mt.keyframe_insert("scale",frame=fr(21.4)-1); mt.scale=(s,s,s); mt.keyframe_insert("scale",frame=fr(21.4)); 
 place(mt,21.4,dx=2.05-MX,dy=6.4-MY,dz=.1); visible(mt,[(15.1,99)])
-t36=text3d("T36","$36,000",(0,-4.7,0),1.02,"gold",.14); visible(t36,[(10.40,12.7)]); t89=text3d("T89","$89,000",(MX+.34,MY-2.35,0),.95,"gold",.14); visible(t89,[(19.45,21.4)])
+t36=text3d("T36","$36,000",(0,-4.7,-.16),1.02,"gold",.14); visible(t36,[(10.40,12.7)]); t89=text3d("T89","$89,000",(MX+.34,MY-2.35,-.15),.95,"gold",.14); visible(t89,[(19.45,21.4)])
 place(t36,0,dz=6); move(t36,10.45,.45,dz=0,over=False); place(t89,0,dz=6.5); move(t89,19.5,.45,dz=0,over=False)
 # family: outside while the house fills, inside at the end
 for e,(x,y,w) in zip(fam,((-2.05,-5.3,-.25),(-1.45,-5.0,-.15),(-.92,-5.45,-.05))):
