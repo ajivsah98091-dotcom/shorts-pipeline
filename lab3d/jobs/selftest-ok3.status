@@ -1,5 +1,0 @@
-job=selftest-ok3 ep=zz_selftest result=PASS rc=0 frames=889/889
-https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/selftest-ok3/final.mp4
-QA3D: PASS video 37.0s voice 36.8s last word 36.4s size 16 MB captions 38 words matched 0.99
-MOTION: 1 planned cuts, voice shift +0 ms (match 0.89)
-LOOK AT: nothing unusual
