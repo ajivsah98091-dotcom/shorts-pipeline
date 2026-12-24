@@ -1,0 +1,6 @@
+scene.blend*
+anchors.json
+out/
+__pycache__/
+v.mp4
+*.mp4

@@ -1,0 +1,79 @@
+# Renders one 3D episode on up to 19 free machines, adds captions + voice + sound, publishes final.mp4 as a Release.
+# Start: commit lab3d/jobs/<id>.txt (one line: the episode folder name in lab3d/ep/). Result: lab3d/jobs/<id>.status + <id>.jpg on main.
+name: video3d
+on:
+  push:
+    branches: [main]
+    paths: ['lab3d/jobs/*.txt']
+permissions:
+  contents: write
+jobs:
+  scene:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs: { id: '${{ steps.w.outputs.id }}', ep: '${{ steps.w.outputs.ep }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: w
+        run: |
+          F=$(git diff-tree --root -r --no-commit-id --name-only --diff-filter=AM HEAD | grep -E '^lab3d/jobs/[A-Za-z0-9._-]+\.txt$' | head -1); ID=$(basename "$F" .txt); EP=$(head -1 "$F" | tr -d '[:space:]')
+          [[ "$ID" =~ ^[A-Za-z0-9._-]+$ && "$EP" =~ ^[A-Za-z0-9_-]+$ && -f "lab3d/ep/$EP/scene.py" ]] || { echo "bad job: $ID / $EP"; exit 1; }
+          echo "id=$ID" >> "$GITHUB_OUTPUT"; echo "ep=$EP" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null) &
+          pip install -q bpy==5.3.1; wait
+      - working-directory: lab3d/ep/${{ steps.w.outputs.ep }}
+        run: python scene.py 2>&1 | grep -vE '^Info|^$' | tail -20; test -s scene.blend && test -s anchors.json
+      - uses: actions/upload-artifact@v4
+        with: { name: scene, path: 'lab3d/ep/${{ steps.w.outputs.ep }}/scene.blend' }
+      - uses: actions/upload-artifact@v4
+        with: { name: anchors, path: 'lab3d/ep/${{ steps.w.outputs.ep }}/anchors.json' }
+  render:
+    needs: scene
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null) &
+          pip install -q bpy==5.3.1; wait
+      - uses: actions/download-artifact@v4
+        with: { name: scene, path: w }
+      - working-directory: w
+        run: python ../lab3d/render3d.py ${{ matrix.k }} 19 | grep -E 'FRAME|rror'
+      - uses: actions/upload-artifact@v4
+        with: { name: 'fr-${{ matrix.k }}', path: w/out }
+  finish:
+    needs: [scene, render]
+    if: always() && needs.scene.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env: { GH_TOKEN: '${{ github.token }}', ID: '${{ needs.scene.outputs.id }}', EP: '${{ needs.scene.outputs.ep }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'fr-*', path: f, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: anchors, path: 'lab3d/ep/${{ needs.scene.outputs.ep }}' }
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null; pip install -q pillow
+          set +e; python3 lab3d/comp3d.py lab3d/ep/$EP f final.mp4 > log.txt 2>&1; RC=$?; cat log.txt
+          URL=none
+          if [ -s final.mp4 ]; then
+            gh release view "$ID" >/dev/null 2>&1 || gh release create "$ID" -t "$ID" -n "3D render of lab3d/ep/$EP" >/dev/null
+            gh release upload "$ID" final.mp4 --clobber && URL=https://github.com/$GITHUB_REPOSITORY/releases/download/$ID/final.mp4
+            ffmpeg -y -v error -i final.mp4 -vf "fps=1,scale=216:-1,tile=10x5" -frames:v 1 -q:v 3 lab3d/jobs/$ID.jpg
+          fi
+          { echo "job=$ID ep=$EP rc=$RC frames=$(ls f | wc -l)"; echo "$URL"; tail -5 log.txt; } > lab3d/jobs/$ID.status
+          git config user.name shorts-pipeline-bot; git config user.email shorts-pipeline-bot@users.noreply.github.com
+          git add lab3d/jobs/$ID.status; [ -f lab3d/jobs/$ID.jpg ] && git add lab3d/jobs/$ID.jpg; git commit -qm "3D result: $ID"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*3)); done
+          exit $RC
