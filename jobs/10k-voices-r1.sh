@@ -1,0 +1,1 @@
+bash ~/kit/voices3d.sh 10k_01_christmas_bill 10k_02_week_or_million 10k_03_one_car 10k_04_storage_sofa 10k_05_tax_refund 10k_06_mattress 10k_07_stay_or_switch 10k_08_phone_drawer 10k_09_second_car 10k_10_dollar_a_day
