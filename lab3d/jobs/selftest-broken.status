@@ -1,0 +1,3 @@
+job=selftest-broken ep=zz_broken result=FAIL rc=1 frames=0/0
+none
+scene.py stopped: RuntimeError: broken on purpose
