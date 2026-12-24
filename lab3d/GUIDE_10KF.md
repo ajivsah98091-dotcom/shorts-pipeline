@@ -11,7 +11,7 @@ The channel answers one question about ordinary money with one 3D story. Everyth
 - `mkdir -p /home/user && ln -sfn $PWD/kit /home/user/kit; python3 kit/qa_topic.py 10kf "<topic + numbers>" --type dilemma_ab` must pass (see the story list for the one exception).
 
 ## Voice (free, Kokoro; ElevenLabs is never used)
-Write `kit/v3d/<folder>/script.txt`, then the job `jobs/10k-voice-<NN>-r1.sh` with the single line `bash ~/kit/voice3d.sh <folder>`; save both with S save, push, `bash ci/wait.sh 10k-voice-<NN>-r1 9`. It writes voice.mp3 and words.json. Copy script.txt, voice.mp3 and words.json to `lab3d/ep/<folder>/`. The WORDS line of the log shows what was heard: a wrong or unclear word means another wording and a new job id (free). Never cut, stretch or speed up the voice.
+Write `kit/v3d/<folder>/script.txt`, then the job `jobs/10k-voice-<NN>-r1.sh` with the single line `bash ~/kit/voice3d.sh <folder>`; save both with S save, push, `bash ci/wait.sh 10k-voice-<NN>-r1 9`. It writes voice.mp3 and words.json. Copy voice.mp3 and words.json to `lab3d/ep/<folder>/`. The script.txt there is the caption version: the same sentences word for word, but numbers as digits ("$890", "7%", "65"), because the captions show it and the word check compares it with what was heard (below 0.70 the render fails). The WORDS line of the log shows what was heard: a wrong or unclear word means another wording and a new job id (free). Never cut, stretch or speed up the voice.
 
 ## Episode
 - Folder `lab3d/ep/10k_<NN>_<slug>/`, render job `lab3d/jobs/10k-<NN>-r1.txt`.
