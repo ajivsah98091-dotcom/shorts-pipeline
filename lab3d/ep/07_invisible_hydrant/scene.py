@@ -242,7 +242,7 @@ def tree(x,y,s=1,seed=1):
         t=bpy.data.textures.get("cl") or bpy.data.textures.new("cl","CLOUDS"); t.noise_scale=.16; d=o.modifiers.new("d","DISPLACE"); d.texture=t; d.strength=.28*s; d.texture_coords="GLOBAL"
 for i,x in enumerate((7.0,12.1,17.2,-8.4)): tree(x,.42,.95,i+3)
 # ---------- hook hydrant ----------
-HK=hydrant("HOOK",(0,LY,.0),False); visible(HK,[(0,2.3),(41.55,50)])
+HK=hydrant("HOOK",(0,LY,.0),False); visible(HK,[(0,2.6),(41.55,50)])
 # ---------- night: snow ----------
 def snowmesh(name,x0,x1,y0,y1,z,n=.07,hole=None,amp=.022):
     nx,ny=int((x1-x0)/n),int((y1-y0)/n); v=[];f=[]
@@ -316,7 +316,7 @@ for t,v in((21.6,-.35),(22.6,.40),(23.6,-.25),(24.4,.25)): rot(F1["head"],t,v,2)
 walk(F1,34.55,36.0,(0,2.75),(0,1.47),.035,stop=True); rot(F1["head"],34.5,0,2); F1["head"].rotation_euler=(-.35,0,0); F1["head"].keyframe_insert("rotation_euler",frame=fr(34.55))
 grow(plug,34.95,1,.001,.5)
 for i,t in enumerate((35.45,35.85,36.25)):
-    rg=curve("ring%d"%i,[(x,y,0) for x,y in rrect(.62,.46,.12,10)],.013,"water",True); rg.location=(0,LY,.10); visible(rg,[(t,36.7)]); grow(rg,t,.75,2.6,1.1)
+    rg=curve("ring%d"%i,[(x,y,0) for x,y in rrect(.62,.46,.12,10)],.008,"water",True); rg.location=(0,LY,.10); visible(rg,[(t,36.7)]); grow(rg,t,.75,2.6,1.1)
     for fc in fcurves(rg):
         if fc.data_path=="scale":
             for k in fc.keyframe_points: k.interpolation="SINE"
@@ -408,7 +408,10 @@ fl.rotation_euler=(0,0,0); c_=fl.constraints.new("TRACK_TO"); c_.target=FT; c_.t
 for t,p in((20.65,(-1.1,1.6,.05)),(21.7,(.1,.75,.05)),(22.7,(-1.0,.9,.05)),(23.7,(-.2,1.4,.05)),(24.4,(-.7,1.2,.05))): FT.location=p; FT.keyframe_insert("location",frame=fr(t))
 fl.location=(.40,1.72,1.10); fl.keyframe_insert("location",frame=fr(24.4)); fl.location=(1.5,.55,1.2); fl.keyframe_insert("location",frame=fr(24.45))
 for t,p in((24.45,(1.1,2.2,.1)),(24.75,(1.3,2.9,.6)),(25.55,(SX,2.95,SZ-.05)),(30.2,(SX+.02,2.95,SZ))): FT.location=p; FT.keyframe_insert("location",frame=fr(t))
-torch=empty("TORCH",(0,0,-.30)); parent([cyl("tb",(0,.06,0),.022,.20,"dark",rot=(math.pi/2,0,0)),cyl("tc",(0,.17,0),.030,.05,"bubble",rot=(math.pi/2,0,0))],torch); torch.parent=F1["elR"]; torch.rotation_euler=(-.75,0,0); visible(torch,[(20.65,24.45)])
+torch=empty("TORCH",(0,0,-.30)); parent([cyl("tb",(0,.06,0),.022,.20,"dark",rot=(math.pi/2,0,0)),cyl("tc",(0,.17,0),.030,.05,"bubble",rot=(math.pi/2,0,0))],torch); torch.parent=F1["elR"]; torch.rotation_euler=(-.75,0,0)
+for q in kids(F1["shR"]):
+    if q.type!="EMPTY": q.visible_shadow=False
+visible(torch,[(20.65,24.45)])
 w=bpy.data.worlds.new("w"); S.world=w; w.use_nodes=True; nt=w.node_tree; bg=nt.nodes["Background"]; bg.inputs[0].default_value=(.60,.74,1,1); b2=nt.nodes.new("ShaderNodeBackground"); mx=nt.nodes.new("ShaderNodeMixShader"); lp_=nt.nodes.new("ShaderNodeLightPath")
 nt.links.new(lp_.outputs["Is Camera Ray"],mx.inputs[0]); nt.links.new(bg.outputs[0],mx.inputs[1]); nt.links.new(b2.outputs[0],mx.inputs[2]); nt.links.new(mx.outputs[0],nt.nodes["World Output"].inputs[0]); b2.inputs[0].default_value=(.36,.62,1,1)
 for t,a,b in((0,.62,1.15),(20.65,.075,.03),(36.7,.62,1.15)):
@@ -416,8 +419,8 @@ for t,a,b in((0,.62,1.15),(20.65,.075,.03),(36.7,.62,1.15)):
 const(nt)
 # ---------- camera ----------
 shots([
- (0,    (-1.22,.42,.74),(.02,LY,.24),    (-.92,.40,1.02),(0,LY,.05)),
- (3.70, (UX+.85,-1.35,.75),(UX,.72,.42),  (UX+.60,-1.10,.62),(UX,.72,.40)),
+ (0,    (-1.00,.54,.70),(.02,LY,.25),    (-.80,.50,.92),(0,LY,.03)),
+ (3.70, (UX+.74,-1.00,.72),(UX,.72,.40),  (UX+.50,-.78,.60),(UX,.72,.38)),
  (5.75, (UX-.62,-.62,.24),(UX,.72,.44),   (UX-.52,-.52,.30),(UX,.72,.42)),
  (6.85, (UX+1.35,-3.3,1.25),(UX-.10,1.5,.95), (UX+.95,-2.7,1.15),(UX-.05,1.5,.85)),
  (8.85, (-3.6,-6.2,3.6),(2.6,1.2,2.2),    (-3.1,-5.2,2.6),(2.7,1.2,1.7)),
@@ -426,12 +429,12 @@ shots([
  (15.5, (-.75,-.95,1.45),(.35,2.2,.75),   (-.18,.38,.72),(0,LY+.02,0)),
  (18.5, (.60,-1.35,.50),(.02,1.1,-.42),   (.34,-1.00,.22),(.02,1.1,-.56)),
  (20.65,(-1.65,-1.05,1.35),(.18,1.75,.72),(-1.30,-.75,1.25),(.18,1.75,.70)),
- (24.45,(1.05,.55,1.05),(1.55,2.6,.55),   (1.95,1.35,1.55),(SX,3,SZ-.03)),
+ (24.45,(1.05,.55,1.05),(1.55,2.6,.55),   (2.05,1.62,1.68),(SX,3,SZ-.03)),
  (27.1, (SX-.42,1.98,1.72),(SX,3,SZ-.03), (SX-.18,2.10,1.80),(SX,3,SZ-.03)),
  (30.25,(SX+.22,2.05,1.82),(SX,3,SZ-.03), (SX-.05,1.55,1.90),(SX-.10,3,SZ-.14)),
- (31.15,(1.25,-2.10,2.70),(1.30,2.5,.72), (1.15,-1.75,3.00),(1.22,2.25,.42)),
+ (31.15,(1.25,-2.10,2.70),(1.30,2.5,.72), (1.10,-1.80,3.05),(1.10,2.25,.42)),
  (34.55,(1.20,-1.05,1.25),(.03,1.9,.62),   (.72,-.30,1.15),(.02,1.25,.12)),
  (36.7, (1.45,-1.15,1.45),(2.35,3,1.30),  (1.75,-.85,1.50),(2.40,3,1.42)),
- (40.35,(1.30,-2.35,2.95),(1.28,2.3,.62), (-1.22,.42,.74),(.02,LY,.24)),
+ (40.35,(1.20,-2.75,3.10),(1.16,2.3,.62), (-1.00,.54,.70),(.02,LY,.25)),
 ],END)
 finish(END,{"UG":(UG,(.07,-.06,-.62)),"MAIN":(wat,(0,-.1,-.62)),"SIGN":(SG,(-.1,0,.25)),"D1":(G1[4],(0,0,.05)),"D2":(G2[2],(.10,0,.05)),"LID":(LID,(.10,-.12,.03))},exposure=.05)
