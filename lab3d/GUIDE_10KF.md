@@ -26,3 +26,4 @@ Write `kit/v3d/<folder>/script.txt`, then the job `jobs/10k-voice-<NN>-r1.sh` wi
 
 ## Posting (Metricool brand 7610598 "Aadi"; never brand 7740729)
 YouTube 10,000 Futures, Instagram, Facebook, TikTok (all 10000futuressimulated) in ONE post, and Threads (futures10000) in a second one with a shorter text (at most 480 characters). Both ids go into the queue line: post=<id> th=<id>. Look first (getScheduledPosts for that day), create once, write the id down at once.
+AI label ON everywhere (Ajiv's rule of 2026-10-30): youtubeData isAiGeneratedContent true, instagramData isAiGenerated true, tiktokData isAigc true, threadsData isAiGenerated true, and the "🤖 AI-generated video" line in the text. Metricool has no AI switch for Facebook: only Ajiv can set it there by hand, so never report the Facebook label as done.

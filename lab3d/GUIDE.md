@@ -44,6 +44,7 @@ mat, bump, fabric, wood; M[...] materials; box, cyl, curve, rrect, empty, parent
 Say and show only what the Drive document says, with the sources listed there. Neutral to both countries. If a picture would claim something the sources don't (a number, a place, a brand), leave it out.
 
 ## Posting notes
+- AI label ON everywhere (Ajiv's rule of 2026-10-30, "Mark AI EVERYWHERE"): the YOUTUBE destination of vidiq_social_post_draft_create always gets containsSyntheticMedia true (also when an existing draft is updated before publishing); Instagram isAiGenerated true; the caption keeps its "🤖 AI-generated video" line. Metricool and vidIQ have no AI switch for Facebook: only Ajiv can set it there by hand, so never report the Facebook label as done.
 - vidiq_social_post_list does not show unpublished drafts and does not show the planned time of a published post. The post id in the queue line is the only way back to a draft: write it down at once. Which slots are taken is decided by the queue, not by that list.
 - One story = one post id. Calling vidiq_social_post_publish again with the same postId and revision is safe by vidIQ's own description (a destination that already started is returned as it is). A second draft or a second upload for the same story is what makes a double post.
 - After publishing, status "completed" with a postUrl counts as scheduled, although scheduledFor is null: vidIQ has uploaded the video and YouTube keeps it private until the slot. Never wait for the word "scheduled".
