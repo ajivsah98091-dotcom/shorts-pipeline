@@ -36,3 +36,6 @@ This repo is Ajiv's Shorts kit for two channels, 10,000 Futures (10KF) and US vs
 New US vs EU videos are 3D (Blender) and follow `lab3d/GUIDE.md`; the order is in `lab3d/queue.md`. Pushing `lab3d/jobs/<id>.txt` starts the render (`.github/workflows/video3d.yml`). The voices were made in advance and are in Ajiv's Google Drive.
 Ajiv, 2026-12-24: the daily 3D video is posted automatically once it passes every check. This covers only that one video a day on the US vs EU YouTube channel.
 Ajiv, 2026-12-24 (12:27): "Update all these channel same like usvsyoutube", so until 2027-01-23 the same daily video also goes to the US vs EU Instagram and Facebook accounts through Metricool, at the same time and with the same caption. Never to the 10,000 Futures accounts (Metricool brand "Aadi") or TikTok.
+
+## 10,000 Futures again (since 2026-12-24)
+Ajiv, 2026-12-24 (12:40): "Revive 10k futures on each platform too"; he then chose "3D stories, 2 a week" and "Automatic from the first one". Rules in `lab3d/GUIDE_10KF.md`, queue `lab3d/queue_10kf.md` (Tuesday and Friday 18:30 until 2027-01-22), tool `CH=10kf python3 lab3d/state.py`. These videos go only to the 10,000 Futures accounts (Metricool brand "Aadi"), US vs Europe videos only to theirs.

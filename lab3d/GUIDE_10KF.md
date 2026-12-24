@@ -1,0 +1,23 @@
+# 10,000 Futures in 3D (since 2026-12-24, twice a week)
+
+The channel answers one question about ordinary money with one 3D story. Everything about building, rendering, saving and recovery is in `lab3d/GUIDE.md` (work order steps 2 to 6, saving and recovery, look rules, kit cheat sheet). This file has what is different. S = `CH=10kf python3 lab3d/state.py`.
+
+## Story
+- One question, two paths of the viewer's own money, one surprise, one landing. The final number comes in the last third. Tell it as a small story with a person and an object, not as a list of numbers.
+- 60 to 85 words, 24 to 40 seconds. The first sentence (at most 9 words) is the choice or the surprise. No "Here's why", no "On paper", no recap, no spoken "follow", "share" or "tomorrow".
+- At most four spoken numbers, written as words for the voice ("one hundred and seventy-eight thousand dollars"). On screen they may be digits, one at a time.
+- Kind and neutral: no guilt, no fear, no "trap", no promise of returns, no advice to buy or sell anything. Say "at seven percent a year" or show "illustrative, 7% a year". Never the words simulation or simulated.
+- Facts only from primary or strong sources (Fed, BLS, Census, IRS, NRF, AAA ...), newest release, with the date. Write facts.md: every claim, the source, the link, the date, and the Python lines that compute the numbers. A number that can't be sourced isn't used.
+- `mkdir -p /home/user && ln -sfn $PWD/kit /home/user/kit; python3 kit/qa_topic.py 10kf "<topic + numbers>" --type dilemma_ab` must pass (see the story list for the one exception).
+
+## Voice (free, Kokoro; ElevenLabs is never used)
+Write `kit/v3d/<folder>/script.txt`, then the job `jobs/10k-voice-<NN>-r1.sh` with the single line `bash ~/kit/voice3d.sh <folder>`; save both with S save, push, `bash ci/wait.sh 10k-voice-<NN>-r1 9`. It writes voice.mp3 and words.json. Copy script.txt, voice.mp3 and words.json to `lab3d/ep/<folder>/`. The WORDS line of the log shows what was heard: a wrong or unclear word means another wording and a new job id (free). Never cut, stretch or speed up the voice.
+
+## Episode
+- Folder `lab3d/ep/10k_<NN>_<slug>/`, render job `lab3d/jobs/10k-<NN>-r1.txt`.
+- The look must be clearly this channel, not US vs Europe: deep navy night world with warm gold light, brand colours gold #FFD166, green #5EF0B0, red #FF5C6C and white all visible during the video. No flags, no US-versus-Germany rooms.
+- Money becomes things: bills, coins, crates, piles, a house, a road. Bills are neutral (green or gold paper with a plain "$"), never a copy of a real banknote. At most one or two `text3d` numbers.
+- The two paths always keep the same side and colour (A = gold, left; B = green, right), so that nobody gets lost.
+
+## Posting (Metricool brand 7610598 "Aadi"; never brand 7740729)
+YouTube 10,000 Futures, Instagram, Facebook, TikTok (all 10000futuressimulated) in ONE post, and Threads (futures10000) in a second one with a shorter text (at most 480 characters). Both ids go into the queue line: post=<id> th=<id>. Look first (getScheduledPosts for that day), create once, write the id down at once.
