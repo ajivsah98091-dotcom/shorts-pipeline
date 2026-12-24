@@ -136,15 +136,15 @@ def wallpoly(name,pts,y,th,m,hole=None):
 WX,WZ,WW,WH=.98,1.55,1.24,1.36
 wallpoly("backw",[(-2.2,0),(2.2,0)],1.56,.12,"wallN",(WX-WW/2,WX+WW/2,WZ-WH/2,WZ+WH/2))
 wallpoly("gable",[(-2.2,2.72),(2.2,2.72),(0,4.86)],1.56,.12,"pine")
-box("gbase",(0,1.55,.09),(4.4,.05,.18),"trim",.01); box("rail",(0,1.485,.98),(4.4,.03,.05),"panel",.008)
+box("gbase",(0,1.55,.09),(4.4,.05,.18),"trim",.01); [box("rail",((a+b)/2,1.485,.98),(b-a,.03,.05),"panel",.008) for a,b in((-2.2,WX-WW/2-.075),(WX+WW/2+.075,2.2))]
 for i in range(-4,5):
     x=i*.52-.1
     if abs(x-WX)<WW/2+.05: continue
     box("pn",(x,1.49,.57),(.40,.02,.66),"panel",.012)
 # window
 for x in(-1,1): box("wf",(WX+x*(WW/2+.03),1.50,WZ),(.09,.12,WH+.14),"trim",.012); 
-for z in(-1,1): box("wf",(WX,1.50,WZ+z*(WH/2+.03)),(WW+.14,.12,.09),"trim",.012)
-box("sill",(WX,1.44,WZ-WH/2-.09),(WW+.26,.20,.05),"trim",.012); box("mu",(WX,1.55,WZ),(.045,.05,WH),"trim",.008); box("mu",(WX,1.55,WZ+.12),(WW,.05,.045),"trim",.008)
+for z in(-1,1): box("wf",(WX,1.494,WZ+z*(WH/2+.03)),(WW+.156,.12,.094),"trim",.012)
+box("sill",(WX,1.44,WZ-WH/2-.09),(WW+.26,.20,.05),"trim",.012); box("mu",(WX,1.55,WZ),(.045,.05,WH),"trim",.008); box("mu",(WX,1.544,WZ+.12),(WW,.05,.045),"trim",.008)
 balls("winlights",[(WX+(WW/2+.05)*math.cos(a)*1.0*min(1/max(abs(math.cos(a)),1e-3),1/max(abs(math.sin(a)),1e-3)),1.42,WZ+(WH/2+.05)*math.sin(a)*min(1/max(abs(math.cos(a)),1e-3),1/max(abs(math.sin(a)),1e-3)),.016) for a in[2*math.pi*i/44 for i in range(44)]],.016,"bulbW",8)
 sidesw=[]
 for s in(-1,1):
@@ -153,7 +153,7 @@ tall=[box('tb',(0,1.47,4.6),(4.6,.05,3.9),'wallN',0)]+[box('ts',(q*2.23,-1.5,4.6
 for o in tall: visible(o,[(2.75,7.55)])
 af=[box("af",(0,0,2.66),(4.4,3.1,.12),"oakx",0),box("afc",(0,-1.56,2.66),(4.78,.07,.17),"cut",.012)]
 visible(af[0],[(0,2.75),(7.55,99)]); visible(af[1],OUT)
-visible(box('afx',(0,-2.3,2.66),(4.6,1.6,.12),'oakx',0),[(0,2.75),(21.4,99)])
+visible(box('afx',(0,-2.351,2.66),(4.38,1.6,.12),'oakx',0),[(0,2.75),(21.4,99)])
 # roof halves: hinge empties at the ridge, everything of a half hangs on them
 ang=math.atan2(2.16,2.55); RL=math.hypot(2.16,2.55)+.30; roof=[]
 for s in(-1,1):
@@ -275,6 +275,7 @@ visible(area("key",(-1.9,-3.7,2.75),(-.5,.4,.7),(1.1,1.1),120,(1,.80,.58)),IN); 
 pt("treeglow",(TX,TY-.9,1.2),9,(1,.62,.28),.25,IN)
 pt("gardenB",(-1.0,4.2,4.5),160,(.45,.60,1),.6,IN); pt("roomL",(0,-1.0,2.35),85,WARM,.3,OUT); pt("atticL",(0,-1.2,4.1),45,WARM,.25,[(7.55,BURST),(12.7,21.4)]); pt("atticB",(0,-1.9,5.6),160,WARM,.5,[(BURST,12.7)])
 visible(area("moon",(-9,-9,11),(0,0,1.5),(3,3),1500,(.50,.66,1)),OUT); visible(area("front",(4.5,-12,4.0),(0,-1,2.2),(3,3),420,(1,.80,.58)),[(7.55,12.7)]); 
+M["gold2"]=mat("gold2",(.95,.36,.015),.45); t89.data.materials.clear(); t89.data.materials.append(M["gold2"])
 visible(area("yardkey",(1.0,-10.5,4.6),(MX,MY,1.6),(2,2),330,(1,.80,.56)),[(12.7,21.4)]); pt("mglow",(MX,MY-2.6,2.2),60,(.45,1,.65),.6,[(16.95,21.4)]); pt("back",(2.05,5.0,1.6),60,(.5,1,.7),.5,[(21.4,99)])
 w=bpy.data.worlds.new("w"); S.world=w; w.use_nodes=True; n=w.node_tree; bg=n.nodes["Background"]; tc=n.nodes.new("ShaderNodeTexCoord"); sx=n.nodes.new("ShaderNodeSeparateXYZ"); r=n.nodes.new("ShaderNodeValToRGB"); L=n.links.new
 L(tc.outputs["Generated"],sx.inputs[0]); L(sx.outputs[2],r.inputs[0]); r.color_ramp.elements[0].color=(.045,.075,.20,1); r.color_ramp.elements[1].color=(.006,.012,.05,1); r.color_ramp.elements[1].position=.55
@@ -292,6 +293,6 @@ shots([
  (17.05,(2.2,-13.6,1.5),(3.75,-4.4,1.7),   (1.9,-15.0,1.7),(3.72,-4.4,2.05)),
  (21.4, (.15,-4.0,1.35),(-.55,.4,1.02),    (-.05,-3.7,1.30),(-.55,.4,1.04)),
  (22.6, (-.55,-4.3,1.40),(.62,.4,.98),     (-.35,-4.0,1.36),(.66,.4,1.0)),
- (23.92,(-.40,-3.55,1.05),(.22,.3,.90),    (-.32,-3.15,.98),(.24,.3,.92)),
+ (23.92,(-.42,-3.75,1.05),(.10,.3,.90),    (-.36,-3.40,.98),(.12,.3,.92)),
 ],END)
 finish(END,{"AGE":(AGE,(0,0,0)),"LAB":(LAB,(0,0,0)),"LAB2":(LAB2,(0,0,0))},exposure=-.1)
