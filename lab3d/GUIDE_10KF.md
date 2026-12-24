@@ -10,6 +10,10 @@ The channel answers one question about ordinary money with one 3D story. Everyth
 - Facts only from primary or strong sources (Fed, BLS, Census, IRS, NRF, AAA ...), newest release, with the date. Write facts.md: every claim, the source, the link, the date, and the Python lines that compute the numbers. A number that can't be sourced isn't used.
 - `mkdir -p /home/user && ln -sfn $PWD/kit /home/user/kit; python3 kit/qa_topic.py 10kf "<topic + numbers>" --type dilemma_ab` must pass (see the story list for the one exception).
 
+## Scripts and voices are READY for all 10 stories (2026-12-24, Ajiv: "Generate audio voices in mass", "Use the kokoro")
+`kit/v3d/10k_<NN>_<slug>/` holds script.txt (spoken), screen.txt (the same with digits), voice.mp3, words.json and facts.md. So steps 3 and 4 of the task are done: do NOT write a new script and do NOT make a new voice. Make `lab3d/ep/10k_<NN>_<slug>/` (the same name) and copy voice.mp3, words.json and facts.md into it, and screen.txt as script.txt. Follow every remark in facts.md (assumptions to show, things to say in the caption).
+Only if a source has a newer number that would make a spoken sentence wrong: change script.txt and screen.txt, update facts.md and make that one voice again as below.
+
 ## Voice (free, Kokoro; ElevenLabs is never used)
 Write `kit/v3d/<folder>/script.txt`, then the job `jobs/10k-voice-<NN>-r1.sh` with the single line `bash ~/kit/voice3d.sh <folder>`; save both with S save, push, `bash ci/wait.sh 10k-voice-<NN>-r1 9`. It writes voice.mp3 and words.json. Copy voice.mp3 and words.json to `lab3d/ep/<folder>/`. The script.txt there is the caption version: the same sentences word for word, but numbers as digits ("$890", "7%", "65"), because the captions show it and the word check compares it with what was heard (below 0.70 the render fails). The WORDS line of the log shows what was heard: a wrong or unclear word means another wording and a new job id (free). Never cut, stretch or speed up the voice.
 
