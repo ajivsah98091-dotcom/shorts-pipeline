@@ -1,7 +1,7 @@
 # 3D queue: one story a day, top to bottom. Numbers = file numbers in the Drive folder "US vs Europe - Voice Library Jan 2027".
 # Written by lab3d/state.py (see its first lines for the stages). Do not edit a line by hand while a run is working on it.
 # Story 06 only for the slot of 2027-02-01.
-01 SCHEDULED slot=2026-12-24 job=3d-01-r1 post=3867329a-bd5c-4db3-a7a7-588eacb194ab ep=44 url="https://www.youtube.com/watch?v=n51zmzK5naA" title="Box Springs With No Springs?!"
+01 SCHEDULED slot=2026-12-24 job=3d-01-r1 post=3867329a-bd5c-4db3-a7a7-588eacb194ab ep=44 url="https://www.youtube.com/watch?v=n51zmzK5naA" title="Box Springs With No Springs?!" meta=484052697
 07 RENDERING run=2026-12-24T1044 slot=2026-12-25 start=2026-12-24T10:45 seen=2026-12-24T11:13 job=3d-07-r1
 04 open
 12 open
