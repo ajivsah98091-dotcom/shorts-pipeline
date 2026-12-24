@@ -1,0 +1,12 @@
+Final check of job 3d-07-paper-r1 (pictures of 3d-07-r3 + required paper look), 2026-12-24, 32 frames + 3 full-size + cut strip
+OK  result: 3d-07-r3 result=PASS; paper version QA3D PASS (43.3 s, 1080x1920, words matched 1.00)
+OK  captions, headline, country tags and labels: readable, spelled right, inside the picture, on time
+OK  voice in sync: shift 0 ms, match 0.84
+OK  motion: nothing flagged; no pops, freezes or flicker seen; snow over the lid melts, X shrinks, hydrant slides
+OK  16 cuts, each on a new idea; country tag changes at the cut (3.70 US, 8.85 Germany)
+OK  no broken, missing or unintended objects (the sign and lid are visible early on purpose)
+OK  no brand, logo or real person; figures have no faces
+OK  every sentence has a matching picture
+OK  claims in title, labels and caption are in the Drive document; 2.5 m / 1.8 m / H 100 are an example sign, said so in the caption
+OK  look at least as good as episode 01 (own street set, day and snowy night, cutaway of the ground)
+Note: in the first second the required headline covers the top of the hydrant; the subject stays clear
