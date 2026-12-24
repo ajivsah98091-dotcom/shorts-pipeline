@@ -1,7 +1,7 @@
 # 3D queue: one story a day, top to bottom. Numbers = file numbers in the Drive folder "US vs Europe - Voice Library Jan 2027".
-# Status: open | BUILDING <date> | DRAFTED <date of slot> <vidIQ postId> | POSTED | FAILED <reason>
+# Status: open | BUILDING <date> | SCHEDULED <date of slot> <vidIQ postId> | DRAFTED | HELD <reason> | POSTED | FAILED <reason>
 # Story 06 only for the slot of 2027-02-01.
-01 DRAFTED 2026-12-24 3867329a-bd5c-4db3-a7a7-588eacb194ab #44 Box Springs With No Springs?! (Ajiv has not said yes yet)
+01 SCHEDULED 2026-12-24 3867329a-bd5c-4db3-a7a7-588eacb194ab #44 Box Springs With No Springs?!
 07 open
 04 open
 12 open
