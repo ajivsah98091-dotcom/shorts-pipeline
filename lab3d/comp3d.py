@@ -1,6 +1,6 @@
 """python comp3d.py <episode folder> <frames folder> <out.mp4>
 Adds word-synced captions, labels that follow 3D objects, voice, music and sounds. Reads script.txt, words.json, anchors.json, spec.json, voice.mp3."""
-import json,os,sys,re,glob,subprocess,difflib
+import json,os,sys,re,glob,random,subprocess,difflib
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 E,FD,OUT=sys.argv[1:4]; ROOT=os.path.dirname(os.path.abspath(__file__)); K=os.path.join(ROOT,"..","kit"); W,H=1080,1920
 A=json.load(open(E+"/anchors.json")); sp=json.load(open(E+"/spec.json")); fps,N,an=A["fps"],A["frames"],A["anchors"]
@@ -43,27 +43,63 @@ def capimg(tx,z):
     for w_ in tx.split(" "):
         d.text((x,115),w_,font=f,fill=(255,209,64) if n(w_) in hot else "white",anchor="lm",stroke_width=5,stroke_fill=(14,18,30)); x+=f.getlength(w_+" ")
     _c[tx,z]=im; return im
+# --- paper look (2026-12-24, from the older papercraft videos): headline in the first seconds, country tag with flag, labels as paper strips
+# spec.json: "head":["LINE ONE","LINE TWO"], "head_end":2.4, "where":[[second,"us"|"de"|""],...]; all optional. Yellow labels (last value 1) take the country's colour.
+CREAM,GOLD,BLUE=(240,235,224),(246,196,92),(150,176,255); INK=(20,24,38); PC={"us":BLUE,"de":GOLD,"":GOLD}; PN={"us":"USA","de":"GERMANY"}; _p={}
+def paper(tx,size,bg,ang,flag=None):
+    k=(tx,size,bg,ang,flag)
+    if k in _p: return _p[k]
+    r=random.Random(tx); f=font("Black",size); fw=int(size*1.12) if flag else 0; w=int(f.getlength(tx)+size*.8+fw+(size*.22 if flag else 0)); h=int(size*1.46); M=34
+    im=Image.new("RGBA",(w+2*M,h+2*M)); m=Image.new("L",im.size); top=[(M+x,M+r.uniform(-1.6,1.6)) for x in range(0,w,26)]+[(M+w+r.uniform(-3,3),M)]
+    right=[(M+w+r.uniform(-4,4),M+y) for y in range(12,h,12)]; bot=[(M+x,M+h+r.uniform(-1.6,1.6)) for x in range(w,0,-26)]+[(M+r.uniform(-3,3),M+h)]; left=[(M+r.uniform(-4,4),M+y) for y in range(h-12,0,-12)]
+    ImageDraw.Draw(m).polygon(top+right+bot+left,fill=255); m=m.filter(ImageFilter.GaussianBlur(.6))
+    sh=Image.new("L",im.size); sh.paste(m,(5,9)); im.paste((8,10,20),(0,0),sh.filter(ImageFilter.GaussianBlur(9)).point(lambda v:int(v*.55)))
+    g=Image.effect_noise(im.size,16).filter(ImageFilter.GaussianBlur(.8)); im.paste(Image.merge("RGB",[g.point(lambda v,c=c:max(0,min(255,int(c+(v-128)*.55)))) for c in bg]),(0,0),m)
+    x=M+int(size*.4)
+    if flag: q=Image.open(f"{K}/flags/{flag}.png").convert("RGBA").resize((fw,fw),Image.LANCZOS); im.alpha_composite(q,(x,M+(h-fw)//2)); x+=fw+int(size*.22)
+    ImageDraw.Draw(im).text((x,M+h/2),tx,font=f,fill=INK,anchor="lm"); _p[k]=im.rotate(ang,Image.BICUBIC,expand=True); return _p[k]
+def fit(tx,size,room):
+    while font("Black",size).getlength(tx)+size*.8>room: size-=2
+    return size
+def put(im,q,cx,cy,z=1.0):
+    if z<.05: return
+    if z<.995: q=q.resize((max(1,int(q.width*z)),max(1,int(q.height*z))),Image.BILINEAR)
+    im.paste(q,(int(cx-q.width/2),int(cy-q.height/2)),q)
+HEAD=sp.get("head",[]); HE=sp.get("head_end",2.4); WH=sp.get("where",[]); HS=fit(max(HEAD,key=lambda x:font("Black",100).getlength(x)),118,930) if HEAD else 0
+def country(t):
+    c,since="",0
+    for a,w in WH:
+        if a<=t+1e-6: c,since=w,a
+    return c,since
+def overlay(im,t):
+    c,since=country(t)
+    if c:
+        q=paper(PN[c],60,PC[c],-2.0,c); k=1 if since==0 else pop((t-since)/.22); put(im,q,64+q.width/2-34,232-(1-k)*150)
+    if HEAD and t<HE+.3:
+        o=max(0,(t-HE)/.3)**2
+        for i,l in enumerate(HEAD): q=paper(l,HS,CREAM if i==0 else GOLD,(-1.6,1.2)[i%2]); put(im,q,W/2+(-1 if i==0 else 1)*o*1150,384+i*HS*1.28)
 lf=font("Bold",42); CY=sp.get("caption_y",1430)
-ff=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(fps),"-i","-","-vf","unsharp=5:5:0.5","-c:v","libx264","-crf","17","-preset","medium","-pix_fmt","yuv420p","v.mp4"],stdin=subprocess.PIPE)
-miss=[f for f in range(1,N+1) if not os.path.exists(f"{FD}/f_{f:04d}.jpg")]
+ONLY=[int(x) for x in os.environ.get("STILLS","").split(",") if x]   # STILLS=1,40,90 python comp3d.py ep frames outfolder  -> only these pictures
+ff=None if ONLY else subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(fps),"-i","-","-vf","unsharp=5:5:0.5","-c:v","libx264","-crf","17","-preset","medium","-pix_fmt","yuv420p","v.mp4"],stdin=subprocess.PIPE)
+miss=[f for f in ONLY or range(1,N+1) if not os.path.exists(f"{FD}/f_{f:04d}.jpg")]
 assert len(miss)==0,("missing frames",miss[:20])
-for f in range(1,N+1):
+for f in ONLY or range(1,N+1):
     t=(f-1)/fps; im=Image.open(f"{FD}/f_{f:04d}.jpg").convert("RGB").resize((W,H),Image.LANCZOS); d=ImageDraw.Draw(im,"RGBA"); used=[]
     for k,tx,a,b,h in sp.get("labels",[]):
         if a<=t<b:
             p=pop((t-a)/.25)*pop((b-t)/.18); x,y,z=an[k][f-1]
             if z<0: continue
-            tw=lf.getlength(tx); pw=(tw+56)*p; ph=72; x=max(56,min(W-150-tw-56,x*W)); y=max(250,min(CY-170,y*H))
+            q=paper(tx,40,PC[country(t)[0]] if h else CREAM,(1.6,-1.4)[len(tx)%2]); x=max(50+q.width/2,min(W-120-q.width/2,x*W+q.width/2-34)); y=max(300,min(CY-170,y*H))
             for u in used:
-                if abs(u-y)<84: y=u+84
-            used.append(y)
-            if pw<30: continue
-            d.rounded_rectangle((x,y-ph/2,x+pw,y+ph/2),36,fill=(255,209,64,250) if h else (255,255,255,240))
-            if p>.8: d.text((x+28,y),tx,font=lf,fill=(18,22,34),anchor="lm")
+                if abs(u-y)<92: y=u+92
+            used.append(y); put(im,q,x,y,p)
+    overlay(im,t)
     for a,b,tx in caps:
         if a<=t<b:
             z=[.88,.97,1.0][min(2,int((t-a)*fps))]; q=capimg(tx,z); im.paste(q,((W-q.width)//2,CY-115),q)
+    if ONLY: im.save(f"{OUT}/c_{f:04d}.jpg",quality=90); continue
     ff.stdin.write(im.tobytes())
+if ONLY: sys.exit(0)
 ff.stdin.close(); assert ff.wait()==0
 # --- sound: voice in front, music under it, effects on the action
 dur=N/fps; inp=["-i","v.mp4","-i",E+"/voice.mp3","-stream_loop","-1","-i",sp.get("music") or K+"/music_std.mp3"]; fl=["[1]volume=1.7[v]",f"[2]volume=.20,atrim=0:{dur:.2f},afade=t=out:st={dur-.8:.2f}:d=0.8[m]"]; mix="[v][m]"
