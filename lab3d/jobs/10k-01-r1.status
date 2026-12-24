@@ -1,0 +1,5 @@
+job=10k-01-r1 ep=10k_01_christmas_bill result=PASS rc=0 frames=617/617
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/10k-01-r1/final.mp4
+QA3D: PASS video 25.7s voice 25.2s last word 24.5s size 44 MB captions 23 words matched 0.95
+MOTION: 11 planned cuts, voice shift +0 ms (match 0.88)
+LOOK AT: nothing unusual
