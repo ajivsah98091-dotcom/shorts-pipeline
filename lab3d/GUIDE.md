@@ -45,3 +45,6 @@ Say and show only what the Drive document says, with the sources listed there. N
 - One story = one post id. Calling vidiq_social_post_publish again with the same postId and revision is safe by vidIQ's own description (a destination that already started is returned as it is). A second draft or a second upload for the same story is what makes a double post.
 - After publishing, status "completed" with a postUrl counts as scheduled, although scheduledFor is null: vidIQ has uploaded the video and YouTube keeps it private until the slot. Never wait for the word "scheduled".
 - Before publishing, the draft must show the slot in scheduledFor, at least 30 minutes ahead. If it shows null, set publishAt again first: otherwise the video goes public at once. After every move of the slot, send the new publishAt.
+
+## Instagram + Facebook (Ajiv, 2026-12-24; last slot 2027-01-23)
+Only for videos that are SCHEDULED on YouTube. `python3 lab3d/state.py meta` lists what is still missing. For each DUE line: look in Metricool (getScheduledPosts, brand 7740729, that day) first; if a post is there already, only save its id; otherwise create ONE post for that slot, then `python3 lab3d/state.py meta NN <id>`. A problem here never stops or delays YouTube.

@@ -8,8 +8,10 @@ Stages: open > BUILDING > RENDERING > RENDERED > DRAFTED > PUBLISHING > SCHEDULE
   state.py ep                         next free episode number
   state.py set NN <run> STAGE k=v ..  new stage + details, committed and pushed at once
   state.py save "message" path ..     commits only these paths (plus queue and logs) and pushes
+  state.py meta                       videos that still need their Instagram + Facebook post (until 2027-01-23)
+  state.py meta NN <metricool id>     remembers that post; refuses a second one
   state.py done NN <run> k=v ..       SCHEDULED + one row with the production numbers in kit/video_log.csv + run log"""
-import csv,datetime as D,io,os,re,shlex,subprocess,sys
+import csv,datetime as D,glob,io,os,re,shlex,subprocess,sys
 from zoneinfo import ZoneInfo
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); Q="lab3d/queue.md"; TZ=ZoneInfo("Europe/Berlin")
 LOGS=[Q,"lab3d/GUIDE.md","kit/usvseu_ledger.md","kit/video_log.csv","kit/builder_runlog.md"]
@@ -64,6 +66,17 @@ def main(a):
     if c=="ep":
         t=open("kit/usvseu_ledger.md").read(); print(max([int(x) for x in re.findall(r"^- EP(\d+)",t,re.M)]+[int(r[2]["ep"]) for r in rows() if r[2].get("ep","").isdigit()])+1); return
     if c=="save": push(a[1],a[2:]+LOGS); print("saved"); return
+    if c=="meta":
+        git("pull","-q","--rebase","--autostash","origin","main",ok=True)
+        if len(a)==3:
+            n,s,k=find(a[1])
+            if s!="SCHEDULED": sys.exit(f"story {n} is {s}: only a video that is scheduled on YouTube gets a Metricool post")
+            if k.get("meta",a[2])!=a[2]: sys.exit(f"story {n} already has Metricool post {k['meta']}: never a second one")
+            k["meta"]=a[2]; write(n,s,k); push(f"3D {n}: Instagram + Facebook",[Q],(n,s,k)); print(fmt(n,s,k)); return
+        due=[(k["slot"],n,k) for n,s,k in rows() if s=="SCHEDULED" and "meta" not in k and "2026-12-24"<=k["slot"]<="2027-01-23" and D.datetime.fromisoformat(k["slot"]+"T18:30").replace(tzinfo=TZ)>now()+D.timedelta(minutes=15)]
+        for d,n,k in sorted(due): print(f"DUE {n} slot={d}T18:30 job={k.get('job')} folder={(glob.glob(f'lab3d/ep/{n}_*') or ['?'])[0]} title={k.get('title')}")
+        if not due: print("NOTHING DUE")
+        return
     if c=="next":
         run=a[1]; git("pull","-q","--rebase","--autostash","origin","main",ok=True)
         for n,s,k in rows():
