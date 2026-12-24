@@ -13,3 +13,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-24T09:45Z 3D daily: started
 2026-12-24T11:25Z 3D daily: 3d-07-r1 UNKNOWN: all 1040 pictures rendered, but installing ffmpeg on the finish machine took 24 min and hit the 25 min limit; starting again as r2
 2026-12-24T12:22Z 3D daily: 3d-07-r2 PASS but not used: label 1.8 m away from its line, blurry snowflake over the sign, captions over the lid; fixed, r3 started
+2026-12-24T13:12Z 3D: #44 swapped for the paper look version on YouTube (vc2r_3f26HI; old upload n51zmzK5naA is private, no publish time), Instagram and Facebook, still 2026-12-24 18:30
