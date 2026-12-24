@@ -265,13 +265,16 @@ for o in rim: visible(o,[(34.8,36.7)]); grow(o,34.85,.001,1,.5)
 for x,z in[(-3.0,1.72),(.45,1.72)]: o=box("sws",(x,WY-.10,z-.755),(1.28,.19,.06),"snow",.028,4); visible(o,NIGHT)
 o=box("sgs",(SX,WY-.045,SZ+H_/2+.013),(.42,.05,.03),"snow",.014,4); visible(o,NIGHT)
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1); _o=bpy.context.object; IV=[tuple(q.co) for q in _o.data.vertices]; IF=[tuple(p.vertices) for p in _o.data.polygons]; bpy.data.objects.remove(_o)
-def flakes(name,n,seed):
+def flakes(name,n,seed,X=(-3.5,4.5),Y=(-2.2,2.85),Z=16):
     q=random.Random(seed); v=[];f=[]
     for i in range(n):
-        x,y,z=q.uniform(-3.5,4.5),q.uniform(-2.2,2.85),q.uniform(0,16); r=q.uniform(.006,.011); b=len(v)
+        x,y,z=q.uniform(*X),q.uniform(*Y),q.uniform(0,Z); r=q.uniform(.006,.011); b=len(v)
         v+=[(x+r*p[0],y+r*p[1],z+r*p[2]) for p in IV]; f+=[tuple(b+k for k in t) for t in IF]
     me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); o=link(bpy.data.objects.new(name,me),"flake"); smooth(o); return o
-for i in range(3): o=flakes("FL%d"%i,1500,i); visible(o,NIGHT); move(o,20.65,16,dx=(-.9,.4,1.1)[i],dz=-(10.5+i),over=False); [setattr(k,"interpolation","LINEAR") for fc in fcurves(o) if fc.data_path=="location" for k in fc.keyframe_points]
+FN=[(20.65,24.45),(31.15,36.7)]
+for i in range(3): o=flakes("FL%d"%i,1500,i); o.visible_shadow=False; visible(o,FN); move(o,20.65,16,dx=(-.9,.4,1.1)[i],dz=-(10.5+i),over=False); [setattr(k,"interpolation","LINEAR") for fc in fcurves(o) if fc.data_path=="location" for k in fc.keyframe_points]
+# sparse flakes close to the wall for the sign shots, so that none passes right in front of the lens
+o=flakes("FLS",420,9,(.6,3.6),(2.45,2.86),12); o.visible_shadow=False; visible(o,[(24.45,31.15)]); move(o,24.45,7,dx=.25,dz=-5,over=False); [setattr(k,"interpolation","LINEAR") for fc in fcurves(o) if fc.data_path=="location" for k in fc.keyframe_points]
 # ---------- gold path ----------
 def dash(x,y,w,d,z): return box("gd",(x,y,z),(w,d,.018),"gold",.006,2)
 G1=[];G2=[];G0=[]
@@ -429,7 +432,7 @@ shots([
  (8.85, (-3.6,-6.2,3.6),(2.6,1.2,2.2),    (-3.1,-5.2,2.6),(2.7,1.2,1.7)),
  (11.05,(-3.6,1.25,1.65),(6,.9,1.35),     (-1.9,1.35,1.45),(6,1.0,1.10)),
  (13.8, (-1.75,.55,1.05),(.9,1.62,.80),   (-1.50,.60,.95),(.9,1.62,.78)),
- (15.5, (-.75,-.95,1.45),(.35,2.2,.75),   (-.18,.38,.72),(0,LY+.02,0)),
+ (15.5, (-.72,-.85,1.45),(.18,1.75,.28),   (-.18,.38,.72),(0,LY+.02,0)),
  (18.5, (.60,-1.35,.50),(.02,1.1,-.42),   (.34,-1.00,.22),(.02,1.1,-.56)),
  (20.65,(-1.65,-1.05,1.35),(.18,1.75,.72),(-1.30,-.75,1.25),(.18,1.75,.70)),
  (24.45,(1.05,.55,1.05),(1.55,2.6,.55),   (2.05,1.62,1.68),(SX,3,SZ-.03)),
@@ -438,6 +441,7 @@ shots([
  (31.15,(1.25,-2.10,2.70),(1.30,2.5,.72), (1.10,-1.80,3.05),(1.10,2.25,.42)),
  (34.55,(1.20,-1.05,1.25),(.03,1.9,.62),   (.72,-.30,1.15),(.02,1.25,.12)),
  (36.7, (1.45,-1.15,1.45),(2.35,3,1.30),  (1.75,-.85,1.50),(2.40,3,1.42)),
- (40.35,(1.20,-2.75,3.10),(1.16,2.3,.62), (-1.00,.54,.70),(.02,LY,.25)),
+ (40.35,(1.20,-2.75,3.10),(1.16,2.1,.25), (-1.00,.54,.70),(.02,LY,.25)),
 ],END)
-finish(END,{"UG":(UG,(.07,-.06,-.62)),"MAIN":(wat,(0,-.1,-.62)),"SIGN":(SG,(-.1,0,.25)),"D1":(G1[4],(0,0,.05)),"D2":(G2[2],(.10,0,.05)),"LID":(LID,(.10,-.12,.03))},exposure=.05)
+S.render.resolution_x,S.render.resolution_y=720,1280   # label positions are for the portrait picture
+finish(END,{"UG":(UG,(.07,-.06,-.62)),"MAIN":(wat,(0,-.13,.42)),"SIGN":(SG,(-.1,0,.25)),"D1":(G1[4],(-.25,0,.30)),"D2":(G2[2],(.17,0,0)),"LID":(LID,(.02,-.17,.0))},exposure=.05)
