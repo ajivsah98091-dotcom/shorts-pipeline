@@ -1,0 +1,5 @@
+job=3d-07-r2 ep=07_invisible_hydrant result=PASS rc=0 frames=1040/1040
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/3d-07-r2/final.mp4
+QA3D: PASS video 43.3s voice 43.0s last word 42.5s size 39 MB captions 44 words matched 1.00
+MOTION: 16 planned cuts, voice shift +0 ms (match 0.84)
+LOOK AT: nothing unusual
