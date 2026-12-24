@@ -19,7 +19,7 @@ jobs:
         env: { BEFORE: '${{ github.event.before }}' }
         run: |
           # the job file of any commit in this push counts, not only of the newest one
-          F=$( { git diff --name-only --diff-filter=AM "$BEFORE" HEAD 2>/dev/null; git diff-tree --root -r --no-commit-id --name-only --diff-filter=AM HEAD; } | grep -E '^lab3d/jobs/[A-Za-z0-9._-]+\.txt$' | sort -u | tail -1); ID=$(basename "$F" .txt); EP=$(head -1 "$F" | tr -d '[:space:]')
+          F=$( { git diff --no-renames --name-only --diff-filter=AM "$BEFORE" HEAD 2>/dev/null; git diff-tree --no-renames --root -r --no-commit-id --name-only --diff-filter=AM HEAD; } | grep -E '^lab3d/jobs/[A-Za-z0-9._-]+\.txt$' | sort -u | tail -1); ID=$(basename "$F" .txt); EP=$(head -1 "$F" | tr -d '[:space:]')
           [[ "$ID" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad job id: $ID"; exit 1; }
           echo "id=$ID" >> "$GITHUB_OUTPUT"
           [[ "$EP" =~ ^[A-Za-z0-9_-]+$ && -f "lab3d/ep/$EP/scene.py" ]] || { echo "bad episode: $EP"; echo "why=no scene.py for this episode" >> "$GITHUB_OUTPUT"; exit 1; }
