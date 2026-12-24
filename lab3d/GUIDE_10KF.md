@@ -17,6 +17,7 @@ Write `kit/v3d/<folder>/script.txt`, then the job `jobs/10k-voice-<NN>-r1.sh` wi
 - Folder `lab3d/ep/10k_<NN>_<slug>/`, render job `lab3d/jobs/10k-<NN>-r1.txt`.
 - The look must be clearly this channel, not US vs Europe: deep navy night world with warm gold light, brand colours gold #FFD166, green #5EF0B0, red #FF5C6C and white all visible during the video. No flags, no US-versus-Germany rooms.
 - Money becomes things: bills, coins, crates, piles, a house, a road. Bills are neutral (green or gold paper with a plain "$"), never a copy of a real banknote. At most one or two `text3d` numbers.
+- Use the paper headline of `lab3d/GUIDE.md` (`head`, `head_end` in spec.json: the question or the stake). No `where`: there are no countries here. Labels become paper strips by themselves (last value 1 = gold).
 - The two paths always keep the same side and colour (A = gold, left; B = green, right), so that nobody gets lost.
 
 ## Posting (Metricool brand 7610598 "Aadi"; never brand 7740729)

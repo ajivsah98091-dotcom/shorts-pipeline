@@ -8,6 +8,8 @@ One story a day, rendered in Blender. `lab3d/ep/01_box_springs/` is the referenc
 - `scene.py` starts with the same three lines as episode 01, then `from kit3d import *`. Ends with `shots(...)` and `finish(END, labels)`. END = voice length + 0.2 to 0.6 s.
 - `spec.json` title, `hot` words (yellow in the captions), `labels` [key, text, start, end, yellow 0/1], `sfx` [name, second, volume].
 
+- Paper look (since 2026-12-24, Ajiv: "Okay apply this"; example: spec.json of episode 01), added after the render: `head` = two short lines, together at most about 32 letters, the surprise in plain words (the same as the post title); `head_end` = the end of the first sentence, 2 to 3 s; `where` = [[second, "us" | "de" | ""], ...], the country in the picture, changed exactly at the cut ("" when it is open). The country tag, the headline and the yellow labels are drawn from that. Keep the upper 30% of the first shot free of anything that must be seen. `STILLS=1,66,430 python3 lab3d/comp3d.py <ep> <frames> <outfolder>` shows single pictures with everything on them.
+
 ## Work order
 1. Print the sentences with their start and end times. Write a shot list first: one shot per idea, 2 to 4.5 s each, 9 to 14 shots.
 2. Model the objects, then the action, then the camera. Everything is timed in seconds of the voice.
@@ -23,7 +25,7 @@ One story a day, rendered in Blender. `lab3d/ep/01_box_springs/` is the referenc
 
 ## Look rules
 - Something big moves in the first 0.3 s, and the first picture already shows the subject. No empty opening, no logo, no title card.
-- The object of the sentence fills at least half of the picture's width. Come close (lens 31.5, 2 to 3.5 m from a bed-sized object; use smaller distances for small objects). Keep subjects out of the lowest quarter: captions sit there.
+- The object of the sentence fills at least half of the picture's width. Come close (lens 31.5, 2 to 3.5 m from a bed-sized object; use smaller distances for small objects). Captions sit at three quarters of the height. The floor below them is often a third of the picture and empty: aim the camera lower or come closer, so that the object reaches down to the captions.
 - Show, don't tell: every sentence has a visible action (open, drop, fold, roll, melt, pop out). Prefer a cutaway or explosion view when the surprise is inside something.
 - Hard cut on a new idea, slow push or orbit inside a shot. `shots()` never stands still.
 - Real sizes in metres, real materials (`wood`, `fabric`, `mat`, `bump`), rounded edges (`bev`), warm key + cool fill light (`bedroom_light`, `area`). Strong, separate colours for the American set (blue, cream, walnut) and the German set (warm tan or green, light oak).
