@@ -33,3 +33,7 @@ mat, bump, fabric, wood; M[...] materials; box, cyl, curve, rrect, empty, parent
 
 ## Truth rules
 Say and show only what the Drive document says, with the sources listed there. Neutral to both countries. If a picture would claim something the sources don't (a number, a place, a brand), leave it out.
+
+## Posting notes
+- After vidiq_social_post_publish the status is "completed" with scheduledFor null, although the draft had a publish time: vidIQ has uploaded the video, and YouTube keeps it private until the slot (seen with #39 and #44). "completed" plus a postUrl counts as scheduled: do not wait for the word "scheduled" and never publish again.
+- Before publishing, the draft must show the slot in scheduledFor. If it shows null there, set publishAt again first: otherwise it goes public at once.
