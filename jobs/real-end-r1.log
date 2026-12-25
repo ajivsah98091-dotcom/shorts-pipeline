@@ -1,0 +1,16 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+Traceback (most recent call last):
+  File "/home/user/real/end.py", line 38, in <module>
+    exec(s[:a]+wall_+act_+loose+people+sh+s[k:])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 27, in <module>
+  File "<string>", line 9, in dull
+NameError: name 'SAT' is not defined. Did you mean: 'MAT'?
+Traceback (most recent call last):
+  File "/home/user/real/still.py", line 2, in <module>
+    bpy.ops.wm.open_mainfile(filepath=sys.argv[1]); S=bpy.context.scene; S.render.resolution_percentage=int(sys.argv[4]); S.cycles.samples=int(sys.argv[5]); os.makedirs(sys.argv[2],exist_ok=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: Cannot read file "/tmp/real/scene.blend": No such file or directory
+
+Error: Cannot read file "/tmp/real/scene.blend": No such file or directory
