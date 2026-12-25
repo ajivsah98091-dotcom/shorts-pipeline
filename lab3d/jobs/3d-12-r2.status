@@ -1,0 +1,5 @@
+job=3d-12-r2 ep=12_hidden_240_volts result=PASS (pictures of 3d-12-r1, captions and tags put on again, see jobs/3d-12-r2.log)
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/3d-12-r2/final.mp4
+QA3D: PASS video 37.8s voice 37.3s last word 36.9s size 33 MB captions 40 words matched 0.93
+MOTION: 13 planned cuts, voice shift +0 ms (match 0.87)
+LOOK AT: nothing unusual
