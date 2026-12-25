@@ -47,8 +47,8 @@ def capimg(tx,z):
         d.text((x,115),w_,font=f,fill=(255,209,64) if n(w_) in hot else "white",anchor="lm",stroke_width=5,stroke_fill=(14,18,30)); x+=f.getlength(w_+" ")
     _c[tx,z]=im; return im
 # --- paper look (2026-12-24, from the older papercraft videos): headline in the first seconds, country tag with flag, labels as paper strips
-# spec.json: "head":["LINE ONE","LINE TWO"], "head_end":2.4, "where":[[second,"us"|"de"|""],...]; all optional. Yellow labels (last value 1) take the country's colour.
-CREAM,GOLD,BLUE=(240,235,224),(246,196,92),(150,176,255); INK=(20,24,38); PC={"us":BLUE,"de":GOLD,"":GOLD}; PN={"us":"USA","de":"GERMANY"}; _p={}
+# spec.json: "head":["LINE ONE","LINE TWO"], "head_end":2.4, "where":[[second,"us"|"de"|"both"|""],...]; "both" = USA tag left and GERMANY tag right, for a side-by-side picture. Yellow labels (last value 1) take the country's colour.
+CREAM,GOLD,BLUE=(240,235,224),(246,196,92),(150,176,255); INK=(20,24,38); PC={"us":BLUE,"de":GOLD,"":GOLD,"both":GOLD}; PN={"us":"USA","de":"GERMANY"}; _p={}
 def paper(tx,size,bg,ang,flag=None):
     k=(tx,size,bg,ang,flag)
     if k in _p: return _p[k]
@@ -76,7 +76,10 @@ def country(t):
     return c,since
 def overlay(im,t):
     c,since=country(t)
-    if c:
+    if c=="both":
+        k=1 if since==0 else pop((t-since)/.22)
+        for g,a in(("us",-2.0),("de",2.0)): q=paper(PN[g],60,PC[g],a,g); put(im,q,64+q.width/2-34 if g=="us" else W-64-q.width/2+34,232-(1-k)*150)
+    elif c:
         q=paper(PN[c],60,PC[c],-2.0,c); k=1 if since==0 else pop((t-since)/.22); put(im,q,64+q.width/2-34,232-(1-k)*150)
     if HEAD and t<HE+.3:
         o=max(0,(t-HE)/.3)**2
@@ -93,7 +96,7 @@ for f in ONLY or range(1,N+1):
             p=pop((t-a)/.25)*pop((b-t)/.18); x,y,z=an[k][f-1]
             if z<0: continue
             q=paper(tx,40,PC[country(t)[0]] if h else CREAM,(1.6,-1.4)[len(tx)%2]); x=max(50+q.width/2,min(W-120-q.width/2,x*W+q.width/2-34)); y=max(300,min(CY-170,y*H))
-            for u in used:
+            for u in ([] if country(t)[0]=="both" else used):   # side by side: the two labels stand next to each other
                 if abs(u-y)<92: y=u+92
             used.append(y); put(im,q,x,y,p)
     overlay(im,t)
