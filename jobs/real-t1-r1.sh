@@ -1,0 +1,1 @@
+ln -sfn "$REPO/lab3d/real" /home/user/real; mkdir -p ~/kit/real_test; bash /home/user/real/setup.sh && /tmp/real/v/bin/python /home/user/real/t1.py 2>&1 | grep -vE "^Info|^Fra|^$" | cut -c1-6000 | tail -80
