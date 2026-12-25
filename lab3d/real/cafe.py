@@ -75,7 +75,7 @@ for f in range(1,N+1):
     # ---- waiter
     w=A["wai"]; cup1=Vector((.06,.06,TB))
     if s==0:
-        k=tr(u,(.15,0),(1.0,1)); b=tr(u,(1.15,0),(1.8,1)); lean=3+17*k*(1-b); p=Vector((.24,.20,1.10)).lerp(cl,k); at(c1,f,p); at(T["wair"],f,(p+Vector((.165,.05,.03))).lerp(Vector((.44,.10,1.02)),b)); at(T["wail"],f,(.62,.72,1.02)); w.pose(f,.63,.44,-68,z=0,feet=((.06,0,0),(-.05,0,0)),bend=(lean,lean,lean*.7),neck=2,head=(12*(1-b),-6,0),armL=(40,30,-70,30),armR=(40,30,-70,30))
+        k=tr(u,(.15,0),(1.0,1)); b=tr(u,(1.15,0),(1.8,1)); lean=3+17*k*(1-b); p=Vector((.24,.20,1.10)).lerp(cl,k); at(c1,f,p); at(T["wair"],f,(p+Vector((.115,.035,.0))).lerp(Vector((.44,.10,1.02)),b)); at(T["wail"],f,(.62,.72,1.02)); w.pose(f,.63,.44,-68,z=0,feet=((.06,0,0),(-.05,0,0)),bend=(lean,lean,lean*.7),neck=2,head=(12*(1-b),-6,0),armL=(40,30,-70,30),armR=(40,30,-70,30))
     elif s==2:
         k=tr(u,(0,0),(.40,1)); b=tr(u,(.55,0),(.95,1)); p=Vector((.20,.0,TB+.16)).lerp(Vector((-.035,-.13,TB+.004)),k); at(bill,f,p,(0,0,-6+20*(1-k))); at(T["wair"],f,(p+Vector((.21,.05,.05))).lerp(Vector((.66,.2,1.02)),b)); at(T["wail"],f,(.92,.0,1.02)); w.pose(f,WX,WY-.1,-70,z=0,bend=(15,15,10),neck=2,head=(14,0,0),armL=(40,30,-70,30),armR=(40,30,-70,30))
     elif s==4:
