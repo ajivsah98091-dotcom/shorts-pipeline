@@ -2,7 +2,18 @@
 
 The channel answers one question about ordinary money with one 3D story. Everything about building, rendering, saving and recovery is in `lab3d/GUIDE.md` (work order steps 2 to 6, saving and recovery, look rules, kit cheat sheet). This file has what is different. S = `CH=10kf python3 lab3d/state.py`.
 
-## Story
+## TRUE MONEY STORIES (stories 11 and up; they come first; Ajiv, 2026-12-25: "This niche is good")
+Why: 37 YouTube videos with calculations brought 11 subscribers and 4 shares. People share true, strange stories about people, not sums. For stories 11 and up this section wins over everything else here and over the caption and check wording in the task:
+- Told: one true event, people in it, one picture you have never seen, one human ending. No "A or B", no 7% line, no growth calculation. 84 to 95 words are fine (voices 28 to 32 s). QA type: skip qa_topic.py.
+- Script, voice, words and sources are ready in `kit/v3d/10k_<NN>_<slug>/` like the others: copy them, do not write or voice again. Read every remark in facts.md; what it says about the caption and the picture must be done.
+- First picture = the strangest picture of the story, already moving, understandable without sound (see stories_10kf.md). Fill it with people: groups, a crowd, hands, animals, weather. Not an empty room with one object.
+- The time and the place must look right: clothes, tools, buildings, light. Simple, friendly figures, no real person's likeness, no flags or party symbols, no weapons. Make them move (walk, carry, turn, throw); a crowd = copies of three or four figures with different colours, sizes and timing.
+- The look may leave the navy night: each story has its own light and weather. Gold #FFD166 stays the colour of the money, so that the channel is recognisable.
+- Headline (`head`): the strange fact in plain words, for example "KIDS PLAYED WITH / REAL MONEY". Labels: place and year in the first seconds ("Germany, 1923").
+- Title: the strange fact, then "| 10,000 Futures #<EP>". Caption: the fact in one line with one emoji; the story in two or three short lines; what facts.md asks to add; one easy question ("Would you have accepted it?"); "Send this to someone who loves strange history 📤"; "Not financial advice." is not needed; "Sources: ..."; the AI line; 5 hashtags including #10000futures and #history. Ledger type: true_story.
+- The test: after story 15 has been online for three days, compare shares and new followers per 1,000 views of 11 to 15 with the earlier videos and tell Ajiv plainly: go on, or stop this channel and put everything into one. In every report give shares and new followers next to the views.
+
+## Story (calculation stories 01 to 10)
 - One question, two paths of the viewer's own money, one surprise, one landing. The final number comes in the last third. Tell it as a small story with a person and an object, not as a list of numbers.
 - 60 to 85 words, 24 to 40 seconds. The first sentence (at most 9 words) is the choice or the surprise. No "Here's why", no "On paper", no recap, no spoken "follow", "share" or "tomorrow".
 - At most four spoken numbers, written as words for the voice ("one hundred and seventy-eight thousand dollars"). On screen they may be digits, one at a time.
