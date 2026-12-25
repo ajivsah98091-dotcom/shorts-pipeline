@@ -134,15 +134,16 @@ for o in set(bpy.data.objects)-old:
     if o.parent is None and o is not cart: o.parent=cart
 # ---------- people ----------
 c_=lambda *n:[find("clothes",x+".mhclo") for x in n]; hr=lambda n:find("hair",n+".mhclo"); sk=lambda n:find("skins",n+".mhmat")
+SAT,VARY=.55,0
 def dull(b,tint,only=None):
     """darker, dusty colours for the 1920s"""
     for o in b.parent.children_recursive if b.parent else []:
-        if o.type!="MESH" or o is b or not any(k in o.name.lower() for k in(only or("suit","sweater","pants","dress","cap","fedora","hat","newsboy","jujube","cloche","unraed"))): continue
+        if o.type!="MESH" or o is b or not any(k in o.name.lower() for k in(only or("suit","sweater","pants","dress","shirt","cap","fedora","hat","newsboy","jujube","cloche","unraed"))): continue
         for m in o.data.materials:
             if not m or not m.use_nodes or m.get("dull"): continue
             for p in m.node_tree.nodes:
                 if p.type=="BSDF_PRINCIPLED":
-                    i=p.inputs["Base Color"]; n=m.node_tree; x=n.nodes.new("ShaderNodeMix"); x.data_type="RGBA"; x.blend_type="MULTIPLY"; x.inputs[0].default_value=1; x.inputs[7].default_value=(*tint,1); h=n.nodes.new("ShaderNodeHueSaturation"); h.inputs["Saturation"].default_value=.55
+                    i=p.inputs["Base Color"]; n=m.node_tree; x=n.nodes.new("ShaderNodeMix"); x.data_type="RGBA"; x.blend_type="MULTIPLY"; x.inputs[0].default_value=1; x.inputs[7].default_value=(*tint,1); h=n.nodes.new("ShaderNodeHueSaturation"); h.inputs["Saturation"].default_value=SAT; oi=n.nodes.new("ShaderNodeObjectInfo"); mr=n.nodes.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value=.62 if VARY else 1; mr.inputs["To Max"].default_value=1.45 if VARY else 1; n.links.new(oi.outputs["Random"],mr.inputs["Value"]); n.links.new(mr.outputs[0],h.inputs["Value"])
                     if i.is_linked: s_=i.links[0].from_socket; n.links.new(s_,h.inputs["Color"])
                     else: h.inputs["Color"].default_value=i.default_value
                     n.links.new(h.outputs[0],x.inputs[6]); n.links.new(x.outputs[2],i); p.inputs["Roughness"].default_value=.9 if not p.inputs["Roughness"].is_linked else 0; m["dull"]=1

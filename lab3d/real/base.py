@@ -26,7 +26,7 @@ MAT=dict(
  pl4=ph.tex(["worn_plaster_wall","painted_plaster_wall","plaster"],3.0,tint=(.55,.56,.48),bump=.5),
  stone=ph.tex(["sandstone_blocks","concrete_wall","concrete"],2.5,tint=(.62,.58,.52)), wood=ph.tex(["brown_planks_03","worn_planks","brown_planks","wood_planks"],1.3,tint=(.72,.62,.54)),
  cartw=ph.tex(["wood_table_worn","rough_wood","wood_table_001","weathered_planks"],.9,tint=(.62,.50,.40)),
- frame=pm("frame",(.42,.40,.35),.55), dgreen=pm("dgreen",(.03,.075,.05),.4), glass=pm("glass",(.02,.025,.03),.06,Specular_IOR_Level=.9), curtain=pm("curtain",(.55,.52,.46),.95), iron=pm("iron",(.035,.035,.04),.45,Metallic=.8), warm=pm("warm",(.9,.6,.3),.8,Emission_Color=(1,.55,.22,1),Emission_Strength=.75), roof=pm("roof",(.07,.06,.06),.8))
+ frame=pm("frame",(.42,.40,.35),.55), dgreen=pm("dgreen",(.03,.075,.05),.4), glass=pm("glass",(.02,.025,.03),.06,Specular_IOR_Level=.9), curtain=pm("curtain",(.55,.52,.46),.95), warm2=pm("warm2",(.62,.40,.18),.7,Emission_Color=(1,.50,.16,1),Emission_Strength=.42), iron=pm("iron",(.035,.035,.04),.45,Metallic=.8), warm=pm("warm",(.9,.6,.3),.8,Emission_Color=(1,.55,.22,1),Emission_Strength=.75), roof=pm("roof",(.07,.06,.06),.8))
 M_=Mesh()
 def house(side,y0,w,floors,pl,shop=None,lit=()):
     """facade at x = side*6.2, faces the street"""
@@ -112,7 +112,7 @@ def expr(b,**w):
         else: print("no target",k)
 EXT=os.path.dirname(os.path.dirname(importlib.import_module(SV+"targetservice").__file__))
 c_=lambda *n:[find("clothes",x+".mhclo") for x in n]; hr=lambda n:find("hair",n+".mhclo"); sk=lambda n:find("skins",n+".mhmat")
-src=open("/home/user/real/street.py").read(); exec(src[src.index("def dull("):src.index("hero,hr_=")])
+src=open("/home/user/real/street.py").read(); exec(src[src.index("SAT,VARY="):src.index("hero,hr_=")])
 def under(b,rig):
     """hides the skin under pullover, suit and trousers, so that nothing pokes through"""
     bn=rig.data.bones; top=bn["clavicle_l"].head_local.z-.075; hid={"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","upperarm_l","upperarm_r","pelvis"}; gi={g.index:g.name for g in b.vertex_groups if g.name in bn}; g=b.vertex_groups.new(name="under"); n=[]
@@ -120,10 +120,10 @@ def under(b,rig):
         w=[(q.weight,gi[q.group]) for q in v.groups if q.group in gi]
         if w and max(w)[1] in hid and v.co.z<top: n.append(v.index)
     g.add(n,1,"REPLACE"); m=b.modifiers.new("under","MASK"); m.vertex_group="under"; m.invert_vertex_group=True
-OUT={"worker":("toigo_wool_pants","toigo_fisherman_sweater","toigo_ankle_boots_male","jujube_newsboy_cap"),"worker0":("toigo_wool_pants","toigo_fisherman_sweater","toigo_ankle_boots_male"),"suit":("toigo_male_double-breasted_suit","shoes01","fedora01"),"suit2":("toigo_male_suit_3","shoes02","fedora_cocked"),"clerk":("toigo_male_suit_tie_and_jacket","shoes01"),"old":("toigo_male_suit_tie_and_jacket","shoes01","jujube_newsboy_cap"),"waiter":("toigo_suit_with_jacket_and_bowtie","shoes01"),"baker":("toigo_wool_pants","toigo_basic_tucked_t-shirt","toigo_ankle_boots_male"),"lady":("toigo_female_double-breasted_suit","cortu_t-bar","aethelraed_unraed_cloche_hat"),"lady2":("toigo_female_suit","cortu_t-bar"),"dress":("aethelraed_flapper_dress","cortu_t-bar","aethelraed_unraed_cloche_hat")}
+OUT={"worker":("toigo_wool_pants","toigo_fisherman_sweater","toigo_ankle_boots_male","jujube_newsboy_cap"),"worker0":("toigo_wool_pants","toigo_fisherman_sweater","toigo_ankle_boots_male"),"suit":("toigo_male_double-breasted_suit","shoes01","fedora01"),"suit2":("toigo_male_suit_3","shoes02","fedora_cocked"),"clerk":("toigo_male_suit_tie_and_jacket","shoes01"),"old":("toigo_male_suit_tie_and_jacket","shoes01","jujube_newsboy_cap"),"waiter":("toigo_suit_with_jacket_and_bowtie","shoes01"),"shirt":("toigo_wool_pants","toigo_basic_tucked_t-shirt","toigo_ankle_boots_male","jujube_newsboy_cap"),"shirt0":("toigo_wool_pants","toigo_basic_tucked_t-shirt","toigo_ankle_boots_male"),"jacket":("toigo_male_suit_3","toigo_ankle_boots_male","jujube_newsboy_cap"),"baker":("toigo_wool_pants","toigo_basic_tucked_t-shirt","toigo_ankle_boots_male"),"lady":("toigo_female_double-breasted_suit","cortu_t-bar","aethelraed_unraed_cloche_hat"),"lady2":("toigo_female_suit","cortu_t-bar"),"dress":("aethelraed_flapper_dress","cortu_t-bar","aethelraed_unraed_cloche_hat")}
 def person(name,outfit,tint,skin,hair="short02",ex=None,**kw):
     b,r=human(name,skin=sk(skin),hair=hr(hair) if hair else None,clothes=[x for x in c_(*OUT[outfit]) if x],expr=(lambda b:expr(b,**ex)) if ex else None,**kw); dull(b,tint); cap(b)
-    if outfit in("worker","worker0"): under(b,r)
+    if outfit in("worker","worker0","shirt","shirt0"): under(b,r)
     return b,r
 def twin(b,r,name,scale=1):
     """the same person again (shares the mesh), for crowds"""

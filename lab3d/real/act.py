@@ -21,7 +21,7 @@ class Actor(Body):
         for n,b,k in zip(("spine_01","spine_02","spine_03"),bend,(.3,.35,.35)): s.rot(n,f,(X,b),(Y,side*k),(Z,twist*k))
         s.rot("neck_01",f,(X,neck),(Z,head[1]*.35)); s.rot("head",f,(X,head[0]),(Y,head[2]),(Z,head[1]*.65))
         for sd,a in(("l",armL),("r",armR)):
-            sg=1 if sd=="l" else -1; d,fw,el,inn=a or(46,-2,-14,0); s.rot("upperarm_"+sd,f,(Y,sg*d),(X,-fw)); s.rot("lowerarm_"+sd,f,(s.tw(sd)[0],16*sg),(X,el),(Z,-sg*inn)); s.rot("hand_"+sd,f,(s.tw(sd)[0],14*sg))
+            sg=1 if sd=="l" else -1; d,fw,el,inn=a or(46,-2,-16,12); s.rot("upperarm_"+sd,f,(Y,sg*d),(X,-fw)); s.rot("lowerarm_"+sd,f,(s.tw(sd)[0],16*sg),(X,el),(Z,-sg*inn)); s.rot("hand_"+sd,f,(s.tw(sd)[0],14*sg))
     def grip(s,side,target):
         """hand follows an empty (keep the arm bent in pose())"""
         c=s.r.pose.bones["lowerarm_"+side].constraints.new("IK"); c.target=target; c.chain_count=2; c.iterations=60; s.ik[side]=c; return c
@@ -33,7 +33,7 @@ class Actor(Body):
             if u<st: k=u/st; feet.append((.36-sp*st*k,.02*(1-k)+.10*max(0,(k-.6)/.4)**1.5,-6+46*max(0,(k-.45)/.55)))
             else:
                 k=(u-st)/(1-st); a=.36-sp*st; e=k*k*(3-2*k); feet.append((a+(.36-a)*e,.10+.40*math.sin(math.pi*min(1,k**.8))-.08*k,40-52*k))
-        w=math.sin(2*math.pi*(c+.08)); L=armL(w) if armL else(46,36*w-2,-86,20); R=armR(w) if armR else(46,-36*w-2,-86,20)
+        w=math.sin(2*math.pi*(c+.08)); L=armL(w) if armL else(46,36*w-2,-84,48); R=armR(w) if armR else(46,-36*w-2,-84,48)
         s.pose(f,x,y,face,drop=.075-bob,hip=.03,feet=feet,bend=(7*lean,7*lean,5*lean),twist=-14*w,neck=-6,head=(-7,look,0),armL=L,armR=R)
 def cutkeys(ids,cuts):
     """no smear over a cut: the last picture before a cut keeps its value"""
