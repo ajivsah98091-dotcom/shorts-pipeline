@@ -23,13 +23,13 @@ Sources and notes: NFPA 291 colours: nfsa.org/2021/02/12/why-arent-all-fire-hydr
 ## B. The house where nobody lives
 Nobody has lived in this Brooklyn house for more than a hundred years.
 
-Nice steps. Red brick. Neighbors on both sides.
+It looks normal. An old front door. Neighbors on both sides.
 
 But look at the windows. They're black. All of them.
 
 So what's behind the door?
 
-No kitchen. No bedroom. The subway company bought the house, and emptied it. Far below, trains rush under the river. And up here, the house lets the tunnel breathe.
+No kitchen. No bedroom. Just stairs, about nine stories down to the subway. The train company bought the house and emptied it. Now it lets the tunnel breathe.
 
 London did it even earlier. Two elegant front doors. Eighteen gray windows. No letterbox.
 
@@ -39,7 +39,7 @@ There is no house. Just a wall, five feet thick, and behind it, an open hole wit
 
 In New York, the house is real, but the home is gone. In London, they didn't even build the house.
 
-Sources and notes: en.wikipedia.org/wiki/58_Joralemon_Street (built 1847, bought 1907, interior gutted, ventilator and emergency exit, black windows since a 1999 agreement); untappedcities.com/fake-brownstone-brooklyn-secret-subway-ventilator ; en.wikipedia.org/wiki/Leinster_Gardens (nos. 23 and 24, 1860s, 5 feet thick, 18 grey windows, doors without letter boxes, open railway behind). Before the voice: one more primary source for each house.
+Sources and notes: en.wikipedia.org/wiki/58_Joralemon_Street (built 1847, bought 1907, interior gutted, ventilator and emergency exit, black windows since a 1999 agreement); untappedcities.com/fake-brownstone-brooklyn-secret-subway-ventilator ; en.wikipedia.org/wiki/Leinster_Gardens (nos. 23 and 24, 1860s, 5 feet thick, 18 grey windows, doors without letter boxes, open railway behind). brownstoner.com/architecture/building-of-the-day-58-joralemon-street (stairs about nine stories down, emergency exit). Before the voice: one more source for London.
 
 ## C. The door that changed countries
 They moved their front door, so they wouldn't end up in another country.
