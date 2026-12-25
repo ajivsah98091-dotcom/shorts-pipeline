@@ -12,7 +12,7 @@ def rod(m,a,b,r,parent=None,v=16):
     a,b=Vector(a),Vector(b); d=b-a; o=lathe("rod",[(0,0),(r,0),(r,d.length),(0,d.length)],m,v,a,parent); o.rotation_euler=d.to_track_quat("Z","Y").to_euler(); return o
 def empty(name,loc=(0,0,0),parent=None): e=bpy.data.objects.new(name,None); C.objects.link(e); e.location=loc; e.parent=parent; return e
 china=pm("china",(.82,.79,.72),.18); coffee=pm("coffee",(.035,.014,.006),.12); darkw=ph.tex(["dark_wood","wood_table_001","rosewood_veneer1"],1.0,tint=(.55,.38,.28),rough=-.15); marble=pm("marble",(.70,.67,.60),.16)
-parq=ph.tex(["herringbone_parquet","wood_floor","old_wood_floor"],1.8,tint=(.62,.48,.36),rough=-.12); paperw=ph.tex(["beige_wall_001","plastered_wall"],2.6,tint=(.50,.44,.27),bump=.25); brass=pm("brass",(.72,.48,.18),.28,Metallic=1.0); opal=pm("opal",(1,.8,.5),.4,Emission_Color=(1,.62,.28,1),Emission_Strength=5.5); paper=pm("paper",(.70,.63,.47),.9); ink=pm("ink",(.03,.025,.02),.7); mirror=pm("mirror",(.75,.72,.66),.04,Metallic=1.0); day=pm("day",(1,.95,.85),.9,Emission_Color=(1,.90,.74,1),Emission_Strength=2.6)
+parq=ph.tex(["herringbone_parquet","wood_floor","old_wood_floor"],1.8,tint=(.62,.48,.36),rough=-.12); paperw=ph.tex(["beige_wall_001","plastered_wall"],2.6,tint=(.50,.44,.27),bump=.25); brass=pm("brass",(.72,.48,.18),.28,Metallic=1.0); opal=pm("opal",(1,.8,.5),.4,Emission_Color=(1,.62,.28,1),Emission_Strength=5.5); paper=pm("paper",(.70,.63,.47),.9); ink=pm("ink",(.03,.025,.02),.7); mirror=pm("mirror",(.75,.72,.66),.04,Metallic=1.0); day=pm("day",(1,.95,.85),.9,Emission_Color=(1,.90,.74,1),Emission_Strength=1.5)
 n_=marble.node_tree; t_=n_.nodes.new("ShaderNodeTexCoord"); w_=n_.nodes.new("ShaderNodeTexNoise"); w_.inputs["Scale"].default_value=5; w_.inputs["Detail"].default_value=12; w_.inputs["Distortion"].default_value=1.6; r_=n_.nodes.new("ShaderNodeValToRGB"); e_=r_.color_ramp.elements; e_[0].position=.47; e_[0].color=(.66,.63,.56,1); e_[1].position=.53; e_[1].color=(.68,.65,.58,1); q_=e_.new(.50); q_.color=(.40,.38,.34,1); n_.links.new(t_.outputs["Object"],w_.inputs[0]); n_.links.new(w_.outputs[0],r_.inputs[0]); n_.links.new(r_.outputs[0],n_.nodes["Principled BSDF"].inputs["Base Color"])
 MAT.update(darkw=darkw,marble=marble,parq=parq,paperw=paperw,brass=brass,paper=paper,mirror=mirror,day=day,china=china)
 for q in list(bpy.data.materials)+list(bpy.data.images): q.use_fake_user=True
@@ -55,6 +55,17 @@ def bread_mat():
     m=bpy.data.materials.new("bread"); m.use_nodes=True; n=m.node_tree; b=n.nodes["Principled BSDF"]; L=n.links.new; tc=n.nodes.new("ShaderNodeTexCoord"); no=n.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value=14; no.inputs["Detail"].default_value=8; cr=n.nodes.new("ShaderNodeValToRGB"); e=cr.color_ramp.elements; e[0].position=.32; e[0].color=(.13,.045,.012,1); e[1].position=.72; e[1].color=(.46,.21,.07,1)
     L(tc.outputs["Object"],no.inputs[0]); L(no.outputs[0],cr.inputs[0]); at_=n.nodes.new("ShaderNodeAttribute"); at_.attribute_name="cut"; mx=n.nodes.new("ShaderNodeMix"); mx.data_type="RGBA"; mx.inputs[7].default_value=(.74,.55,.33,1); L(at_.outputs["Fac"],mx.inputs[0]); L(cr.outputs[0],mx.inputs[6]); L(mx.outputs[2],b.inputs["Base Color"]); b.inputs["Roughness"].default_value=.62
     n2=n.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value=60; bp=n.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value=.35; bp.inputs["Distance"].default_value=.004; L(tc.outputs["Object"],n2.inputs[0]); L(n2.outputs[0],bp.inputs["Height"]); L(bp.outputs[0],b.inputs["Normal"]); m.use_fake_user=True; return m
+def grey(b,sat=.12,val=2.6):
+    """white-grey hair"""
+    for o in b.parent.children_recursive:
+        if o.type=="MESH" and any(k in o.name.lower() for k in("short0","bob0","eyebrow")):
+            for m in o.data.materials:
+                n=m.node_tree; b_=[x for x in n.nodes if x.type=="BSDF_PRINCIPLED"]
+                if not b_: continue
+                i=b_[0].inputs["Base Color"]; h=n.nodes.new("ShaderNodeHueSaturation"); h.inputs["Saturation"].default_value=sat; h.inputs["Value"].default_value=val
+                if i.links: n.links.new(i.links[0].from_socket,h.inputs["Color"])
+                else: h.inputs["Color"].default_value=i.default_value
+                n.links.new(h.outputs[0],i)
 BR=bread_mat()
 def loafmesh(a=.165,b=.082,c=.075):
     me=bpy.data.meshes.new("loaf"); bm=bmesh.new(); bmesh.ops.create_uvsphere(bm,u_segments=72,v_segments=40,radius=1); cu=[]
@@ -66,11 +77,15 @@ def loafmesh(a=.165,b=.082,c=.075):
     return me
 LO=loafmesh()
 def loaf(loc=(0,0,0),rot=0,sc=1,parent=None): o=bpy.data.objects.new("loaf",LO); C.objects.link(o); o.location=loc; o.rotation_euler=(0,0,rot); o.scale=(sc,)*3; o.parent=parent; return o
-def heap(n,name="heap",sx=.30,sy=.16,lay=.034,r=random.Random(8),parent=None):
+def heap(n,name="heap",sx=.30,sy=.16,lay=.034,r=random.Random(8),parent=None,top_=6):
     """a messy pile of bundles on a table, highest in the middle"""
     e=empty(name,parent=parent); cnt={}
     for i in range(n):
-        x,y=max(-sx,min(sx,r.gauss(0,sx*.5))),max(-sy,min(sy,r.gauss(0,sy*.5))); c=(round(x/.15),round(y/.10)); k=cnt.get(c,0); cnt[c]=k+1; o=bpy.data.objects.new("hb",bme); C.objects.link(o); o.parent=e; o.location=(c[0]*.15+r.gauss(0,.02),c[1]*.10+r.gauss(0,.012),.018+lay*k); o.rotation_euler=(r.gauss(0,.05),r.gauss(0,.05),r.gauss(0,.35)+(math.pi/2 if r.random()<.2 else 0))
+        x,y=max(-sx,min(sx,r.gauss(0,sx*.5))),max(-sy,min(sy,r.gauss(0,sy*.5))); c=(round(x/.15),round(y/.10)); k=cnt.get(c,0)
+        for _ in range(12):      # not higher than a hill
+            if k<max(1,round(top_*(1-.55*abs(c[0]*.15)/sx-.35*abs(c[1]*.10)/sy))): break
+            c=(max(-round(sx/.15)-1,min(round(sx/.15)+1,c[0]+r.choice((-1,1)))),max(-1,min(1,c[1]+r.choice((-1,0,1))))); k=cnt.get(c,0)
+        cnt[c]=k+1; o=bpy.data.objects.new("hb",bme); C.objects.link(o); o.parent=e; o.location=(c[0]*.15+r.gauss(0,.02),c[1]*.10+r.gauss(0,.012),.018+lay*k); o.rotation_euler=(r.gauss(0,.05),r.gauss(0,.05),r.gauss(0,.35)+(math.pi/2 if r.random()<.2 else 0))
     return e
 def counter(ox,oy,w=2.6,h=.98,top="darkw",m="darkw"):
     K=Mesh(); K.box(m,ox-w/2,ox+w/2,oy-.26,oy+.26,0,h-.04); K.box(top,ox-w/2-.05,ox+w/2+.05,oy-.32,oy+.32,h-.04,h)
