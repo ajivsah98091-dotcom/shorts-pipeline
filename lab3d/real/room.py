@@ -55,7 +55,7 @@ def bread_mat():
     m=bpy.data.materials.new("bread"); m.use_nodes=True; n=m.node_tree; b=n.nodes["Principled BSDF"]; L=n.links.new; tc=n.nodes.new("ShaderNodeTexCoord"); no=n.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value=14; no.inputs["Detail"].default_value=8; cr=n.nodes.new("ShaderNodeValToRGB"); e=cr.color_ramp.elements; e[0].position=.32; e[0].color=(.13,.045,.012,1); e[1].position=.72; e[1].color=(.46,.21,.07,1)
     L(tc.outputs["Object"],no.inputs[0]); L(no.outputs[0],cr.inputs[0]); at_=n.nodes.new("ShaderNodeAttribute"); at_.attribute_name="cut"; mx=n.nodes.new("ShaderNodeMix"); mx.data_type="RGBA"; mx.inputs[7].default_value=(.74,.55,.33,1); L(at_.outputs["Fac"],mx.inputs[0]); L(cr.outputs[0],mx.inputs[6]); L(mx.outputs[2],b.inputs["Base Color"]); b.inputs["Roughness"].default_value=.62
     n2=n.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value=60; bp=n.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value=.35; bp.inputs["Distance"].default_value=.004; L(tc.outputs["Object"],n2.inputs[0]); L(n2.outputs[0],bp.inputs["Height"]); L(bp.outputs[0],b.inputs["Normal"]); m.use_fake_user=True; return m
-def grey(b,sat=.12,val=2.6):
+def grey(b,sat=.10,val=3.6):
     """white-grey hair"""
     for o in b.parent.children_recursive:
         if o.type=="MESH" and any(k in o.name.lower() for k in("short0","bob0","eyebrow")):

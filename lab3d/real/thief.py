@@ -157,7 +157,7 @@ W=[("M1",dict(age=.7,weight=.6,skin=sk("middleage_caucasian_male"),hair=hr("shor
  ("M3",dict(age=.8,weight=.55,height=.45,skin=sk("old_caucasian_male"),hair=hr("short02"),clothes=c_("toigo_male_suit_tie_and_jacket","shoes01","jujube_newsboy_cap")),(.44,.42,.40),(4.5,12,0,1.0,.4),0),
  ("F2",dict(gender=0,age=.75,weight=.6,skin=sk("old_caucasian_female"),hair=hr("bob01"),clothes=c_("toigo_female_suit","cortu_t-bar")),(.44,.40,.50),(-5.1,6.4,60),1),
  ("M4",dict(age=.6,weight=.5,height=.58,skin=sk("middleage_caucasian_male"),clothes=c_("toigo_fisherman_sweater","toigo_wool_pants","toigo_ankle_boots_male","fedora01")),(.40,.44,.50),(-5.0,7.3,75),1),
- ("F4",dict(gender=0,age=.55,skin=sk("young_caucasian_female"),hair=hr("bob01"),clothes=c_("toigo_female_suit_2","cortu_t-bar","aethelraed_unraed_cloche_hat")),(.40,.46,.44),(-.15,-3.4,180,1.2,.2),0)]
+ ("F4",dict(gender=0,age=.55,skin=sk("young_caucasian_female"),hair=hr("bob01"),clothes=c_("toigo_female_double-breasted_suit","cortu_t-bar","aethelraed_unraed_cloche_hat")),(.40,.46,.44),(-.15,-3.4,180,1.2,.2),0)]
 for nme,kw,tint,a,still in W:
     try:
         b,rg=human(nme,**{k:v for k,v in kw.items() if k!="clothes"},clothes=[x for x in kw["clothes"] if x],expr=lambda b:expr(b,mouth_corner_puller=random.uniform(0,.3),eyebrows_left_down=.25,eyebrows_right_down=.25)); dull(b,tint); cap(b)
@@ -186,7 +186,7 @@ for i,yy_ in enumerate((14,24,40)):
     bpy.ops.mesh.primitive_plane_add(size=1,location=(0,yy_,38),rotation=(math.pi/2,0,0)); h=bpy.context.object; h.scale=(90,78,1); h.data.materials.append(m); h.visible_shadow=False; h.visible_diffuse=False; h.visible_glossy=False
 # ---------- camera ----------
 cam=bpy.data.cameras.new("cam"); co=bpy.data.objects.new("cam",cam); C.objects.link(co); S.camera=co; cam.sensor_fit="VERTICAL"; cam.sensor_height=36; tg=bpy.data.objects.new("tg",None); C.objects.link(tg); t=co.constraints.new("TRACK_TO"); t.target=tg; t.track_axis="TRACK_NEGATIVE_Z"; t.up_axis="UP_Y"; cam.dof.use_dof=True; cam.dof.focus_object=tg
-SH=[(36,2.2,(-3.75,-.95,.62),(-4.58,1.45,.72),(-3.95,-.62,.70),(-4.58,1.45,.66)),
+SH=[(35,2.2,(-3.75,-1.10,.70),(-4.56,1.45,1.12),(-3.92,-.72,.78),(-4.56,1.45,1.02)),
  (34,2.2,(-1.35,-1.35,.62),(DX+.02,DY+.15,.98),(-1.55,-1.05,.50),(DX+.02,DY+.15,.86)),
  (74,2.0,(-1.95,-.95,1.60),(DX,DY+.42,1.50),(-2.05,-.68,1.60),(DX,DY+.42,1.54)),
  (30,2.8,(-2.75,-.35,.24),(-2.15,3.6,.95),(-2.65,-.20,.27),(-2.05,5.6,1.0)),
