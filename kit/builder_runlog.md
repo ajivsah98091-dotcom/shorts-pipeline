@@ -23,3 +23,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-25T01:55Z 3D: opening test set up (Ajiv: "Yes compare"): side by side 12, 14, 20 against normal 04, 10, 17; queue order 12 04 14 10 20 17; rules and winner rule in lab3d/GUIDE.md
 2026-12-25T09:45Z 3D daily: started
 2026-12-25T10:49Z 3D daily: scheduled #46 for 2026-12-26 18:30 (slot=2026-12-26 18:30; job=3d-12-r2; post=eb2c2253-3085-444b-b7c8-512743b8c5eb; minutes=64; attempts=3d-12-r1,3d-12-r2; fails=0; unknown=0; stills=5; open=side; issue=country tag wrong for one frame at two cuts: where-times must be rounded down to the picture of the cut (r2 only new tags, no new render))
+2026-12-25T12:21Z 10K 3D: 11 and 12 held on purpose (Ajiv): Germany 1923 is built by hand in the realistic look; Monday 2026-12-28 has nothing to make

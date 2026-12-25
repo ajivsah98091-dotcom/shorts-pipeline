@@ -2,8 +2,8 @@
 # Written by CH=10kf python3 lab3d/state.py. Do not edit a line by hand while a run is working on it.
 # What each story is about: lab3d/stories_10kf.md. 11 to 15 = true money stories, made first (Ajiv, 2026-12-25).
 01 SCHEDULED slot=2026-12-25 job=10k-01-r2 ep=35 post=484437260 th=484437593 title="What Do 40 Christmases Really Cost?" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=131775951554497577"
-11 open
-12 open
+11 HELD slot=2026-12-29 why="Ajiv 2026-12-25: built by hand in the realistic look, not by the automatic run"
+12 HELD slot=2027-01-01 why="waits for the realistic look, not by the automatic run"
 13 open
 14 open
 15 open
