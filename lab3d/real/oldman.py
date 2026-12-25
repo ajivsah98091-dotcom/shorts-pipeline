@@ -52,10 +52,10 @@ for f in range(1,N+1):
     c.pose(f,-.98 if s!=1 else .1,-.62,180+(-52 if s!=1 else 0),z=0,bend=(10,8,6),neck=4,head=(12,0,0),armL=(42,30,-70,30),armR=(42,30,-70,30))
     k=tr(u,(0,0),(.60,1)); at(hp,f,Vector((-.78,-.02,H0)).lerp(Vector((0,-.02,H0)),k) if s==2 else (0,-.02,H0),(0,0,4))
     # bakery: he pushes the heap over, one loaf comes back
-    k=tr(u,(.05,0),(.75,1)); g=tr(u,(.85,0),(1.35,1)); p=Vector((BX-.34,-.52,1.16)).lerp(Vector((BX-.02,.31,1.09)),k)+Vector((0,.05*g,.03*g)); at(lf,f,p,(-14*g,0,tr(u,(0,40),(.75,0)))); at(hb,f,(BX+.40,-.03,H1),(0,0,-3))
+    k=tr(u,(.05,0),(.75,1)); g=tr(u,(.85,0),(1.35,1)); p=Vector((BX-.36,-.34,1.12)).lerp(Vector((BX-.03,.03,1.12)),k).lerp(Vector((BX-.02,.33,1.11)),g); at(lf,f,p,(-14*g,0,tr(u,(0,40),(.75,0)))); at(hb,f,(BX+.40,-.03,H1),(0,0,-3))
     q=tr(u,(.25,0),(.80,1)); w=.004*math.sin(u*9)*g; hl=Vector((BX+.38,.26,H1+.10)).lerp(p+Vector((.16,.04,-.035+w)),q); hr2=Vector((BX-.38,.30,H1+.10)).lerp(p+Vector((-.16,.04,-.035+w)),q); at(T["old2l"],f,hl); at(T["old2r"],f,hr2)
     o2.pose(f,BX,.68,0,z=0,drop=.04,bend=(3+2*g,3+2*g,3+2*g),neck=4+3*g,head=(tr(u,(0,-8),(.4,2),(1.0,16),(1.45,14),(1.95,-10)),tr(u,(0,14),(.6,0)),tr(u,(1.2,0),(1.9,5))),armL=(42,30,-70,30),armR=(42,30,-70,30))
-    k2=tr(u,(.75,0),(1.2,1)); at(T["bakr"],f,(p+Vector((-.05,-.17,-.03))).lerp(Vector((BX-.75,-.55,1.0)),k2)); at(T["bakl"],f,(BX-1.1,-.5,1.0)); b.pose(f,BX-.72,-.72,180-34,z=0,bend=(6,6,5),neck=2,head=(10,0,0),armL=(42,30,-70,30),armR=(42,30,-70,30))
+    k2=tr(u,(.92,0),(1.4,1)); hb_=Vector((BX-.36,-.34,1.12)).lerp(Vector((BX-.03,.03,1.12)),k)+Vector((-.12,-.13,-.05)); at(T["bakr"],f,hb_.lerp(Vector((BX-.62,-.40,1.0)),k2)); at(T["bakl"],f,(BX-.80,-.28,1.02)); b.pose(f,BX-.50,-.56,180-38,z=0,bend=(9,9,7),neck=2,head=(10,0,0),armL=(42,30,-70,30),armR=(42,30,-70,30))
     for i,(k_,x,y,fc) in enumerate((("w1",BX+.72,1.65,12),("w2",BX-.62,1.95,-14))): w_=math.sin(t*1.2+i*2); A[k_].pose(f,x,y,fc,z=0,sway=.02*w_,bend=(3,3,2),head=(2,12*w_,0))
     for k_ in("old","old2","cle","bak"): A[k_].hold("l",f,1); A[k_].hold("r",f,1)
 only(pol,(0,1)); only(hp,(2,)); only(P["cle"][1],(2,)); point(A['old'],'r',F(CUT[1])); A['old'].fist('r',22,F(CUT[1])-1); A['old'].fist('r',22,F(CUT[2])); 
