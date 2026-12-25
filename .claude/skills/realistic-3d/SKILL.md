@@ -42,3 +42,9 @@ Status 2026-12-25: Ajiv likes it ("Great" about the thief scene). Story 11 is be
 - Keep the upper third of the first shot free: the headline must not cover the face (it did in this test).
 - Still to improve: walkers move a little stiffly, the woman's suit is too purple, suit arms stand off the body.
 - Cost of these 8 seconds: about 35 minutes of building with four rounds of stills, 35 minutes of rendering.
+
+## Whole video (first one: story 11, 2026-12-25)
+- One scene file per part in `lab3d/real/` (thief, factory, cafe, oldman, town, end); shared: base.py, crew.py, room.py (rooms, cups, tables, bread, sitting, `point`, `grey` hair), act.py (hands follow an empty with `grip`/`hold`: always key 0 in shots where they must not follow).
+- Test pictures: `try.sh` (several at once are fine). Full clip: `clip.sh <id> "<scene.py> <frames>"` (about 35 min each, clips queue). Join + captions: see `jobs/10k-11-r2.sh` (it makes the ignored anchors.json itself).
+- Look for: objects that float beside a hand (move the person closer, arms reach about 0.5 m), stacks that do not touch, clothes shining through a hem (`tuck`), faces hidden by caps or fringes, planes that must face the camera, upper third free in the first shot for the headline.
+- Download the published file completely and compare its size before posting.

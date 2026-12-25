@@ -26,3 +26,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-25T12:21Z 10K 3D: 11 and 12 held on purpose (Ajiv): Germany 1923 is built by hand in the realistic look; Monday 2026-12-28 has nothing to make
 2026-12-25T13:34Z 10K 3D: story 11 first scene in the realistic look is ready (real-thief-c1), waiting for Ajiv's opinion
 2026-12-25T14:06Z 10K 3D: Ajiv likes the realistic look ("Great"); building the rest of story 11 by hand, he sees it before it is scheduled
+2026-12-25T17:02Z 10KF story 11 (realistic, built in chat): scheduled #36 for 2026-12-29 18:30 (post=485752456 th=485752537); Ajiv's yes in chat 2026-12-25 after the rough version
