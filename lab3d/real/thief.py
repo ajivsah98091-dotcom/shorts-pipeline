@@ -10,7 +10,7 @@ wool=ph.tex(["poly_wool_herringbone"],.45,tint=(.40,.34,.27));
 def cap(b,m=wool):
     for o in b.parent.children_recursive:
         if o.type=="MESH" and any(k in o.name for k in("cap","fedora","cloche")) and not len(o.data.materials): o.data.materials.append(m)
-EX=None
+for q in list(bpy.data.materials)+list(bpy.data.images)+list(bpy.data.meshes): q.use_fake_user=True   # adding people clears unused materials
 def expr(b,**w):
     for k,v in w.items(): 
         p=glob.glob(EXT+f"/data/targets/expression/units/caucasian/{k.replace('_','-')}.target*")
