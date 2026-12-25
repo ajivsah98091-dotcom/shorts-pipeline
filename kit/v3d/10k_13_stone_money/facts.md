@@ -5,3 +5,8 @@
 - Caption: as told to Furness by a man from Yap. Show the people with respect: simple figures, no costume jokes.
 
 All pages read 2026-12-25.
+
+## Six-step version (2026-12-25)
+- Same sources (Furness 1910: 400 miles to the south, raft, storm, cut adrift to save their lives, everybody still accepts the stone, two or three generations).
+- "The island thinks about it" = everybody agreed; no council or chief is claimed.
+- Steps: hook 1-2, place 3-4, worse 5-10, question 11, click 12-15, last line 17-19.

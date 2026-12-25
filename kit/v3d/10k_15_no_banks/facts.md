@@ -5,3 +5,9 @@
 - "Cheque" in captions and caption text is the Irish spelling; add "(check)" once in the caption.
 
 All pages read 2026-12-25.
+
+## Six-step version (2026-12-25)
+- Same sources. The way butcher, farmer, pub is an example of how cheques went round, say so in the caption ("example").
+- Some people did lose money, and by 1976 shops had signs "Sorry. No Cheques Accepted": Irish Times, 2025, https://www.irishtimes.com/opinion/2025/01/13/rachel-odwyer-of-course-i-remember-the-irish-bank-strikes-my-mother-says-your-dad-took-to-carrying-a-gun (must be in the caption in one short sentence)
+- Last line is a joke.
+- Steps: hook 1, place 2-5, worse 6-8, question 9, click 10-14, last line 18-19.

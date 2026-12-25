@@ -6,3 +6,9 @@
 - Do not copy real notes: plain paper with a "M". No politics, no party symbols, no uniforms.
 
 All pages read 2026-12-25.
+
+## Six-step version (2026-12-25), extra facts
+- Munich: a woman left a suitcase of banknotes outside a shop; the thief emptied the money onto the street and took the suitcase; factories paid late in the morning so that people could shop; almost 1,800 printing presses: Alpha History, https://alphahistory.com/weimarrepublic/1923-hyperinflation/
+- The 11:00 siren and the dash for the nearest shop; coffee 5,000 marks on the menu, 14,000 for two cups, "order them both at the same time"; insurance of 1903, 20 years, one loaf of bread: "Paper Money" by Adam Smith, on PBS, https://www.pbs.org/wgbh/commandingheights/shared/minitext/ess_germanhyperinflation.html
+- The million and the ten loaves are a comparison, not a fact about 1923. Children and kites may be shown in the picture (sources above) but are not spoken.
+- Steps: hook 1-2, place 3, worse 4-13, question 14, click 15-17, last line 18-19.

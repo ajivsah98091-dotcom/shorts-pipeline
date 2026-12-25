@@ -5,3 +5,9 @@
 - The coin is a flat rectangular plate with round stamps: model a neutral one, 30 x 70 cm. Label "43 lb" for Americans. No real coat of arms.
 
 All pages read 2026-12-25.
+
+## Six-step version (2026-12-25)
+- Same Riksbank sources: 1661 first notes, notes given as loans and not tied to deposits, too many printed, not enough coins when people asked, bank failure; 1668 sentenced to death for mismanagement, reprieved, in prison until 1670.
+- "On the same day" is storytelling for "at once": say in the caption "within a short time". "Whole world kept his idea": paper money is used worldwide; China had it centuries earlier, so always say "Europe's first" and mention China in the caption.
+- Label in the picture: "Stockholm, 1661" when the banker appears.
+- Steps: hook 1-2, place 3-5, worse 6-15, question 16, click 18-19, last line 22-23.
