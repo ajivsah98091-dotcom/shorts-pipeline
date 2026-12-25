@@ -13,7 +13,7 @@ for i in range(60):
 burnt=pm("burnt",(.05,.035,.025),1)
 sb=[]
 for i in range(16): o=bpy.data.objects.new("sb",bme); C.objects.link(o); o.location=(rr.uniform(-.15,.15),rr.uniform(.24,.50),.445+.034*(i//5)); o.rotation_euler=(rr.gauss(0,.12),rr.gauss(0,.12),rr.uniform(0,3)); sb.append(o)
-fly=empty("throw"); [setattr(bpy.data.objects.new("tb",bme),"parent",fly) or None for _ in range(0)]
+fly=empty("throw")
 for i in range(3): o=bpy.data.objects.new("tb",bme); C.objects.link(o); o.parent=fly; o.location=(.01*i,0,.036*i); o.rotation_euler=(0,0,.12*i)
 flame=puffmat("flame",(1,.33,.05),.80,7.0); flame2=puffmat("flame2",(1,.62,.18),.9,14.0)
 for k,(x,y) in enumerate(((-.13,.36),(0,.42),(.12,.34),(-.04,.28),(.07,.50))): puffs("fl%d"%k,flame,9,(x,y,.47),(rr.uniform(-.05,.05),0,.62),.62,.10,.045,-9,2.1,20+k,.025); puffs("fk%d"%k,flame2,7,(x,y,.46),(0,-.02,.44),.50,.065,.02,-9,2.1,40+k,.02)
