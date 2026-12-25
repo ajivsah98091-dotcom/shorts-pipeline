@@ -15,8 +15,10 @@ sb=[]
 for i in range(16): o=bpy.data.objects.new("sb",bme); C.objects.link(o); o.location=(rr.uniform(-.15,.15),rr.uniform(.24,.50),.445+.034*(i//5)); o.rotation_euler=(rr.gauss(0,.12),rr.gauss(0,.12),rr.uniform(0,3)); sb.append(o)
 fly=empty("throw")
 for i in range(3): o=bpy.data.objects.new("tb",bme); C.objects.link(o); o.parent=fly; o.location=(.01*i,0,.036*i); o.rotation_euler=(0,0,.12*i)
-flame=puffmat("flame",(1,.33,.05),.80,7.0); flame2=puffmat("flame2",(1,.62,.18),.9,14.0)
-for k,(x,y) in enumerate(((-.13,.36),(0,.42),(.12,.34),(-.04,.28),(.07,.50))): puffs("fl%d"%k,flame,9,(x,y,.47),(rr.uniform(-.05,.05),0,.62),.62,.10,.045,-9,2.1,20+k,.025); puffs("fk%d"%k,flame2,7,(x,y,.46),(0,-.02,.44),.50,.065,.02,-9,2.1,40+k,.02)
+flame=puffmat("flame",(1,.20,.018),.55,3.4); flame2=puffmat("flame2",(1,.42,.07),.60,6.0)
+for k in range(13):
+    x,y=rr.uniform(-.17,.17),rr.uniform(.22,.52); h_=1-.5*abs(x)/.17
+    puffs("fl%d"%k,flame,8,(x,y,.50),(rr.uniform(-.07,.07)-x*.5,0,.78*h_),.55,.062,.016,-9,2.1,20+k,.012,(.62,2.3)); puffs("fk%d"%k,flame2,6,(x,y,.47),(0,-.02,.55*h_),.42,.045,.010,-9,2.1,50+k,.010,(.6,2.1))
 fire=[]
 for loc,e in(((0,.36,.62),16),((0,-.05,.62),7)): l=bpy.data.lights.new("fire","POINT"); l.color=(1,.38,.09); l.shadow_soft_size=.10; o=bpy.data.objects.new("fire",l); o.location=loc; C.objects.link(o); fire.append((l,e))
 # ---------- 1: the crowd in front of a brick wall, outdoors (x 60) ----------
@@ -62,7 +64,8 @@ for i in range(16):
     for f in range(max(1,F(CUT[3])-1),N+1):
         k=((f-1)/FPS-t0)/.48; o.hide_render=k<0; o.keyframe_insert("hide_render",frame=f); k=max(0,min(1,k)); e=k*k*(3-2*k)*.35+k*.65; o.location=(PX+jx*k,.22-.92*e,.98+.16*math.sin(math.pi*k)*(1-k)-(.98-z1)*k**2.2); o.rotation_euler=(math.radians(26*(1-k)-14*math.sin(math.pi*k)),0,r3*k); o.keyframe_insert("location",frame=f); o.keyframe_insert("rotation_euler",frame=f)
 # ---------- people ----------
-U=crew(6); lad=person("LAD","lady",(.46,.34,.30),"young_caucasian_male2","short04",dict(mouth_open=.3,mouth_corner_puller=.8),gender=0,age=.55,weight=.45,muscle=.4,height=.48); lad2=person("LAD2","dress",(.34,.40,.46),"toigo_light_skin_male_ginger","short04",dict(mouth_open=.25,mouth_corner_puller=.9),gender=0,age=.5,weight=.42,muscle=.4,height=.46)
+U=crew(6,["worker","jacket","worker0","suit","old","worker"]); lad=person("LAD","lady",(.46,.34,.30),"young_caucasian_male2","short04",dict(mouth_open=.3,mouth_corner_puller=.8),gender=0,age=.55,weight=.45,muscle=.4,height=.48); lad2=person("LAD2","dress",(.34,.40,.46),"toigo_light_skin_male_ginger","short04",dict(mouth_open=.25,mouth_corner_puller=.9),gender=0,age=.5,weight=.42,muscle=.4,height=.46)
+cot=pm("cotton",(.72,.70,.64),.9); cot.use_fake_user=True
 bak=person("BAK","baker",(.92,.90,.85),"middleage_caucasian_male","short04",dict(eyebrows_left_inner_up=.8,eyebrows_right_inner_up=.8,mouth_open=.15,mouth_corner_depressor=.4),age=.6,weight=.68,muscle=.55,height=.55)
 hnd=person("HND","shirt0",(.42,.40,.36),"middleage_caucasian_male","short02",dict(),age=.6,weight=.5,height=.5)
 A=[]; ids=[]; ALL=U+[lad,lad2]
@@ -86,8 +89,8 @@ for f in range(1,N+1):
     for n,a in enumerate(A):
         i=order[n]; ph_=n*1.9
         if s==2:
-            x,y,fc=(BX+(-.86,-.30,.34,.92,-.60,.62,0,1.3)[n],(-1.62,-1.80,-1.75,-1.60,-2.5,-2.5,-2.55,-2.3)[n],180) if n<8 else (OX+30,30+n,0)
-            w=math.sin(t*5.0+ph_); a.pose(f,x,y,fc+8*math.sin(t*1.5+ph_),z=0,drop=.05+.02*w,feet=((.06,0,0),(-.06,0,0)),bend=(5,5,4),head=(-2,8*w,0),armL=(42,30,-70,30),armR=(42,60,-60,30)); e=Vector((x+.10+.03*w,y+.42,1.50+.09*w+.05*math.sin(ph_)))
+            x,y,fc=(BX+(-.80,.84,-1.45,1.5,-1.0,1.05,-1.9,1.9)[n],(-.95,-.90,-.85,-.95,-1.6,-1.6,-1.5,-1.5)[n],180) if n<8 else (OX+30,30+n,0)
+            w=math.sin(t*5.0+ph_); a.pose(f,x,y,fc+8*math.sin(t*1.5+ph_),z=0,drop=.05+.02*w,feet=((.06,0,0),(-.06,0,0)),bend=(5,5,4),head=(-2,8*w,0),armL=(42,30,-70,30),armR=(42,60,-60,30)); sd_=1 if x<BX else -1; e=Vector((x+.12*sd_+.03*w,y+.40,1.56+.09*w+.05*math.sin(ph_)))
             gr[n][1].location=e+Vector((0,-.09,-.03)); gr[n][0].location=(x-.22,y+.32,1.12); st[n].location=e; st[n].rotation_euler=(.35,0,.25*w)
         else:
             x,y=pos[i]; x+=OX; w=math.sin(t*6.2+ph_); j=max(0,math.sin(t*6.2+ph_+.6))**1.5*(.09 if n%2 else .04); a.pose(f,x,y,8*math.sin(t*1.7+ph_)-x%1*0,z=j,drop=.06-.5*j,feet=((.05,0,14*min(1,j*14)),(-.05,0,14*min(1,j*14))),bend=(-2,-2,-2),neck=-4,head=(-6,12*math.sin(t*1.9+ph_),4*w),armL=(42,60,-60,30),armR=(42,60,-60,30))
@@ -97,7 +100,10 @@ for f in range(1,N+1):
     # the baker spreads his hands over the ten loaves and shrugs
     k=tr(u,(.35,0),(.9,1)) if s==2 else 0; w=.010*math.sin(t*7); at(T["bl"],f,Vector((BX+.55,.34,1.10)).lerp(Vector((BX+.52,.30,1.36+w)),k)); at(T["br"],f,Vector((BX-.55,.34,1.10)).lerp(Vector((BX-.52,.30,1.36-w)),k)); Bk.pose(f,BX,.66,0,z=0,bend=(5-3*k,5,4),neck=2,head=(tr(u,(0,16),(.5,14),(.95,-2)) if s==2 else 0,tr(u,(.9,0),(1.3,14),(1.8,-12)) if s==2 else 0,7*k),armL=(42,30,-80,-10),armR=(42,30,-80,-10)); Bk.hold("l",f,1); Bk.hold("r",f,1)
     for e,sp in rolls: e.rotation_euler=(sp*t,0,0); e.keyframe_insert("rotation_euler",frame=f)
-only(hnd[1],(0,)); only(fly,(0,)); only(bak[1],(2,)); 
+only(hnd[1],(0,)); only(fly,(0,)); only(bak[1],(2,))
+for o in bak[1].children_recursive:
+    if "shirt" in o.name.lower(): o.data=o.data.copy(); o.data.materials.clear(); o.data.materials.append(cot)
+
 for a in A[8:]: only(a.r,(1,))
 for e in st[8:]: only(e,(1,))
 lm=loosemesh()
@@ -106,6 +112,6 @@ sunny(222,30,3.8,sky=.7); only(bpy.data.objects["sun"],(1,))
 fill((-1.2,-1.6,1.9),(0,.2,.7),16,1.2,(.62,.74,1),(0,)); fill((OX-1.2,-3.6,2.9),(OX,1.0,1.5),120,2.0,(1,.90,.76),(1,)); fill((BX-1.7,-1.5,2.8),(BX,.4,1.2),110,1.4,(1,.90,.76),(2,)); fill((BX+1.9,1.4,2.8),(BX,.6,1.4),60,1.0,(1,.72,.45),(2,)); fill((PX-2.2,-1.8,3.0),(PX,.6,.9),260,1.6,(1,.88,.70),(3,)); fill((PX+2.4,2.6,2.8),(PX,.8,1.2),160,1.2,(1,.66,.38),(3,))
 camera([(44,2.6,(-.34,-1.45,.98),(.0,.30,.66),(-.16,-1.00,.86),(.0,.34,.64)),
  (34,2.8,(OX-.55,-3.3,1.42),(OX+.05,1.0,1.55),(OX-.15,-2.7,1.34),(OX+.05,1.0,1.60)),
- (40,3.2,(BX-.32,-3.05,1.86),(BX+.0,.2,1.26),(BX-.06,-2.45,1.74),(BX+.0,.2,1.28)),
- (34,3.0,(PX-1.15,-2.55,1.62),(PX-.05,.05,.86),(PX-.70,-2.0,1.45),(PX+.0,.1,.90),.010)],.005)
+ (41,3.2,(BX-.30,-4.0,1.80),(BX+.0,.1,1.30),(BX-.05,-3.35,1.72),(BX+.0,.1,1.30)),
+ (29,3.0,(PX-1.15,-2.65,1.66),(PX-.05,.05,.86),(PX-.70,-2.0,1.45),(PX+.0,.1,.90),.010)],.005)
 save([a.r for a in A]+[Bk.r,Hd.r,fly]+st+[q for e in gr for q in e]+list(T.values()))

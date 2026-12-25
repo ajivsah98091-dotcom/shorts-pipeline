@@ -113,9 +113,9 @@ def expr(b,**w):
 EXT=os.path.dirname(os.path.dirname(importlib.import_module(SV+"targetservice").__file__))
 c_=lambda *n:[find("clothes",x+".mhclo") for x in n]; hr=lambda n:find("hair",n+".mhclo"); sk=lambda n:find("skins",n+".mhmat")
 src=open("/home/user/real/street.py").read(); exec(src[src.index("SAT,VARY="):src.index("hero,hr_=")])
-def under(b,rig):
+def under(b,rig,arms=True):
     """hides the skin under pullover, suit and trousers, so that nothing pokes through"""
-    bn=rig.data.bones; top=bn["clavicle_l"].head_local.z-.075; hid={"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","upperarm_l","upperarm_r","pelvis"}; gi={g.index:g.name for g in b.vertex_groups if g.name in bn}; g=b.vertex_groups.new(name="under"); n=[]
+    bn=rig.data.bones; top=bn["clavicle_l"].head_local.z-.075; hid={"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","pelvis"}|({"upperarm_l","upperarm_r"} if arms else set()); gi={g.index:g.name for g in b.vertex_groups if g.name in bn}; g=b.vertex_groups.new(name="under"); n=[]
     for v in b.data.vertices:
         w=[(q.weight,gi[q.group]) for q in v.groups if q.group in gi]
         if w and max(w)[1] in hid and v.co.z<top: n.append(v.index)
@@ -124,6 +124,7 @@ OUT={"worker":("toigo_wool_pants","toigo_fisherman_sweater","toigo_ankle_boots_m
 def person(name,outfit,tint,skin,hair="short02",ex=None,**kw):
     b,r=human(name,skin=sk(skin),hair=hr(hair) if hair else None,clothes=[x for x in c_(*OUT[outfit]) if x],expr=(lambda b:expr(b,**ex)) if ex else None,**kw); dull(b,tint); cap(b)
     if outfit in("worker","worker0"): under(b,r)
+    if outfit in("shirt","shirt0","baker"): under(b,r,False)
     return b,r
 def twin(b,r,name,scale=1):
     """the same person again (shares the mesh), for crowds"""
@@ -139,13 +140,13 @@ def puffmat(name,col,alpha,em=.0):
     m=bpy.data.materials.new(name); m.use_nodes=True; n=m.node_tree; n.nodes.clear(); L=n.links.new; o=n.nodes.new("ShaderNodeOutputMaterial"); mx=n.nodes.new("ShaderNodeMixShader"); t=n.nodes.new("ShaderNodeBsdfTransparent"); d=n.nodes.new("ShaderNodeBsdfDiffuse"); d.inputs[0].default_value=(*col,1); e=n.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value=(*col,1); e.inputs[1].default_value=em; ad=n.nodes.new("ShaderNodeAddShader"); L(d.outputs[0],ad.inputs[0]); L(e.outputs[0],ad.inputs[1])
     tc=n.nodes.new("ShaderNodeTexCoord"); g=n.nodes.new("ShaderNodeTexGradient"); g.gradient_type="SPHERICAL"; L(tc.outputs["Object"],g.inputs[0]); no=n.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value=2.4; oi=n.nodes.new("ShaderNodeObjectInfo"); av=n.nodes.new("ShaderNodeVectorMath"); L(tc.outputs["Object"],av.inputs[0]); L(oi.outputs["Random"],av.inputs[1]); sc=n.nodes.new("ShaderNodeVectorMath"); sc.operation="SCALE"; sc.inputs[3].default_value=9; L(oi.outputs["Random"],sc.inputs[0]); L(sc.outputs[0],av.inputs[1]); L(av.outputs[0],no.inputs[0])
     a=n.nodes.new("ShaderNodeMath"); a.operation="MULTIPLY"; L(g.outputs[1],a.inputs[0]); L(no.outputs[0],a.inputs[1]); b=n.nodes.new("ShaderNodeMath"); b.operation="MULTIPLY"; L(a.outputs[0],b.inputs[0]); c=n.nodes.new("ShaderNodeMath"); c.operation="MULTIPLY"; c.inputs[1].default_value=alpha*2; sp=n.nodes.new("ShaderNodeSeparateColor"); L(oi.outputs["Color"],sp.inputs[0]); L(sp.outputs[0],c.inputs[0]); L(c.outputs[0],b.inputs[1]); L(b.outputs[0],mx.inputs[0]); L(t.outputs[0],mx.inputs[1]); L(ad.outputs[0],mx.inputs[2]); L(mx.outputs[0],o.inputs[0]); m.cycles.emission_sampling="NONE"; m.use_fake_user=True; return m
-def puffs(name,m,n,src_,vel,life,r0,r1,t0=-9,t1=99,seed=1,spread=.04):
+def puffs(name,m,n,src_,vel,life,r0,r1,t0=-9,t1=99,seed=1,spread=.04,asp=(1,1)):
     q=random.Random(seed); me=bpy.data.meshes.new(name); me.from_pydata([(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[],[(0,1,2,3)]); me.materials.append(m)
     for i in range(n):
         o=bpy.data.objects.new(name,me); C.objects.link(o); c=o.constraints.new("COPY_ROTATION"); c.target=co; o.visible_shadow=False; off=life*i/n; j=[q.gauss(0,1) for _ in range(6)]
         for f in range(1,N+1,2):
             t=(f-1)/FPS; born=math.floor((t+off)/life)*life-off; u=(t+off)/life%1; on=t0<=born<=t1; k=u*life; sx=src_(born) if callable(src_) else src_
-            o.location=Vector(sx)+Vector(vel)*k+Vector((spread*j[0]*(1+3*u)+.25*u*j[3]*r1,spread*j[1]*(1+3*u),spread*j[2]+.12*u*j[4]*r1)); s=r0+(r1-r0)*u**.7; o.scale=(s,s,s); a=(min(1,u*6)*(1-u)**1.3) if on else 0; s=s if on else 0; o.scale=(s,s,s); o.color=(a,a,a,1)
+            o.location=Vector(sx)+Vector(vel)*k+Vector((spread*j[0]*(1+3*u)+.25*u*j[3]*r1,spread*j[1]*(1+3*u),spread*j[2]+.12*u*j[4]*r1)); s=r0+(r1-r0)*u**.7; a=(min(1,u*6)*(1-u)**1.3) if on else 0; s=s if on else 0; o.scale=(s*asp[0],s*asp[1],s); o.color=(a,a,a,1)
             for p in("location","scale","color"): o.keyframe_insert(p,frame=f)
 # ---------- camera, light, saving ----------
 cam=bpy.data.cameras.new("cam"); co=bpy.data.objects.new("cam",cam); C.objects.link(co); S.camera=co; cam.sensor_fit="VERTICAL"; cam.sensor_height=36; tg=bpy.data.objects.new("tg",None); C.objects.link(tg); t=co.constraints.new("TRACK_TO"); t.target=tg; t.track_axis="TRACK_NEGATIVE_Z"; t.up_axis="UP_Y"; cam.dof.use_dof=True; cam.dof.focus_object=tg
