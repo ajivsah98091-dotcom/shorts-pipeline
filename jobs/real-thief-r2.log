@@ -1,0 +1,39 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+TEX cobblestone_floor_04
+TEX concrete_pavement
+TEX plastered_wall_02
+TEX grey_plaster
+TEX red_brick_03
+TEX worn_plaster_wall
+TEX concrete
+TEX brown_planks_03
+TEX wood_table_worn
+MODEL wooden_crate_01 3
+MODEL wooden_crate_02 2
+MODEL wooden_barrels_01 19
+MODEL wicker_basket_01 1
+MODEL wooden_barrels_01 19
+MODEL wooden_crate_02 2
+TEX poly_wool_herringbone
+TEX brown_leather
+PILE z 0.02 0.15 x -2.81 -2.03 y 0.67 2.27
+HANDS [(0.26, 16.75, 1.07), (-0.28, 16.78, 1.09)] height 1.67
+[ERROR] services.nodeservice ...................: File does not exist: /tmp/real/packs/all/clothes/fedora01/fedora_displacement.png
+[ERROR] services.nodeservice ...................: File does not exist: /tmp/real/packs/all/clothes/fedora_cocked/fedora_displacement.png
+[ERROR] services.nodeservice ...................: File does not exist: /tmp/real/packs/all/clothes/fedora01/fedora_displacement.png
+SKY kloofendal_28d_misty_puresky
+SUN in sky elevation 28.6
+SAVED objects 774 MB 206
+FRAME 2 27.1
+FRAME 24 24.1
+FRAME 50 24.4
+FRAME 66 25.5
+FRAME 76 25.8
+FRAME 92 26.6
+FRAME 104 24.4
+FRAME 112 24.0
+FRAME 118 23.0
+FRAME 130 22.6
+FRAME 140 23.6
+FRAME 190 24.7
