@@ -27,7 +27,7 @@ th,tr_=human("THIEF",age=.62,weight=.38,muscle=.6,height=.5,skin=sk("jartur69_mi
 dull(th,(.40,.46,.36)); cap(th)
 def under(b,rig):
     """hides the skin under pullover, suit and trousers, so that nothing pokes through"""
-    bn=rig.data.bones; top=bn["clavicle_l"].head_local.z+.005; hid={"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","upperarm_l","upperarm_r","pelvis"}; gi={g.index:g.name for g in b.vertex_groups if g.name in bn}; g=b.vertex_groups.new(name="under"); n=[]
+    bn=rig.data.bones; top=bn["clavicle_l"].head_local.z-.075; hid={"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","upperarm_l","upperarm_r","pelvis"}; gi={g.index:g.name for g in b.vertex_groups if g.name in bn}; g=b.vertex_groups.new(name="under"); n=[]
     for v in b.data.vertices:
         w=[(q.weight,gi[q.group]) for q in v.groups if q.group in gi]
         if w and max(w)[1] in hid and v.co.z<top: n.append(v.index)
