@@ -25,6 +25,7 @@ MAT=dict(
  pl1=ph.tex(["plastered_wall_02","plastered_wall","beige_wall_001","worn_plaster_wall"],3.0,tint=(.66,.58,.46),bump=.5), pl2=ph.tex(["grey_plaster","grey_plaster_02","plastered_wall"],3.0,tint=(.62,.62,.60),bump=.5), pl3=ph.tex(["red_brick_03","red_brick","brick_wall"],2.2,tint=(.72,.62,.58)),
  pl4=ph.tex(["worn_plaster_wall","painted_plaster_wall","plaster"],3.0,tint=(.55,.56,.48),bump=.5),
  stone=ph.tex(["sandstone_blocks","concrete_wall","concrete"],2.5,tint=(.62,.58,.52)), wood=ph.tex(["brown_planks_03","worn_planks","brown_planks","wood_planks"],1.3,tint=(.72,.62,.54)),
+ cartw=ph.tex(["wood_table_worn","rough_wood","wood_table_001","weathered_planks"],.9,tint=(.62,.50,.40)),
  frame=pm("frame",(.42,.40,.35),.55), dgreen=pm("dgreen",(.03,.075,.05),.4), glass=pm("glass",(.02,.025,.03),.06,Specular_IOR_Level=.9), curtain=pm("curtain",(.55,.52,.46),.95), iron=pm("iron",(.035,.035,.04),.45,Metallic=.8), warm=pm("warm",(.9,.6,.3),.8,Emission_Color=(1,.55,.22,1),Emission_Strength=1.6), roof=pm("roof",(.07,.06,.06),.8))
 M_=Mesh()
 def house(side,y0,w,floors,pl,shop=None,lit=()):
@@ -87,7 +88,7 @@ def imgmat(name,rough=.85,sss=0):
     m=bpy.data.materials.new(name); m.use_nodes=True; n=m.node_tree; b=n.nodes["Principled BSDF"]; t=n.nodes.new("ShaderNodeTexImage"); t.image=ni; oi=n.nodes.new("ShaderNodeObjectInfo"); h=n.nodes.new("ShaderNodeHueSaturation"); r=n.nodes.new("ShaderNodeMapRange"); r.inputs["To Min"].default_value=.68; r.inputs["To Max"].default_value=1.12
     n.links.new(oi.outputs["Random"],r.inputs["Value"]); n.links.new(r.outputs[0],h.inputs["Value"]); n.links.new(t.outputs[0],h.inputs["Color"]); n.links.new(h.outputs[0],b.inputs["Base Color"]); b.inputs["Roughness"].default_value=rough; return m
 nm=imgmat("note"); edge=pm("edge",(.55,.51,.41),.95); band=pm("band",(.72,.68,.58),.9)
-nw=edge.node_tree; tc=nw.nodes.new("ShaderNodeTexCoord"); mp=nw.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value=(.5,.5,420); wv=nw.nodes.new("ShaderNodeTexNoise"); wv.inputs["Scale"].default_value=6; cr=nw.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color=(.22,.19,.14,1); cr.color_ramp.elements[1].color=(.66,.61,.49,1); nw.links.new(tc.outputs["Object"],mp.inputs[0]); nw.links.new(mp.outputs[0],wv.inputs[0]); nw.links.new(wv.outputs[0],cr.inputs[0]); nw.links.new(cr.outputs[0],nw.nodes["Principled BSDF"].inputs["Base Color"])
+nw=edge.node_tree; tc=nw.nodes.new("ShaderNodeTexCoord"); mp=nw.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value=(.5,.5,420); wv=nw.nodes.new("ShaderNodeTexNoise"); wv.inputs["Scale"].default_value=6; cr=nw.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color=(.22,.19,.14,1); cr.color_ramp.elements[1].color=(.50,.44,.32,1); nw.links.new(tc.outputs["Object"],mp.inputs[0]); nw.links.new(mp.outputs[0],wv.inputs[0]); nw.links.new(wv.outputs[0],cr.inputs[0]); nw.links.new(cr.outputs[0],nw.nodes["Principled BSDF"].inputs["Base Color"])
 def bundle():
     a,b,c=.088,.050,.017; me=bpy.data.meshes.new("bundle"); v=[(x,y,z) for z in(-c,c) for x,y in((-a,-b),(a,-b),(a,b),(-a,b))]; f=[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]; k=8; e=.0012
     v+=[(x,y,z) for z in(-c-e,c+e) for x,y in((-.014,-b-e),(.014,-b-e),(.014,b+e),(-.014,b+e))]; f+=[tuple(k+q for q in g) for g in f[:6]]
@@ -100,23 +101,23 @@ bme=bundle()
 # ---------- the hand cart (its own space: axle at y=0, handles towards +y) ----------
 cart=bpy.data.objects.new("CART",None); C.objects.link(cart); old=set(bpy.data.objects)
 K=Mesh(); L_,W_,zb=1.25,.78,.62
-K.box("wood",-W_/2,W_/2,-L_/2,L_/2,zb-.03,zb)
+K.box("cartw",-W_/2,W_/2,-L_/2,L_/2,zb-.03,zb)
 for i in range(3):
     z=zb+.02+i*.125
-    for s in(-1,1): K.box("wood",min(s*W_/2,s*(W_/2+.024)),max(s*W_/2,s*(W_/2+.024)),-L_/2,L_/2,z,z+.118)
-    for s in(-1,1): K.box("wood",-W_/2-.024,W_/2+.024,min(s*L_/2,s*(L_/2+.024)),max(s*L_/2,s*(L_/2+.024)),z,z+.118)
+    for s in(-1,1): K.box("cartw",min(s*W_/2,s*(W_/2+.024)),max(s*W_/2,s*(W_/2+.024)),-L_/2,L_/2,z,z+.118)
+    for s in(-1,1): K.box("cartw",-W_/2-.024,W_/2+.024,min(s*L_/2,s*(L_/2+.024)),max(s*L_/2,s*(L_/2+.024)),z,z+.118)
 for s in(-1,1):
-    for yy in(-.55,0,.55): K.box("wood",min(s*(W_/2+.024),s*(W_/2+.06)),max(s*(W_/2+.024),s*(W_/2+.06)),yy-.03,yy+.03,zb-.08,zb+.42)
-    K.box("wood",s*.30-.025,s*.30+.025,-L_/2,L_/2+.62,zb-.085,zb-.03)
+    for yy in(-.55,0,.55): K.box("cartw",min(s*(W_/2+.024),s*(W_/2+.06)),max(s*(W_/2+.024),s*(W_/2+.06)),yy-.03,yy+.03,zb-.08,zb+.42)
+    K.box("cartw",s*.30-.025,s*.30+.025,-L_/2,L_/2+.62,zb-.085,zb-.03)
 K.box("iron",-W_/2-.13,W_/2+.13,-.018,.018,.43,.47); K.done(.005)
 def wheel(x):
     e=bpy.data.objects.new("wheel",None); C.objects.link(e); e.location=(x,0,.45); q=[]
-    for r,mi,wd in((.44,"iron",.020),(.415,"wood",.034)):
+    for r,mi,wd in((.44,"iron",.020),(.415,"cartw",.034)):
         bpy.ops.mesh.primitive_torus_add(major_radius=r-.012,minor_radius=wd,major_segments=64,minor_segments=10,rotation=(0,math.pi/2,0)); t=bpy.context.object; t.data.materials.append(MAT[mi]); t.scale=(1,1,1); q.append(t)
         for p in t.data.polygons: p.use_smooth=True
     for i in range(12):
-        a=2*math.pi*i/12; bpy.ops.mesh.primitive_cylinder_add(radius=.014,depth=.36,vertices=10,location=(0,.22*math.cos(a),.22*math.sin(a)),rotation=(math.pi/2-a,0,0) if 0 else (-(a-math.pi/2),0,0)); t=bpy.context.object; t.data.materials.append(MAT["wood"]); q.append(t)
-    bpy.ops.mesh.primitive_cylinder_add(radius=.062,depth=.13,vertices=24,rotation=(0,math.pi/2,0)); t=bpy.context.object; t.data.materials.append(MAT["wood"]); q.append(t)
+        a=2*math.pi*i/12; bpy.ops.mesh.primitive_cylinder_add(radius=.014,depth=.36,vertices=10,location=(0,.22*math.cos(a),.22*math.sin(a)),rotation=(math.pi/2-a,0,0) if 0 else (-(a-math.pi/2),0,0)); t=bpy.context.object; t.data.materials.append(MAT["cartw"]); q.append(t)
+    bpy.ops.mesh.primitive_cylinder_add(radius=.062,depth=.13,vertices=24,rotation=(0,math.pi/2,0)); t=bpy.context.object; t.data.materials.append(MAT["cartw"]); q.append(t)
     for t in q: t.parent=e
     return e
 wh=[wheel(-.50),wheel(.50)]
@@ -136,7 +137,7 @@ c_=lambda *n:[find("clothes",x+".mhclo") for x in n]; hr=lambda n:find("hair",n+
 def dull(b,tint,only=None):
     """darker, dusty colours for the 1920s"""
     for o in b.parent.children_recursive if b.parent else []:
-        if o.type!="MESH" or o is b or not any(k in o.name.lower() for k in(only or("suit","sweater","pants","dress","cap","fedora","hat"))): continue
+        if o.type!="MESH" or o is b or not any(k in o.name.lower() for k in(only or("suit","sweater","pants","dress","cap","fedora","hat","newsboy","jujube","cloche","unraed"))): continue
         for m in o.data.materials:
             if not m or not m.use_nodes or m.get("dull"): continue
             for p in m.node_tree.nodes:
@@ -151,9 +152,9 @@ bpy.context.view_layer.update(); S.frame_set(1); bpy.context.view_layer.update()
 hr_.location.z=ROAD
 # handle bar exactly in his hands
 hb=Mesh(); d_=L_/2+.62
-bpy.ops.mesh.primitive_cylinder_add(radius=.019,depth=.86,vertices=16,rotation=(0,math.pi/2,0)); bar=bpy.context.object; bar.data.materials.append(MAT["wood"]); bar.parent=cart; bar.location=(0,d_+.02,hz)
+bpy.ops.mesh.primitive_cylinder_add(radius=.019,depth=.86,vertices=16,rotation=(0,math.pi/2,0)); bar=bpy.context.object; bar.data.materials.append(MAT["cartw"]); bar.parent=cart; bar.location=(0,d_+.02,hz)
 for s in(-1,1):
-    a=Vector((s*.30,L_/2+.45,zb-.06)); b=Vector((s*.33,d_+.02,hz)); bpy.ops.mesh.primitive_cylinder_add(radius=.020,depth=(b-a).length,vertices=12,location=(a+b)/2,rotation=(b-a).to_track_quat("Z","Y").to_euler()); t=bpy.context.object; t.data.materials.append(MAT["wood"]); t.parent=cart
+    a=Vector((s*.30,L_/2+.45,zb-.06)); b=Vector((s*.33,d_+.02,hz)); bpy.ops.mesh.primitive_cylinder_add(radius=.020,depth=(b-a).length,vertices=12,location=(a+b)/2,rotation=(b-a).to_track_quat("Z","Y").to_euler()); t=bpy.context.object; t.data.materials.append(MAT["cartw"]); t.parent=cart
 for f in range(1,N+1):
     y=-V*(f-1)/FPS; cart.location=(0,hy-(d_+.02)+y,ROAD+.004*math.sin(f*1.9)+.003*math.sin(f*3.1)); cart.rotation_euler=(.006*math.sin(f*1.3),.008*math.sin(f*.9),0); cart.keyframe_insert("location",frame=f); cart.keyframe_insert("rotation_euler",frame=f)
     for w in wh: w.rotation_euler=(-y/.45,0,0); w.keyframe_insert("rotation_euler",frame=f)
@@ -212,7 +213,7 @@ for yy in(1.0,17,33): lamp(3.95,yy)
 for yy in(9,25): lamp(-3.95,yy)
 # haze
 for i,yy in enumerate((9,16,25,38)):
-    m=bpy.data.materials.new("haze"); m.use_nodes=True; n=m.node_tree; n.nodes.clear(); o_=n.nodes.new("ShaderNodeOutputMaterial"); mx=n.nodes.new("ShaderNodeMixShader"); tr=n.nodes.new("ShaderNodeBsdfTransparent"); em=n.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value=(.62,.62,.62,1); em.inputs[1].default_value=.62; mx.inputs[0].default_value=(.07,.12,.18,.28)[i]; n.links.new(tr.outputs[0],mx.inputs[1]); n.links.new(em.outputs[0],mx.inputs[2]); n.links.new(mx.outputs[0],o_.inputs[0]); m.cycles.emission_sampling="NONE"
+    m=bpy.data.materials.new("haze"); m.use_nodes=True; n=m.node_tree; n.nodes.clear(); o_=n.nodes.new("ShaderNodeOutputMaterial"); mx=n.nodes.new("ShaderNodeMixShader"); tr=n.nodes.new("ShaderNodeBsdfTransparent"); em=n.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value=(.62,.62,.62,1); em.inputs[1].default_value=.62; mx.inputs[0].default_value=(.05,.10,.20,.62)[i]; n.links.new(tr.outputs[0],mx.inputs[1]); n.links.new(em.outputs[0],mx.inputs[2]); n.links.new(mx.outputs[0],o_.inputs[0]); m.cycles.emission_sampling="NONE"
     bpy.ops.mesh.primitive_plane_add(size=1,location=(0,yy,12),rotation=(math.pi/2,0,0)); h=bpy.context.object; h.scale=(12.3,24,1); h.data.materials.append(m); h.visible_shadow=False; h.visible_diffuse=False; h.visible_glossy=False
 # ---------- light and camera ----------
 ph.sky(["kloofendal_overcast_puresky","overcast_soil_puresky","overcast"],1.0,rot=.6)
@@ -221,5 +222,5 @@ cam=bpy.data.cameras.new("cam"); co=bpy.data.objects.new("cam",cam); C.objects.l
 for f in range(1,N+1):
     y=-V*(f-1)/FPS; k=(f-1)/max(1,N-1); hx=.012*math.sin(f*.21)+.006*math.sin(f*.53); hz_=.010*math.sin(f*.27+1); co.location=(1.55-.75*k+hx,hy-5.0+y+.5*k,1.05+.25*k+hz_); tg.location=(-.02,hy-.35+y,1.08); co.keyframe_insert("location",frame=f); tg.keyframe_insert("location",frame=f)
 R_=S.render; R_.engine="CYCLES"; c=S.cycles; c.device="CPU"; c.samples=64; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.denoiser="OPENIMAGEDENOISE"; c.max_bounces=5; c.diffuse_bounces=3; c.glossy_bounces=3; c.transparent_max_bounces=16; c.sample_clamp_indirect=4; R_.use_persistent_data=True
-S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Medium High Contrast"; S.view_settings.exposure=.15; R_.resolution_x,R_.resolution_y=1080,1920; R_.image_settings.file_format="JPEG"; R_.image_settings.quality=94; R_.use_motion_blur=True; R_.motion_blur_shutter=.35
+S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Medium High Contrast"; S.view_settings.exposure=.30; R_.resolution_x,R_.resolution_y=1080,1920; R_.image_settings.file_format="JPEG"; R_.image_settings.quality=94; R_.use_motion_blur=True; R_.motion_blur_shutter=.35
 bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath="/tmp/real/scene.blend",compress=True); print("SAVED objects",len(S.objects),"MB",os.path.getsize("/tmp/real/scene.blend")//1000000)

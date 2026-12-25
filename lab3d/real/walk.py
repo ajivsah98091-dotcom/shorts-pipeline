@@ -49,7 +49,7 @@ def walk(rig,frames,speed=1.25,phase=0.0,fps=24,arms="swing",lean=3,step=.66,y0=
             elif arms=="carry": o.rot("upperarm_"+side,f,(Y,sg*46),(X,-22+2*w)); o.rot("lowerarm_"+side,f,(Z,-sg*22),(X,-78))
             for fi in("index","middle","ring","pinky"):
                 if f==1:
-                    g=62 if arms=="push" else 28
+                    g=88 if arms=="push" else 28
                     for j in(1,2,3): o.rot(f"{fi}_0{j}_{side}",1,(Y,sg*g*(.7 if j==1 else .9)))
     for fc in [fc for l in rig.animation_data.action.layers for s in l.strips for cb in s.channelbags for fc in cb.fcurves]:
         for k in fc.keyframe_points: k.interpolation="LINEAR"

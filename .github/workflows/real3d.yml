@@ -1,0 +1,60 @@
+# Realistic 3D test: commit lab3d/real/jobs/<id>.txt (one line: "<script in lab3d/real> <frames>"). Result: silent mp4 in the Release <id>, contact sheet + status in lab3d/real/jobs.
+name: real3d
+on:
+  push:
+    branches: [main]
+    paths: ['lab3d/real/jobs/*.txt']
+permissions:
+  contents: write
+jobs:
+  scene:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs: { id: '${{ steps.w.outputs.id }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 20 }
+      - id: w
+        run: |
+          F=$(git log -1 --name-only --diff-filter=AM --format= -- 'lab3d/real/jobs/*.txt' | head -1); ID=$(basename "$F" .txt); [[ "$ID" =~ ^[A-Za-z0-9._-]+$ ]] || exit 1; read -r SC N < "$F"
+          [[ "$SC" =~ ^[a-z0-9_]+\.py$ && "$N" =~ ^[0-9]+$ ]] || exit 1; { echo "id=$ID"; echo "sc=$SC"; echo "n=$N"; } >> "$GITHUB_OUTPUT"
+      - run: |
+          sudo mkdir -p /home/user && sudo chown "$USER" /home/user; ln -sfn "$PWD/lab3d/real" /home/user/real; sudo apt-get update -qq; bash lab3d/real/setup.sh
+          /tmp/real/v/bin/python lab3d/real/${{ steps.w.outputs.sc }} ${{ steps.w.outputs.n }} 2>&1 | grep -E "SAVED|rror|PERSON|failed" ; test -s /tmp/real/scene.blend
+      - uses: actions/upload-artifact@v4
+        with: { name: scene, path: /tmp/real/scene.blend, compression-level: 0 }
+  render:
+    needs: scene
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: { k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null) & pip install -q bpy==5.3.1; wait
+      - uses: actions/download-artifact@v4
+        with: { name: scene, path: w }
+      - working-directory: w
+        run: python ../lab3d/real/frames.py scene.blend ${{ matrix.k }} 18 | grep -E 'FRAME|rror'
+      - uses: actions/upload-artifact@v4
+        with: { name: 'fr-${{ matrix.k }}', path: w/out }
+  finish:
+    needs: [scene, render]
+    if: always() && needs.scene.outputs.id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env: { GH_TOKEN: '${{ github.token }}', ID: '${{ needs.scene.outputs.id }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { pattern: 'fr-*', path: f, merge-multiple: true }
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; mkdir -p f; URL=none
+          ffmpeg -y -v error -framerate 24 -pattern_type glob -i 'f/*.jpg' -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart final.mp4 && { gh release create "$ID" -t "$ID" -n "realistic 3D test" >/dev/null 2>&1 || true; gh release upload "$ID" final.mp4 --clobber && URL=https://github.com/$GITHUB_REPOSITORY/releases/download/$ID/final.mp4; ffmpeg -y -v error -i final.mp4 -vf "fps=4,scale=216:-1,tile=8x3" -frames:v 1 -q:v 3 lab3d/real/jobs/$ID.jpg; }
+          echo "job=$ID frames=$(ls f | wc -l) $URL" > lab3d/real/jobs/$ID.status; git config user.name shorts-pipeline-bot; git config user.email shorts-pipeline-bot@users.noreply.github.com
+          git add lab3d/real/jobs; git commit -qm "realistic test result: $ID"; for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
