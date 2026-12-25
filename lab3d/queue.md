@@ -3,7 +3,7 @@
 # Story 06 only for the slot of 2027-02-01.
 01 POSTED slot=2026-12-24 job=3d-01-paper-r1 post=3867329a-bd5c-4db3-a7a7-588eacb194ab ep=44 url="https://www.youtube.com/watch?v=vc2r_3f26HI" title="Box Springs With No Springs?!" meta=484228802
 07 SCHEDULED slot=2026-12-25 job=3d-07-paper-r1 post=40b86d5e-a301-4a3d-9567-532fe52b527e ep=45 title="The Invisible Fire Hydrant" url="https://www.youtube.com/watch?v=rqhemiXfCJk" meta=484222260
-12 SCHEDULED slot=2026-12-26 job=3d-12-r2 post=eb2c2253-3085-444b-b7c8-512743b8c5eb ep=46 title="US Homes Hide 240 Volts?!" url="https://www.youtube.com/watch?v=ZnvixN5h7Fs"
+12 SCHEDULED slot=2026-12-26 job=3d-12-r2 post=eb2c2253-3085-444b-b7c8-512743b8c5eb ep=46 title="US Homes Hide 240 Volts?!" url="https://www.youtube.com/watch?v=ZnvixN5h7Fs" meta=485404060
 04 open
 14 open
 10 open
