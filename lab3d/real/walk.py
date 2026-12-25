@@ -54,7 +54,7 @@ def walk(rig,frames,speed=1.25,phase=0.0,fps=24,arms="swing",lean=3,step=.66,y0=
         o.rot("neck_01",f,(X,-stoop*.45-lean*.4)); o.rot("head",f,(X,-stoop*.4-lean*.4),(Z,3*w))
         for side,sg in(("l",1),("r",-1)):
             s_=w*sg
-            if arms=="swing": o.rot("upperarm_"+side,f,(Y,sg*46),(X,(20*s_-2)*amp)); o.rot("lowerarm_"+side,f,(o.tw(side)[0],35*sg),(X,-(16+11*max(0,-s_)))); o.rot("hand_"+side,f,(o.tw(side)[0],35*sg))
+            if arms=="swing": o.rot("upperarm_"+side,f,(Y,sg*46),(X,(20*s_-2)*amp)); o.rot("lowerarm_"+side,f,(o.tw(side)[0],6*sg),(X,-(16+11*max(0,-s_)))); o.rot("hand_"+side,f,(o.tw(side)[0],6*sg))
             elif arms=="push": o.rot("clavicle_"+side,f,(Z,-sg*4)); o.rot("upperarm_"+side,f,(Y,sg*44),(X,-28+1.2*w)); o.rot("lowerarm_"+side,f,(X,-38-1.2*w)); o.rot("hand_"+side,f,(X,10))
             elif arms=="carry": o.rot("upperarm_"+side,f,(Y,sg*46),(X,-22+2*w)); o.rot("lowerarm_"+side,f,(Z,-sg*22),(X,-78))
             if f==1: o.curl(side,72 if arms=="push" else 24)
@@ -68,5 +68,5 @@ def stand(rig,frames,x0,y0,face,seed=0,look=0,arms="rest",fps=24):
         o.rot("spine_01",f,(Y,-1.2*w)); o.rot("spine_03",f,(X,1.2*math.sin(t*1.7+p)+4)); o.rot("head",f,(X,3),(Z,look+7*math.sin(t*.55+p))); o.rot("neck_01",f,(Z,look*.5))
         for side,sg in(("l",1),("r",-1)):
             if arms=="carry": o.rot("upperarm_"+side,f,(Y,sg*46),(X,-18+w)); o.rot("lowerarm_"+side,f,(Z,-sg*24),(X,-80))
-            else: o.rot("upperarm_"+side,f,(Y,sg*(46+w)),(X,-3+2*w)); o.rot("lowerarm_"+side,f,(o.tw(side)[0],35*sg),(X,-14)); o.rot("hand_"+side,f,(o.tw(side)[0],35*sg))
+            else: o.rot("upperarm_"+side,f,(Y,sg*(46+w)),(X,-3+2*w)); o.rot("lowerarm_"+side,f,(o.tw(side)[0],6*sg),(X,-14)); o.rot("hand_"+side,f,(o.tw(side)[0],6*sg))
             if f==1: o.curl(side,22)

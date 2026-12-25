@@ -21,7 +21,7 @@ class Actor(Body):
         for n,b,k in zip(("spine_01","spine_02","spine_03"),bend,(.3,.35,.35)): s.rot(n,f,(X,b),(Y,side*k),(Z,twist*k))
         s.rot("neck_01",f,(X,neck),(Z,head[1]*.35)); s.rot("head",f,(X,head[0]),(Y,head[2]),(Z,head[1]*.65))
         for sd,a in(("l",armL),("r",armR)):
-            sg=1 if sd=="l" else -1; d,fw,el,inn=a or(46,-2,-14,0); s.rot("upperarm_"+sd,f,(Y,sg*d),(X,-fw)); s.rot("lowerarm_"+sd,f,(s.tw(sd)[0],35*sg),(X,el),(Z,-sg*inn)); s.rot("hand_"+sd,f,(s.tw(sd)[0],35*sg))
+            sg=1 if sd=="l" else -1; d,fw,el,inn=a or(46,-2,-14,0); s.rot("upperarm_"+sd,f,(Y,sg*d),(X,-fw)); s.rot("lowerarm_"+sd,f,(s.tw(sd)[0],16*sg),(X,el),(Z,-sg*inn)); s.rot("hand_"+sd,f,(s.tw(sd)[0],14*sg))
     def grip(s,side,target):
         """hand follows an empty (keep the arm bent in pose())"""
         c=s.r.pose.bones["lowerarm_"+side].constraints.new("IK"); c.target=target; c.chain_count=2; c.iterations=60; s.ik[side]=c; return c

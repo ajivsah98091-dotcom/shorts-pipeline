@@ -25,6 +25,14 @@ src=open("/home/user/real/street.py").read(); i=src.index("def dull("); j=src.in
 th,tr_=human("THIEF",age=.62,weight=.38,muscle=.6,height=.5,skin=sk("jartur69_middleage_slavic_male_with_genitals_and_beard"),hair=hr("short02"),clothes=c_("toigo_wool_pants","toigo_fisherman_sweater","toigo_ankle_boots_male","jujube_newsboy_cap"),
  expr=lambda b:expr(b,eyebrows_left_down=.35,eyebrows_right_down=.35,eyebrows_left_inner_up=.2,eyebrows_right_inner_up=.2,eye_left_slit=.25,eye_right_slit=.25,mouth_corner_puller=.12,mouth_open=.0))
 dull(th,(.40,.46,.36)); cap(th)
+def under(b,rig):
+    """hides the skin under pullover, suit and trousers, so that nothing pokes through"""
+    bn=rig.data.bones; top=bn["clavicle_l"].head_local.z+.005; hid={"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","upperarm_l","upperarm_r","pelvis"}; gi={g.index:g.name for g in b.vertex_groups if g.name in bn}; g=b.vertex_groups.new(name="under"); n=[]
+    for v in b.data.vertices:
+        w=[(q.weight,gi[q.group]) for q in v.groups if q.group in gi]
+        if w and max(w)[1] in hid and v.co.z<top: n.append(v.index)
+    g.add(n,1,"REPLACE"); m=b.modifiers.new("under","MASK"); m.vertex_group="under"; m.invert_vertex_group=True
+under(th,tr_)
 T=Actor(tr_)
 # ---------- the suitcase (own space: long side x, opening +z, handle at -y) ----------
 lea=ph.tex(["brown_leather","fabric_leather_01"],.6,tint=(.62,.44,.30),rough=.05); lin=pm("lining",(.34,.27,.18),.95); met=pm("met",(.45,.36,.20),.35,Metallic=.9); strap=pm("strap",(.10,.05,.025),.5)
@@ -143,13 +151,13 @@ for l in hr_.animation_data.action.layers:
             for fc in cb.fcurves:
                 if fc.data_path=="location" and fc.array_index==2 and len(fc.keyframe_points)==N:
                     for k in fc.keyframe_points: k.co.y=ROAD
-W=[("M1",dict(age=.7,weight=.6,skin=sk("middleage_caucasian_male"),hair=hr("short03"),clothes=c_("toigo_male_double-breasted_suit","shoes01","fedora01")),(.42,.38,.34),(.35,10.4,0,1.18,.3),0),
+W=[("M1",dict(age=.7,weight=.6,skin=sk("middleage_caucasian_male"),hair=hr("short03"),clothes=c_("toigo_male_double-breasted_suit","shoes01","fedora01")),(.42,.38,.34),(-.72,10.6,0,1.18,.3),0),
  ("F1",dict(gender=0,age=.6,skin=sk("middleage_caucasian_female"),hair=hr("bob02"),clothes=c_("toigo_female_double-breasted_suit","cortu_t-bar","aethelraed_unraed_cloche_hat")),(.56,.40,.38),(-3.0,13.5,0,1.12,.0),0),
  ("M2",dict(age=.55,weight=.4,height=.6,skin=sk("young_caucasian_male"),hair=hr("short04"),clothes=c_("toigo_male_suit_3","shoes02","fedora_cocked")),(.46,.42,.40),(-4.9,-6.2,180,1.25,.65),0),
  ("M3",dict(age=.8,weight=.55,height=.45,skin=sk("old_caucasian_male"),hair=hr("short02"),clothes=c_("toigo_male_suit_tie_and_jacket","shoes01","jujube_newsboy_cap")),(.44,.42,.40),(4.5,12,0,1.0,.4),0),
  ("F2",dict(gender=0,age=.75,weight=.6,skin=sk("old_caucasian_female"),hair=hr("bob01"),clothes=c_("toigo_female_suit","cortu_t-bar")),(.44,.40,.50),(-5.1,6.4,60),1),
  ("M4",dict(age=.6,weight=.5,height=.58,skin=sk("middleage_caucasian_male"),clothes=c_("toigo_fisherman_sweater","toigo_wool_pants","toigo_ankle_boots_male","fedora01")),(.40,.44,.50),(-5.0,7.3,75),1),
- ("F4",dict(gender=0,age=.55,skin=sk("young_caucasian_female"),hair=hr("bob01"),clothes=c_("toigo_female_suit_2","cortu_t-bar","aethelraed_unraed_cloche_hat")),(.40,.46,.44),(1.9,-3.4,180,1.2,.2),0)]
+ ("F4",dict(gender=0,age=.55,skin=sk("young_caucasian_female"),hair=hr("bob01"),clothes=c_("toigo_female_suit_2","cortu_t-bar","aethelraed_unraed_cloche_hat")),(.40,.46,.44),(-.15,-3.4,180,1.2,.2),0)]
 for nme,kw,tint,a,still in W:
     try:
         b,rg=human(nme,**{k:v for k,v in kw.items() if k!="clothes"},clothes=[x for x in kw["clothes"] if x],expr=lambda b:expr(b,mouth_corner_puller=random.uniform(0,.3),eyebrows_left_down=.25,eyebrows_right_down=.25)); dull(b,tint); cap(b)
@@ -175,12 +183,12 @@ def fill(name,loc,tgt,e,size,col,spans):
 fill("f0",(-2.6,-1.6,2.0),(GX,GY,.8),45,1.4,(1,.86,.70),(0,)); fill("f1",(-.9,-1.9,2.2),(DX,DY,1.1),60,1.5,(1,.88,.74),(1,2))
 for i,yy_ in enumerate((14,24,40)):
     m=bpy.data.materials.new("haze"); m.use_nodes=True; n=m.node_tree; n.nodes.clear(); o_=n.nodes.new("ShaderNodeOutputMaterial"); mx=n.nodes.new("ShaderNodeMixShader"); t_=n.nodes.new("ShaderNodeBsdfTransparent"); em=n.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value=(.95,.78,.56,1); em.inputs[1].default_value=.75; mx.inputs[0].default_value=(.06,.13,.24)[i]; n.links.new(t_.outputs[0],mx.inputs[1]); n.links.new(em.outputs[0],mx.inputs[2]); n.links.new(mx.outputs[0],o_.inputs[0]); m.cycles.emission_sampling="NONE"
-    bpy.ops.mesh.primitive_plane_add(size=1,location=(0,yy_,38),rotation=(math.pi/2,0,0)); h=bpy.context.object; h.scale=(12.3,78,1); h.data.materials.append(m); h.visible_shadow=False; h.visible_diffuse=False; h.visible_glossy=False
+    bpy.ops.mesh.primitive_plane_add(size=1,location=(0,yy_,38),rotation=(math.pi/2,0,0)); h=bpy.context.object; h.scale=(90,78,1); h.data.materials.append(m); h.visible_shadow=False; h.visible_diffuse=False; h.visible_glossy=False
 # ---------- camera ----------
 cam=bpy.data.cameras.new("cam"); co=bpy.data.objects.new("cam",cam); C.objects.link(co); S.camera=co; cam.sensor_fit="VERTICAL"; cam.sensor_height=36; tg=bpy.data.objects.new("tg",None); C.objects.link(tg); t=co.constraints.new("TRACK_TO"); t.target=tg; t.track_axis="TRACK_NEGATIVE_Z"; t.up_axis="UP_Y"; cam.dof.use_dof=True; cam.dof.focus_object=tg
 SH=[(36,2.2,(-3.75,-.95,.62),(-4.58,1.45,.72),(-3.95,-.62,.70),(-4.58,1.45,.66)),
  (34,2.2,(-1.35,-1.35,.62),(DX+.02,DY+.15,.98),(-1.55,-1.05,.50),(DX+.02,DY+.15,.86)),
- (62,2.0,(-1.95,-.95,1.60),(DX,DY+.42,1.42),(-2.05,-.68,1.58),(DX,DY+.42,1.46)),
+ (74,2.0,(-1.95,-.95,1.60),(DX,DY+.42,1.50),(-2.05,-.68,1.60),(DX,DY+.42,1.54)),
  (30,2.8,(-2.75,-.35,.24),(-2.15,3.6,.95),(-2.65,-.20,.27),(-2.05,5.6,1.0)),
  (30,4.0,(-1.75,-2.9,1.15),(-1.75,5.0,.95),(-1.5,-3.6,2.45),(-1.7,5.0,.80))]
 for f in range(1,N+1):
