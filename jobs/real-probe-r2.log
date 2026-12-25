@@ -1,0 +1,385 @@
+__init__.py
+_classmanager.py
+_preferences.py
+blender_manifest.toml
+data
+entities
+services
+ui
+.
+./ui
+./ui/operations
+./ui/operations/faceops
+./ui/operations/matops
+./ui/operations/sculpt
+./ui/operations/animops
+./ui/operations/boneops
+./ui/operations/poseops
+./ui/operations/exportops
+./ui/operations/basemeshops
+./ui/operations/ai
+./ui/operations/rigops
+./ui/haireditorpanel
+./ui/haireditorpanel/properties
+./ui/haireditorpanel/operators
+./ui/new_human
+./ui/new_human/importerpresets
+./ui/new_human/newhuman
+./ui/new_human/randomize
+./ui/new_human/importer
+./ui/model
+./ui/model/properties
+./ui/model/operators
+./ui/system
+./ui/system/dirresources
+./ui/system/webresources
+./ui/rigging
+./ui/rigging/rigifyrig
+./ui/rigging/customrig
+./ui/rigging/standardrig
+./ui/rigging/applypose
+./ui/presets
+./ui/presets/enhancedsettings
+./ui/presets/makeuppresets
+./ui/presets/eyesettings
+./ui/presets/humanpresets
+./ui/developer
+./ui/developer/properties
+./ui/developer/operators
+./ui/start_here
+./ui/start_here/operators
+./ui/apply_assets
+./ui/apply_assets/useexpression
+./ui/apply_assets/assetlibrary
+./ui/apply_assets/loadclothes
+./ui/create_assets
+./ui/create_assets/makeskin
+./ui/create_assets/makeup
+./ui/create_assets/makerig
+./ui/create_assets/maketarget
+./ui/create_assets/makepose
+./ui/create_assets/makeweight
+./ui/create_assets/makeclothes
+./ui/create_assets/makeexpression
+./services
+./data
+./data/3dobjs
+./data/textures
+./data/rigs
+==API
+services/humanservice.py:43:    def __init__(self):
+services/humanservice.py:48:    def update_list_of_human_presets():
+services/humanservice.py:68:    def get_list_of_human_presets(as_list_enum=True, use_cache=True):
+services/humanservice.py:94:    def _populate_human_info_with_makeup_info(human_info, basemesh):
+services/humanservice.py:118:    def _populate_human_info_with_skin_info(human_info, basemesh):
+services/humanservice.py:187:    def _populate_human_info_with_eye_material_info(human_info, basemesh):
+services/humanservice.py:228:    def _populate_human_info_with_basemesh_info(human_info, basemesh):
+services/humanservice.py:234:    def _populate_human_info_with_expression_info(human_info, basemesh):
+services/humanservice.py:260:    def _populate_human_info_with_rig_info(human_info, basemesh):
+services/humanservice.py:277:    def _populate_human_info_with_bodyparts_info(human_info, basemesh):
+services/humanservice.py:307:    def _populate_human_info_with_clothes_info(human_info, basemesh):
+services/humanservice.py:334:    def _populate_human_info_with_proxy_info(human_info, basemesh):
+services/humanservice.py:344:    def _populate_alternative_material(human_info, obj):
+services/humanservice.py:357:    def _create_default_human_info_dict():
+services/humanservice.py:381:    def serialize_to_json_string(basemesh, save_clothes=False):
+services/humanservice.py:419:    def serialize_to_json_file(basemesh, filename, save_clothes=False):
+services/humanservice.py:441:    def _proxy_corrective(proxymesh):
+services/humanservice.py:481:    def add_mhclo_asset(mhclo_file, basemesh, asset_type="Clothes", subdiv_levels=1, material_type="MAKESKIN",
+services/humanservice.py:652:    def _check_add_rig(human_info, basemesh):
+services/humanservice.py:668:    def _check_add_bodyparts(human_info, basemesh, subdiv_levels=1, material_model=None, eyes_material_model=None):
+services/humanservice.py:693:    def _check_add_clothes(human_info, basemesh, subdiv_levels=1, material_model=None):
+services/humanservice.py:718:    def _check_add_proxy(human_info, basemesh, subdiv_levels=1):
+services/humanservice.py:753:    def set_character_skin(mhmat_file, basemesh, bodyproxy=None, skin_type="ENHANCED_SSS", material_instances=True, slot_overrides=None,
+services/humanservice.py:890:    def _set_skin(human_info, basemesh):
+services/humanservice.py:934:    def _set_eyes(human_info, basemesh, material_model=None):
+services/humanservice.py:975:    def _load_targets(human_info, basemesh):
+services/humanservice.py:987:    def _apply_expressions_from_human_info(human_info, basemesh):
+services/humanservice.py:1052:    def deserialize_from_dict(human_info, deserialization_settings):
+services/humanservice.py:1174:    def get_default_deserialization_settings():
+services/humanservice.py:1197:    def deserialize_from_json_file(filename, deserialization_settings):
+services/humanservice.py:1223:    def _parse_mhm_modifier_line(human_info, line):
+services/humanservice.py:1270:    def _check_parse_mhm_bodypart_line(human_info, line, perform_deep_search=True):
+services/humanservice.py:1343:    def _check_parse_mhm_clothes_line(human_info, line, perform_deep_search=False):
+services/humanservice.py:1429:    def deserialize_from_mhm(filename, deserialization_settings):
+services/humanservice.py:1504:    def create_human(mask_helpers=True, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=0.1, macro_detail_dict=None):
+services/humanservice.py:1571:    def add_builtin_rig(basemesh, rig_name, *, import_weights=True, operator=None):
+services/humanservice.py:1646:    def add_custom_rig(basemesh, rig_name, *, import_weights=True, operator=None):
+services/humanservice.py:1691:    def refit(blender_object, *, operator=None):
+services/humanservice.py:1759:    def get_asset_sources_of_equipped_mesh_assets(basemesh):
+services/humanservice.py:1781:    def unload_mhclo_asset(basemesh, asset):
+./services/humanservice.py
+43:    def __init__(self):
+44-        """You should not instance HumanService. Use its static methods instead."""
+45-        raise RuntimeError("You should not instance HumanService. Use its static methods instead.")
+46-
+47-    @staticmethod
+48-    def update_list_of_human_presets():
+49-        """
+50-        Updates the global list of human presets by scanning the user configuration directory for files
+51-        matching the pattern 'human.*.json'. The names of these files are extracted and stored in the
+--
+94:    def _populate_human_info_with_makeup_info(human_info, basemesh):
+95-        _LOG.enter()
+96-        human_info["makeup"] = []
+97-        material = MaterialService.get_material(basemesh)
+98-        if material is None:
+99-            return
+100-        material_type = MaterialService.identify_material(material)
+101-        _LOG.debug("Material type", material_type)
+102-        if material_type not in ["layered_skin", "makeskin"]:
+--
+118:    def _populate_human_info_with_skin_info(human_info, basemesh):
+119-        _LOG.enter()
+120-        proxymesh = ObjectService.find_object_of_type_amongst_nearest_relatives(basemesh, "Proxymeshes")
+121-
+122-        bodyobject = basemesh
+123-        if proxymesh and proxymesh is not None:
+124-            bodyobject = proxymesh
+125-
+126-        skin = HumanObjectProperties.get_value("material_source", entity_reference=bodyobject)
+--
+187:    def _populate_human_info_with_eye_material_info(human_info, basemesh):
+188-        _LOG.enter()
+189-        eyes = ObjectService.find_object_of_type_amongst_nearest_relatives(basemesh, "Eyes")
+190-
+191-        if not eyes:
+192-            return
+193-
+194-        if not MaterialService.has_materials(eyes):
+195-            human_info["eyes_material_type"] = "NONE"
+--
+228:    def _populate_human_info_with_basemesh_info(human_info, basemesh):
+229-        _LOG.enter()
+230-        human_info["phenotype"] = TargetService.get_macro_info_dict_from_basemesh(basemesh)
+231-        human_info["targets"] = TargetService.get_target_stack(basemesh, exclude_starts_with=("$md-", "!ex-"))
+232-
+233-    @staticmethod
+234:    def _populate_human_info_with_expression_info(human_info, basemesh):
+235-        """Write the applied-expressions stack into ``human_info["expressions"]``.
+236-
+237-        Source of truth is ``basemesh[APPLIED_EXPRESSIONS_PROP]`` (a JSON-encoded string).
+238-        Output is a list of ``{"asset": ..., "weight": ...}`` entries sorted by ``asset`` for
+239-        deterministic JSON output. Empty list when the property is absent.
+240-        """
+241-        _LOG.enter()
+242-        from .faceservice import FaceService  # pylint: disable=C0415
+--
+260:    def _populate_human_info_with_rig_info(human_info, basemesh):
+261-        _LOG.enter()
+262-        armature_object = ObjectService.find_object_of_type_amongst_nearest_relatives(basemesh, "Skeleton")
+263-        if not armature_object is None:
+264-            rig_type = RigService.identify_rig(armature_object)
+265-            if rig_type is None or rig_type in ("unknown", "unkown"):
+266-                raise ValueError("Could not identify rig type. Custom rigs cannot be serialized.")
+267-            if rig_type.startswith("rigify_generated"):
+268-                inferred = RigService.infer_metarig_type_from_generated(armature_object)
+--
+277:    def _populate_human_info_with_bodyparts_info(human_info, basemesh):
+278-        _LOG.enter()
+279-        if not "color_adjustments" in human_info:
+280-            human_info["color_adjustments"] = dict()
+281-        for bodypart in ["Eyes", "Eyelashes", "Eyebrows", "Tongue", "Teeth", "Hair"]:
+282-            bodypart_obj = ObjectService.find_object_of_type_amongst_nearest_relatives(basemesh, bodypart)
+283-            _LOG.debug(bodypart, bodypart_obj)
+284-            if not bodypart_obj is None:
+285-                asset_source = GeneralObjectProperties.get_value("asset_source", entity_reference=bodypart_obj)
+--
+307:    def _populate_human_info_with_clothes_info(human_info, basemesh):
+308-        _LOG.enter()
+309-        if not "color_adjustments" in human_info:
+310-            human_info["color_adjustments"] = dict()
+311-        if not "clothes" in human_info:
+312-            human_info["clothes"] = []
+313-
+314-        for clothes_obj in ObjectService.find_all_objects_of_type_amongst_nearest_relatives(basemesh, "Clothes"):
+315-            _LOG.debug("Found clothes", clothes_obj)
+--
+334:    def _populate_human_info_with_proxy_info(human_info, basemesh):
+335-        _LOG.enter()
+336-        proxy = ObjectService.find_object_of_type_amongst_nearest_relatives(basemesh, "Proxymeshes")
+337-        if not proxy:
+338-            return
+339-        asset_source = GeneralObjectProperties.get_value("asset_source", entity_reference=proxy)
+340-        if not asset_source is None:
+341-            human_info["proxy"] = str(asset_source).strip()
+342-
+--
+344:    def _populate_alternative_material(human_info, obj):
+345-        _LOG.enter()
+346-        if not obj:
+347-            return
+348-        alternative_material = GeneralObjectProperties.get_value("alternative_material", entity_reference=obj)
+349-        uuid = GeneralObjectProperties.get_value("uuid", entity_reference=obj)
+350-        _LOG.debug("alternative_material, uuid", (alternative_material, uuid))
+351-        if alternative_material and uuid:
+352-            if not "alternative_materials" in human_info:
+--
+357:    def _create_default_human_info_dict():
+358-        _LOG.enter()
+359-        human_info = dict()
+360-        human_info["phenotype"] = TargetService.get_default_macro_info_dict()
+361-        human_info["rig"] = ""
+362-        human_info["eyes"] = ""
+363-        human_info["eyebrows"] = ""
+364-        human_info["eyelashes"] = ""
+365-        human_info["tongue"] = ""
+--
+441:    def _proxy_corrective(proxymesh):
+442-        _LOG.enter()
+443-        uuid = GeneralObjectProperties.get_value("uuid", entity_reference=proxymesh)
+444-        if not uuid:
+445-            _LOG.warn("Tried to do proxy corrective for an object without uuid", proxymesh)
+446-            return
+447-
+448-        metadata = LocationService.get_mpfb_data("mesh_metadata")
+449-        corrective_path = os.path.join(metadata, "proxy_corrective.json")
+--
+481:    def add_mhclo_asset(mhclo_file, basemesh, asset_type="Clothes", subdiv_levels=1, material_type="MAKESKIN",
+482-                        alternative_materials=None, color_adjustments=None,
+483-                        set_up_rigging=True, interpolate_weights=True, import_subrig=True, import_weights=True,
+484-                        *, operator=None):
+485-        """
+486-        Adds an MHCLO asset to the given basemesh.
+487-
+488-        Args:
+489-            mhclo_file (str): The path to the MHCLO file to load.
+--
+652:    def _check_add_rig(human_info, basemesh):
+653-        rig = None
+654-        if "rig" in human_info and not human_info["rig"] is None and not str(human_info["rig"]).strip() == "":
+655-            rig_name = human_info["rig"]
+656-            _LOG.debug("Adding rig:", rig_name)
+657-            if rig_name.startswith("custom."):
+658-                rig = HumanService.add_custom_rig(basemesh, rig_name, import_weights=True)
+659-            else:
+660-                rig = HumanService.add_builtin_rig(basemesh, rig_name, import_weights=True)
+--
+668:    def _check_add_bodyparts(human_info, basemesh, subdiv_levels=1, material_model=None, eyes_material_model=None):
+669-        for bodypart in ["eyes", "eyelashes", "eyebrows", "tongue", "teeth", "hair"]:
+670-            if bodypart in human_info and not human_info[bodypart] is None and not str(human_info[bodypart]).strip() == "":
+671-                asset_filename = human_info[bodypart]
+cut: write error: Broken pipe
+104:    def __init__(self):
+108:    def shapekey_is_target(shapekey_name):
+129:    def bake_targets(basemesh):
+154:    def translate_mhm_target_line_to_target_fragment(mhm_line):
+194:    def target_full_path(target_name):
+215:        def _match_in(paths):
+257:    def create_shape_key(blender_object, shape_key_name, also_create_basis=True, create_from_mix=False):
+295:    def get_shape_key_as_dict(blender_object, shape_key_name: str | bpy.types.ShapeKey, *,
+358:    def _set_shape_key_coords_from_dict(blender_object, shape_key, info, *, scale_factor=None):
+383:    def shape_key_info_as_target_string(shape_key_info, include_header=True):
+401:        def fmt(value):
+415:    def _target_string_to_shape_key_info(target_string, shape_key_name):
+445:    def target_string_to_shape_key(target_string, shape_key_name, blender_object, *, reuse_existing=False):
+485:    def _load_mirror_table():
+516:    def symmetrize_shape_key(blender_object, shape_key_name, copy_left_to_right=True):
+550:    def get_target_stack(blender_object, exclude_starts_with=None, exclude_ends_with=None):
+617:    def has_any_shapekey(blender_object):
+636:    def has_target(blender_object, target_name, also_check_for_encoded=True):
+664:    def get_target_value(blender_object, target_name):
+689:    def set_target_value(blender_object, target_name, value, delete_target_on_zero=False):
+722:    def bulk_load_targets(blender_object, target_stack, encode_target_names=False):
+778:    def load_target(blender_object, full_path, *, weight=0.0, name=None):
+839:    def get_default_macro_info_dict():
+866:    def get_macro_info_dict_from_basemesh(basemesh):
+896:    def _interpolate_macro_components(macro_name, value):
+933:    def calculate_target_stack_from_macro_info_dict(macro_info, cutoff=0.01):
+1113:    def get_current_macro_targets(basemesh, decode_names=True):
+1139:    def reapply_all_details(basemesh, remove_zero_weight_targets=True):
+1158:    def reapply_macro_details(basemesh, remove_zero_weight_targets=True):
+1208:    def encode_shapekey_name(original_name):
+1227:    def decode_shapekey_name(encoded_name):
+1246:    def macrodetail_filename_to_shapekey_name(filename, encode_name: bool=False):
+1263:    def filename_to_shapekey_name(filename, *, macrodetail: bool | None=False, encode_name: bool | None=None):
+1301:    def expression_name_to_shapekey_name(face_unit_name):
+1319:    def shapekey_name_to_expression_name(shapekey_name):
+1334:    def prune_shapekeys(blender_object, cutoff=0.0001):
+./services/locationservice.py:26:    def __init__(self):
+./services/locationservice.py:91:    def update_mh_data(self):
+./services/locationservice.py:98:    def update_second_root(self):
+./services/locationservice.py:105:    def _check_set_second_root(self):
+./services/locationservice.py:121:    def _check_set_mh_user_dir(self):
+./services/locationservice.py:165:    def update_mh_user_data_if_relevant(self, new_path):
+./services/locationservice.py:175:    def ensure_relevant_directories_exist(self):
+./services/locationservice.py:196:    def _return_path(self, path, sub_path: Optional[str] = None) -> str:
+./services/locationservice.py:204:    def get_user_home(self, sub_path: Optional[str] = None) -> str:
+./services/locationservice.py:217:    def get_user_data(self, sub_path: Optional[str] = None) -> str:
+./services/locationservice.py:230:    def get_user_config(self, sub_path: Optional[str] = None) -> str:
+./services/locationservice.py:243:    def get_user_cache(self, sub_path: Optional[str] = None) -> str:
+./services/locationservice.py:256:    def get_mpfb_data(self, sub_path: Optional[str] = None) -> str:
+./services/locationservice.py:269:    def get_mpfb_root(self, sub_path: Optional[str] = None) -> str:
+./services/locationservice.py:282:    def get_second_root(self, sub_path: Optional[str] = None) -> str:
+./services/locationservice.py:308:    def get_log_dir(self, sub_path: Optional[str] = None) -> str:
+./services/locationservice.py:321:    def get_mh_user_data(self, sub_path: Optional[str] = None) -> str:
+./services/locationservice.py:336:    def get_mpfb_test(self, sub_path: Optional[str] = None) -> str:
+./services/locationservice.py:349:    def is_source_dist(self):
+./services/locationservice.py:358:    def is_mh_user_data_enabled(self):
+./services/locationservice.py:367:    def is_mh_auto_user_data_enabled(self):
+./services/animationservice.py:25:    def __init__(self):
+./services/animationservice.py:30:    def import_bvh_file_as_pose(dest_rig: bpy.types.Object, bvh_file_path: str) -> None:
+./services/animationservice.py:98:    def get_max_keyframe(armature_object: bpy.types.Object) -> Optional[int]:
+./services/animationservice.py:136:    def make_cyclic(armature_object: bpy.types.Object, bone_with_offset: Optional[str] = None) -> None:
+./services/animationservice.py:152:    def get_bone_movement_distance(armature_object: bpy.types.Object, bone_name: str, start_keyframe: int, end_keyframe: int) -> list:
+./services/animationservice.py:192:    def move_bone_for_all_keyframes(armature_object: bpy.types.Object, bone_name: str, distance: list, start_keyframe: int, end_keyframe: int) -> None:
+./services/animationservice.py:224:    def duplicate_keyframes(armature_object: bpy.types.Object, start_duplicate_at: int, first_keyframe: int, last_keyframe: int) -> None:
+./services/animationservice.py:248:    def duplicate_keyframe(armature_object: bpy.types.Object, source_keyframe: int, target_keyframe: int) -> None:
+./services/animationservice.py:294:    def get_key_frames_as_dict(armature_object: bpy.types.Object) -> dict:
+./services/animationservice.py:366:    def set_key_frames_from_dict(armature_object: bpy.types.Object, animation_dict: dict, frame_offset: int = 0, skip_first_frame: bool = False) -> None:
+==PACKS
+## makehuman_system_assets
+https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+## suits01
+https://files.makehumancommunity.org/asset_packs/suits01/suits01_cc0.zip
+https://files2.makehumancommunity.org/asset_packs/suits01/suits01_cc0.zip
+## skins01
+https://files.makehumancommunity.org/asset_packs/skins01/skins01_cc0.zip
+https://files2.makehumancommunity.org/asset_packs/skins01/skins01_cc0.zip
+## skins02
+https://files.makehumancommunity.org/asset_packs/skins02/skins02_cc0.zip
+https://files2.makehumancommunity.org/asset_packs/skins02/skins02_cc0.zip
+## hats01
+https://files.makehumancommunity.org/asset_packs/hats01/hats01_cc0.zip
+https://files2.makehumancommunity.org/asset_packs/hats01/hats01_cc0.zip
+## hats03
+https://files.makehumancommunity.org/asset_packs/hats03/hats03_cc-by.zip
+https://files2.makehumancommunity.org/asset_packs/hats03/hats03_cc-by.zip
+## shoes01
+https://files.makehumancommunity.org/asset_packs/shoes01/shoes01_cc0.zip
+https://files2.makehumancommunity.org/asset_packs/shoes01/shoes01_cc0.zip
+## shoes02
+https://files.makehumancommunity.org/asset_packs/shoes02/shoes02_ccby.zip
+https://files2.makehumancommunity.org/asset_packs/shoes02/shoes02_ccby.zip
+## pants01
+https://files.makehumancommunity.org/asset_packs/pants01/pants01_cc0.zip
+https://files2.makehumancommunity.org/asset_packs/pants01/pants01_cc0.zip
+## pants02
+https://files.makehumancommunity.org/asset_packs/pants02/pants02_ccby.zip
+https://files2.makehumancommunity.org/asset_packs/pants02/pants02_ccby.zip
+## shirts01
+https://files.makehumancommunity.org/asset_packs/shirts01/shirts01_cc0.zip
+https://files2.makehumancommunity.org/asset_packs/shirts01/shirts01_cc0.zip
+## shirts02
+https://files.makehumancommunity.org/asset_packs/shirts02/shirts02_ccby.zip
+https://files2.makehumancommunity.org/asset_packs/shirts02/shirts02_ccby.zip
+## coats01
+## dress01
+https://files.makehumancommunity.org/asset_packs/dress01/dress01_cc0.zip
+https://files2.makehumancommunity.org/asset_packs/dress01/dress01_cc0.zip
+## hair01
+https://files.makehumancommunity.org/asset_packs/hair01/hair01_cc0.zip
+https://files2.makehumancommunity.org/asset_packs/hair01/hair01_cc0.zip
+## hair02
+https://files.makehumancommunity.org/asset_packs/hair02/hair02_ccby.zip
+https://files2.makehumancommunity.org/asset_packs/hair02/hair02_ccby.zip
+## hair03
+https://files.makehumancommunity.org/asset_packs/hair03/hair03_ccby.zip
+https://files2.makehumancommunity.org/asset_packs/hair03/hair03_ccby.zip
+## poses01
+https://files.makehumancommunity.org/asset_packs/poses01/poses01_cc0.zip
+https://files2.makehumancommunity.org/asset_packs/poses01/poses01_cc0.zip
+## equipment01
+https://files.makehumancommunity.org/asset_packs/equipment01/equipment01_cc0.zip
+https://files2.makehumancommunity.org/asset_packs/equipment01/equipment01_cc0.zip
+assetpacks/animal01.html assetpacks/animal02.html assetpacks/animal03.html assetpacks/animal04.html assetpacks/arms01.html assetpacks/bodyparts01.html assetpacks/bodyparts02.html assetpacks/bodyparts03.html assetpacks/bodyparts04.html assetpacks/bodyparts05.html assetpacks/bodyparts06.html assetpacks/cheek01.html assetpacks/dress01.html assetpacks/dress02.html assetpacks/dress03.html assetpacks/ears01.html assetpacks/equipment01.html assetpacks/equipment02.html assetpacks/equipment03.html assetpacks/eyebrows01.html assetpacks/eyelashes01.html assetpacks/faceunits01.html assetpacks/faq.html assetpacks/glasses01.html assetpacks/glasses02.html assetpacks/gloves01.html assetpacks/hair01.html assetpacks/hair02.html assetpacks/hair03.html assetpacks/haireditor.html assetpacks/hands01.html assetpacks/hats01.html assetpacks/hats02.html assetpacks/hats03.html assetpacks/hats04.html assetpacks/makehuman_system_assets.html assetpacks/masks01.html assetpacks/masks02.html assetpacks/nose01.html assetpacks/pants01.html assetpacks/pants02.html assetpacks/pants03.html assetpacks/poses01.html assetpacks/poses02.html assetpacks/release_20221122.html assetpacks/shirts01.html assetpacks/shirts02.html assetpacks/shirts03.html assetpacks/shoes01.html assetpacks/shoes02.html assetpacks/shoes03.html assetpacks/skins01.html assetpacks/skins02.html assetpacks/skins03.html assetpacks/skirts01.html assetpacks/skirts02.html assetpacks/suits01.html assetpacks/suits02.html assetpacks/suits03.html assetpacks/system_clothes_materials01.html assetpacks/system_hair_materials01.html assetpacks/underwear01.html assetpacks/underwear02.html assetpacks/underwear03.html assetpacks/underwear04.html assetpacks/visemes01.html assetpacks/visemes02.html 
