@@ -2,6 +2,7 @@
 # Written by lab3d/state.py (see its first lines for the stages). Do not edit a line by hand while a run is working on it.
 # Story 06 only for the slot of 2027-02-01.
 # Order after the opening test (12 04 14 10 20 17) set on 2026-12-26 with Ajiv's yes: stories most like the fire hydrant first (07: a hidden everyday thing, one question, the answer in steps); topics that already ran as older videos later.
+# 35 to 37 = new stories of 2026-12-26 (hydrant code, empty house, moved door): material in kit/v3d, see GUIDE.md "Stories 35 and up", not in Drive.
 01 POSTED slot=2026-12-24 job=3d-01-paper-r1 post=3867329a-bd5c-4db3-a7a7-588eacb194ab ep=44 url="https://www.youtube.com/watch?v=vc2r_3f26HI" title="Box Springs With No Springs?!" meta=484228802
 07 SCHEDULED slot=2026-12-25 job=3d-07-paper-r1 post=40b86d5e-a301-4a3d-9567-532fe52b527e ep=45 title="The Invisible Fire Hydrant" url="https://www.youtube.com/watch?v=rqhemiXfCJk" meta=484222260
 12 SCHEDULED slot=2026-12-26 job=3d-12-r2 post=eb2c2253-3085-444b-b7c8-512743b8c5eb ep=46 title="US Homes Hide 240 Volts?!" url="https://www.youtube.com/watch?v=ZnvixN5h7Fs" meta=485404060
@@ -10,10 +11,13 @@
 10 open
 20 open
 17 open
-11 open
+35 open
+36 open
+37 open
 08 open
 27 open
 02 open
+11 open
 16 open
 22 open
 26 open
