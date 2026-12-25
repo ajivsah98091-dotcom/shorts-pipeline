@@ -22,3 +22,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-24T19:47Z daily check: OK, but YouTube of US vs Europe not re-checked today (vidIQ has 1 credit left, daily credits already used)
 2026-12-25T01:55Z 3D: opening test set up (Ajiv: "Yes compare"): side by side 12, 14, 20 against normal 04, 10, 17; queue order 12 04 14 10 20 17; rules and winner rule in lab3d/GUIDE.md
 2026-12-25T09:45Z 3D daily: started
+2026-12-25T10:49Z 3D daily: scheduled #46 for 2026-12-26 18:30 (slot=2026-12-26 18:30; job=3d-12-r2; post=eb2c2253-3085-444b-b7c8-512743b8c5eb; minutes=64; attempts=3d-12-r1,3d-12-r2; fails=0; unknown=0; stills=5; open=side; issue=country tag wrong for one frame at two cuts: where-times must be rounded down to the picture of the cut (r2 only new tags, no new render))
