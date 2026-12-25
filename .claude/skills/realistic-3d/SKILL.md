@@ -33,5 +33,12 @@ Status 2026-12-25: a TEST. Ajiv has seen the first clip (real-street-r1) but has
 - Close the end of a street with a building or fog, never with a bare wall.
 - Look at stills before every clip. Judge walking in the moving clip, not in stills.
 
-## Still wrong in real-street-r1
-Stiff face, white cap, money like paper blocks, grey wall at the end of the street, no action except pushing.
+## Second test: thief.py (real-thief-c1, 8 s, five shots), much better; copy its methods
+- berlin.py = the shared street; act.py = Actor: pose(), run(), grip() (hands follow an object), curl() for fingers, tr() for soft timing, cutkeys() so that nothing smears over a cut.
+- Faces: expr() with the face targets of MPFB; animate one of them (mouth_corner_puller) for a grin. Load them before the clothes.
+- Falling money: real physics from the moving suitcase, then baked to keys.
+- MPFB deletes unused materials: give every material a fake user before adding people. Caps have no material of their own: use cap(). Suits need under() to hide the skin.
+- Light: low warm sun at the end of the street, wet stones, one soft warm lamp on the actor.
+- Keep the upper third of the first shot free: the headline must not cover the face (it did in this test).
+- Still to improve: walkers move a little stiffly, the woman's suit is too purple, suit arms stand off the body.
+- Cost of these 8 seconds: about 35 minutes of building with four rounds of stills, 35 minutes of rendering.
