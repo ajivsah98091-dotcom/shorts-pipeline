@@ -1,0 +1,76 @@
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.3/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.3/extensions/.user/user_default/mpfb/data
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.3/extensions/.user/user_default/mpfb/config
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.3/extensions/.user/user_default/mpfb/cache
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.3/extensions/.user/user_default/mpfb/logs
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+TEX cobblestone_floor_04
+TEX concrete_pavement
+TEX plastered_wall_02
+TEX grey_plaster
+TEX red_brick_03
+TEX worn_plaster_wall
+TEX concrete
+TEX brown_planks_03
+HANDS [(0.26, -0.45, 1.07), (-0.28, -0.42, 1.09)] height 1.67
+[ERROR] services.nodeservice ...................: File does not exist: /tmp/real/packs/all/clothes/fedora01/fedora_displacement.png
+[ERROR] services.nodeservice ...................: File does not exist: /tmp/real/packs/all/clothes/fedora_cocked/fedora_displacement.png
+[ERROR] services.nodeservice ...................: File does not exist: /tmp/real/packs/all/clothes/fedora01/fedora_displacement.png
+[ERROR] services.nodeservice ...................: File does not exist: /tmp/real/packs/all/clothes/fedora01/fedora_displacement.png
+11:33:03 | INFO: Data are loaded, start creating Blender stuff
+11:33:03 | INFO: Blender create Mesh node Cube.005
+11:33:03 | INFO: Blender create Mesh node Cube.020
+11:33:03 | INFO: Blender create Mesh node Cube.001
+11:33:03 | INFO: glTF import finished in 0.06s
+MODEL wooden_crate_01 3
+11:33:03 | INFO: Data are loaded, start creating Blender stuff
+11:33:03 | INFO: Blender create Mesh node Cube.006
+11:33:03 | INFO: Blender create Mesh node Cube.008
+11:33:04 | INFO: glTF import finished in 0.05s
+MODEL wooden_crate_02 2
+11:33:04 | INFO: Data are loaded, start creating Blender stuff
+11:33:04 | INFO: Blender create Mesh node Plane.018
+11:33:04 | INFO: Blender create Mesh node Plane.025
+11:33:04 | INFO: Blender create Mesh node Plane.026
+11:33:04 | INFO: Blender create Mesh node Plane.020
+11:33:04 | INFO: Blender create Mesh node Plane.028
+11:33:04 | INFO: Blender create Mesh node Plane.024
+11:33:04 | INFO: Blender create Mesh node Plane.027
+11:33:04 | INFO: Blender create Mesh node Plane.029
+11:33:04 | INFO: Blender create Mesh node Plane.021
+11:33:04 | INFO: Blender create Mesh node DiameterSmall.012
+11:33:04 | INFO: Blender create Mesh node DiameterSmall.030
+11:33:04 | INFO: Blender create Mesh node DiameterSmall.035
+11:33:04 | INFO: Blender create Mesh node DiameterSmall.004
+11:33:04 | INFO: Blender create Mesh node DiameterSmall.032
+11:33:04 | INFO: Blender create Mesh node DiameterSmall.034
+11:33:04 | INFO: Blender create Mesh node DiameterSmall.033
+11:33:04 | INFO: Blender create Mesh node Ring.077
+11:33:04 | INFO: Blender create Mesh node Ring.080
+11:33:04 | INFO: Blender create Mesh node Ring.061
+11:33:04 | INFO: glTF import finished in 0.14s
+MODEL wooden_barrels_01 19
+11:33:04 | INFO: Data are loaded, start creating Blender stuff
+11:33:04 | INFO: Blender create Mesh node Vert.001
+11:33:04 | INFO: glTF import finished in 0.08s
+MODEL wicker_basket_01 1
+SKY kloofendal_overcast_puresky
+SAVED objects 516 MB 187
+FRAME 1 47.1
+FRAME 60 44.2
+FRAME 144 41.4
