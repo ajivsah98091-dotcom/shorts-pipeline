@@ -5,7 +5,7 @@ description: "Build realistic 3D scenes with human people, period clothes, stree
 
 # Realistic 3D
 
-Status 2026-12-25: a TEST. Ajiv has seen the first clip (real-street-r1) but has not chosen this look for published videos yet. Scheduled runs keep the look of lab3d/GUIDE.md until he does.
+Status 2026-12-25: Ajiv likes it ("Great" about the thief scene). Story 11 is being built completely in this look; he sees it before it is scheduled.
 
 ## Where it runs
 - The people and materials are downloaded on the GitHub runner only (lab3d/real/setup.sh). This session's shell cannot reach those sites. Never commit downloaded files.
