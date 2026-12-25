@@ -33,6 +33,12 @@ def under(b,rig):
         if w and max(w)[1] in hid and v.co.z<top: n.append(v.index)
     g.add(n,1,"REPLACE"); m=b.modifiers.new("under","MASK"); m.vertex_group="under"; m.invert_vertex_group=True
 under(th,tr_)
+def tuck(b):
+    """trousers end under the pullover: nothing green shines through its hem"""
+    ch=[o for o in b.parent.children_recursive if o.type=="MESH"]; p=[o for o in ch if "pants" in o.name]; t=[o for o in ch if "sweater" in o.name or "t-shirt" in o.name]
+    if not p or not t: return
+    hem=min(v.co.z for v in t[0].data.vertices); p=p[0]; g=p.vertex_groups.new(name="tuck"); n=[v.index for v in p.data.vertices if v.co.z>hem+.045]; print("TUCK",round(hem,2),len(n),len(p.data.vertices)); g.add(n,1,"REPLACE"); m=p.modifiers.new("tuck","MASK"); m.vertex_group="tuck"; m.invert_vertex_group=True
+tuck(th)
 T=Actor(tr_)
 # ---------- the suitcase (own space: long side x, opening +z, handle at -y) ----------
 lea=ph.tex(["brown_leather","fabric_leather_01"],.6,tint=(.62,.44,.30),rough=.05); lin=pm("lining",(.34,.27,.18),.95); met=pm("met",(.45,.36,.20),.35,Metallic=.9); strap=pm("strap",(.10,.05,.025),.5)

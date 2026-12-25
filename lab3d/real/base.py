@@ -113,6 +113,11 @@ def expr(b,**w):
 EXT=os.path.dirname(os.path.dirname(importlib.import_module(SV+"targetservice").__file__))
 c_=lambda *n:[find("clothes",x+".mhclo") for x in n]; hr=lambda n:find("hair",n+".mhclo"); sk=lambda n:find("skins",n+".mhmat")
 src=open("/home/user/real/street.py").read(); exec(src[src.index("SAT,VARY="):src.index("hero,hr_=")])
+def tuck(b):
+    """trousers end under the pullover: nothing green shines through its hem"""
+    ch=[o for o in b.parent.children_recursive if o.type=="MESH"]; p=[o for o in ch if "pants" in o.name]; t=[o for o in ch if "sweater" in o.name or "t-shirt" in o.name]
+    if not p or not t: return
+    hem=min(v.co.z for v in t[0].data.vertices); p=p[0]; g=p.vertex_groups.new(name="tuck"); n=[v.index for v in p.data.vertices if v.co.z>hem+.045]; print("TUCK",round(hem,2),len(n),len(p.data.vertices)); g.add(n,1,"REPLACE"); m=p.modifiers.new("tuck","MASK"); m.vertex_group="tuck"; m.invert_vertex_group=True
 def under(b,rig,arms=True):
     """hides the skin under pullover, suit and trousers, so that nothing pokes through"""
     bn=rig.data.bones; top=bn["clavicle_l"].head_local.z-.075; hid={"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","pelvis"}|({"upperarm_l","upperarm_r"} if arms else set()); gi={g.index:g.name for g in b.vertex_groups if g.name in bn}; g=b.vertex_groups.new(name="under"); n=[]
@@ -125,6 +130,7 @@ def person(name,outfit,tint,skin,hair="short02",ex=None,**kw):
     b,r=human(name,skin=sk(skin),hair=hr(hair) if hair else None,clothes=[x for x in c_(*OUT[outfit]) if x],expr=(lambda b:expr(b,**ex)) if ex else None,**kw); dull(b,tint); cap(b)
     if outfit in("worker","worker0"): under(b,r)
     if outfit in("shirt","shirt0","baker"): under(b,r,False)
+    if outfit in("worker","worker0"): tuck(b)
     return b,r
 def twin(b,r,name,scale=1):
     """the same person again (shares the mesh), for crowds"""
