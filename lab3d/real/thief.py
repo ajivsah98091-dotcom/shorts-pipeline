@@ -21,7 +21,7 @@ def expr(b,**w):
         else: print("no target",k)
 EXT=os.path.dirname(os.path.dirname(importlib.import_module(SV+"targetservice").__file__))
 c_=lambda *n:[find("clothes",x+".mhclo") for x in n]; hr=lambda n:find("hair",n+".mhclo"); sk=lambda n:find("skins",n+".mhmat")
-src=open("/home/user/real/street.py").read(); i=src.index("def dull("); j=src.index("hero,hr_="); exec(src[i:j])
+src=open("/home/user/real/street.py").read(); i=src.index("SAT,VARY="); j=src.index("hero,hr_="); exec(src[i:j])
 th,tr_=human("THIEF",age=.62,weight=.38,muscle=.6,height=.5,skin=sk("jartur69_middleage_slavic_male_with_genitals_and_beard"),hair=hr("short02"),clothes=c_("toigo_wool_pants","toigo_fisherman_sweater","toigo_ankle_boots_male","jujube_newsboy_cap"),
  expr=lambda b:expr(b,eyebrows_left_down=.35,eyebrows_right_down=.35,eyebrows_left_inner_up=.2,eyebrows_right_inner_up=.2,eye_left_slit=.25,eye_right_slit=.25,mouth_corner_puller=.12,mouth_open=.0))
 dull(th,(.40,.46,.36)); cap(th)
