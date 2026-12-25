@@ -1,6 +1,7 @@
 # Daily 3D Short: how one episode is made (since 2026-12-24)
 
 One story a day, rendered in Blender. `lab3d/ep/01_box_springs/` is the reference episode: open its scene.py and spec.json before you start, and match or beat its look.
+BEST VIDEO SO FAR and the model for all new US vs Europe videos: `lab3d/ep/07_invisible_hydrant/` (Ajiv, 2026-12-25: "The fire hydrant is the best video till yet. Keep this format for further new videos"). Read its scene.py, spec.json and script.txt too, and follow its way of telling, its pace and its look. The US vs Europe format stays exactly as it is: never use the realistic look (`lab3d/real/`) on this channel.
 
 ## OPENING TEST, 6 videos (Ajiv, 2026-12-25: "Yes compare")
 Question: do more people stay when the first picture shows the American and the German object next to each other? Why: 25 of 33 older videos ended at 1,000 to 1,800 views; the only breakout (13.5K) kept about 69% after the swipe, the usual video 48%. A high average watched alone did not help.

@@ -2,6 +2,17 @@
 
 The channel answers one question about ordinary money with one 3D story. Everything about building, rendering, saving and recovery is in `lab3d/GUIDE.md` (work order steps 2 to 6, saving and recovery, look rules, kit cheat sheet). This file has what is different. S = `CH=10kf python3 lab3d/state.py`.
 
+## REALISTIC LOOK, REQUIRED for every new video (Ajiv, 2026-12-25: "update this new video format for 10k futures only")
+This section wins over every older line here about the look (no doll figures, no navy night) and over render3d.py, wait3d.sh and lab3d/jobs. Reference: story 11. Look at its pictures first: `lab3d/real/jobs/real-thief-c2.jpg`, `real-fac-c2.jpg`, `real-cafe-c1.jpg`, `real-old-c2.jpg`, `real-town-c2.jpg`, `real-end-c1.jpg`; its files are the scene scripts in `lab3d/real/` and `lab3d/ep/10k_11_toy_money/`.
+1. Read `.claude/skills/realistic-3d/SKILL.md`, then act.py, base.py, room.py, crew.py, cafe.py and factory.py in `lab3d/real/`.
+2. Shot list from words.json: 12 to 18 shots of 1.5 to 3.5 s, grouped in 4 to 6 scene files of 5 to 10 s, named `s<NN>_<part>.py` (letters, digits, underscore). Count in pictures (24 per second): the parts together must be voice length + 0.4 to 0.6 s. Every shot = a person doing something, or an object that changes; close pictures of hands and faces between the wide ones.
+3. Leave out what cannot be made well: there are no animal models, and children are untested. Show the idea in another way (an empty harness, a rope, a gate, a sale list), never a poor model.
+4. Test pictures: `bash lab3d/real/try.sh <new id> "s<NN>_<part>.py <frames>" "<f1,f2,...>" 20` in the background; look at `/tmp/m_<id>.png`. Several may run at once. 3 to 5 rounds per part, until every shot is right: hands touch what they hold, nothing floats or pokes through, faces visible with an expression, people differ, warm light with shadows, upper third free in the first shot, captions sit at 74 % of the height so the important thing is above that.
+5. Full pictures: `bash lab3d/real/clip.sh real-<NN>-<part>-c1 "s<NN>_<part>.py <frames>"`, one call per part, about 35 minutes each, all parts together 2 to 3 hours. Ready when `lab3d/real/jobs/<id>.status` exists on GitHub and frames= is complete. Look at every contact sheet; repeat only the part with a fault, under a new id (-c2).
+6. Final video: copy `jobs/10k-11-r2.sh` to `jobs/10k-<NN>-r1.sh`, change folder, parts, number of pictures and label places, save, `bash ci/wait.sh 10k-<NN>-r1 9`. It must print QA3D PASS; the public link is in `jobs/10k-<NN>-r1.urls`. Download it completely (compare the size with the ffprobe line; try again if it is shorter) before looking at it.
+7. Keep the paper headline, captions, labels, music and sounds as in story 11 (spec.json there).
+Calculation stories 02 to 10: only after 12 to 15; they get this realistic look too.
+
 ## TRUE MONEY STORIES (stories 11 and up; they come first; Ajiv, 2026-12-25: "This niche is good")
 Why: 37 YouTube videos with calculations brought 11 subscribers and 4 shares. People share true, strange stories about people, not sums. For stories 11 and up this section wins over everything else here and over the caption and check wording in the task:
 - Story craft: read `.claude/skills/shorts-storytelling/SKILL.md` in this project; it is newer than the account skill of the same name.

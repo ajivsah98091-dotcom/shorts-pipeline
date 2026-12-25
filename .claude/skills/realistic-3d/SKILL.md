@@ -5,7 +5,7 @@ description: "Build realistic 3D scenes with human people, period clothes, stree
 
 # Realistic 3D
 
-Status 2026-12-25: Ajiv likes it ("Great" about the thief scene). Story 11 is being built completely in this look; he sees it before it is scheduled.
+Status 2026-12-25: chosen by Ajiv for every new 10,000 Futures video. Never for US vs Europe. Work order: `lab3d/GUIDE_10KF.md`, section REALISTIC LOOK. The section "Whole video" at the end is the newest.
 
 ## Where it runs
 - The people and materials are downloaded on the GitHub runner only (lab3d/real/setup.sh). This session's shell cannot reach those sites. Never commit downloaded files.
