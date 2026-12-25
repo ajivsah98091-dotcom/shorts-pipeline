@@ -1,0 +1,21 @@
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+real-thief-c2 from 1 to 194
+real-fac-c2 from 195 to 404
+real-cafe-c2 from 405 to 460
+real-cafe-c1 from 461 to 630
+real-old-c2 from 631 to 792
+real-town-c2 from 793 to 984
+real-end-c1 from 985 to 1114
+QA3D: PASS video 46.4s voice 45.9s last word 45.3s size 76 MB captions 43 words matched 0.98
+stream,h264,1080,1920
+stream,aac
+format,46.416667,75435557
