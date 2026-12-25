@@ -1,4 +1,4 @@
 #!/bin/bash
-# bash lab3d/real/try.sh <job id> "<scene.py frames>" "<f1,f2,...>"   stills of a scene on the runner -> /tmp/m.png
-cd "$(git rev-parse --show-toplevel)"; sed -e "s#SCENE#$2#" -e "s#FRAMES#$3#" lab3d/real/job_template.txt > jobs/$1.sh
-CH=10kf python3 lab3d/state.py save "realistic scene stills $1" lab3d/real jobs/$1.sh; bash ci/wait.sh $1 ${4:-9} >/dev/null; echo "exit $?"; [ -f jobs/$1.status ] || { echo "NOT READY: no new pictures"; exit 3; }; grep -vE "MODEL|^(Log|Will)" jobs/$1.log | tail -25; python3 /tmp/mt.py
+# bash lab3d/real/try.sh <job id> "<scene.py frames>" "<f1,f2,...>"   stills of a scene on the runner -> /tmp/m_<job id>.png
+cd "$(git rev-parse --show-toplevel)"; sed -e "s#SCENE#$2#" -e "s#FRAMES#$3#" -e "s#JOBID#$1#g" lab3d/real/job_template.txt > jobs/$1.sh
+CH=10kf python3 lab3d/state.py save "realistic scene stills $1" lab3d/real jobs/$1.sh; bash ci/wait.sh $1 ${4:-9} >/dev/null; echo "exit $?"; [ -f jobs/$1.status ] || { echo "NOT READY: no new pictures"; exit 3; }; grep -vE "MODEL|^(Log|Will)" jobs/$1.log | tail -25; python3 lab3d/real/mt.py $1
