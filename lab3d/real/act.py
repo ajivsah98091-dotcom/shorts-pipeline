@@ -26,15 +26,15 @@ class Actor(Body):
         """hand follows an empty (keep the arm bent in pose())"""
         c=s.r.pose.bones["lowerarm_"+side].constraints.new("IK"); c.target=target; c.chain_count=2; c.iterations=60; s.ik[side]=c; return c
     def hold(s,side,f,v): c=s.ik[side]; c.influence=v; c.keyframe_insert("influence",frame=f)
-    def run(s,f,t,x,y,face,speed=3.7,phase=0,armR=None,look=0,T=.62):
+    def run(s,f,t,x,y,face,speed=3.7,phase=0,armR=None,look=0,T=.62,armL=None,lean=1.0):
         c=t/T+phase; st=.34; feet=[]; bob=.045*math.cos(4*math.pi*(c-.17)); sp=speed*T
         for off in(0,.5):
             u=(c+off)%1
             if u<st: k=u/st; feet.append((.36-sp*st*k,.02*(1-k)+.10*max(0,(k-.6)/.4)**1.5,-6+46*max(0,(k-.45)/.55)))
             else:
                 k=(u-st)/(1-st); a=.36-sp*st; e=k*k*(3-2*k); feet.append((a+(.36-a)*e,.10+.40*math.sin(math.pi*min(1,k**.8))-.08*k,40-52*k))
-        w=math.sin(2*math.pi*(c+.08)); L=(46,36*w-2,-86,20); R=armR(w) if armR else(46,-36*w-2,-86,20)
-        s.pose(f,x,y,face,drop=.075-bob,hip=.03,feet=feet,bend=(7,7,5),twist=-14*w,neck=-6,head=(-7,look,0),armL=L,armR=R)
+        w=math.sin(2*math.pi*(c+.08)); L=armL(w) if armL else(46,36*w-2,-86,20); R=armR(w) if armR else(46,-36*w-2,-86,20)
+        s.pose(f,x,y,face,drop=.075-bob,hip=.03,feet=feet,bend=(7*lean,7*lean,5*lean),twist=-14*w,neck=-6,head=(-7,look,0),armL=L,armR=R)
 def cutkeys(ids,cuts):
     """no smear over a cut: the last picture before a cut keeps its value"""
     for o in ids:

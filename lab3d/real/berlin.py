@@ -81,7 +81,7 @@ def note(path):
     for cx in(190,W-190):
         for rr in range(40,150,7): d.ellipse([cx-rr,H/2-rr,cx+rr,H/2+rr],outline=gr,width=2)
     F=lambda s:ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",s)
-    d.text((W/2,150),"INFLATION",font=F(44),fill=ink,anchor="mm"); d.text((W/2,280),"1000000",font=F(92),fill=ink,anchor="mm"); d.text((W/2,395),"MARK",font=F(66),fill=gr,anchor="mm")
+    d.text((W/2,150),"EINE MILLION",font=F(44),fill=ink,anchor="mm"); d.text((W/2,280),"1000000",font=F(92),fill=ink,anchor="mm"); d.text((W/2,395),"MARK",font=F(66),fill=gr,anchor="mm")
     for cx in(190,W-190): d.text((cx,H/2),"M",font=F(100),fill=ink,anchor="mm")
     im=im.filter(__import__("PIL.ImageFilter",fromlist=["x"]).GaussianBlur(.8)); im.save(path)
 note("/tmp/real/note.png"); ni=bpy.data.images.load("/tmp/real/note.png")
