@@ -27,3 +27,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-25T13:34Z 10K 3D: story 11 first scene in the realistic look is ready (real-thief-c1), waiting for Ajiv's opinion
 2026-12-25T14:06Z 10K 3D: Ajiv likes the realistic look ("Great"); building the rest of story 11 by hand, he sees it before it is scheduled
 2026-12-25T17:02Z 10KF story 11 (realistic, built in chat): scheduled #36 for 2026-12-29 18:30 (post=485752456 th=485752537); Ajiv's yes in chat 2026-12-25 after the rough version
+2026-12-25T18:26Z 10KF #36 moved to 2026-12-25 19:23 (Ajiv: "Post it now"); new ids post=485840636 th=485840652; slot 2026-12-29 is empty again. Threads post of #35 failed (Container Publication failed), not posted again
