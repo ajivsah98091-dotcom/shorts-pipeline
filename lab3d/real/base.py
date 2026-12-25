@@ -123,7 +123,7 @@ def under(b,rig):
 OUT={"worker":("toigo_wool_pants","toigo_fisherman_sweater","toigo_ankle_boots_male","jujube_newsboy_cap"),"worker0":("toigo_wool_pants","toigo_fisherman_sweater","toigo_ankle_boots_male"),"suit":("toigo_male_double-breasted_suit","shoes01","fedora01"),"suit2":("toigo_male_suit_3","shoes02","fedora_cocked"),"clerk":("toigo_male_suit_tie_and_jacket","shoes01"),"old":("toigo_male_suit_tie_and_jacket","shoes01","jujube_newsboy_cap"),"waiter":("toigo_suit_with_jacket_and_bowtie","shoes01"),"shirt":("toigo_wool_pants","toigo_basic_tucked_t-shirt","toigo_ankle_boots_male","jujube_newsboy_cap"),"shirt0":("toigo_wool_pants","toigo_basic_tucked_t-shirt","toigo_ankle_boots_male"),"jacket":("toigo_male_suit_3","toigo_ankle_boots_male","jujube_newsboy_cap"),"baker":("toigo_wool_pants","toigo_basic_tucked_t-shirt","toigo_ankle_boots_male"),"lady":("toigo_female_double-breasted_suit","cortu_t-bar","aethelraed_unraed_cloche_hat"),"lady2":("toigo_female_suit","cortu_t-bar"),"dress":("aethelraed_flapper_dress","cortu_t-bar","aethelraed_unraed_cloche_hat")}
 def person(name,outfit,tint,skin,hair="short02",ex=None,**kw):
     b,r=human(name,skin=sk(skin),hair=hr(hair) if hair else None,clothes=[x for x in c_(*OUT[outfit]) if x],expr=(lambda b:expr(b,**ex)) if ex else None,**kw); dull(b,tint); cap(b)
-    if outfit in("worker","worker0","shirt","shirt0"): under(b,r)
+    if outfit in("worker","worker0"): under(b,r)
     return b,r
 def twin(b,r,name,scale=1):
     """the same person again (shares the mesh), for crowds"""
@@ -140,12 +140,12 @@ def puffmat(name,col,alpha,em=.0):
     tc=n.nodes.new("ShaderNodeTexCoord"); g=n.nodes.new("ShaderNodeTexGradient"); g.gradient_type="SPHERICAL"; L(tc.outputs["Object"],g.inputs[0]); no=n.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value=2.4; oi=n.nodes.new("ShaderNodeObjectInfo"); av=n.nodes.new("ShaderNodeVectorMath"); L(tc.outputs["Object"],av.inputs[0]); L(oi.outputs["Random"],av.inputs[1]); sc=n.nodes.new("ShaderNodeVectorMath"); sc.operation="SCALE"; sc.inputs[3].default_value=9; L(oi.outputs["Random"],sc.inputs[0]); L(sc.outputs[0],av.inputs[1]); L(av.outputs[0],no.inputs[0])
     a=n.nodes.new("ShaderNodeMath"); a.operation="MULTIPLY"; L(g.outputs[1],a.inputs[0]); L(no.outputs[0],a.inputs[1]); b=n.nodes.new("ShaderNodeMath"); b.operation="MULTIPLY"; L(a.outputs[0],b.inputs[0]); c=n.nodes.new("ShaderNodeMath"); c.operation="MULTIPLY"; c.inputs[1].default_value=alpha*2; sp=n.nodes.new("ShaderNodeSeparateColor"); L(oi.outputs["Color"],sp.inputs[0]); L(sp.outputs[0],c.inputs[0]); L(c.outputs[0],b.inputs[1]); L(b.outputs[0],mx.inputs[0]); L(t.outputs[0],mx.inputs[1]); L(ad.outputs[0],mx.inputs[2]); L(mx.outputs[0],o.inputs[0]); m.cycles.emission_sampling="NONE"; m.use_fake_user=True; return m
 def puffs(name,m,n,src_,vel,life,r0,r1,t0=-9,t1=99,seed=1,spread=.04):
-    q=random.Random(seed); me=bpy.data.meshes.new(name); me.from_pydata([(-1,0,-1),(1,0,-1),(1,0,1),(-1,0,1)],[],[(0,1,2,3)]); me.materials.append(m)
+    q=random.Random(seed); me=bpy.data.meshes.new(name); me.from_pydata([(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[],[(0,1,2,3)]); me.materials.append(m)
     for i in range(n):
         o=bpy.data.objects.new(name,me); C.objects.link(o); c=o.constraints.new("COPY_ROTATION"); c.target=co; o.visible_shadow=False; off=life*i/n; j=[q.gauss(0,1) for _ in range(6)]
         for f in range(1,N+1,2):
             t=(f-1)/FPS; born=math.floor((t+off)/life)*life-off; u=(t+off)/life%1; on=t0<=born<=t1; k=u*life; sx=src_(born) if callable(src_) else src_
-            o.location=Vector(sx)+Vector(vel)*k+Vector((spread*j[0]*(1+3*u)+.25*u*j[3]*r1,spread*j[1]*(1+3*u),spread*j[2]+.12*u*j[4]*r1)); s=r0+(r1-r0)*u**.7; o.scale=(s,s,s); a=(min(1,u*6)*(1-u)**1.3) if on else 0; o.color=(a,a,a,1)
+            o.location=Vector(sx)+Vector(vel)*k+Vector((spread*j[0]*(1+3*u)+.25*u*j[3]*r1,spread*j[1]*(1+3*u),spread*j[2]+.12*u*j[4]*r1)); s=r0+(r1-r0)*u**.7; o.scale=(s,s,s); a=(min(1,u*6)*(1-u)**1.3) if on else 0; s=s if on else 0; o.scale=(s,s,s); o.color=(a,a,a,1)
             for p in("location","scale","color"): o.keyframe_insert(p,frame=f)
 # ---------- camera, light, saving ----------
 cam=bpy.data.cameras.new("cam"); co=bpy.data.objects.new("cam",cam); C.objects.link(co); S.camera=co; cam.sensor_fit="VERTICAL"; cam.sensor_height=36; tg=bpy.data.objects.new("tg",None); C.objects.link(tg); t=co.constraints.new("TRACK_TO"); t.target=tg; t.track_axis="TRACK_NEGATIVE_Z"; t.up_axis="UP_Y"; cam.dof.use_dof=True; cam.dof.focus_object=tg
@@ -195,6 +195,6 @@ def flutter(me,t0,p,v,ground,rr,seedphase=0,until=None):
         if land: break
     return o
 def save(ids,exposure=.1):
-    act.cutkeys(list(ids)+[co,tg,cam],cf); R_=S.render; R_.engine="CYCLES"; c=S.cycles; c.device="CPU"; c.samples=64; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.denoiser="OPENIMAGEDENOISE"; c.max_bounces=5; c.diffuse_bounces=3; c.glossy_bounces=3; c.transparent_max_bounces=24; c.sample_clamp_indirect=4; R_.use_persistent_data=True
+    act.cutkeys(list(ids)+[co,tg,cam],cf); R_=S.render; R_.engine="CYCLES"; c=S.cycles; c.device="CPU"; c.samples=64; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.denoiser="OPENIMAGEDENOISE"; c.max_bounces=5; c.diffuse_bounces=3; c.glossy_bounces=3; c.transparent_max_bounces=64; c.sample_clamp_indirect=4; R_.use_persistent_data=True
     S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Medium High Contrast"; S.view_settings.exposure=exposure; R_.resolution_x,R_.resolution_y=1080,1920; R_.image_settings.file_format="JPEG"; R_.image_settings.quality=94; R_.use_motion_blur=True; R_.motion_blur_shutter=.4; R_.motion_blur_position="START"
     bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath="/tmp/real/scene.blend",compress=True); print("SAVED objects",len(S.objects),"MB",os.path.getsize("/tmp/real/scene.blend")//1000000)

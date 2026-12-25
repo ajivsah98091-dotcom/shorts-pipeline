@@ -44,8 +44,8 @@ for f in range(1,N+1):
     t=(f-1)/FPS; mi=tr(t,(0,58.4),(.18,58.4),(.27,59.15),(.34,59),(.62,59),(.71,60.18),(.80,60)); hands[1].rotation_euler=(0,math.radians(mi*6),0); hands[0].rotation_euler=(0,math.radians((10+mi/60)*30),0)
     for h in hands: h.keyframe_insert("rotation_euler",frame=f)
 SI=Vector((1.62,YF-.55,7.75)); horn=cy(brass,.30,.62,SI,(math.radians(100),0,0),.07); cy(MAT["iron"],.05,1.0,(1.62,YF-.2,7.55),(0,0,0)); cy(brass,.09,.5,(1.62,YF-.2,7.8),(0,0,0))
-steam=puffmat("steam",(.95,.93,.90),.85,.25); smoke=puffmat("smoke",(.30,.27,.25),.75,.05)
-puffs("steam",steam,60,SI+Vector((0,-.35,0)),(-.5,-2.0,1.1),1.35,.14,2.1,1.30,99,2,.05); puffs("smokeA",smoke,16,(-7.5,22,24.5),(2.2,-.3,1.5),7,1.0,4.6,seed=3,spread=.25); puffs("smokeB",smoke,16,(4.5,25,28.5),(2.2,-.3,1.5),7,1.0,4.8,seed=4,spread=.25)
+steam=puffmat("steam",(.95,.93,.90),.60,.25); smoke=puffmat("smoke",(.30,.27,.25),.75,.05)
+puffs("steam",steam,36,SI+Vector((0,-.35,0)),(-.5,-2.0,1.1),1.35,.14,2.1,1.30,99,2,.05); puffs("smokeA",smoke,16,(-7.5,22,24.5),(2.2,-.3,1.5),7,1.0,4.6,seed=3,spread=.25); puffs("smokeB",smoke,16,(4.5,25,28.5),(2.2,-.3,1.5),7,1.0,4.8,seed=4,spread=.25)
 # ---------- payday table ----------
 table=bpy.data.objects.new("table",None); C.objects.link(table); old=set(bpy.data.objects); K=Mesh()
 for q in range(4): K.box("cartw",-1.9,1.9,2.62+.20*q,2.62+.20*q+.192,.80,.845)
@@ -64,13 +64,15 @@ for i,(b,r) in enumerate(U): A.append((Actor(r,0),b,i))
 for k in range(16): b,r=U[k%6]; q=twin(b,r,"TW%d"%k,rr.uniform(.96,1.05)); A.append((Actor(q,0),b,k%6))
 st=[stack(8 if i<4 else rr.choice((4,6,8)),"ST%d"%i,r=rr) for i in range(len(A))]
 gr=[]
-for i in range(4):
+for i in range(len(A)):
     a=A[i][0]; e=[bpy.data.objects.new("g%d%s"%(i,s),None) for s in "lr"]; [C.objects.link(x) for x in e]; a.grip("l",e[0]); a.grip("r",e[1]); gr.append(e)
 for a,b,i in A: a.fist("l",30); a.fist("r",30)
 yard=[(rr.uniform(-.28,.28)+(-2.6+1.05*(i%6)),2.0+1.25*(i//6)+rr.uniform(-.25,.25)) for i in range(len(A))]
 lane=[(-1.15,1.0),(1.25,1.9),(-2.3,2.6),(2.5,3.3),(.75,4.2),(-.75,4.9),(1.9,5.4),(-1.7,6.1),(3.1,6.6),(-3.0,7.1),(.2,7.6),(1.3,8.4),(-1.1,8.9),(2.3,9.5),(-2.2,10.0),(.6,10.6),(-.5,11.4),(1.5,12.0),(-1.5,12.7),(.9,13.4),(-.9,14.2),(.2,15.2)]
 for f in range(1,N+1):
     t=(f-1)/FPS; s=shot(f)
+    if s<=1:
+        for a,_,_ in A: a.hold('l',f,0); a.hold('r',f,0)
     for n,(a,b,i) in enumerate(A):
         ph_=n*1.7; e=st[n]; q=0
         if s<=1:      # the yard, backs to the camera, heads go up when the siren sounds
@@ -85,12 +87,16 @@ for f in range(1,N+1):
                 for h,d,re_ in zip(gr[n],(1,-1),rest): h.location=re_.lerp(p+rt*d*.235+Vector((0,0,.06)),reach); h.keyframe_insert("location",frame=f)
                 a.hold("l",f,1); a.hold("r",f,1); vis=True
             else:
-                x=-2.6+.62*(n-4)%5.4; x=-2.7+((n-4)%7)*.9+.15*math.sin(ph_); y=5.0+((n-4)//7)*.95; w=math.sin(t*2.1+ph_); a.pose(f,x,y,6*math.sin(ph_),sway=.03*w,feet=((.08,0,0),(-.06,0,0)),bend=(5,5,3),neck=0,head=(2,16*math.sin(t*1.4+ph_),0),armL=(46,16+12*w,-46-12*w,46),armR=(46,12-10*w,-40,46)); vis=False
+                x=-2.6+.62*(n-4)%5.4; x=-2.7+((n-4)%7)*.9+.15*math.sin(ph_); y=5.0+((n-4)//7)*.95; w=math.sin(t*2.1+ph_); y-=.45*tr(u,(0,0),(1.6,1))+.05*math.sin(t*5+ph_*2); x+=.05*math.sin(t*3.3+ph_)
+                for h,d,q_ in zip(gr[n],(1,-1),(0,2.2)): z_=math.sin(t*4.2+ph_+q_); h.location=(x+d*.17,y-.40-.12*z_,1.22+.14*math.sin(ph_*3)+.10*z_); h.keyframe_insert('location',frame=f)
+                a.hold('l',f,1); a.hold('r',f,1 if n%3 else 0)
+                a.pose(f,x,y,6*math.sin(ph_),sway=.03*w,feet=((.08,0,0),(-.06,0,0)),bend=(5,5,3),neck=0,head=(2,16*math.sin(t*1.4+ph_),0),armL=(46,16+12*w,-46-12*w,46),armR=(46,12-10*w,-40,46)); vis=False
         else:         # and run
             u=t-CUT[3]; lx,y0=lane[n]; v=3.75+.35*math.sin(ph_*3); y=y0-v*u; k=min(1,max(.25,(15-y)/7)); x=lx*k; x+=math.copysign(1,lx)*max(0,1.15-abs(lx))*max(0,min(1,(6-y)/5))
-            a.run(f,u,x,y,0+2*lx*(1-k),speed=v,phase=ph_%1,armL=lambda w:(48,30+3*w,-82,74),armR=(lambda w:(48,30-3*w,-82,74)) if n%3 else (lambda w:(46,-36*w-2,-84,48)),look=14*math.sin(t*1.6+ph_),lean=1.15)
-            if n<4: a.hold("l",f,0); a.hold("r",f,0)
-            c=(u/.62+ph_%1); bob=.045*math.cos(4*math.pi*(c-.17)); e.location=(x+(0 if n%3 else -.07),y-.36,1.02+bob); e.rotation_euler=(.12*math.sin(u*20+n),0,.05); vis=True
+            a.run(f,u,x,y,0+2*lx*(1-k),speed=v,phase=ph_%1,armL=lambda w:(48,30+3*w,-82,74),armR=(lambda w:(48,30-3*w,-82,74)) if n%3 else (lambda w:(46,-36*w-2,-76,40)),look=14*math.sin(t*1.6+ph_),lean=1.15)
+            c=(u/.62+ph_%1); bob=.045*math.cos(4*math.pi*(c-.17)); e.location=(x+(0 if n%3 else -.07),y-.31,1.04+bob); e.rotation_euler=(.12*math.sin(u*20+n),0,.05); vis=True
+            for h,d in zip(gr[n],(1,-1)): h.location=e.location+Vector((d*.215,-.02,.0)); h.keyframe_insert('location',frame=f)
+            a.hold('l',f,1); a.hold('r',f,1 if n%3 else 0)
         e.keyframe_insert("location",frame=f); e.keyframe_insert("rotation_euler",frame=f)
         if f==1 or s!=shot(f-1):
             for z in [e]+list(e.children): z.hide_render=not vis; z.keyframe_insert("hide_render",frame=f)
@@ -100,7 +106,7 @@ for i in range(120):
 for i in range(26): flutter(lm,CUT[2]+rr.uniform(.2,2),(rr.uniform(-1.6,1.6),3.0,1.0),(rr.gauss(0,.6),rr.gauss(-.3,.5),rr.uniform(.6,1.7)),0,rr)
 sunny(212,27,3.8); haze((9.5,18),(.05,.20))
 fill((-2.2,-.6,2.6),(0,3.6,1.1),85,1.5,spans=(2,)); fill((-1.5,-5.5,3.2),(0,4,1.2),190,2.4,spans=(3,)); fill((1.5,8.0,6.2),(0,14,6.6),70,1.5,(1,.9,.78),(0,))
-camera([(44,4,(1.75,8.4,5.2),(.55,14,6.85),(1.35,9.1,5.5),(.62,14,6.95)),
+camera([(44,4,(1.55,6.0,5.0),(.52,14,7.0),(1.15,7.0,5.3),(.52,14,7.05)),
  (27,4,(-.7,1.1,1.72),(.75,13,5.6),(-.35,2.0,1.80),(1.05,13,6.3)),
  (34,2.4,(-1.75,.55,1.52),(.05,3.55,1.06),(-1.15,.75,1.42),(.15,3.6,1.12)),
  (32,2.8,(.10,-2.4,.95),(0,6.5,1.20),(0,-4.9,1.05),(0,3.8,1.25),.012)])
