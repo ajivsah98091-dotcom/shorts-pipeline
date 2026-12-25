@@ -1,0 +1,1 @@
+bash ~/kit/voices3d.sh 10k_11_toy_money 10k_12_penny_auction 10k_13_stone_money 10k_14_heavy_coin 10k_15_no_banks
