@@ -79,7 +79,7 @@ for f in range(1,N+1):
             u=t-CUT[1]; x,y=yard[n]; k=tr(u,(-.1,0),(.15+.02*n,1)); w=math.sin(t*1.3+ph_)
             a.pose(f,x,y+3,180+8*math.sin(ph_),sway=.02*w,feet=((.04,0,0),(-.04,0,0)),bend=(0,2-3*k,0),neck=-10*k,head=(8-26*k,(18*math.sin(ph_*2))*(1-k),0),armL=(46,4*w,-14-10*k,14),armR=(46,-4*w,-14,14) if n%4!=1 else (30,20+100*k,-30,20)); vis=False
         elif s==2:    # grab the pay
-            u=t-CUT[2]; t0=.12+.20*((i*2)%4)
+            u=t-CUT[2]; t0=.10+.40*((0,2,1,3)[n] if n<4 else 0)
             if n<4:
                 x=(-1.25,-.42,.45,1.28)[n]; k=tr(u,(t0-.1,.25),(t0+.28,1),(t0+.62,.15)); tu=tr(u,(t0+.60,0),(t0+1.05,1)); away=max(0,u-t0-.85); side=-1 if n<2 else 1
                 a.pose(f,x+side*1.6*away**1.5*.9,3.86+.55*tu+1.6*away**1.4,side*-0+tu*side*-128 if 0 else tu*side*128,drop=.03+.07*k,hip=-.05*k,feet=((.14-.1*tu,0,0),(-.12+.1*tu,.03*k,14*k)),bend=(15*k+4,15*k+4,9*k),neck=-8*k,head=(16*k-4,(-24 if n%2 else 22)*(1-k)*(1-tu),0),armL=(46,30,-60,60),armR=(46,30,-60,60))
