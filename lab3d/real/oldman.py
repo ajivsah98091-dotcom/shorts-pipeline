@@ -13,8 +13,8 @@ back(BX,3.4,"curtain",((-2.9,2.4),(.75,2.4)),floor="slab"); H1=counter(BX,0,top=
 K.box("darkw",BX-.42,BX+.62,3.36,3.42,0,2.75); K.box("day",BX-.30,BX+.50,3.33,3.37,1.05,2.45); K.box("brass",BX-.36,BX-.30,3.28,3.36,1.0,1.12); K.done(.006); pendant(BX-1.0,1.5,2.35,3.4,24); pendant(BX+1.2,1.5,2.35,3.4,24)
 lathe("scale",[(0,0),(.09,0),(.09,.02),(.02,.04),(.015,.20),(.13,.21),(.14,.235),(.135,.235),(.12,.215),(0,.212)],brass,40,(BX+.78,-.02,H1))
 P={}
-P["old"]=person("OLD","clerk",(.44,.40,.34),"old_caucasian_male","short03",dict(eyebrows_left_inner_up=.35,eyebrows_right_inner_up=.35,mouth_corner_puller=.45),age=1.0,weight=.42,muscle=.4,height=.46)
-P["old2"]=person("OLDB","clerk",(.44,.40,.34),"old_caucasian_male","short03",dict(eyebrows_left_inner_up=.95,eyebrows_right_inner_up=.95,mouth_open=.22,mouth_corner_depressor=.7,eye_left_opened_up=.3,eye_right_opened_up=.3),age=1.0,weight=.42,muscle=.4,height=.46)
+P["old"]=person("OLD","clerk",(.44,.40,.34),"old_caucasian_male","short04",dict(eyebrows_left_inner_up=.35,eyebrows_right_inner_up=.35,mouth_corner_puller=.45),age=1.0,weight=.42,muscle=.4,height=.46)
+P["old2"]=person("OLDB","clerk",(.44,.40,.34),"old_caucasian_male","short04",dict(eyebrows_left_inner_up=.95,eyebrows_right_inner_up=.95,mouth_open=.22,mouth_corner_depressor=.7,eye_left_opened_up=.3,eye_right_opened_up=.3),age=1.0,weight=.42,muscle=.4,height=.46)
 P["cle"]=person("CLE","clerk",(.36,.36,.40),"middleage_caucasian_male","short02",dict(),age=.6,weight=.5,muscle=.5,height=.54)
 P["bak"]=person("BAK","baker",(.92,.90,.85),"middleage_caucasian_male","short04",dict(),age=.6,weight=.68,muscle=.55,height=.55)
 P["w1"]=person("W1","lady",(.40,.30,.30),"young_caucasian_male2","short04",dict(),gender=0,age=.6,weight=.5,muscle=.4,height=.48)
@@ -42,7 +42,7 @@ for f in range(1,N+1):
         if s==1: at(pol,f,(0,.0,H0+.004),(0,0,3)); 
         k=tr(u,(.35,0),(.9,1)) if s==2 else 0; hl,hr2=Vector((.36,.24,H0+.07)).lerp(Vector((.33,.12,H0+.17)),k),Vector((-.36,.24,H0+.07)).lerp(Vector((-.33,.12,H0+.17)),k)
         if s==1: hr2=Vector((-.10+.16*tr(u,(.2,0),(1.4,1)),.235+.01*math.sin(u*9),H0+.085)); hl=Vector((.24,.26,H0+.07))
-        o.pose(f,0,.62,0,z=0,drop=.03,bend=(9,9+3*k,8),neck=6,head=(tr(u,(0,-20),(.45,-3),(1.2,-8)),6*math.sin(u*3) if s==2 else 0,0),armL=(42,30,-70,30),armR=(42,30,-70,30))
+        o.pose(f,0,.62,0,z=0,drop=.03,bend=(5,5+3*k,5),neck=5,head=(tr(u,(0,-20),(.45,-3),(1.2,-8)),6*math.sin(u*3) if s==2 else 0,0),armL=(42,30,-70,30),armR=(42,30,-70,30))
     at(T["oldl"],f,hl); at(T["oldr"],f,hr2)
     # clerk, from the left behind the counter
     if s==1:
@@ -52,9 +52,9 @@ for f in range(1,N+1):
     c.pose(f,-.98 if s!=1 else .1,-.62,180+(-52 if s!=1 else 0),z=0,bend=(10,8,6),neck=4,head=(12,0,0),armL=(42,30,-70,30),armR=(42,30,-70,30))
     k=tr(u,(0,0),(.60,1)); at(hp,f,Vector((-.78,-.02,H0)).lerp(Vector((0,-.02,H0)),k) if s==2 else (0,-.02,H0),(0,0,4))
     # bakery: he pushes the heap over, one loaf comes back
-    k=tr(u,(.05,0),(.75,1)); g=tr(u,(.85,0),(1.35,1)); p=Vector((BX-.34,-.52,1.16)).lerp(Vector((BX-.02,.30,1.17)),k)+Vector((0,.05*g,.03*g)); at(lf,f,p,(-14*g,0,tr(u,(0,40),(.75,0)))); at(hb,f,(BX+.40,-.03,H1),(0,0,-3))
+    k=tr(u,(.05,0),(.75,1)); g=tr(u,(.85,0),(1.35,1)); p=Vector((BX-.34,-.52,1.16)).lerp(Vector((BX-.02,.31,1.09)),k)+Vector((0,.05*g,.03*g)); at(lf,f,p,(-14*g,0,tr(u,(0,40),(.75,0)))); at(hb,f,(BX+.40,-.03,H1),(0,0,-3))
     q=tr(u,(.25,0),(.80,1)); w=.004*math.sin(u*9)*g; hl=Vector((BX+.38,.26,H1+.10)).lerp(p+Vector((.16,.04,-.035+w)),q); hr2=Vector((BX-.38,.30,H1+.10)).lerp(p+Vector((-.16,.04,-.035+w)),q); at(T["old2l"],f,hl); at(T["old2r"],f,hr2)
-    o2.pose(f,BX,.68,0,z=0,drop=.04,bend=(7+2*g,7+2*g,7+4*g),neck=6+4*g,head=(tr(u,(0,-18),(.4,-8),(1.1,-1),(1.75,-14)),tr(u,(0,14),(.6,0)),tr(u,(1.2,0),(1.9,5))),armL=(42,30,-70,30),armR=(42,30,-70,30))
+    o2.pose(f,BX,.68,0,z=0,drop=.04,bend=(3+2*g,3+2*g,3+2*g),neck=4+3*g,head=(tr(u,(0,-8),(.4,2),(1.0,16),(1.45,14),(1.95,-10)),tr(u,(0,14),(.6,0)),tr(u,(1.2,0),(1.9,5))),armL=(42,30,-70,30),armR=(42,30,-70,30))
     k2=tr(u,(.75,0),(1.2,1)); at(T["bakr"],f,(p+Vector((-.05,-.17,-.03))).lerp(Vector((BX-.75,-.55,1.0)),k2)); at(T["bakl"],f,(BX-1.1,-.5,1.0)); b.pose(f,BX-.72,-.72,180-34,z=0,bend=(6,6,5),neck=2,head=(10,0,0),armL=(42,30,-70,30),armR=(42,30,-70,30))
     for i,(k_,x,y,fc) in enumerate((("w1",BX+.72,1.65,12),("w2",BX-.62,1.95,-14))): w_=math.sin(t*1.2+i*2); A[k_].pose(f,x,y,fc,z=0,sway=.02*w_,bend=(3,3,2),head=(2,12*w_,0))
     for k_ in("old","old2","cle","bak"): A[k_].hold("l",f,1); A[k_].hold("r",f,1)
