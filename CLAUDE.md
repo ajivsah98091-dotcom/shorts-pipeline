@@ -40,4 +40,5 @@ Ajiv, 2026-12-24 (12:27): "Update all these channel same like usvsyoutube", so u
 ## 10,000 Futures again (since 2026-12-24)
 Ajiv, 2026-12-24 (12:40): "Revive 10k futures on each platform too"; he then chose "3D stories, 2 a week" and "Automatic from the first one". Rules in `lab3d/GUIDE_10KF.md`, queue `lab3d/queue_10kf.md` (Tuesday and Friday 18:30 until 2027-01-22), tool `CH=10kf python3 lab3d/state.py`. These videos go only to the 10,000 Futures accounts (Metricool brand "Aadi"), US vs Europe videos only to theirs.
 Ajiv, 2026-12-25, about true, strange money stories instead of calculations: "This niche is good". Stories 11 to 15 come first; rules at the top of `lab3d/GUIDE_10KF.md`. Everything else (slots, automatic posting, accounts) stays the same.
+Ajiv, 2026-12-25: "Remove threads": 10,000 Futures goes only to YouTube, Instagram, Facebook and TikTok.
 Project skills (2026-12-25): `.claude/skills/shorts-storytelling` (six story steps, newer than the account copy) and `.claude/skills/realistic-3d` (realistic look, still a test until Ajiv chooses it).

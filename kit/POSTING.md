@@ -3,7 +3,7 @@ Flow: autopilot builds + QA on GitHub Actions (S33) -> vidiq_video_upload (GitHu
 -> report + "Reply post it" -> Ajiv replies in that run -> vidiq_social_post_publish {postId, revision} -> vidiq_social_post_status.
 
 ## Accounts (vidIQ platformAccountId; check live with vidiq_social_account_list, canPublish true only)
-10kf   : YOUTUBE UCiqwQJDjz8FD1004QviSJjA | FACEBOOK_PAGES 1386564847868558 (MANDATORY when connected) | INSTAGRAM / TIKTOK / THREADS username containing "10000futures"
+10kf   : YOUTUBE UCiqwQJDjz8FD1004QviSJjA | FACEBOOK_PAGES 1386564847868558 (MANDATORY when connected) | INSTAGRAM / TIKTOK username containing "10000futures" (never Threads, Ajiv 2026-12-25)
 usvseu : YOUTUBE UChxVTXK3LqhlAtsX_dwUm_g (connected, canPublish) | INSTAGRAM usvseurope.numbers | TIKTOK usvseu7 | FACEBOOK_PAGES 1520151517841151
 NOT ours for these channels: INSTAGRAM lena.history.teller.ai (History with Lena) - never post 10KF/US vs EU there.
 vidIQ plan limit (2026-12-01): 1 Instagram account (slot held by lena.history.teller.ai, inactive); other platforms may also be limited per platform.
