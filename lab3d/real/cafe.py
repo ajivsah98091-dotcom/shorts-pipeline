@@ -24,7 +24,7 @@ for z in(1.48,1.88,2.28):
     while x<3.75: bottle(x,4.03+rr.gauss(0,.015),z,rr.uniform(.030,.042),rr.uniform(.22,.31),rr.choice([(.03,.09,.04),(.16,.06,.02),(.30,.24,.14),(.05,.03,.02)])); x+=rr.uniform(.095,.17)
 for x,y in((-1.6,2.4),(.4,2.1),(2.4,2.2),(-2.9,.6)): pendant(x,y,2.45,3.55,32)
 rtable(0,0); chair(0,.62)
-for x,y in((-1.75,2.25),(-2.9,.9),(1.75,1.35)): rtable(x,y); [cup("bg")[0].__setattr__("location",(x+d,y-.05,.74)) for d in(-.17,.16)]
+for x,y in((-.25,2.0),(-2.9,.9),(1.75,1.35)): rtable(x,y); [cup("bg")[0].__setattr__("location",(x+d,y-.05,.74)) for d in(-.17,.16)]
 P={}
 P["stu"]=person("STU","suit2",(.40,.44,.36),"young_caucasian_male","short04",dict(mouth_corner_puller=.75,eyebrows_left_up=.25,eyebrows_right_up=.25),age=.42,weight=.42,muscle=.5,height=.5)
 P["stu2"]=person("STUB","suit2",(.40,.44,.36),"young_caucasian_male","short04",dict(mouth_open=.55,eye_left_opened_up=.9,eye_right_opened_up=.9,eyebrows_left_up=.8,eyebrows_right_up=.8),age=.42,weight=.42,muscle=.5,height=.5)
@@ -37,7 +37,7 @@ for r_ in("stu","stu2"):      # no hat indoors
 A={k:Actor(r,0) for k,(b,r) in P.items()}; T={}
 for k in("stu","stu2","wai"):
     for s_ in "lr": T[k+s_]=empty("T"+k+s_); A[k].grip(s_,T[k+s_])
-q1=twin(*P["g1"],"G1b"); q2=twin(*P["g2"],"G2b"); BG=[(A["g1"],-1.75,2.85,20),(A["g2"],-2.35,2.25,75),(Actor(q2,0),1.75,1.95,-25),(Actor(q1,0),2.33,1.35,-80)]
+q1=twin(*P["g1"],"G1b"); q2=twin(*P["g2"],"G2b"); BG=[(A["g1"],.38,2.05,-80),(A["g2"],-.88,1.98,78),(Actor(q2,0),1.75,1.95,-25),(Actor(q1,0),2.33,1.35,-80)]
 for a,x,y,fc in BG: chair(x,y,fc); a.fist("l",24); a.fist("r",24)
 c1,c1c=cup("c1"); c2,c2c=cup("c2")
 bill=empty("bill"); B=Mesh(); im=Image.new("RGB",(700,980),(214,200,160)); d=ImageDraw.Draw(im); fo=lambda s,b="-Bold":ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif%s.ttf"%b,s); K_=(52,42,34)
@@ -61,7 +61,7 @@ for f in range(1,N+1):
         look=tr(u,(0,26),(.7,14),(1.2,0)); sit(stu,f,0,.62,0,lean=6+br+3*tr(u,(1.3,0),(2,1)),head=(tr(u,(0,-8),(1.1,14)),look,3*math.sin(t*1.2)))
         k=tr(u,(1.35,0),(1.95,1)); R=R.lerp(Vector((-.10,.15,TB+.075)),k)
     elif s==1:
-        k=tr(u,(0,1),(.55,1),(1.05,0)); up=tr(u,(1.0,0),(1.35,1)); mouth=Vector((.0,.40,1.215)); cc=cl.lerp(mouth,k); cr=Vector((-34*tr(u,(0,.6),(.3,1),(.6,.2),(.9,0)),0,0)); at(c1c,f,cc-cl+Vector((0,0,.006)),cr); R=cc+Vector((-.105,.035,-.055)); L=L.lerp(Vector((.30,.34,1.24+.02*math.sin(t*9)*up)),up)
+        k=tr(u,(0,1),(.55,1),(1.05,0)); up=tr(u,(1.0,0),(1.35,1)); mouth=Vector((.01,.335,1.035)); cc=cl.lerp(mouth,k); cr=Vector((-34*tr(u,(0,.6),(.3,1),(.6,.2),(.9,0)),0,0)); at(c1c,f,cc-cl+Vector((0,0,.006)),cr); R=cc+Vector((-.105,.035,-.055)); L=L.lerp(Vector((.30,.34,1.24+.02*math.sin(t*9)*up)),up)
         sit(stu,f,0,.62,0,lean=5+br,head=(-6*k+tr(u,(1,0),(1.3,-6)),tr(u,(1.0,0),(1.35,24)),0))
     else: sit(stu,f,0,.62,0)
     if s!=1: at(c1c,f,(0,0,.006),(0,0,0))
@@ -88,11 +88,11 @@ for f in range(1,N+1):
 point(A["stu"],"l",F(CUT[1])); A["stu"].fist("l",34,F(CUT[1])-1); A["stu"].fist("l",34,F(CUT[2]))
 for s_ in "lr": A["stu2"].fist(s_,8,F(CUT[3])); A["wai"].fist(s_,6,F(CUT[4])); A["wai"].fist(s_,26,F(CUT[4])-1)
 only(P["stu"][1],(0,1)); only(P["stu2"][1],(2,3,4)); only(c2,(2,3,4)); only(bill,(2,3,4)); only(P["wai"][1],(0,2,4))
-puffs("st1",steam,14,lambda b:(.05,.06,TB+.07),(.01,0,.10),1.7,.02,.085,0,2.3,5,.006); puffs("st2",steam,14,lambda b:(-.17,.03,TB+.07),(.01,0,.10),1.7,.02,.085,CUT[2]-1.5,CUT[2]+.4,6,.006)
+puffs("st1",steam,14,lambda b:(.05,.06,TB+.07),(.01,0,.10),1.7,.02,.085,0,.62,5,.006); puffs("st2",steam,14,lambda b:(-.17,.03,TB+.07),(.01,0,.10),1.7,.02,.085,CUT[2]-.05,CUT[2]+2,6,.006)
 ph.sky(["kloofendal_28d_misty_puresky"],.35); daylight((-3.6,-.6,2.3),(0,.4,1.0),240,1.9); daylight((-1.6,-2.4,2.5),(0,.5,1.1),70,1.6,(1,.86,.68)); fill((1.9,2.6,2.6),(.3,.5,1.2),70,1.0,(1,.62,.34))
 camera([(38,2.8,(-.75,-2.05,1.38),(.16,.40,1.08),(-.45,-1.75,1.32),(.08,.40,1.06)),
  (50,2.2,(-.45,-1.50,1.28),(.04,.45,1.17),(-.30,-1.35,1.26),(.07,.45,1.18)),
- (50,3.2,(-.05,-.62,1.32),(-.05,-.03,TB),(-.045,-.50,1.20),(-.045,-.055,TB)),
+ (50,3.2,(-.05,-.66,1.32),(-.045,-.10,TB),(-.042,-.55,1.20),(-.040,-.125,TB)),
  (55,2.2,(-.15,-1.35,1.22),(0,.45,1.17),(-.08,-1.10,1.21),(0,.45,1.18)),
  (32,3.2,(-.60,-1.95,1.30),(.34,.40,1.17),(-.50,-1.75,1.32),(.36,.40,1.19))],.004)
 save([a.r for a in A.values()]+[q1,q2,c1,c1c,c2,bill]+list(T.values()))
