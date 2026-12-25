@@ -1,0 +1,15 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+[ERROR] services.nodeservice ...................: File does not exist: /tmp/real/packs/all/clothes/fedora01/fedora_displacement.png
+no target mouth_corner_depressor
+SKY kloofendal_28d_misty_puresky
+SAVED objects 910 MB 206
+FRAME 10 27.2
+FRAME 20 24.9
+FRAME 40 25.9
+FRAME 60 24.4
+FRAME 86 24.2
+FRAME 102 23.3
+FRAME 124 23.1
+FRAME 146 23.3
+FRAME 170 18.4
