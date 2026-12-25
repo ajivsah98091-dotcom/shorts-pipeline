@@ -1,0 +1,58 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+TEX cobblestone_floor_04
+TEX concrete_pavement
+TEX plastered_wall_02
+TEX grey_plaster
+TEX red_brick_03
+TEX worn_plaster_wall
+TEX concrete
+TEX brown_planks_03
+TEX wood_table_worn
+MODEL wooden_crate_01 3
+MODEL wooden_crate_02 2
+MODEL wooden_barrels_01 19
+MODEL wicker_basket_01 1
+MODEL wooden_barrels_01 19
+MODEL wooden_crate_02 2
+TEX poly_wool_herringbone
+TEX wool_boucle
+PALM l [-0.92, 0.14, -0.37] finger [0.2, -0.63, -0.75]
+PALM r [0.92, 0.14, -0.37] finger [-0.2, -0.63, -0.75]
+TEX brown_leather
+PILE z 0.02 0.15 x -2.79 -2.15 y 0.4 2.03
+PALM l [-0.92, 0.14, -0.37] finger [0.2, -0.63, -0.75]
+PALM r [0.92, 0.14, -0.37] finger [-0.2, -0.63, -0.75]
+HANDS [(0.26, 16.75, 1.07), (-0.28, 16.78, 1.09)] height 1.67
+[ERROR] services.nodeservice ...................: File does not exist: /tmp/real/packs/all/clothes/fedora01/fedora_displacement.png
+PALM l [-0.92, 0.14, -0.36] finger [0.2, -0.63, -0.75]
+PALM r [0.92, 0.14, -0.36] finger [-0.2, -0.63, -0.75]
+PALM l [-0.91, 0.17, -0.37] finger [0.21, -0.58, -0.78]
+PALM r [0.91, 0.17, -0.37] finger [-0.21, -0.58, -0.78]
+[ERROR] services.nodeservice ...................: File does not exist: /tmp/real/packs/all/clothes/fedora_cocked/fedora_displacement.png
+PALM l [-0.92, 0.13, -0.37] finger [0.21, -0.63, -0.75]
+PALM r [0.92, 0.13, -0.37] finger [-0.21, -0.63, -0.75]
+PALM l [-0.92, 0.13, -0.36] finger [0.2, -0.63, -0.75]
+PALM r [0.92, 0.13, -0.36] finger [-0.2, -0.63, -0.75]
+PALM l [-0.91, 0.16, -0.38] finger [0.22, -0.6, -0.77]
+PALM r [0.91, 0.16, -0.38] finger [-0.22, -0.6, -0.77]
+[ERROR] services.nodeservice ...................: File does not exist: /tmp/real/packs/all/clothes/fedora01/fedora_displacement.png
+PALM l [-0.92, 0.13, -0.37] finger [0.21, -0.63, -0.75]
+PALM r [0.92, 0.13, -0.37] finger [-0.21, -0.63, -0.75]
+PALM l [-0.91, 0.17, -0.37] finger [0.21, -0.57, -0.79]
+PALM r [0.91, 0.17, -0.37] finger [-0.21, -0.57, -0.79]
+SKY kloofendal_28d_misty_puresky
+SUN in sky elevation 28.6
+SAVED objects 774 MB 215
+FRAME 2 24.0
+FRAME 30 21.6
+FRAME 52 21.9
+FRAME 64 22.8
+FRAME 72 23.2
+FRAME 80 23.2
+FRAME 94 23.3
+FRAME 100 24.3
+FRAME 112 23.9
+FRAME 120 20.5
+FRAME 128 20.2
+FRAME 192 21.8
