@@ -26,7 +26,7 @@ MAT=dict(
  pl4=ph.tex(["worn_plaster_wall","painted_plaster_wall","plaster"],3.0,tint=(.55,.56,.48),bump=.5),
  stone=ph.tex(["sandstone_blocks","concrete_wall","concrete"],2.5,tint=(.62,.58,.52)), wood=ph.tex(["brown_planks_03","worn_planks","brown_planks","wood_planks"],1.3,tint=(.72,.62,.54)),
  cartw=ph.tex(["wood_table_worn","rough_wood","wood_table_001","weathered_planks"],.9,tint=(.62,.50,.40)),
- frame=pm("frame",(.42,.40,.35),.55), dgreen=pm("dgreen",(.03,.075,.05),.4), glass=pm("glass",(.02,.025,.03),.06,Specular_IOR_Level=.9), curtain=pm("curtain",(.55,.52,.46),.95), iron=pm("iron",(.035,.035,.04),.45,Metallic=.8), warm=pm("warm",(.9,.6,.3),.8,Emission_Color=(1,.55,.22,1),Emission_Strength=1.6), roof=pm("roof",(.07,.06,.06),.8))
+ frame=pm("frame",(.42,.40,.35),.55), dgreen=pm("dgreen",(.03,.075,.05),.4), glass=pm("glass",(.02,.025,.03),.06,Specular_IOR_Level=.9), curtain=pm("curtain",(.55,.52,.46),.95), iron=pm("iron",(.035,.035,.04),.45,Metallic=.8), warm=pm("warm",(.9,.6,.3),.8,Emission_Color=(1,.55,.22,1),Emission_Strength=.75), roof=pm("roof",(.07,.06,.06),.8))
 M_=Mesh()
 def house(side,y0,w,floors,pl,shop=None,lit=()):
     """facade at x = side*6.2, faces the street"""
@@ -75,8 +75,8 @@ for p in me.polygons: p.use_smooth=True
 ROAD=.05
 # ---------- money: an invented note, no copy of a real one ----------
 def note(path):
-    r=random.Random(3); W,H=1024,560; im=Image.new("RGB",(W,H),(196,184,150)); d=ImageDraw.Draw(im); ink=(74,66,52); gr=(96,112,84)
-    for k in range(0,W,9): d.line([(k,0),(k+60*math.sin(k/50),H)],fill=(184,172,138),width=1)
+    r=random.Random(3); W,H=1024,560; im=Image.new("RGB",(W,H),(188,170,118)); d=ImageDraw.Draw(im); ink=(74,66,52); gr=(96,112,84)
+    for k in range(0,W,9): d.line([(k,0),(k+60*math.sin(k/50),H)],fill=(172,154,104),width=1)
     for q in(14,22,40): d.rectangle([q,q,W-q,H-q],outline=ink if q!=22 else gr,width=3)
     for cx in(190,W-190):
         for rr in range(40,150,7): d.ellipse([cx-rr,H/2-rr,cx+rr,H/2+rr],outline=gr,width=2)
@@ -88,8 +88,8 @@ note("/tmp/real/note.png"); ni=bpy.data.images.load("/tmp/real/note.png")
 def imgmat(name,rough=.85,sss=0):
     m=bpy.data.materials.new(name); m.use_nodes=True; n=m.node_tree; b=n.nodes["Principled BSDF"]; t=n.nodes.new("ShaderNodeTexImage"); t.image=ni; oi=n.nodes.new("ShaderNodeObjectInfo"); h=n.nodes.new("ShaderNodeHueSaturation"); r=n.nodes.new("ShaderNodeMapRange"); r.inputs["To Min"].default_value=.68; r.inputs["To Max"].default_value=1.12
     n.links.new(oi.outputs["Random"],r.inputs["Value"]); n.links.new(r.outputs[0],h.inputs["Value"]); n.links.new(t.outputs[0],h.inputs["Color"]); n.links.new(h.outputs[0],b.inputs["Base Color"]); b.inputs["Roughness"].default_value=rough; return m
-nm=imgmat("note"); edge=pm("edge",(.55,.51,.41),.95); band=pm("band",(.72,.68,.58),.9)
-nw=edge.node_tree; tc=nw.nodes.new("ShaderNodeTexCoord"); mp=nw.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value=(.5,.5,420); wv=nw.nodes.new("ShaderNodeTexNoise"); wv.inputs["Scale"].default_value=6; cr=nw.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color=(.22,.19,.14,1); cr.color_ramp.elements[1].color=(.46,.40,.28,1); nw.links.new(tc.outputs["Object"],mp.inputs[0]); nw.links.new(mp.outputs[0],wv.inputs[0]); nw.links.new(wv.outputs[0],cr.inputs[0]); nw.links.new(cr.outputs[0],nw.nodes["Principled BSDF"].inputs["Base Color"])
+nm=imgmat("note"); edge=pm("edge",(.55,.51,.41),.95); band=pm("band",(.40,.22,.10),.9)
+nw=edge.node_tree; tc=nw.nodes.new("ShaderNodeTexCoord"); mp=nw.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value=(.5,.5,420); wv=nw.nodes.new("ShaderNodeTexNoise"); wv.inputs["Scale"].default_value=6; cr=nw.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color=(.22,.19,.14,1); cr.color_ramp.elements[1].color=(.44,.36,.20,1); nw.links.new(tc.outputs["Object"],mp.inputs[0]); nw.links.new(mp.outputs[0],wv.inputs[0]); nw.links.new(wv.outputs[0],cr.inputs[0]); nw.links.new(cr.outputs[0],nw.nodes["Principled BSDF"].inputs["Base Color"])
 def bundle():
     a,b,c=.088,.050,.017; me=bpy.data.meshes.new("bundle"); v=[(x,y,z) for z in(-c,c) for x,y in((-a,-b),(a,-b),(a,b),(-a,b))]; f=[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]; k=8; e=.0012
     v+=[(x,y,z) for z in(-c-e,c+e) for x,y in((-.014,-b-e),(.014,-b-e),(.014,b+e),(-.014,b+e))]; f+=[tuple(k+q for q in g) for g in f[:6]]

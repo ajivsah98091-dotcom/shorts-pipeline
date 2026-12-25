@@ -10,6 +10,16 @@ class Body:
         s.hip,s.knee,s.ank=h("thigh_l"),h("calf_l"),h("foot_l"); s.L1=(Vector((0,s.knee.y-s.hip.y,s.knee.z-s.hip.z))).length; s.L2=(Vector((0,s.ank.y-s.knee.y,s.ank.z-s.knee.z))).length
         a=lambda v:math.atan2(v.y,-v.z)      # angle about X of a downward vector
         s.a1=a(s.knee-s.hip); s.a2=a(s.ank-s.knee)
+        for sd in "lr":      # which way the palm looks, measured on the hand itself
+            d=lambda n:(s.b[n].tail_local-s.b[n].head_local).normalized()
+            a=d("middle_01_"+sd); p=d("middle_03_"+sd)-a; p=(p-a*p.dot(a)).normalized(); s.__dict__["curlax_"+sd]=a.cross(p).normalized(); s.__dict__["arm_"+sd]=(s.b["hand_"+sd].head_local-s.b["lowerarm_"+sd].head_local).normalized()
+            if s.__dict__.get("say",1): print("PALM",sd,[round(q,2) for q in p],"finger",[round(q,2) for q in a])
+    def curl(s,side,g,f=1):
+        ax=s.__dict__["curlax_"+side]
+        for fi in("index","middle","ring","pinky"):
+            for j in(1,2,3): s.rot(f"{fi}_0{j}_{side}",f,(ax,g*(.8 if j==1 else 1)))
+        s.rot("thumb_02_"+side,f,(ax,g*.35)); s.rot("thumb_03_"+side,f,(ax,g*.4))
+    def tw(s,side): return (s.__dict__["arm_"+side],(1 if side=="l" else -1))
     def rot(s,n,f,*ops):
         """ops = (axis, degrees) in armature space, applied one after another; keyed at frame f"""
         q=Quaternion()
@@ -44,13 +54,10 @@ def walk(rig,frames,speed=1.25,phase=0.0,fps=24,arms="swing",lean=3,step=.66,y0=
         o.rot("neck_01",f,(X,-stoop*.45-lean*.4)); o.rot("head",f,(X,-stoop*.4-lean*.4),(Z,3*w))
         for side,sg in(("l",1),("r",-1)):
             s_=w*sg
-            if arms=="swing": o.rot("upperarm_"+side,f,(Y,sg*41),(X,(20*s_-2)*amp)); o.rot("lowerarm_"+side,f,(X,-(16+11*max(0,-s_))))
+            if arms=="swing": o.rot("upperarm_"+side,f,(Y,sg*46),(X,(20*s_-2)*amp)); o.rot("lowerarm_"+side,f,(o.tw(side)[0],35*sg),(X,-(16+11*max(0,-s_)))); o.rot("hand_"+side,f,(o.tw(side)[0],35*sg))
             elif arms=="push": o.rot("clavicle_"+side,f,(Z,-sg*4)); o.rot("upperarm_"+side,f,(Y,sg*44),(X,-28+1.2*w)); o.rot("lowerarm_"+side,f,(X,-38-1.2*w)); o.rot("hand_"+side,f,(X,10))
             elif arms=="carry": o.rot("upperarm_"+side,f,(Y,sg*46),(X,-22+2*w)); o.rot("lowerarm_"+side,f,(Z,-sg*22),(X,-78))
-            for fi in("index","middle","ring","pinky"):
-                if f==1:
-                    g=88 if arms=="push" else 28
-                    for j in(1,2,3): o.rot(f"{fi}_0{j}_{side}",1,(Y,sg*g*(.7 if j==1 else .9)))
+            if f==1: o.curl(side,72 if arms=="push" else 24)
     for fc in [fc for l in rig.animation_data.action.layers for s in l.strips for cb in s.channelbags for fc in cb.fcurves]:
         for k in fc.keyframe_points: k.interpolation="LINEAR"
 def stand(rig,frames,x0,y0,face,seed=0,look=0,arms="rest",fps=24):
@@ -61,7 +68,5 @@ def stand(rig,frames,x0,y0,face,seed=0,look=0,arms="rest",fps=24):
         o.rot("spine_01",f,(Y,-1.2*w)); o.rot("spine_03",f,(X,1.2*math.sin(t*1.7+p)+4)); o.rot("head",f,(X,3),(Z,look+7*math.sin(t*.55+p))); o.rot("neck_01",f,(Z,look*.5))
         for side,sg in(("l",1),("r",-1)):
             if arms=="carry": o.rot("upperarm_"+side,f,(Y,sg*46),(X,-18+w)); o.rot("lowerarm_"+side,f,(Z,-sg*24),(X,-80))
-            else: o.rot("upperarm_"+side,f,(Y,sg*(43+w)),(X,-3+2*w)); o.rot("lowerarm_"+side,f,(X,-14))
-            if f==1:
-                for fi in("index","middle","ring","pinky"):
-                    for j in(1,2,3): o.rot(f"{fi}_0{j}_{side}",1,(Y,sg*24))
+            else: o.rot("upperarm_"+side,f,(Y,sg*(46+w)),(X,-3+2*w)); o.rot("lowerarm_"+side,f,(o.tw(side)[0],35*sg),(X,-14)); o.rot("hand_"+side,f,(o.tw(side)[0],35*sg))
+            if f==1: o.curl(side,22)

@@ -7,7 +7,10 @@ from mathutils import Matrix,Euler,Quaternion
 CUT=[0,2.5,4.05,4.75,5.70]; END=N/FPS; F=lambda t:int(round(t*FPS))+1; cf=[F(c)-1 for c in CUT[1:]]; shot=lambda f: sum(f>=F(c) for c in CUT)-1
 # ---------- wardrobe ----------
 wool=ph.tex(["poly_wool_herringbone"],.45,tint=(.40,.34,.27)); 
+shoe=pm("shoe",(.045,.028,.018),.35); felt=ph.tex(["wool_boucle","poly_wool_herringbone"],.5,tint=(.42,.30,.26)); felt.use_fake_user=shoe.use_fake_user=True
 def cap(b,m=wool):
+    for o in b.parent.children_recursive:
+        if o.type=="MESH" and any(k in o.name for k in("shoes0","t-bar","cloche")): o.data.materials.clear(); o.data.materials.append(felt if "cloche" in o.name else shoe)
     for o in b.parent.children_recursive:
         if o.type=="MESH" and any(k in o.name for k in("cap","fedora","cloche")) and not len(o.data.materials): o.data.materials.append(m)
 for q in list(bpy.data.materials)+list(bpy.data.images)+list(bpy.data.meshes): q.use_fake_user=True   # adding people clears unused materials
@@ -45,7 +48,7 @@ h=bpy.data.objects.new("handle",cu); C.objects.link(h); h.parent=case; cu.materi
 GX,GY=-4.62,1.15      # where the suitcase stands (on the sidewalk)
 DX,DY=-2.45,1.25      # where he empties it (on the road)
 eL,eR=[bpy.data.objects.new(n,None) for n in("gripL","gripR")]; [C.objects.link(e) for e in(eL,eR)]
-T.grip("l",eL); T.grip("r",eR); T.fist("l",70); T.fist("r",74)
+T.grip("l",eL); T.grip("r",eR); T.fist("l",66); T.fist("r",72)
 stand_q=Quaternion((1,0,0),math.radians(-90))          # standing on its long side, handle up
 def key(o,f,loc,q=None): o.location=loc; o.keyframe_insert("location",frame=f); (q is not None) and (setattr(o,"rotation_quaternion",q),o.keyframe_insert("rotation_quaternion",frame=f))
 def lidk(f,a): lid.rotation_euler=(-math.radians(a),0,0); lid.keyframe_insert("rotation_euler",frame=f)
@@ -59,16 +62,16 @@ for f in range(1,N+1):
         hand=Vector((GX,GY,.14+.22+.27)).lerp(Vector((GX-.16,GY+.42,.78)),1-tr(t,(0,0),(1.25,.15),(1.95,1))); up=tr(t,(2.05,0),(2.5,.10)); eR.location=hand+Vector((0,.05,.055+up)); T.hold("r",f,1); T.hold("l",f,0); eL.location=(0,0,0)
         key(case,f,(GX,GY,.14+SY/2+up),stand_q); lidk(f,2.2)
     elif s==1:     # turns it over and shakes the money out
-        u=t-CUT[1]; a=tr(u,(0,52),(.36,196),(.5,180)); sh=math.sin(u*34)*tr(u,(.38,0),(.5,1),(1.55,.8)); z=1.10+.045*sh+tr(u,(0,-.10),(.3,.08),(.6,0)); 
+        u=t-CUT[1]; a=-tr(u,(0,48),(.36,198),(.5,180)); sh=math.sin(u*34)*tr(u,(.38,0),(.5,1),(1.55,.8)); z=1.10+.045*sh+tr(u,(0,-.10),(.3,.08),(.6,0)); 
         T.pose(f,DX,DY+.50,-8,drop=.05+.02*abs(sh),hip=.02,feet=((.20,0,0),(-.14,0,8)),bend=(8+3*sh,7,4),neck=4,head=(22-4*sh,0,4),armL=(38,42,-62,6),armR=(38,42,-62,6))
-        q=Quaternion((0,0,1),math.radians(-8))@Quaternion((1,0,0),math.radians(a)); key(case,f,(DX,DY,z),q); lidk(f,tr(u,(0,60),(.36,118),(.6,108))+7*sh)
+        q=Quaternion((0,0,1),math.radians(172))@Quaternion((1,0,0),math.radians(a)); key(case,f,(DX,DY,z),q); lidk(f,tr(u,(0,70),(.36,112),(.6,100))+7*sh)
         M4=Matrix.Translation((DX,DY,z))@q.to_matrix().to_4x4()
-        for e,sd in((eL,1),(eR,-1)): e.location=M4@Vector((sd*(SX/2+.065),0,-SZ*.5))
+        for e,sd in((eL,-1),(eR,1)): e.location=M4@Vector((sd*(SX/2+.05),0,-SZ*.5))
         T.hold("l",f,1); T.hold("r",f,1); sm=.2
     elif s==2:     # close: he looks into the empty case, grins, looks up
         u=t-CUT[2]; T.pose(f,DX,DY+.50,-8,drop=.03,hip=.02,feet=((.20,0,0),(-.14,0,8)),bend=(6,6,5),neck=2,head=(tr(u,(0,20),(.22,17),(.50,-6)),tr(u,(0,4),(.25,0),(.55,-26)),tr(u,(0,4),(.5,-3))),armL=(38,48,-70,6),armR=(38,48,-70,6)); sm=tr(u,(0,.2),(.32,1.0))
-        q=Quaternion((1,0,0),math.radians(38)); key(case,f,(DX,DY+.02,1.16),q); lidk(f,96); M4=Matrix.Translation((DX,DY+.02,1.16))@q.to_matrix().to_4x4()
-        for e,sd in((eL,1),(eR,-1)): e.location=M4@Vector((sd*(SX/2+.065),0,-SZ*.5))
+        zc=tr(u,(0,1.02),(.3,.99),(.6,.90)); q=Quaternion((0,0,1),math.radians(172))@Quaternion((1,0,0),math.radians(-24)); key(case,f,(DX,DY-.02,zc),q); lidk(f,tr(u,(0,118),(.45,118),(.65,60))); M4=Matrix.Translation((DX,DY-.02,zc))@q.to_matrix().to_4x4()
+        for e,sd in((eL,-1),(eR,1)): e.location=M4@Vector((sd*(SX/2+.05),0,-SZ*.5))
         T.hold("l",f,1); T.hold("r",f,1)
     else:          # runs off down the street
         u=t-CUT[3]; d=3.7*u-.35*math.exp(-3*u); T.run(f,u,DX+.35+.16*u,DY+1.1+d,180-3,armR=lambda w:(36,-16*w-4,-24,0),phase=.12); T.hold("l",f,0); T.hold("r",f,0); runfr.append(f); lidk(f,2.2); sm=.7
@@ -140,8 +143,8 @@ for l in hr_.animation_data.action.layers:
             for fc in cb.fcurves:
                 if fc.data_path=="location" and fc.array_index==2 and len(fc.keyframe_points)==N:
                     for k in fc.keyframe_points: k.co.y=ROAD
-W=[("M1",dict(age=.7,weight=.6,skin=sk("middleage_caucasian_male"),hair=hr("short03"),clothes=c_("toigo_male_double-breasted_suit","shoes01","fedora01")),(.42,.38,.34),(-1.35,9.6,0,1.18,.3),0),
- ("F1",dict(gender=0,age=.6,skin=sk("middleage_caucasian_female"),hair=hr("bob02"),clothes=c_("toigo_female_double-breasted_suit","cortu_t-bar","aethelraed_unraed_cloche_hat")),(.56,.40,.38),(-3.05,11.6,0,1.12,.0),0),
+W=[("M1",dict(age=.7,weight=.6,skin=sk("middleage_caucasian_male"),hair=hr("short03"),clothes=c_("toigo_male_double-breasted_suit","shoes01","fedora01")),(.42,.38,.34),(.35,10.4,0,1.18,.3),0),
+ ("F1",dict(gender=0,age=.6,skin=sk("middleage_caucasian_female"),hair=hr("bob02"),clothes=c_("toigo_female_double-breasted_suit","cortu_t-bar","aethelraed_unraed_cloche_hat")),(.56,.40,.38),(-3.0,13.5,0,1.12,.0),0),
  ("M2",dict(age=.55,weight=.4,height=.6,skin=sk("young_caucasian_male"),hair=hr("short04"),clothes=c_("toigo_male_suit_3","shoes02","fedora_cocked")),(.46,.42,.40),(-4.9,-6.2,180,1.25,.65),0),
  ("M3",dict(age=.8,weight=.55,height=.45,skin=sk("old_caucasian_male"),hair=hr("short02"),clothes=c_("toigo_male_suit_tie_and_jacket","shoes01","jujube_newsboy_cap")),(.44,.42,.40),(4.5,12,0,1.0,.4),0),
  ("F2",dict(gender=0,age=.75,weight=.6,skin=sk("old_caucasian_female"),hair=hr("bob01"),clothes=c_("toigo_female_suit","cortu_t-bar")),(.44,.40,.50),(-5.1,6.4,60),1),
@@ -172,14 +175,14 @@ def fill(name,loc,tgt,e,size,col,spans):
 fill("f0",(-2.6,-1.6,2.0),(GX,GY,.8),45,1.4,(1,.86,.70),(0,)); fill("f1",(-.9,-1.9,2.2),(DX,DY,1.1),60,1.5,(1,.88,.74),(1,2))
 for i,yy_ in enumerate((14,24,40)):
     m=bpy.data.materials.new("haze"); m.use_nodes=True; n=m.node_tree; n.nodes.clear(); o_=n.nodes.new("ShaderNodeOutputMaterial"); mx=n.nodes.new("ShaderNodeMixShader"); t_=n.nodes.new("ShaderNodeBsdfTransparent"); em=n.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value=(.95,.78,.56,1); em.inputs[1].default_value=.75; mx.inputs[0].default_value=(.06,.13,.24)[i]; n.links.new(t_.outputs[0],mx.inputs[1]); n.links.new(em.outputs[0],mx.inputs[2]); n.links.new(mx.outputs[0],o_.inputs[0]); m.cycles.emission_sampling="NONE"
-    bpy.ops.mesh.primitive_plane_add(size=1,location=(0,yy_,12),rotation=(math.pi/2,0,0)); h=bpy.context.object; h.scale=(12.3,24,1); h.data.materials.append(m); h.visible_shadow=False; h.visible_diffuse=False; h.visible_glossy=False
+    bpy.ops.mesh.primitive_plane_add(size=1,location=(0,yy_,38),rotation=(math.pi/2,0,0)); h=bpy.context.object; h.scale=(12.3,78,1); h.data.materials.append(m); h.visible_shadow=False; h.visible_diffuse=False; h.visible_glossy=False
 # ---------- camera ----------
 cam=bpy.data.cameras.new("cam"); co=bpy.data.objects.new("cam",cam); C.objects.link(co); S.camera=co; cam.sensor_fit="VERTICAL"; cam.sensor_height=36; tg=bpy.data.objects.new("tg",None); C.objects.link(tg); t=co.constraints.new("TRACK_TO"); t.target=tg; t.track_axis="TRACK_NEGATIVE_Z"; t.up_axis="UP_Y"; cam.dof.use_dof=True; cam.dof.focus_object=tg
 SH=[(36,2.2,(-3.75,-.95,.62),(-4.58,1.45,.72),(-3.95,-.62,.70),(-4.58,1.45,.66)),
  (34,2.2,(-1.35,-1.35,.62),(DX+.02,DY+.15,.98),(-1.55,-1.05,.50),(DX+.02,DY+.15,.86)),
- (70,2.0,(-2.05,-.95,1.52),(DX,DY+.42,1.47),(-2.12,-.70,1.52),(DX,DY+.42,1.49)),
+ (62,2.0,(-1.95,-.95,1.60),(DX,DY+.42,1.42),(-2.05,-.68,1.58),(DX,DY+.42,1.46)),
  (30,2.8,(-2.75,-.35,.24),(-2.15,3.6,.95),(-2.65,-.20,.27),(-2.05,5.6,1.0)),
- (32,4.0,(-1.15,-3.5,1.35),(-1.75,5.0,1.05),(-1.0,-3.9,2.35),(-1.7,5.0,1.10))]
+ (30,4.0,(-1.75,-2.9,1.15),(-1.75,5.0,.95),(-1.5,-3.6,2.45),(-1.7,5.0,.80))]
 for f in range(1,N+1):
     s=shot(f); a=CUT[s]; b=(CUT+[END])[s+1]; k=((f-1)/FPS-a)/(b-a); k=1-(1-k)**1.6; le,fs,c0,t0,c1,t1=SH[s]; hh=.006 if s!=3 else .016; j=Vector((hh*math.sin(f*.35)+hh*.5*math.sin(f*.9),0,hh*math.sin(f*.41+1)))
     co.location=Vector(c0).lerp(Vector(c1),k)+j; tg.location=Vector(t0).lerp(Vector(t1),k)+j*.6; cam.lens=le; cam.dof.aperture_fstop=fs

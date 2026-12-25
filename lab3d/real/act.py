@@ -12,11 +12,7 @@ def tr(t,*keys):
     return keys[-1][1]
 class Actor(Body):
     def __init__(s,rig,ground=.05): super().__init__(rig); s.g=ground; s.ik={}
-    def fist(s,side,g,f=1):
-        sg=1 if side=="l" else -1
-        for fi in("index","middle","ring","pinky"):
-            for j in(1,2,3): s.rot(f"{fi}_0{j}_{side}",f,(Y,sg*g*(.75 if j==1 else 1)))
-        s.rot("thumb_02_"+side,f,(Z,-sg*g*.3))
+    def fist(s,side,g,f=1): s.curl(side,g,f)
     def pose(s,f,x,y,face=0,z=None,drop=.02,hip=0,sway=0,feet=((.08,0,0),(-.08,0,0)),bend=(0,0,0),twist=0,side=0,neck=0,head=(0,0,0),armL=None,armR=None,spread=3):
         """hip: metres forward; feet: (forward,up,toes down in degrees) left,right; bend: spine 1,2,3; head: pitch,yaw,roll; arm: (down,forward,elbow,inward)"""
         r=s.r; r.location=(x,y,s.g if z is None else z); r.rotation_euler=(0,0,math.radians(face)); r.keyframe_insert("location",frame=f); r.keyframe_insert("rotation_euler",frame=f)
@@ -25,7 +21,7 @@ class Actor(Body):
         for n,b,k in zip(("spine_01","spine_02","spine_03"),bend,(.3,.35,.35)): s.rot(n,f,(X,b),(Y,side*k),(Z,twist*k))
         s.rot("neck_01",f,(X,neck),(Z,head[1]*.35)); s.rot("head",f,(X,head[0]),(Y,head[2]),(Z,head[1]*.65))
         for sd,a in(("l",armL),("r",armR)):
-            sg=1 if sd=="l" else -1; d,fw,el,inn=a or(41,-2,-14,0); s.rot("upperarm_"+sd,f,(Y,sg*d),(X,-fw)); s.rot("lowerarm_"+sd,f,(Z,-sg*inn),(X,el))
+            sg=1 if sd=="l" else -1; d,fw,el,inn=a or(46,-2,-14,0); s.rot("upperarm_"+sd,f,(Y,sg*d),(X,-fw)); s.rot("lowerarm_"+sd,f,(s.tw(sd)[0],35*sg),(X,el),(Z,-sg*inn)); s.rot("hand_"+sd,f,(s.tw(sd)[0],35*sg))
     def grip(s,side,target):
         """hand follows an empty (keep the arm bent in pose())"""
         c=s.r.pose.bones["lowerarm_"+side].constraints.new("IK"); c.target=target; c.chain_count=2; c.iterations=60; s.ik[side]=c; return c
@@ -37,7 +33,7 @@ class Actor(Body):
             if u<st: k=u/st; feet.append((.36-sp*st*k,.02*(1-k)+.10*max(0,(k-.6)/.4)**1.5,-6+46*max(0,(k-.45)/.55)))
             else:
                 k=(u-st)/(1-st); a=.36-sp*st; e=k*k*(3-2*k); feet.append((a+(.36-a)*e,.10+.40*math.sin(math.pi*min(1,k**.8))-.08*k,40-52*k))
-        w=math.sin(2*math.pi*(c+.08)); L=(38,34*w+4,-88,18); R=armR(w) if armR else(38,-34*w+4,-88,18)
+        w=math.sin(2*math.pi*(c+.08)); L=(46,36*w-2,-86,20); R=armR(w) if armR else(46,-36*w-2,-86,20)
         s.pose(f,x,y,face,drop=.075-bob,hip=.03,feet=feet,bend=(7,7,5),twist=-14*w,neck=-6,head=(-7,look,0),armL=L,armR=R)
 def cutkeys(ids,cuts):
     """no smear over a cut: the last picture before a cut keeps its value"""
