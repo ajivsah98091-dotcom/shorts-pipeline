@@ -1,0 +1,33 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+TEX cobblestone_floor_04
+TEX concrete_pavement
+TEX plastered_wall_02
+TEX grey_plaster
+TEX red_brick_03
+TEX worn_plaster_wall
+TEX concrete
+TEX brown_planks_03
+TEX wood_table_worn
+MODEL wooden_crate_01 3
+MODEL wooden_crate_02 2
+MODEL wooden_barrels_01 19
+MODEL wicker_basket_01 1
+MODEL wooden_barrels_01 19
+MODEL wooden_crate_02 2
+TEX poly_wool_herringbone
+Traceback (most recent call last):
+  File "/home/user/real/thief.py", line 24, in <module>
+    dull(th,(.40,.46,.36)); cap(th)
+                            ~~~^^^^
+  File "/home/user/real/thief.py", line 12, in cap
+    if o.type=="MESH" and any(k in o.name for k in("cap","fedora","cloche")) and not len(o.data.materials): o.data.materials.append(m)
+                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~^^^
+ReferenceError: StructRNA of type Material has been removed
+Traceback (most recent call last):
+  File "/home/user/real/still.py", line 2, in <module>
+    bpy.ops.wm.open_mainfile(filepath=sys.argv[1]); S=bpy.context.scene; S.render.resolution_percentage=int(sys.argv[4]); S.cycles.samples=int(sys.argv[5]); os.makedirs(sys.argv[2],exist_ok=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: Cannot read file "/tmp/real/scene.blend": No such file or directory
+
+Error: Cannot read file "/tmp/real/scene.blend": No such file or directory
