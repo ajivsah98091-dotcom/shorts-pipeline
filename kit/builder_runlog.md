@@ -33,3 +33,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-26T09:45:05Z 3D daily: started
 2026-12-26T10:47:52Z 3D daily: story 35 (EP47) rendered (3d-35-r1 PASS) and all checks passed; publish call answered verification_required (youtube_mfa): only Ajiv can do it; nothing uploaded to YouTube, draft 266e75b8-a474-42c8-8df9-3982465108e2 waits for slot 2026-12-27 18:30. Instagram/Facebook post follows once YouTube is scheduled. Stills: 7 rounds; issue=objects outside the picture (can, truck, orange hydrant) until the camera angles were worked out
 2026-12-26T13:46:53Z 35: two YouTube verification links expired before Ajiv used them; asked vidIQ for a separate sign-in link (vidiq_authorize_with_youtube). Post still an unsent draft. YouTube publishing stops for every video until this sign-in works
+2026-12-26T18:19:32Z 35: tried again in chat, vidIQ still asks for the YouTube sign-in; draft unsent, slot 2026-12-27 18:30
