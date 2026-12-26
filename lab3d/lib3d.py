@@ -109,11 +109,13 @@ def pose(g,f,ph,amp=1,arms=True):
         for q in("hip","kn"): g[q+k].keyframe_insert("rotation_euler",frame=f)
         if arms: g["sh"+k].rotation_euler[0]=-.38*s*amp; g["el"+k].rotation_euler[0]=.35; g["sh"+k].keyframe_insert("rotation_euler",frame=f); g["el"+k].keyframe_insert("rotation_euler",frame=f)
     g["root"].location[2]=g.get("z",0)-.022*amp*(1-abs(math.cos(ph))); g["root"].keyframe_insert("location",frame=f)
-def walk(g,t0,t1,a,b,z=0,arms=True,stop=False,ph0=0):
-    """walk in a straight line from a to b (x,y)"""
+def walk(g,t0,t1,a,b,z=0,arms=True,stop=False,ph0=0,step=None,vol=.5,seen=None):
+    """walk in a straight line from a to b (x,y); step="step_wood" (stone, grass, snow, carpet, gravel) gives every footstep its sound, only inside seen=(from,to) if given"""; q0=None
     g["z"]=z; e=g["root"]; L=math.dist(a,b); e.rotation_euler[2]=math.atan2(b[1]-a[1],b[0]-a[0])-math.pi/2; e.keyframe_insert("rotation_euler",frame=fr(t0)); f1=fr(t1)
     for f in range(fr(t0),f1+1):
-        u=(f-fr(t0))/(f1-fr(t0)); s=u if not stop else u+(u-u*u)*.35; e.location=(a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s,z); amp=1 if not stop else min(1,(1-u)*4); pose(g,f,ph0+s*L/1.35*2*math.pi,amp,arms)
+        u=(f-fr(t0))/(f1-fr(t0)); s=u if not stop else u+(u-u*u)*.35; e.location=(a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s,z); amp=1 if not stop else min(1,(1-u)*4); ph=ph0+s*L/1.35*2*math.pi; pose(g,f,ph,amp,arms); q=math.floor((ph-math.pi/2)/math.pi-.12); t=(f-1)/FPS   # the foot touches the ground just after the leg is furthest forward
+        if step and q0 is not None and q!=q0 and (not seen or seen[0]<=t<seen[1]): snd(step,t,vol)
+        q0=q
 def stand(g,t,x,y,head,z=0):
     f=fr(t); r=g["root"]; r.location=(x,y,z); r.rotation_euler[2]=head; r.keyframe_insert("location",frame=f); r.keyframe_insert("rotation_euler",frame=f); r.keyframe_insert("location",frame=f+1)
     for k in("L","R"):

@@ -287,6 +287,10 @@ def shots(seq,end):
                     if abs(k.co.x-f1)<.5: k.interpolation="CONSTANT"
 
 # ---------- finish ----------
+SOUNDS=[]
+def snd(name,t,vol=1,**o):
+    """the real sound of a movement, written beside the movement so that both share one time: snd("wood_heavy",2.4,1), snd("pour",19.3,.8,dur=2.2), snd("stone",3,1,pitch=.6). Names: python3 lab3d/sound3d.py list"""
+    SOUNDS.append([name,round(float(t),3),vol,o] if o else [name,round(float(t),3),vol])
 def finish(end,labels,exposure=-.28,look="AgX - High Contrast"):
     """end = length in s. labels = {"key":(object,(local x,y,z))} -> anchors.json for the captions step"""
     from bpy_extras.object_utils import world_to_camera_view as w2c
@@ -300,5 +304,5 @@ def finish(end,labels,exposure=-.28,look="AgX - High Contrast"):
     for f in range(1,N+1):
         S.frame_set(f)
         for k,(o,p) in labels.items(): q=w2c(S,co,o.matrix_world@Vector(p)); out[k].append([round(q.x,4),round(1-q.y,4),round(q.z,2)])
-    json.dump(dict(frames=N,fps=FPS,cuts=globals().get("CUTS",[]),anchors=out),open("anchors.json","w")); S.frame_set(1)
+    json.dump(dict(frames=N,fps=FPS,cuts=globals().get("CUTS",[]),anchors=out,sounds=sorted(SOUNDS,key=lambda e:e[1])),open("anchors.json","w")); S.frame_set(1)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("scene.blend"),compress=True); print("SCENE ok, frames:",N,"objects:",len(S.objects))

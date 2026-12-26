@@ -1,5 +1,5 @@
 """python comp3d.py <episode folder> <frames folder> <out.mp4>
-Adds word-synced captions, labels that follow 3D objects, voice, music and sounds. Reads script.txt, words.json, anchors.json, spec.json, voice.mp3."""
+Adds word-synced captions, labels that follow 3D objects, voice and the real sounds of the picture. Reads script.txt, words.json, anchors.json, spec.json, voice.mp3."""
 import json,os,sys,re,glob,random,subprocess,difflib
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 E,FD,OUT=sys.argv[1:4]; ROOT=os.path.dirname(os.path.abspath(__file__)); K=os.path.join(ROOT,"..","kit"); W,H=1080,1920
@@ -107,12 +107,11 @@ for f in ONLY or range(1,N+1):
     ff.stdin.write(im.tobytes())
 if ONLY: sys.exit(0)
 ff.stdin.close(); assert ff.wait()==0
-# --- sound: voice in front, music under it, effects on the action
-dur=N/fps; inp=["-i","v.mp4","-i",E+"/voice.mp3","-stream_loop","-1","-i",sp.get("music") or K+"/music_std.mp3"]; fl=["[1]volume=1.7[v]",f"[2]volume={sp.get('music_vol',.20)},atrim=0:{dur:.2f},afade=t=out:st={dur-.8:.2f}:d=0.8[m]"]; mix="[v][m]"
-for i,(s,t,v) in enumerate(sp.get("sfx",[])):
-    inp+=["-i",f"{K}/sfx/{s}.wav"]; fl.append(f"[{i+3}]atrim=0:1.2,volume={v*sp.get('sfx_vol',1):.3f},adelay={int(t*1000)}:all=1[s{i}]"); mix+=f"[s{i}]"
-fl.append(f"{mix}amix=inputs={2+len(sp.get('sfx',[]))}:normalize=0,alimiter=limit=.9,loudnorm=I=-14:TP=-1.5,aresample=44100[o]")
-subprocess.check_call(["ffmpeg","-y","-v","error",*inp,"-filter_complex",";".join(fl),"-map","0:v","-map","[o]","-t",f"{dur:.2f}","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",OUT])
+# --- sound: the voice and the real sounds of the picture, no music (Ajiv, 2026-12-26). See sound3d.py
+import sound3d
+dur=N/fps; EV,GAPS=sound3d.mix(E,dur,"sound.wav",A.get("sounds",[]))
+subprocess.check_call(["ffmpeg","-y","-v","error","-i","v.mp4","-i","sound.wav","-map","0:v","-map","1:a","-t",f"{dur:.2f}","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",OUT])
+sound3d.sheet(E,EV,OUT,dur,"sound.jpg")
 # --- checks
 info=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration,size:stream=codec_type,width,height","-of","json",OUT]))
 D=float(info["format"]["duration"]); v=float(subprocess.check_output(["ffprobe","-v","0","-show_entries","format=duration","-of","csv=p=0",E+"/voice.mp3"]))

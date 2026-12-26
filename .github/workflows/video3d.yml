@@ -34,6 +34,7 @@ jobs:
         run: |
           python scene.py > s.log 2>&1 || true; grep -vE '^Info|^$' s.log | tail -20 || true
           test -s scene.blend && test -s anchors.json || { echo "why=scene.py stopped: $(grep -E 'Error' s.log | tail -1 | tr -cd '[:print:]' | cut -c1-200)" >> "$GITHUB_OUTPUT"; exit 1; }
+          python ../../sound3d.py check . > snd.log 2>&1 || { cat snd.log; echo "why=$(tail -1 snd.log | tr -cd '[:print:]' | cut -c1-400)" >> "$GITHUB_OUTPUT"; exit 1; }
       - uses: actions/upload-artifact@v4
         with: { name: scene, path: 'lab3d/ep/${{ steps.w.outputs.ep }}/scene.blend' }
       - uses: actions/upload-artifact@v4
@@ -80,7 +81,7 @@ jobs:
           if [ "$SCENE" != success ]; then echo "${WHY:-the scene machine had a problem}" > log.txt; [ -n "$WHY" ] && RES=FAIL
           elif [ "$GOT" -lt "${WANT:-0}" ] || [ "${WANT:-0}" -eq 0 ]; then echo "only $GOT of $WANT pictures arrived" > log.txt
           else
-            sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null; pip install -q pillow
+            sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null; pip install -q pillow numpy
             if command -v ffmpeg >/dev/null; then
               python3 lab3d/comp3d.py "lab3d/ep/$EP" f final.mp4 > log.txt 2>&1; RC=$?; [ $RC -eq 0 ] && RES=PASS || RES=FAIL
             else echo "ffmpeg could not be installed" > log.txt; fi
@@ -97,6 +98,6 @@ jobs:
           fi
           { echo "job=$ID ep=$EP result=$RES rc=$RC frames=$GOT/$WANT"; echo "$URL"; tail -5 log.txt; cat motion.txt 2>/dev/null; } > "lab3d/jobs/$ID.status"
           git config user.name shorts-pipeline-bot; git config user.email shorts-pipeline-bot@users.noreply.github.com
-          git add lab3d/jobs/$ID.status; for x in "$ID.jpg" "$ID-motion.jpg"; do [ -f "lab3d/jobs/$x" ] && git add "lab3d/jobs/$x"; done; git commit -qm "3D result: $ID $RES"
+          git add lab3d/jobs/$ID.status; [ -f sound.jpg ] && mv sound.jpg "lab3d/jobs/$ID-sound.jpg"; for x in "$ID.jpg" "$ID-motion.jpg" "$ID-sound.jpg"; do [ -f "lab3d/jobs/$x" ] && git add "lab3d/jobs/$x"; done; git commit -qm "3D result: $ID $RES"
           for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*4)); done
           [ $RES = PASS ]
