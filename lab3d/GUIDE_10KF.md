@@ -1,4 +1,4 @@
-# 10,000 Futures in 3D (since 2026-12-24, twice a week)
+# 10,000 Futures in 3D (since 2026-12-24; ONE VIDEO A DAY since 2026-12-27)
 
 The channel answers one question about ordinary money with one 3D story. Everything about building, rendering, saving and recovery is in `lab3d/GUIDE.md` (work order steps 2 to 6, saving and recovery, look rules, kit cheat sheet). This file has what is different. S = `CH=10kf python3 lab3d/state.py`.
 
@@ -7,7 +7,9 @@ The channel answers one question about ordinary money with one 3D story. Everyth
 - It must still be clearly this channel: no country tags, no `where`, the money of the story always gold #FFD166, own headline.
 - The time goes into the opening and the story, not into skin and cloth: first picture = the object doing the impossible thing, finished by 3 s; every sentence one visible action; the last picture is the first one, seen differently.
 - Storyboards of 12 to 15 stay the shot list (their light and "animals not possible" notes were for the realistic look; simple animals are fine).
-- New stories 16 to 27 are drafts in `lab3d/drafts_10kf.md`: never build or voice one before Ajiv has agreed.
+- ONE A DAY, 18:30 Berlin, from 2026-12-27 (Ajiv, 2026-12-26: "If script is ready the upload will be started from tomorrow"). Order in queue_10kf.md. Stories 02 to 10 (calculations) stay off.
+- Stories 16 to 27: open-loop scripts, ElevenLabs voices, facts.md, words.json and storyboard.md are ready in `kit/v3d/10k_<NN>_<slug>/`. screen.txt becomes script.txt in the episode folder. Title idea and headline are at the top of facts.md. Never voice again.
+- Tools: start scene.py with the three usual lines, then `from lib3d import *` (lab3d/lib3d.py: figures with eyes, walk, keys, water and syrup jets, puddles, `daylight`, `light`, `cut_holds`). Reference: `lab3d/ep/10k_26_syrup_heist/scene.py`. Call `cut_holds([all cuts])` right before finish(), or figures glide from one shot into the next. Put "music_vol":0.12 and "sfx_vol":0.8 in spec.json (Ajiv: "reduce the bg sound a little").
 
 ## VOICE AND OPENING, the newest rules (Ajiv, 2026-12-26: "Use the elevenlabs voice for other channel 10k futures too. And work in same pattern"). They win over everything below and over the task text.
 - Voice of stories 12 to 15 = ElevenLabs, the same voice as US vs Europe, already recorded in `kit/v3d/10k_<NN>_<slug>/voice.mp3`. Never re-voice, cut or speed it up; the task itself never calls ElevenLabs. If a sentence turns out wrong: HELD and tell Ajiv, do not replace it with Kokoro.

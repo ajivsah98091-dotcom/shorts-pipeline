@@ -75,6 +75,15 @@ When Jake is in the story, each beat runs: expectation, German reality, why in o
 - No spoken request to follow or share.
 - Keep a list of phrases used in earlier videos and do not repeat them. Vary the hook shape too, so videos do not feel like a template.
 
+## Open loops (Ajiv, 2026-12-26, from a retention video: a closed circle and an open one with a question mark; "the story telling art of hydrant video is pretty good, it follows the rule")
+- Never close a loop without opening the next one, in the same or the next sentence. Fire hydrant: lid (closed) > "But how do firefighters find it at night, under snow?" > sign (closed) > strange numbers? > map > treasure map. Only the very last line closes everything.
+- Write the chain first, before the text: question > answer that makes a new question > ... 4 to 6 links, one every 6 to 10 seconds. Put it as LOOPS at the top of storyboard.md.
+- The question is short and is what the viewer thinks right now: "Who puts water in there?", "Right?", "So what goes wrong?". Then the answer comes with a small surprise, never the obvious one.
+- A false ending works: "So they must be almost gone. Right?" "No."
+- Cut every fact that neither answers the open question nor opens a new one, even a good one (it can go into the caption). Goal 120 to 155 words, 46 to 55 s.
+- Tiny details carry it: something to do for the viewer ("Knock on it.", "Look closer. No, closer."), one sound or smell, one object with a number, one human weakness ("They get lazy.").
+- Models: lab3d/ep/07_invisible_hydrant/script.txt, kit/v3d/10k_26_syrup_heist/script.txt, kit/v3d/10k_24_rat_tails/script.txt.
+
 Write five hooks in different shapes. Keep the one a stranger would understand with the sound off.
 
 ## Step 5 - gate before the voice and the scene
