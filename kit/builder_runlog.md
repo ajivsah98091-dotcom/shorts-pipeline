@@ -31,3 +31,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-25T19:42Z daily check: OK
 2026-12-26T01:25Z audit in chat (Ajiv: make sure everything works as planned): queue dry run OK for US 35 36 37 04 and 10KF 12 13 14 15; words.json of 12-15 fixed (was a plain list, comp3d.py needs dur/words); all seven pass comp3d.py with test pictures; realistic renderer OK (real-audit-1226); Drive and Kokoro lines in the tasks corrected
 2026-12-26T09:45:05Z 3D daily: started
+2026-12-26T10:47:52Z 3D daily: story 35 (EP47) rendered (3d-35-r1 PASS) and all checks passed; publish call answered verification_required (youtube_mfa): only Ajiv can do it; nothing uploaded to YouTube, draft 266e75b8-a474-42c8-8df9-3982465108e2 waits for slot 2026-12-27 18:30. Instagram/Facebook post follows once YouTube is scheduled. Stills: 7 rounds; issue=objects outside the picture (can, truck, orange hydrant) until the camera angles were worked out
