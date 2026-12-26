@@ -112,7 +112,10 @@ def mix(E,dur,out,extra=()):
         else: x,s=hit(e[0],o); x=x*.12*vol; a=int(e[1]*SR)-s; L=max(.3,min(1.0,len(x)/SR))
         if a<0: x=x[-a:]; a=0
         fx[a:a+len(x)]+=x; on[int(e[1]*10):int((e[1]+L)*10)+1]=True
-    fx=edge(fx[:n],0,.25); y=v+bed*(1-.35*d)+fx*(1-.30*d); y=np.tanh(y*1.0/.9)*.9
+    mu=np.zeros(n)
+    if sp.get("own_music"):   # TEST since 2026-12-26: a track made for this one story, "own_music":["music.mp3",1]; volume 1 = quiet, under the real sounds; softer while somebody speaks
+        a=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",E+"/"+sp["own_music"][0],"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32)[:n].astype(np.float64); mu[:len(a)]=a/max(rms(a),1e-9)*.050*sp["own_music"][1]; mu=edge(mu,0,.15)*(1-.45*d)
+    fx=edge(fx[:n],0,.25); y=v+bed*(1-.35*d)+fx*(1-.30*d)+mu; y=np.tanh(y*1.0/.9)*.9
     subprocess.run(["ffmpeg","-y","-v","error","-f","f32le","-ar",str(SR),"-ac","1","-i","-","-af","loudnorm=I=-14:TP=-1.5,aresample=44100","-ac","2",out],input=y.astype(np.float32).tobytes(),check=True)
     gaps=[]; a=None
     for i,q in enumerate(list(on)+[True]):
@@ -121,7 +124,7 @@ def mix(E,dur,out,extra=()):
             if i-a>=18: gaps.append((a/10,i/10))
             a=None
     lv=lambda x:20*np.log10(max(rms(x),1e-6)); st=np.array([lv((bed+fx)[i*SR:(i+1)*SR]) for i in range(int(dur))])
-    print(f"SOUND: {len(ev)} sounds, {len(B)} places, no music; quietest second without the voice {st.min():.0f} dB; "+("seconds with only the background: "+", ".join(f"{a:.1f}-{b:.1f}" for a,b in gaps) if gaps else "something can be heard happening in every moment")); return ev,gaps
+    print(f"SOUND: {len(ev)} sounds, {len(B)} places, {"own music" if sp.get("own_music") else "no music"}; quietest second without the voice {st.min():.0f} dB; "+("seconds with only the background: "+", ".join(f"{a:.1f}-{b:.1f}" for a,b in gaps) if gaps else "something can be heard happening in every moment")); return ev,gaps
 def sheet(E,ev,vid,dur,out,cuts=()):
     """one picture per second with the sounds of that second: does every sound match what you see?"""
     from PIL import Image,ImageDraw,ImageFont

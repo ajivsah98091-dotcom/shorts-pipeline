@@ -23,6 +23,13 @@ Tested on story 13, before and after: `lab3d/ep/test_nature_13`, pictures `lab3d
 - About 2 to 3 times the render time of a simple shot. A 45% test still must stay under 16 s.
 - Judge after these four videos: first 3 seconds, shares and followers against the other daily videos. No difference = back to the plain look, because it costs building time.
 
+## QUALITY = THE FIRE HYDRANT VIDEO (Ajiv, 2026-12-26: "It should be same quality of fire hydrant")
+Compared picture by picture, #37 (syrup) lost against the hydrant video for one reason: half of its shots stood in an empty blue studio. So:
+- NO EMPTY STUDIO. Every shot is a real place of the story, with a foreground, the object and a background that lives: walls with windows and shutters, paving, plants, tools, sky. Also comparisons, sums and close-ups: they happen on the pavement, on a table, against a house wall.
+- At least three different places per video, one of them with another light (evening, night, inside, under the ground).
+- Before the render put stills next to `lab3d/jobs/3d-07-r3.jpg`: is every picture as rich as those? A picture that could belong to any video is not finished.
+- Speed (Ajiv, same evening: "Currently it's slow"): about 40 to 47 seconds. First `python3 lab3d/retime.py <episode folder> 46 voice`, then build the scene on the new word times.
+
 ## Story and voice
 - Script, ElevenLabs voice, words.json, facts.md and storyboard.md of stories 12 to 27 are ready in `kit/v3d/10k_<NN>_<slug>/`. Never write, voice, cut or speed up again; the scheduled task never calls ElevenLabs. If a spoken sentence turns out wrong: HELD and tell Ajiv.
 - New stories only with Ajiv's yes, by `.claude/skills/shorts-storytelling/SKILL.md`: true, two sources, six steps, OPEN LOOPS, 120 to 155 words, 46 to 55 s, the last line turns the hook round. Never calculations: 37 of those brought 11 subscribers and 4 shares.

@@ -1,15 +1,16 @@
 """retime: makes a finished story shorter without a new voice and without touching scene.py (Ajiv, 2026-12-26: "Make this 55 sec into 45. Currently it's slow").
+python3 retime.py <episode folder> <seconds> voice [...]     BEFORE a scene is built: only the voice and words.json (the normal way for a new story)
 python3 retime.py <episode folder> <seconds> [pause=.15] [beat=.22] [keep=17.13:.34,22.9:.34]     keep = longer pauses before a reveal (start of the pause in the old voice)
 1. The voice: the pauses get short, then the whole voice a little faster (tempo, same pitch). Above 1.12 it says so: then cut a sentence instead.
 2. Every cut moves with its word; inside a shot the picture runs evenly faster (no jerks). words.json, labels, beds and sfx move too.
 The files of the long version stay in <episode>/long/; run it again any time, it always starts from there. scene.py keeps its old seconds: finish() reads timemap.json."""
 import json,os,sys,shutil,subprocess,re
 import numpy as np
-E=sys.argv[1]; GOAL=float(sys.argv[2]); o=dict(x.split("=",1) for x in sys.argv[3:]); PA=float(o.get("pause",.15)); BE=float(o.get("beat",.22)); KEEP=[tuple(map(float,x.split(":"))) for x in o.get("keep","").split(",") if x]; TAIL=.45
+E=sys.argv[1]; GOAL=float(sys.argv[2]); o=dict(x.split("=",1) for x in sys.argv[3:] if "=" in x); PA=float(o.get("pause",.15)); BE=float(o.get("beat",.22)); KEEP=[tuple(map(float,x.split(":"))) for x in o.get("keep","").split(",") if x]; TAIL=.45
 L=E+"/long"; os.makedirs(L,exist_ok=True); SR=44100
 for f in("voice.mp3","words.json","spec.json"):
-    if not os.path.exists(f"{L}/{f}"): shutil.copy(f"{E}/{f}",f"{L}/{f}")
-W=json.load(open(L+"/words.json")); sp=json.load(open(L+"/spec.json")); src=open(E+"/scene.py").read(); CUTS=json.loads(re.search(r"cut_holds\((\[[^\]]*\])\)",src).group(1)); END=float(re.search(r"\bEND\s*=\s*([\d.]+)",src).group(1))
+    if os.path.exists(f"{E}/{f}") and not os.path.exists(f"{L}/{f}"): shutil.copy(f"{E}/{f}",f"{L}/{f}")
+W=json.load(open(L+"/words.json")); sp=json.load(open(L+"/spec.json")) if os.path.exists(L+"/spec.json") else {}; VO="voice" in sys.argv; src=open(E+"/scene.py").read() if not VO else ""; CUTS=[] if VO else json.loads(re.search(r"cut_holds\((\[[^\]]*\])\)",src).group(1)); END=max(w["e"] for w in W["words"])+.4 if VO else float(re.search(r"\bEND\s*=\s*([\d.]+)",src).group(1))
 a=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",L+"/voice.mp3","-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32)
 log=subprocess.run(["ffmpeg","-i",L+"/voice.mp3","-af","silencedetect=n=-38dB:d=0.12","-f","null","-"],capture_output=True,text=True).stderr
 P=[(float(e)-float(d),float(e)) for e,d in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)",log)]
@@ -28,7 +29,10 @@ print(f"pauses out: {sum(e-s for s,e in cutsv):.1f} s, tempo {T:.3f}"+("  TOO FA
 subprocess.run(["ffmpeg","-y","-v","error","-f","f32le","-ar",str(SR),"-ac","1","-i","-","-af",f"atempo={T:.4f}","-b:a","192k",E+"/voice.mp3"],input=v.astype(np.float32).tobytes(),check=True)
 def vm(x):   # old second -> new second, voice
     return (x-sum(max(0,min(x,e)-s) for s,e in cutsv))/T
-NEW=round(vm(last_)+TAIL,2); K=[(0,0)]+[(vm(c+.04)-.04,c) for c in CUTS]+[(NEW,END)]
+NEW=round(vm(last_)+TAIL,2)
+if VO:   # before the scene is built: only the voice and its words
+    json.dump({"dur":NEW,"words":[dict(w,s=round(vm(w["s"]),3),e=round(vm(w["e"]),3)) for w in W["words"]]},open(E+"/words.json","w")); print("new length",NEW,"(END of the new scene)"); sys.exit(0)
+K=[(0,0)]+[(vm(c+.04)-.04,c) for c in CUTS]+[(NEW,END)]
 for x in o.get("fix","").split(","):   # fix=16.95:17.6 -> what happens at 16.95 in the scene comes with what is said at 17.6
     if x: p,q=map(float,x.split(":")); K.append((vm(q),p))
 K.sort(); xs,ys=zip(*K); assert all(q>p for p,q in zip(xs,xs[1:])) and all(q>p for p,q in zip(ys,ys[1:])),K

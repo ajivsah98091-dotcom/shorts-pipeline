@@ -1,0 +1,1 @@
+mkdir -p "$REPO/kit/music"; curl -fsSL --retry 3 -o "$REPO/kit/music/26_syrup_heist.mp3" "https://elevenlabsusercontent.com/database/workspace/0a95cc3c310f4b549dd4139c93261054/content_generation/zc9Gu8YOcEwSelq98kKN/jnIVbI4KWW2U18HkzVjG/content.mp3?Expires=1798416000&KeyName=assets-cdn-key-1&Signature=1r6lMz4o4EJCJQlA0C8HUs_Sqo0="; ls -l "$REPO/kit/music"
