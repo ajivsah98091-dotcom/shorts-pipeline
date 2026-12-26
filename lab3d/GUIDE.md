@@ -23,7 +23,7 @@ Fire hydrant (07) on Instagram, 6 hours after posting: 59,954 views, 83 shares, 
 Exception: stories of the OPENING TEST keep their planned opening.
 
 ## Stories 35 and up: material is in this project, NOT in Google Drive (Ajiv, 2026-12-26: new scripts "better or equal to the fire hydrant")
-For these numbers this section replaces step 3 of the task: take script.txt, voice.mp3 and words.json from `kit/v3d/<NN>_<slug>/` (copy them to `lab3d/ep/<NN>_<slug>/`; words.json there may be a plain list: write it as {"dur":..,"words":[..]}). `facts.md` there takes the place of the Drive document: every claim, link and the sentences the caption must have. `storyboard.md` is the picture plan: follow it shot by shot; you may improve a shot, but keep the first picture, the BIG MOMENT and every action. The country tag exists only for "us" and "de": elsewhere leave `where` empty and use the place label. Never re-voice. The bar for these three is the fire hydrant (07): more movement than there, one idea per shot, no still pictures.
+For these numbers this section replaces step 3 of the task: take script.txt, voice.mp3 and words.json from `kit/v3d/<NN>_<slug>/` (for 35, 36 and 37 they are already in `lab3d/ep/<NN>_<slug>/` too, in the right form; tested on 2026-12-26 with comp3d.py: words matched 0.98 to 0.99, headline and labels fit). `facts.md` there takes the place of the Drive document: every claim, link and the sentences the caption must have. `storyboard.md` is the picture plan: follow it shot by shot; you may improve a shot, but keep the first picture, the BIG MOMENT and every action. The country tag exists only for "us" and "de": elsewhere leave `where` empty and use the place label. Never re-voice. The bar for these three is the fire hydrant (07): more movement than there, one idea per shot, no still pictures.
 
 ## Files of an episode: lab3d/ep/<NN>_<slug>/
 - `script.txt` spoken words, copied exactly from the Drive document. `voice.mp3` from Drive. Never re-voice, cut or speed up the voice.
@@ -64,7 +64,7 @@ For these numbers this section replaces step 3 of the task: take script.txt, voi
 mat, bump, fabric, wood; M[...] materials; box, cyl, curve, rrect, empty, parent, mattress, text3d; puff (cushions, duvets), sheetcloth, collider, settle; room, sidewalls, nightstand(x,material,style), lamp, plant, bedroom_light, area, world; move, place, grow, spin, visible, ease, shots, finish. Curves and extruded profiles (`curve`, from_pydata) cover pipes, bottles (lathe a profile), signs and coils.
 
 ## Truth rules
-Say and show only what the Drive document says, with the sources listed there. Neutral to both countries. If a picture would claim something the sources don't (a number, a place, a brand), leave it out.
+Say and show only what the Drive document says (stories 35 and up: facts.md of the story), with the sources listed there. Neutral to both countries. If a picture would claim something the sources don't (a number, a place, a brand), leave it out.
 
 ## Posting notes
 - AI label ON everywhere (Ajiv's rule of 2026-10-30, "Mark AI EVERYWHERE"): the YOUTUBE destination of vidiq_social_post_draft_create always gets containsSyntheticMedia true (also when an existing draft is updated before publishing); Instagram isAiGenerated true; the caption keeps its "🤖 AI-generated video" line. Metricool and vidIQ have no AI switch for Facebook: only Ajiv can set it there by hand, so never report the Facebook label as done.

@@ -29,3 +29,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-25T17:02Z 10KF story 11 (realistic, built in chat): scheduled #36 for 2026-12-29 18:30 (post=485752456 th=485752537); Ajiv's yes in chat 2026-12-25 after the rough version
 2026-12-25T18:26Z 10KF #36 moved to 2026-12-25 19:23 (Ajiv: "Post it now"); new ids post=485840636 th=485840652; slot 2026-12-29 is empty again. Threads post of #35 failed (Container Publication failed), not posted again
 2026-12-25T19:42Z daily check: OK
+2026-12-26T01:25Z audit in chat (Ajiv: make sure everything works as planned): queue dry run OK for US 35 36 37 04 and 10KF 12 13 14 15; words.json of 12-15 fixed (was a plain list, comp3d.py needs dur/words); all seven pass comp3d.py with test pictures; realistic renderer OK (real-audit-1226); Drive and Kokoro lines in the tasks corrected
