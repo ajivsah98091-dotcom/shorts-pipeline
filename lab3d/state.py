@@ -11,11 +11,11 @@ Stages: open > BUILDING > RENDERING > RENDERED > DRAFTED > PUBLISHING > SCHEDULE
   state.py meta                       videos that still need their Instagram + Facebook post (until 2027-01-23)
   state.py meta NN <metricool id>     remembers that post; refuses a second one
   state.py done NN <run> k=v ..       SCHEDULED + one row with the production numbers in kit/video_log.csv + run log"""
-# CH=10kf python3 lab3d/state.py ..   the same for 10,000 Futures: lab3d/queue_10kf.md, slots only Tuesday and Friday 18:30, post = the Metricool id
+# CH=10kf python3 lab3d/state.py ..   the same for 10,000 Futures: lab3d/queue_10kf.md, one slot a day 18:30 since 2026-12-27, post = the Metricool id
 import csv,datetime as D,glob,io,os,re,shlex,subprocess,sys
 from zoneinfo import ZoneInfo
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); K10=os.environ.get("CH")=="10kf"; Q="lab3d/queue_10kf.md" if K10 else "lab3d/queue.md"; TZ=ZoneInfo("Europe/Berlin")
-LEDGER="kit/topic_ledger.md" if K10 else "kit/usvseu_ledger.md"; NAME="10K 3D" if K10 else "3D"; DAYS=(1,4) if K10 else range(7); LAST="2027-01-22" if K10 else "9999"
+LEDGER="kit/topic_ledger.md" if K10 else "kit/usvseu_ledger.md"; NAME="10K 3D" if K10 else "3D"; DAYS=range(7); LAST="2027-01-22" if K10 else "9999"
 LOGS=[Q,"lab3d/GUIDE_10KF.md" if K10 else "lab3d/GUIDE.md",LEDGER,"kit/video_log.csv","kit/builder_runlog.md"]
 OPEN_STAGES=("BUILDING","RENDERING","RENDERED","DRAFTED","PUBLISHING","UNKNOWN"); FIXED={} if K10 else {"06":"2027-02-01"}
 now=lambda:D.datetime.now(TZ) if not os.environ.get("NOW") else D.datetime.fromisoformat(os.environ["NOW"]).replace(tzinfo=TZ)
@@ -87,8 +87,8 @@ def main(a):
                 age=(now()-D.datetime.fromisoformat(k.get("seen","2026-01-01T00:00")).replace(tzinfo=TZ)).total_seconds()/3600
                 if age<3 and k.get("run")!=run: print(f"BUSY: story {n} is {s}, touched {age:.1f} h ago by run {k.get('run')}. Stop."); return
                 k["run"]=run; stamp(k); write(n,s,k); push(f"{NAME} {n}: resumed by {run}",[Q],(n,s,k)); print("RESUME",fmt(n,s,k)); return
-        slot=free((now()+D.timedelta(1)).date(),days=6 if K10 else 2)
-        if not slot: print("NONE: no free slot in the next 7 days (last one: 2027-01-22)" if K10 else "NONE: every slot of the next 3 days is taken"); return
+        slot=free((now()+D.timedelta(1)).date(),days=2)
+        if not slot: print("NONE: every slot of the next 3 days is taken"+(" (last one: 2027-01-22)" if K10 else "")); return
         for n,s,k in rows():
             if s=="open" and FIXED.get(n,slot)==slot:
                 k={"run":run,"slot":slot,"start":now().strftime("%Y-%m-%dT%H:%M")}; stamp(k); write(n,"BUILDING",k); push(f"{NAME} {n}: building for {slot}",[Q],(n,"BUILDING",k)); print("NEW",fmt(n,"BUILDING",k)); return

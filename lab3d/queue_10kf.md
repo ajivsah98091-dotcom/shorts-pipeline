@@ -1,18 +1,30 @@
-# 10,000 Futures 3D queue: slots Tuesday and Friday 18:30 Berlin, top to bottom, last slot 2027-01-22 (Metricool plan ends 2027-01-24).
+# 10,000 Futures 3D queue: ONE VIDEO A DAY, 18:30 Berlin, since 2026-12-27 (Ajiv, 2026-12-26: "If script is ready the upload will be started from tomorrow"), top to bottom, last slot 2027-01-22 (Metricool plan ends 2027-01-24).
 # Written by CH=10kf python3 lab3d/state.py. Do not edit a line by hand while a run is working on it.
-# What each story is about: lab3d/stories_10kf.md. 11 to 15 = true money stories, made first (Ajiv, 2026-12-25).
+# Material of every story: kit/v3d/10k_<NN>_<slug>/. 12 to 27 = true money stories, best hooks first. 02 to 10 (calculations) stay off: they did badly; never open them without Ajiv.
 01 SCHEDULED slot=2026-12-25 job=10k-01-r2 ep=35 post=484437260 th=484437593 title="What Do 40 Christmases Really Cost?" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=131775951554497577"
 11 SCHEDULED slot=2026-12-25 job=10k-11-r2 ep=36 post=485840636 th=485840652 title="He Dumped the Cash and Stole the Suitcase" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=-4216121126613138604"
-12 open
-13 open
+26 open
+24 open
+17 open
 14 open
+25 open
+18 open
+13 open
+20 open
+22 open
+12 open
+16 open
+19 open
+27 open
 15 open
-02 open
-03 open
-04 open
-05 open
-06 open
-07 open
-08 open
-09 open
-10 open
+21 open
+23 open
+02 STOPPED why="calculation story, off since 2026-12-26"
+03 STOPPED why="calculation story, off since 2026-12-26"
+04 STOPPED why="calculation story, off since 2026-12-26"
+05 STOPPED why="calculation story, off since 2026-12-26"
+06 STOPPED why="calculation story, off since 2026-12-26"
+07 STOPPED why="calculation story, off since 2026-12-26"
+08 STOPPED why="calculation story, off since 2026-12-26"
+09 STOPPED why="calculation story, off since 2026-12-26"
+10 STOPPED why="calculation story, off since 2026-12-26"
