@@ -1,0 +1,5 @@
+job=3d-35-r1 ep=35_hydrant_code result=PASS rc=0 frames=1019/1019
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/3d-35-r1/final.mp4
+QA3D: PASS video 42.5s voice 42.1s last word 41.7s size 41 MB captions 47 words matched 0.99
+MOTION: 17 planned cuts, voice shift +0 ms (match 0.86)
+LOOK AT: nothing unusual
