@@ -294,7 +294,12 @@ def snd(name,t,vol=1,**o):
 def finish(end,labels,exposure=-.28,look="AgX - High Contrast"):
     """end = length in s. labels = {"key":(object,(local x,y,z))} -> anchors.json for the captions step"""
     from bpy_extras.object_utils import world_to_camera_view as w2c
-    N=fr(end); S.frame_end=N; R=S.render; R.engine="CYCLES"; c=S.cycles; c.device="CPU"; c.use_adaptive_sampling=True; c.use_denoising=True; c.denoiser="OPENIMAGEDENOISE"; c.sample_clamp_indirect=4
+    N=fr(end); tm=json.load(open("timemap.json")) if os.path.exists("timemap.json") else None; old=lambda f:f; cuts=globals().get("CUTS",[]); snds=SOUNDS
+    if tm:   # shortened with retime.py: picture f of the video shows the scene at an earlier or later moment
+        def ip(x,a,b): i=max(0,min(len(a)-2,next((j for j in range(len(a)-1) if x<a[j+1]),len(a)-2))); return b[i]+(x-a[i])*(b[i+1]-b[i])/(a[i+1]-a[i])
+        N=int(round(tm["end"]*FPS)); old=lambda f:1+ip((f-1)/FPS,tm["new"],tm["old"])*FPS; S["tmap"]=[round(old(f),4) for f in range(1,N+1)]; cuts=[round(ip(c,tm["old"],tm["new"]),2) for c in cuts]; now_=lambda t:round(ip(t,tm["old"],tm["new"]),3)
+        snds=[[e[0],now_(e[1]),e[2]]+([dict(e[3],dur=round(now_(e[1]+e[3]["dur"])-now_(e[1]),2))] if len(e)>3 and "dur" in e[3] else e[3:]) for e in SOUNDS]
+    S.frame_end=N; R=S.render; R.engine="CYCLES"; c=S.cycles; c.device="CPU"; c.use_adaptive_sampling=True; c.use_denoising=True; c.denoiser="OPENIMAGEDENOISE"; c.sample_clamp_indirect=4
     R.use_persistent_data=True; R.image_settings.file_format="JPEG"; R.image_settings.quality=95
     S.view_settings.view_transform="AgX"
     try: S.view_settings.look=look
@@ -302,7 +307,7 @@ def finish(end,labels,exposure=-.28,look="AgX - High Contrast"):
     S.view_settings.exposure=exposure
     out={k:[] for k in labels}
     for f in range(1,N+1):
-        S.frame_set(f)
+        q=old(f); S.frame_set(int(q),subframe=q-int(q))
         for k,(o,p) in labels.items(): q=w2c(S,co,o.matrix_world@Vector(p)); out[k].append([round(q.x,4),round(1-q.y,4),round(q.z,2)])
-    json.dump(dict(frames=N,fps=FPS,cuts=globals().get("CUTS",[]),anchors=out,sounds=sorted(SOUNDS,key=lambda e:e[1])),open("anchors.json","w")); S.frame_set(1)
+    json.dump(dict(frames=N,fps=FPS,cuts=cuts,anchors=out,sounds=sorted(snds,key=lambda e:e[1])),open("anchors.json","w")); S.frame_set(1)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("scene.blend"),compress=True); print("SCENE ok, frames:",N,"objects:",len(S.objects))

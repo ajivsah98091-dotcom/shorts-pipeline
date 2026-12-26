@@ -7,4 +7,4 @@ R.resolution_percentage=int(os.environ.get("PCT",100))
 os.makedirs("out",exist_ok=True); k,n=int(sys.argv[1]),int(sys.argv[2])
 F=[int(x) for x in sys.argv[3].split(",")] if len(sys.argv)>3 else range(k+1,S.frame_end+1,n)
 for f in F:
-    t=time.time(); S.frame_set(f); R.filepath=os.path.abspath(f"out/f_{f:04d}.jpg"); bpy.ops.render.render(write_still=True); print("FRAME",f,round(time.time()-t,1),flush=True)
+    t=time.time(); q=S["tmap"][f-1] if "tmap" in S else f; S.frame_set(int(q),subframe=q-int(q)); R.filepath=os.path.abspath(f"out/f_{f:04d}.jpg"); bpy.ops.render.render(write_still=True); print("FRAME",f,round(time.time()-t,1),flush=True)
