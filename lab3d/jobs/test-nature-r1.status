@@ -1,0 +1,6 @@
+job=test-nature-r1 ep=test_nature_13 result=FAIL rc=1 frames=183/183
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/test-nature-r1/final.mp4
+SOUND: 21 sounds, 2 places, no music; quietest second without the voice -26 dB; something can be heard happening in every moment
+QA3D: FAIL video 7.6s voice 7.6s last word 7.5s size 10 MB captions 7 words matched 1.00
+MOTION: 1 planned cuts, voice shift +0 ms (match 0.86)
+LOOK AT: nothing unusual
