@@ -13,7 +13,7 @@ Building, rendering, saving and recovery: `lab3d/GUIDE.md`. This file has what i
 
 ## SOUND since 2026-12-26: no music, no clap, only the real sounds of the picture
 Rules, names and check: section SOUND in `lab3d/GUIDE.md`. It is also valid where a task text still speaks of music, music_vol or sfx_vol: leave those out.
-Story 26: the renders 10k-26-r1 and -r2 still have the old music and effects. Never schedule them as they are: replace `sfx` in its spec.json by `beds` and real sounds, then only the sound anew with recomp3d.sh (3 minutes, no new render), then the final check.
+Story 26: the renders 10k-26-r1 and -r2 still have the old music and effects: never schedule those files. The version with real sounds is job 10k-26-s1 (jobs/10k-26-s1.urls); its spec.json is the example for a full sound list (about 200 sounds in 55 s).
 
 ## NATURE AND BIG PLACES since 2026-12-26 (Ajiv: "If it really makes better implement your suggestions for 10k futures as test")
 Tested on story 13, before and after: `lab3d/ep/test_nature_13`, pictures `lab3d/jobs/test-nature-r1.jpg`. Clearly better, so it is used, as a test, in the four stories whose place is nature: 13 (sea), 22 (hills and river mist), 25 (forest and rain), 27 (snow and frozen river). Tools: `from nature3d import *` (lab3d/nature3d.py; its first lines explain everything): rock with moss, terrain, moving sea, light under water, mist, thousands of blades, sky colours.
