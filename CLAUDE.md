@@ -1,6 +1,6 @@
 # shorts-pipeline: notes for Claude sessions
 
-This repo is Ajiv's Shorts kit for two channels, 10,000 Futures (10KF) and US vs Europe (US vs EU). Rules live in `kit/FORMAT.md`; read its first 60 lines, starting with S33. Posting rules and account ids are in `kit/POSTING.md`.
+This repo is Ajiv's Shorts kit for two channels, 10,000 Futures (10KF) and US vs Europe (US vs EU). Valid now: both channels make one 3D story a day (`lab3d/GUIDE.md` for US vs EU, `lab3d/GUIDE_10KF.md` for 10,000 Futures; sections "Since 2026-12-24" and "10,000 Futures again" below). `kit/FORMAT.md` holds the rules of the older 2D formats; account ids are in `kit/POSTING.md`.
 
 ## Where things run
 
@@ -18,7 +18,7 @@ This repo is Ajiv's Shorts kit for two channels, 10,000 Futures (10KF) and US vs
 4. Look at `kit/<episode>/snap.jpg` and `frames.jpg` with the Read tool.
 5. Take the mp4 URL from `jobs/<id>.urls`.
 
-**Voice (S37):** pass `kokoro` instead of the voice URL to use the free open-source voice. From 2026-12-23 19:00 Berlin this is the only voice; ElevenLabs is cancelled.
+**Voice (S37):** pass `kokoro` instead of the voice URL to use the free open-source voice. From 2026-12-23 to 2026-12-26 it was the only voice.
 Update 2026-12-26: Ajiv bought ElevenLabs Starter ("Use the credit wisely"; 40,022 credits until 25 January 2027, about 370 per story). Use it only in a chat with him and for new stories of both channels he agreed to: voice hxPRa8HUuKYsm1kiWDEi, eleven_v4, prompt starts "[confident, intriguing, clear]", generations_count 1, one take, facts and script finished before. Scheduled tasks still never call ElevenLabs; Ajiv, 2026-12-26: "Use the elevenlabs voice for other channel 10k futures too. And work in same pattern": 10,000 Futures stories 12 to 15 are recorded with it.
 
 ## Job ids

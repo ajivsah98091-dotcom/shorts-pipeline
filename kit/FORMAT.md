@@ -1,3 +1,6 @@
+# VALID SINCE 2026-12-24: BOTH CHANNELS MAKE ONE 3D STORY A DAY, POSTED AUTOMATICALLY AFTER ALL CHECKS. Rules: CLAUDE.md, lab3d/GUIDE.md (US vs EU), lab3d/GUIDE_10KF.md (10,000 Futures).
+#   US vs EU: YouTube through vidIQ, Instagram + Facebook through Metricool (brand 7740729). 10,000 Futures: YouTube, Instagram, Facebook, TikTok through Metricool (brand 7610598). Metricool is paid until 2027-01-24.
+#   Voice: ElevenLabs Theo again since 2026-12-26 (Starter plan until 2027-01-25), only in a chat with Ajiv. Everything below about daily or weekly approvals, three uploads a day, lists, Kokoro as the only voice and "Metricool is not paid" is history.
 # S37 FREE OPEN-SOURCE VOICE (Ajiv 2026-12-18: ElevenLabs cancelled, "replace the fall back to open source for voice"). OVERRIDES the
 #   voice rules of S1/S3/S33 and every "ElevenLabs refuses -> draft nothing" line.
 #   From 2026-12-23 19:00 Berlin: ONLY Kokoro. Never call ElevenLabs speech after that (free-plan audio has no commercial licence).

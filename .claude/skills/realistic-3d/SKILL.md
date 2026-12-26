@@ -1,6 +1,6 @@
 ---
 name: "realistic-3d"
-description: "Build realistic 3D scenes with human people, period clothes, streets and natural movement for Ajiv's Shorts, free and fully scripted (Blender, MPFB people, Poly Haven materials, rendered on GitHub). Use when a video should look realistic instead of the simple doll look."
+description: "Build realistic 3D scenes with human people, period clothes, streets and natural movement for Ajiv's Shorts, free and fully scripted (Blender, MPFB people, Poly Haven materials, rendered on GitHub). Not used at the moment: since 2026-12-26 both channels use the simple look. Use only when Ajiv asks for a realistic video."
 ---
 
 # Realistic 3D
