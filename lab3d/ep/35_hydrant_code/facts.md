@@ -1,0 +1,5 @@
+# 35 The hydrant that says no: facts (checked 2026-12-26)
+- Colours of the top (and often the caps) by water flow: light blue 1,500 gallons a minute or more; green 1,000 to 1,499; orange 500 to 999; red under 500. NFPA 291, a recommendation; towns differ, some use their own colours. National Fire Sprinkler Association, https://nfsa.org/2021/02/12/why-arent-all-fire-hydrants-red/ ; QRFS, https://blog.qrfs.com/286-fire-hydrant-colors-their-nfpa-spectrum-and-meaning/
+- German sign: H = hydrant, the number next to it = inner diameter of the supply pipe in millimetres; the other numbers = metres to the side and ahead. GIGA, https://www.giga.de/tech/was-bedeuten-die-kleinen-schilder-an-strassen-und-haeusern--01M5FB42NW0XNFCPHHCCWX62SN ; Berliner Wasserbetriebe WN 314 (pipe width and distances on the sign), https://www.bwb.de/werknormen/wn314_03-2018.pdf
+- Caption MUST say: not every American town uses these colours; Germany has above-ground hydrants too; the numbers in the picture are an example; how much water comes also depends on the pressure.
+- NOT to be claimed: a five-sided nut that keeps normal wrenches off (patents disagree).

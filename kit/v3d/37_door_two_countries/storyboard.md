@@ -1,14 +1,14 @@
-# 37 storyboard (voice 42.08 s) head: "THE HOUSE THAT" / "CHANGED COUNTRY" (to 3.5 s) | where: all "" except 37.4-39.9 "us" | labels "Baarle" 5.7-7.6, "Belgium" and "Netherlands" on the two sides
-One picture idea holds it together: the border is a bright line on the ground that can move; left side warm yellow-red light, right side cool blue-orange. Flags only as small plain stripes beside the door.
-0.0-5.3  FIRST PICTURE: a small house from above at an angle, the glowing line slides under it from left to right like a scanner; the house does not move, but its light and the little flag change.
-5.5-9.0  Town street, camera follows the line at ground level between people's feet and bikes.
-9.1-12.4 The line runs through a shop counter (bread on one side, money on the other) and up into a house.
-12.6-15.9 Bedroom from above, the line goes through the middle of the bed. The sleeper rolls over, blanket and all, and is in the other country.
-16.1-19.2 He sits up exactly on the line, looks left, looks right.
-19.4-23.1 The front door. The line jumps to its left, then to its right, and each time the flag beside the door changes.
-23.3-25.2 Two surveyors with a tripod, one waves the other a little further.
-25.4-28.1 The line jumps half a metre and stops on the wrong side of the door. The flag flips. Short silence.
-28.5-33.9 The people look out of the window at the line, then at each other. A carpenter arrives. THE BIG MOMENT on "they moved the door": the door slides out of the wall, the window slides out, they pass each other in the air and click into each other's place.
-34.0-37.3 The door opens on the right side of the line, the flag flips back, the family steps out, a neighbour claps.
-37.5-39.9 America: a passport is stamped at a counter.
-40.1-42.1 The carpenter puts his hammer into his belt and taps the door with one finger. It closes softly. The line glows once under the house, like in the first picture.
+# 37 storyboard (voice 42.16 s) head: "THE HOUSE THAT" / "CHANGED COUNTRY" (to 3.1 s) | where: all "" except 37.6-40.0 "us" | labels "Baarle" 3.5-5.3, "Belgium" and "Netherlands" on the two sides of the line
+One picture idea holds it together: the border is a bright line on the ground that can move; left side warm light, right side cool light. Flags only as small plain stripes beside the door.
+0.0-3.2  HOOK SHOT, bright daylight, one fixed camera, slightly from above. FIRST PICTURE: a small house big in the middle under the headline, the glowing line already half way under it. The house stands perfectly still while the line slides through from left to right; behind the line the light, the lawn and the flag on the house change with a snap. Finished at 2.6 s, then a tiny shake of the house. Must be clear without sound.
+3.4-7.4  Town street, camera follows the line at ground level between people's feet and bikes.
+7.6-10.8 The line runs through a shop counter (bread on one side, money on the other) and up into a house.
+11.0-14.4 Bedroom from above, the line goes through the middle of the bed. The sleeper rolls over, blanket and all, and is in the other country.
+14.7-17.8 He sits up exactly on the line, looks left, looks right.
+18.0-21.6 The front door. The line jumps to its left, then to its right, and each time the flag beside the door changes.
+21.8-25.0 Two surveyors with a tripod, one waves the other a little further.
+25.3-28.0 The line jumps half a metre and stops on the wrong side of the door. The flag flips. Short silence.
+28.4-33.8 The people look out of the window at the line, then at each other. A carpenter arrives. THE BIG MOMENT on "they moved the door": the door slides out of the wall, the window slides out, they pass each other in the air and click into each other's place.
+34.0-37.4 The door opens on the right side of the line, the flag flips back, the family steps out, a neighbour claps.
+37.6-40.0 America: a passport is stamped at a counter.
+40.2-42.2 The carpenter puts his hammer into his belt and taps the door with one finger. It closes softly. The line glows once under the house, like in the first picture.

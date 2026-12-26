@@ -1,0 +1,5 @@
+# 36 Nobody lives in this house: facts (checked 2026-12-26)
+- 58 Joralemon Street, Brooklyn: built 1847 as a home; bought 1907 by the subway company (IRT), emptied inside; tunnel opened 1908; ventilation building and emergency exit; blacked-out windows. https://en.wikipedia.org/wiki/58_Joralemon_Street ; Atlas Obscura, https://www.atlasobscura.com/places/brooklyn-townhouse-secret-subway-exit
+- Inside: electric panels, catwalks, stairs about nine stories down to the tracks. Brownstoner, https://www.brownstoner.com/architecture/building-of-the-day-58-joralemon-street
+- 23 and 24 Leinster Gardens, London: two houses taken down for the Metropolitan Railway in the 1860s; a front about 5 feet thick; fake windows; doors without letterboxes; open track behind, trains still run. urban75, https://www.urban75.org/blog/the-fake-houses-at-23-and-24-leinster-gardens-bayswater-london-w2/ ; https://en.wikipedia.org/wiki/Leinster_Gardens
+- Caption: "two real houses once stood there" (so "it was never there" means the front you see). Please don't visit or ring: neighbours live next door. No house numbers in the picture, no subway logos.

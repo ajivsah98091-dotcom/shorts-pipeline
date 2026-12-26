@@ -1,6 +1,6 @@
 # 35 storyboard (voice 42.06 s) head: "THE HYDRANT" / "THAT SAYS NO" (to 3.2 s) | where: 0 us, 19.0 de, 37.2 both
 Continues story 07: use its hydrant, street, lid and sign again, and make everything move more.
-0.0-3.4  Night street, fire truck slides in, blue and red light on wet asphalt. A firefighter runs up with a hose. The hydrant with the red top turns its body left and right like a head saying no. FIRST PICTURE: hydrant big in the middle, already shaking.
+0.0-3.4  HOOK SHOT, bright daylight, plain clean street, one fixed camera. FIRST PICTURE: the hydrant with the red top, big in the middle under the headline (about half the picture height), already turning its head to say no. From the right a firefighter's glove with a hose comes closer; the hydrant shakes its head faster, leans back, the glove stops and pulls away. Finished at 3.2 s. Must be clear without sound.
 3.5-5.5  Push in on the red top, nothing else in the picture.
 5.6-8.2  Day. Camera slides along four hydrants: blue, green, orange, red top. Small label "Many towns, not all".
 8.3-12.4 "Blue is the monster": the blue one opens. A huge jet shoots over the street and knocks over a trash can. Label "1,500+ gallons a minute".

@@ -1,3 +1,0 @@
-rm -f ~/kit/v3d/36_empty_house/{raw,voice}.mp3 ~/kit/v3d/37_door_two_countries/{raw,voice}.mp3 ~/kit/v3d/36_empty_house/words.json ~/kit/v3d/37_door_two_countries/words.json
-bash ~/kit/voice_in.sh ~/kit/v3d/36_empty_house "https://elevenlabsusercontent.com/database/workspace/0a95cc3c310f4b549dd4139c93261054/content_generation/2qfd5gL6ndsom7AU0DF5/O0ciTp48PYwP6Xhh0nFD/content.mp3?Expires=1798336800&KeyName=assets-cdn-key-1&Signature=RMpoKx0CHA3ot12VOr9Hb7xanMM="
-bash ~/kit/voice_in.sh ~/kit/v3d/37_door_two_countries "https://elevenlabsusercontent.com/database/workspace/0a95cc3c310f4b549dd4139c93261054/content_generation/yfonVEApRihRkAMyAs8u/wmBQYlkVeS2ybr78v7Xg/content.mp3?Expires=1798336800&KeyName=assets-cdn-key-1&Signature=r9f_4Vjw8lx5tNBXK_MF__eZfsw="
