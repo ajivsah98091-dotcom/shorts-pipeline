@@ -14,3 +14,6 @@ Light: turquoise water and white sun, later a dark storm, at the end water again
 36.2-40.2 Time passes over it: sun, moon, plants grow on the rim, on the beach the family stands in front of a good house.
 40.6-45.0 Today: a hand holds a phone with a plain number on it; the camera goes through the screen into darkness: only numbers, no money.
 45.4-47.0 Back under water: the stone, the fish looks out of the hole. Same picture as the start.
+
+## Nature look for this story (test, 2026-12-26; rules in lab3d/GUIDE_10KF.md)
+both parts of the test scene can be taken over: lab3d/ep/test_nature_13/scene.py (hook under water 0.0-4.6, canoe). Make the palms darker than the hill. Sounds of these shots are there too.

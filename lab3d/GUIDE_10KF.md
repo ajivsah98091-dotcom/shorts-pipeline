@@ -13,6 +13,15 @@ Building, rendering, saving and recovery: `lab3d/GUIDE.md`. This file has what i
 
 ## SOUND since 2026-12-26: no music, no clap, only the real sounds of the picture
 Rules, names and check: section SOUND in `lab3d/GUIDE.md`. It is also valid where a task text still speaks of music, music_vol or sfx_vol: leave those out.
+Story 26: the renders 10k-26-r1 and -r2 still have the old music and effects. Never schedule them as they are: replace `sfx` in its spec.json by `beds` and real sounds, then only the sound anew with recomp3d.sh (3 minutes, no new render), then the final check.
+
+## NATURE AND BIG PLACES since 2026-12-26 (Ajiv: "If it really makes better implement your suggestions for 10k futures as test")
+Tested on story 13, before and after: `lab3d/ep/test_nature_13`, pictures `lab3d/jobs/test-nature-r1.jpg`. Clearly better, so it is used, as a test, in the four stories whose place is nature: 13 (sea), 22 (hills and river mist), 25 (forest and rain), 27 (snow and frozen river). Tools: `from nature3d import *` (lab3d/nature3d.py; its first lines explain everything): rock with moss, terrain, moving sea, light under water, mist, thousands of blades, sky colours.
+- For the PLACE only. People, hands and the object of the story stay in the simple look; the object stays the brightest and biggest thing. If the eye goes to the water or the hills first, it is too much.
+- One or two such places per video; mist or light rays in at most two shots. Indoor and town shots stay as they are.
+- Every material belongs to one shot when `depth()` is used on it, or the water colour appears on the boat in the next shot (seen in the test). Things far away need clearly different brightness: the palms in the test vanished against the hill.
+- About 2 to 3 times the render time of a simple shot. A 45% test still must stay under 16 s.
+- Judge after these four videos: first 3 seconds, shares and followers against the other daily videos. No difference = back to the plain look, because it costs building time.
 
 ## Story and voice
 - Script, ElevenLabs voice, words.json, facts.md and storyboard.md of stories 12 to 27 are ready in `kit/v3d/10k_<NN>_<slug>/`. Never write, voice, cut or speed up again; the scheduled task never calls ElevenLabs. If a spoken sentence turns out wrong: HELD and tell Ajiv.

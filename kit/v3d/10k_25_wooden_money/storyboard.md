@@ -12,3 +12,6 @@ Small wooden town, rain, tall trees, 1931 clothes. Wooden notes = honey gold wit
 8 The three men behind a counter, sweating, a safe with real dollars; the door opens. Nobody. A leaf blows in. One man brings two notes.
 9 Frames on walls, one after another, a wooden note in each.
 10 LAST: left the closed bank with cobwebs, right the little press: stamp, a new note falls out.
+
+## Nature look for this story (test, 2026-12-26; rules in lab3d/GUIDE_10KF.md)
+the forest and rain shots: blades() for grass and reed, many needle trees as copies of two models, wet ground (low roughness), cool mist. The wooden money stays the brightest thing.

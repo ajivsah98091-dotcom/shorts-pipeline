@@ -12,3 +12,6 @@ Snowy fort at a big river, 1685, blue coats (no weapons in the picture). Cards =
 8 Printing gets faster: cards on the table, on the floor, out of the window, over the fort like snow.
 9 Paris: the king lifts one card with two fingers, takes scissors.
 10 LAST: the card of the king himself is cut in two; one half falls into the open hand from the first picture.
+
+## Nature look for this story (test, 2026-12-26; rules in lab3d/GUIDE_10KF.md)
+the winter shots: terrain() with snow, frozen river (flat, roughness .15, slightly blue), sky() of a golden or grey winter day. The cards stay simple and big.

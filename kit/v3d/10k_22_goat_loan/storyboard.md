@@ -11,3 +11,6 @@ River landscape, soft light; the goatskin is always gold-brown and the only thin
 7 He knocks at a modern glass door by the same river. Three seconds of nothing. It opens.
 8 A hand puts eleven euros in coins on the skin.
 9 LAST: he looks at the plane ticket, at the coins, smiles; the river flows past the bank, still in one piece.
+
+## Nature look for this story (test, 2026-12-26; rules in lab3d/GUIDE_10KF.md)
+the landscape shots: terrain() hills with rockmat(), river with sea(amp=.15) or a flat ocean() plane, low morning mist with depth(..., floor). The goatskin stays simple and big in front.
