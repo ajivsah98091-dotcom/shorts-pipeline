@@ -108,9 +108,9 @@ for f in ONLY or range(1,N+1):
 if ONLY: sys.exit(0)
 ff.stdin.close(); assert ff.wait()==0
 # --- sound: voice in front, music under it, effects on the action
-dur=N/fps; inp=["-i","v.mp4","-i",E+"/voice.mp3","-stream_loop","-1","-i",sp.get("music") or K+"/music_std.mp3"]; fl=["[1]volume=1.7[v]",f"[2]volume=.20,atrim=0:{dur:.2f},afade=t=out:st={dur-.8:.2f}:d=0.8[m]"]; mix="[v][m]"
+dur=N/fps; inp=["-i","v.mp4","-i",E+"/voice.mp3","-stream_loop","-1","-i",sp.get("music") or K+"/music_std.mp3"]; fl=["[1]volume=1.7[v]",f"[2]volume={sp.get('music_vol',.20)},atrim=0:{dur:.2f},afade=t=out:st={dur-.8:.2f}:d=0.8[m]"]; mix="[v][m]"
 for i,(s,t,v) in enumerate(sp.get("sfx",[])):
-    inp+=["-i",f"{K}/sfx/{s}.wav"]; fl.append(f"[{i+3}]atrim=0:1.2,volume={v},adelay={int(t*1000)}:all=1[s{i}]"); mix+=f"[s{i}]"
+    inp+=["-i",f"{K}/sfx/{s}.wav"]; fl.append(f"[{i+3}]atrim=0:1.2,volume={v*sp.get('sfx_vol',1):.3f},adelay={int(t*1000)}:all=1[s{i}]"); mix+=f"[s{i}]"
 fl.append(f"{mix}amix=inputs={2+len(sp.get('sfx',[]))}:normalize=0,alimiter=limit=.9,loudnorm=I=-14:TP=-1.5,aresample=44100[o]")
 subprocess.check_call(["ffmpeg","-y","-v","error",*inp,"-filter_complex",";".join(fl),"-map","0:v","-map","[o]","-t",f"{dur:.2f}","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",OUT])
 # --- checks
