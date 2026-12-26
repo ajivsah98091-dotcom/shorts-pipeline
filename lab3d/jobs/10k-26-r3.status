@@ -1,0 +1,6 @@
+job=10k-26-r3 ep=10k_26_syrup_heist result=PASS rc=0 frames=1080/1080
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/10k-26-r3/final.mp4
+SOUND: 201 sounds, 9 places, no music; quietest second without the voice -30 dB; something can be heard happening in every moment
+QA3D: PASS video 45.0s voice 44.7s last word 44.4s size 41 MB captions 50 words matched 0.98
+MOTION: 17 planned cuts, voice shift +0 ms (match 0.89)
+LOOK AT: 14.00 s jump; 44.75 s jump
