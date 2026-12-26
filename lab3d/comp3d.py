@@ -7,11 +7,13 @@ A=json.load(open(E+"/anchors.json")); sp=json.load(open(E+"/spec.json")); fps,N,
 # Ajiv, 2026-12-24: "apply this new format on each and every video including the 10 futures"
 if not(1<=len(sp.get("head",[]))<=2): sys.exit('QA3D: FAIL spec.json has no paper headline: add "head" (one or two short lines) and "head_end", see "Paper look" in lab3d/GUIDE.md')
 if "where" not in sp and not os.path.basename(os.path.abspath(E)).startswith("10k_"): sys.exit('QA3D: FAIL spec.json has no country tags: add "where" [[0,"us"],[12.3,"de"],...], see "Paper look" in lab3d/GUIDE.md')
+HI=sp.get("lang")=="hi"   # Hindi captions: spec.json "lang":"hi"
 def font(w,s):
+    if HI: return ImageFont.truetype(f"{K}/fonts/NotoSansDevanagari-{'Black' if w=='Black' else 'Bold'}.ttf",s)
     p=glob.glob(f"/usr/share/fonts/**/InterDisplay-{w}.otf",recursive=True)+glob.glob(f"/usr/share/fonts/**/Inter-{w}.otf",recursive=True)+["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
     return ImageFont.truetype(p[0],s)
 # --- captions: the script's own words, on the timing of the recording
-n=lambda x:re.sub(r"[^a-z0-9]","",x.lower()); S=open(E+"/script.txt").read().split(); T=json.load(open(E+"/words.json"))["words"]
+n=(lambda x:re.sub(r"[।,.?!…\s]","",x)) if HI else (lambda x:re.sub(r"[^a-z0-9]","",x.lower())); S=open(E+"/script.txt").read().split(); T=json.load(open(E+"/words.json"))["words"]
 MATCH=difflib.SequenceMatcher(None,[n(x) for x in S],[n(x["w"]) for x in T],autojunk=False).ratio()
 st=[None]*len(S); en=[None]*len(S)
 for t,i,j,k,l in difflib.SequenceMatcher(None,[n(x) for x in S],[n(x["w"]) for x in T],autojunk=False).get_opcodes():
@@ -24,14 +26,14 @@ ch=[]; cur=[]
 for i,x in enumerate(S):
     if cur and (len(cur)>=4 or len(" ".join(S[c] for c in cur)+" "+x)>17): ch.append(cur); cur=[]
     cur.append(i)
-    if x[-1] in ".?!:,;": ch.append(cur); cur=[]
+    if x[-1] in ".?!:,;।": ch.append(cur); cur=[]
 if cur: ch.append(cur)
 i=1
 while i<len(ch):   # no lonely last word when it still fits on the line before
     a=" ".join(S[c] for c in ch[i-1]); b=" ".join(S[c] for c in ch[i])
-    if len(ch[i])==1 and a[-1] not in ".?!:" and len(a+" "+b)<=22: ch[i-1]+=ch.pop(i)
+    if len(ch[i])==1 and a[-1] not in ".?!:।" and len(a+" "+b)<=22: ch[i-1]+=ch.pop(i)
     else: i+=1
-caps=[[st[c[0]]," ".join(S[i] for i in c).upper().rstrip(",;")] for c in ch]
+caps=[[st[c[0]]," ".join(S[i] for i in c).upper().rstrip(",;।" if HI else ",;")] for c in ch]
 caps=[(a,(caps[i+1][0] if i+1<len(caps) else N/fps),tx) for i,(a,tx) in enumerate(caps)]
 caps=[(a,min(b,en[ch[i][-1]]+.55),tx) for i,(a,b,tx) in enumerate(caps)]
 hot={n(x) for x in sp.get("hot",[])}
@@ -95,7 +97,7 @@ for f in ONLY or range(1,N+1):
         if a<=t<b:
             p=pop((t-a)/.25)*pop((b-t)/.18); x,y,z=an[k][f-1]
             if z<0: continue
-            q=paper(tx,40,PC[country(t)[0]] if h else CREAM,(1.6,-1.4)[len(tx)%2]); x=max(50+q.width/2,min(W-120-q.width/2,x*W+q.width/2-34)); y=max(300,min(CY-170,y*H))
+            q=paper(tx,58 if HI else 40,PC[country(t)[0]] if h else CREAM,(1.6,-1.4)[len(tx)%2]); x=max(50+q.width/2,min(W-120-q.width/2,x*W+q.width/2-34)); y=max(300,min(CY-170,y*H))
             for u in ([] if country(t)[0]=="both" else used):   # side by side: the two labels stand next to each other
                 if abs(u-y)<92: y=u+92
             used.append(y); put(im,q,x,y,p)

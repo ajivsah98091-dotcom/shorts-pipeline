@@ -206,6 +206,7 @@ def cut_holds(cuts):
     for o in S.objects:
         if o==co or o==tg or not(o.animation_data and o.animation_data.action): continue
         for fc in fcurves(o):
+            if len(fc.modifiers): continue   # endless movements (waves) go on across the cuts
             for k in fc.keyframe_points:   # a key meant for the first picture of a shot sits exactly on it
                 for c in cuts:
                     if -.6<k.co.x-fr(c)<.95: k.co.x=fr(c)
