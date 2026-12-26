@@ -1,0 +1,9 @@
+Final check of 10k-26-r3 (45.0 s), 2026-12-26 22:37, looked at 2 pictures per second, every cut and the sound sheet
+result PASS, QA3D PASS; voice shift 0 ms; 50 captions, words matched 0.98
+opening: the barrel rocks with a man on it from the first picture, headline there from 0.0 s: ok
+captions and labels readable, spelled right, inside the picture: ok
+flagged 14.00 s = the lid flies off (meant), 44.75 s = police light changes (meant); nothing pops or freezes: ok
+sound: no music, 201 real sounds, every second has one, each belongs to its picture: ok (not listened to by a person before Ajiv)
+no brand, logo, real person, weapon or real banknote: ok
+claims in title, headline, labels and caption are in facts.md; Canadian dollars and the prison term are in the caption: ok
+Ajiv, 2026-12-26 22:39, after seeing the 45 s version: "Upload it now"
