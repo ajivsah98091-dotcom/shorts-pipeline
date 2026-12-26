@@ -12,3 +12,4 @@ OK  every sentence has a matching picture
 OK  claims in title, headline, labels and caption are in facts.md (1,500+ / under 500, many towns not all, 100 mm = 4 inches as an example); caption has the four required sentences
 OK  look at least as good as episode 07, with more movement (water, trash can, truck)
 Changed from the storyboard: a red top falls on the iron lid for "no top, no color"; the last two shots carry the tag USA, then GERMANY, instead of both, because each shows one country
+r2 (2026-12-26, Ajiv: background sound a little lower): music 0.20 to 0.12, effects x 0.75, picture and voice unchanged; QA3D PASS, voice shift 0 ms
