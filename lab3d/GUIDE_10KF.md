@@ -28,6 +28,8 @@ Compared picture by picture, #37 (syrup) lost against the hydrant video for one 
 - NO EMPTY STUDIO. Every shot is a real place of the story, with a foreground, the object and a background that lives: walls with windows and shutters, paving, plants, tools, sky. Also comparisons, sums and close-ups: they happen on the pavement, on a table, against a house wall.
 - At least three different places per video, one of them with another light (evening, night, inside, under the ground).
 - Before the render put stills next to `lab3d/jobs/3d-07-r3.jpg`: is every picture as rich as those? A picture that could belong to any video is not finished.
+- Story 24 is prepared: follow `lab3d/ep/10k_24_rat_tails/plan.md` (its short voice is already in that folder; do not copy the material from kit/v3d over it).
+- Own music per story (ElevenLabs) is only a TEST: never without Ajiv's yes, never made by a scheduled task.
 - Speed (Ajiv, same evening: "Currently it's slow"): about 40 to 47 seconds. First `python3 lab3d/retime.py <episode folder> 46 voice`, then build the scene on the new word times.
 
 ## Story and voice
