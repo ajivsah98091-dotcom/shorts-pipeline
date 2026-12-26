@@ -81,8 +81,8 @@ def hit(name,o):
     return x,on
 def check(sp,ev,dur):
     bad=[]
-    for k in("music","music_vol","sfx_vol"):
-        if k in sp: bad.append(f'"{k}" is no longer used: no background music, take it out of spec.json')
+    for k in("music","music_vol","sfx_vol"):   # left over from older texts: harmless, there is no music any more
+        if k in sp: print(f'note: "{k}" in spec.json is ignored, no background music since 2026-12-26')
     B=sp.get("beds",[])
     if not B or B[0][0]>0: bad.append('no "beds" from second 0: say in which place we are, for example "beds":[[0,"street",1],[12.4,"warehouse",1]]')
     for t,n,*_ in B:

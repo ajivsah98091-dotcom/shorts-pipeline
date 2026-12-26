@@ -9,7 +9,10 @@ Building, rendering, saving and recovery: `lab3d/GUIDE.md`. This file has what i
 - Storyboards of 12 to 15 stay the shot list (their light and "animals not possible" notes were for the realistic look; simple animals are fine).
 - ONE A DAY, 18:30 Berlin, from 2026-12-27 (Ajiv, 2026-12-26: "If script is ready the upload will be started from tomorrow"). Order in queue_10kf.md. Stories 02 to 10 (calculations) stay off.
 - Stories 16 to 27: open-loop scripts, ElevenLabs voices, facts.md, words.json and storyboard.md are ready in `kit/v3d/10k_<NN>_<slug>/`. screen.txt becomes script.txt in the episode folder. Title idea and headline are at the top of facts.md. Never voice again.
-- Tools: start scene.py with the three usual lines, then `from lib3d import *` (lab3d/lib3d.py: figures with eyes, walk, keys, water and syrup jets, puddles, `daylight`, `light`, `cut_holds`). Reference: `lab3d/ep/10k_26_syrup_heist/scene.py`. Call `cut_holds([all cuts])` right before finish(), or figures glide from one shot into the next. Put "music_vol":0.12 and "sfx_vol":0.8 in spec.json (Ajiv: "reduce the bg sound a little").
+- Tools: start scene.py with the three usual lines, then `from lib3d import *` (lab3d/lib3d.py: figures with eyes, walk, keys, water and syrup jets, puddles, `daylight`, `light`, `cut_holds`). Reference: `lab3d/ep/10k_26_syrup_heist/scene.py`. Call `cut_holds([all cuts])` right before finish(), or figures glide from one shot into the next.
+
+## SOUND since 2026-12-26: no music, no clap, only the real sounds of the picture
+Rules, names and check: section SOUND in `lab3d/GUIDE.md`. It is also valid where a task text still speaks of music, music_vol or sfx_vol: leave those out.
 
 ## Story and voice
 - Script, ElevenLabs voice, words.json, facts.md and storyboard.md of stories 12 to 27 are ready in `kit/v3d/10k_<NN>_<slug>/`. Never write, voice, cut or speed up again; the scheduled task never calls ElevenLabs. If a spoken sentence turns out wrong: HELD and tell Ajiv.
@@ -20,7 +23,7 @@ Building, rendering, saving and recovery: `lab3d/GUIDE.md`. This file has what i
 ## Headline, title, caption
 - `head` (top of facts.md), `head_end` = end of the first sentences; no `where`; labels: place and year in the first seconds ("Quebec, 2012"), last value 1 = gold.
 - Title: the strange fact, then "| 10,000 Futures #<EP>" (at most 70 characters).
-- Caption: the fact in one line with one emoji; two or three short lines of story; every sentence that facts.md asks for after CAPTION:; one easy question 👇; "Send this to someone who loves strange stories 📤"; "Sources: ..."; "🤖 AI-generated video: 3D scenes made with Blender by AI. Voice AI-generated (ElevenLabs). Music AI-generated (ElevenLabs)."; 5 hashtags including #10000futures and #history. Example: `lab3d/ep/10k_26_syrup_heist/caption.txt`. Ledger type: true_story.
+- Caption: the fact in one line with one emoji; two or three short lines of story; every sentence that facts.md asks for after CAPTION:; one easy question 👇; "Send this to someone who loves strange stories 📤"; "Sources: ..."; "🤖 AI-generated video: 3D scenes made with Blender by AI. Voice AI-generated (ElevenLabs). Sound effects: real recordings."; 5 hashtags including #10000futures and #history. Example: `lab3d/ep/10k_26_syrup_heist/caption.txt`. Ledger type: true_story.
 - After seven daily videos (from 2027-01-03) compare shares and new followers per 1,000 views with the earlier videos and tell Ajiv plainly what works. In every report give shares and new followers next to the views.
 
 ## Posting (Metricool brand 7610598 "Aadi"; never brand 7740729)
