@@ -10,3 +10,7 @@ All pages read 2026-12-25.
 - Same sources. The bank expected hundreds or thousands of dollars for the equipment. The halts were moratoriums of about a year.
 - "It could be their own farm" is the motive in general, not a quote.
 - Steps: hook 1, place 2-4, worse 5-12, question 13, click 14-16, last line 19-20.
+
+## Version of 2026-12-26 (new first sentence, voice ElevenLabs Theo; this is the valid one, older remarks about steps and sentences are out of date)
+- "This whole farm sale made $5.35" = the first penny auction (land and equipment were for sale). "Everything they work with" = the equipment; no animals are named in the source.
+- Caption stays as required above (threats, not legal, many farms lost later).

@@ -11,3 +11,6 @@ All pages read 2026-12-25.
 - "On the same day" is storytelling for "at once": say in the caption "within a short time". "Whole world kept his idea": paper money is used worldwide; China had it centuries earlier, so always say "Europe's first" and mention China in the caption.
 - Label in the picture: "Stockholm, 1661" when the banker appears.
 - Steps: hook 1-2, place 3-5, worse 6-15, question 16, click 18-19, last line 22-23.
+
+## Version of 2026-12-26 (new first sentence, voice ElevenLabs Theo; this is the valid one, older remarks about steps and sentences are out of date)
+- 19.7 kg = 43 pounds. "Everyone wants their coins back" = within a short time. Caption: China had paper money centuries earlier; bank 1661 to 1664, sentence 1668.

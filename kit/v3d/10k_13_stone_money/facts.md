@@ -10,3 +10,7 @@ All pages read 2026-12-25.
 - Same sources (Furness 1910: 400 miles to the south, raft, storm, cut adrift to save their lives, everybody still accepts the stone, two or three generations).
 - "The island thinks about it" = everybody agreed; no council or chief is claimed.
 - Steps: hook 1-2, place 3-4, worse 5-10, question 11, click 12-15, last line 17-19.
+
+## Version of 2026-12-26 (new first sentence, voice ElevenLabs Theo; this is the valid one, older remarks about steps and sentences are out of date)
+- "Most of your money is a number in a computer" = general statement about bank money.
+- Caption as required above: as told to W. H. Furness around 1903 to 1910 by people on Yap.

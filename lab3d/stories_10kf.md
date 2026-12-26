@@ -1,4 +1,4 @@
-# 10,000 Futures: the 10 stories
+# 10,000 Futures: the stories. For 12 to 15 the storyboard.md in the kit folder replaces the "World" text here (2026-12-26).
 Script, voice, numbers and sources of each story: kit/v3d/10k_<NN>_<slug>/ (script.txt, screen.txt, voice.mp3, words.json, facts.md). Below: only the idea for the 3D world.
 
 01 THE CHRISTMAS BILL (10k_01_christmas_bill). World: One present on a table under a tree; every year another one lands, the pile fills the room, the house, and breaks out through the roof into a snowy night. Then half of them stay, the other half turns into a growing golden tree or tower.

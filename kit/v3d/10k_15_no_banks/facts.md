@@ -11,3 +11,6 @@ All pages read 2026-12-25.
 - Some people did lose money, and by 1976 shops had signs "Sorry. No Cheques Accepted": Irish Times, 2025, https://www.irishtimes.com/opinion/2025/01/13/rachel-odwyer-of-course-i-remember-the-irish-bank-strikes-my-mother-says-your-dad-took-to-carrying-a-gun (must be in the caption in one short sentence)
 - Last line is a joke.
 - Steps: hook 1, place 2-5, worse 6-8, question 9, click 10-14, last line 18-19.
+
+## Version of 2026-12-26 (new first sentence, voice ElevenLabs Theo; this is the valid one, older remarks about steps and sentences are out of date)
+- "The big banks": most of the Irish banking system closed, some foreign banks stayed open. "Became a bank" = a figure of speech: pubs took checks and judged who was good for the money. Closed from May to mid-November 1970, back to normal early 1971. Caption: some traders lost money; butcher, farmer, pub = example. US spelling "checks" now.
