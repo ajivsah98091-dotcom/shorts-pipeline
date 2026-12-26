@@ -1,0 +1,14 @@
+Final check of job 3d-35-r1, 2026-12-26, 85 pictures (2 per second), 3 full-size, cut strip
+OK  result=PASS, QA3D PASS (42.5 s, 1080x1920, words matched 0.99)
+OK  opening: the hydrant shakes its head from the first picture, leans away from the glove, glove gives up by 3 s; clear without sound
+OK  paper headline from the first frame; country tag right at every cut
+OK  captions and labels: readable, spelled right, inside the picture, on time
+OK  voice in sync: shift 0 ms, match 0.86
+OK  motion: nothing flagged; no pops, flicker or freezes seen
+OK  17 cuts, each on a new idea
+OK  no broken, missing or unintended objects (only a thin dark joint between two soil layers in the pipe shot)
+OK  no brand, logo or real person
+OK  every sentence has a matching picture
+OK  claims in title, headline, labels and caption are in facts.md (1,500+ / under 500, many towns not all, 100 mm = 4 inches as an example); caption has the four required sentences
+OK  look at least as good as episode 07, with more movement (water, trash can, truck)
+Changed from the storyboard: a red top falls on the iron lid for "no top, no color"; the last two shots carry the tag USA, then GERMANY, instead of both, because each shows one country
