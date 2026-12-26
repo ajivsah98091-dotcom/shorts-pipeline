@@ -44,3 +44,4 @@ Ajiv, 2026-12-25, about true, strange money stories instead of calculations: "Th
 Ajiv, 2026-12-25: "Remove threads": 10,000 Futures goes only to YouTube, Instagram, Facebook and TikTok.
 Project skills (2026-12-25): `.claude/skills/shorts-storytelling` (six story steps, newer than the account copy) and `.claude/skills/realistic-3d` (realistic look).
 Ajiv, 2026-12-25: "Keep the usvseu format as it is and update this new video format for 10k futures only": US vs Europe stays in the simple 3D look, model = the fire hydrant video (`lab3d/ep/07_invisible_hydrant`); 10,000 Futures uses the realistic look for every new video.
+Ajiv, 2026-12-26 (evening): "Simple look like hydrant can also work here. Just script and hook and storytelling is key here": 10,000 Futures uses the simple 3D look again (GUIDE_10KF.md, first section); this replaces "realistic look for every new video" above.

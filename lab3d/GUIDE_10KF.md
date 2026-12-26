@@ -2,6 +2,13 @@
 
 The channel answers one question about ordinary money with one 3D story. Everything about building, rendering, saving and recovery is in `lab3d/GUIDE.md` (work order steps 2 to 6, saving and recovery, look rules, kit cheat sheet). This file has what is different. S = `CH=10kf python3 lab3d/state.py`.
 
+## SIMPLE LOOK SINCE 2026-12-26 (Ajiv: "Simple look like hydrant can also work here. Just script and hook and storytelling is key here"). Wins over REALISTIC LOOK below and over the task text.
+- New videos use the simple 3D look of US vs Europe: models are `lab3d/ep/07_invisible_hydrant` and `lab3d/ep/35_hydrant_code` (hydrant as a character, water, truck, figures, fast `cyl`/`ball`). Build, test, render and check exactly as in `lab3d/GUIDE.md`, work order 1 to 6; render job `lab3d/jobs/10k-<NN>-r1.txt`, `bash lab3d/wait3d.sh 10k-<NN>-r1 9`. No clip.sh, no try.sh, no lab3d/real.
+- It must still be clearly this channel: no country tags, no `where`, the money of the story always gold #FFD166, own headline.
+- The time goes into the opening and the story, not into skin and cloth: first picture = the object doing the impossible thing, finished by 3 s; every sentence one visible action; the last picture is the first one, seen differently.
+- Storyboards of 12 to 15 stay the shot list (their light and "animals not possible" notes were for the realistic look; simple animals are fine).
+- New stories 16 to 27 are drafts in `lab3d/drafts_10kf.md`: never build or voice one before Ajiv has agreed.
+
 ## VOICE AND OPENING, the newest rules (Ajiv, 2026-12-26: "Use the elevenlabs voice for other channel 10k futures too. And work in same pattern"). They win over everything below and over the task text.
 - Voice of stories 12 to 15 = ElevenLabs, the same voice as US vs Europe, already recorded in `kit/v3d/10k_<NN>_<slug>/voice.mp3`. Never re-voice, cut or speed it up; the task itself never calls ElevenLabs. If a sentence turns out wrong: HELD and tell Ajiv, do not replace it with Kokoro.
 - AI line in caption: "🤖 AI-generated video: 3D scenes made with Blender by AI. Voice AI-generated (ElevenLabs). Music AI-generated (ElevenLabs)." (Kokoro only if `voice_source.txt` says kokoro.)
