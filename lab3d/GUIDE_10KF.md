@@ -32,7 +32,7 @@ Tested on story 13, before and after: `lab3d/ep/test_nature_13`, pictures `lab3d
 ## Headline, title, caption
 - `head` (top of facts.md), `head_end` = end of the first sentences; no `where`; labels: place and year in the first seconds ("Quebec, 2012"), last value 1 = gold.
 - Title: the strange fact, then "| 10,000 Futures #<EP>" (at most 70 characters).
-- Caption: the fact in one line with one emoji; two or three short lines of story; every sentence that facts.md asks for after CAPTION:; one easy question 👇; "Send this to someone who loves strange stories 📤"; "Sources: ..."; "🤖 AI-generated video: 3D scenes made with Blender by AI. Voice AI-generated (ElevenLabs). Sound effects: real recordings."; 5 hashtags including #10000futures and #history. Example: `lab3d/ep/10k_26_syrup_heist/caption.txt`. Ledger type: true_story.
+- Caption: the fact in one line with one emoji; two or three short lines of story; every sentence that facts.md asks for after CAPTION:; one easy question 👇; "Send this to someone who loves strange stories 📤"; "Sources: ..."; "🤖 AI-generated video: 3D scenes made with Blender by AI. Voice AI-generated (ElevenLabs). Sound effects: mostly real recordings."; 5 hashtags including #10000futures and #history. Example: `lab3d/ep/10k_26_syrup_heist/caption.txt`. Ledger type: true_story.
 - After seven daily videos (from 2027-01-03) compare shares and new followers per 1,000 views with the earlier videos and tell Ajiv plainly what works. In every report give shares and new followers next to the views.
 
 ## Posting (Metricool brand 7610598 "Aadi"; never brand 7740729)
