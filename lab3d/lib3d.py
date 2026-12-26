@@ -185,7 +185,6 @@ def puddle(name,loc,r,t0,d,spans,sy=.8):
 # ---------- light ----------
 def light(kind,name,loc,tgt,e,col,spans,**k):
     l=bpy.data.lights.new(name,kind); l.energy=e; l.color=col; [setattr(l,a,b) for a,b in k.items()]; o=bpy.data.objects.new(name,l); o.location=loc; o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat("-Z","Y").to_euler(); C.objects.link(o); visible(o,spans); return o
-light("SUN","sun",(-5,-7,8),(0,0,0),3.6,(1,.88,.70),[(0,50)],angle=.03)
 def eyes(g,mask=False):
     """two simple eyes (and a burglar mask) on a figure made with ff=False: the front is +y"""
     P=[]
@@ -200,10 +199,14 @@ def daylight(cuts=((0,.62,1.15),),sky=(.36,.62,1)):
         for n_,v_ in((bg,a),(b2,b)): n_.inputs[1].default_value=v_; n_.inputs[1].keyframe_insert("default_value",frame=fr(t))
     const(nt)
 def cut_holds(cuts):
-    """call right before finish(): nothing glides from one shot into the next. The last key before every cut holds its value until the cut."""
+    """call right before finish(): nothing glides from one shot into the next. The last key before every cut holds its value until the cut.
+    A key at exactly the cut time belongs to the NEW shot: end a movement at least 0.05 s before the cut, or it will not be seen."""
     for o in S.objects:
         if o==co or o==tg or not(o.animation_data and o.animation_data.action): continue
         for fc in fcurves(o):
-            K=sorted(fc.keyframe_points,key=lambda k:k.co.x)
+            for k in fc.keyframe_points:   # a key meant for the first picture of a shot sits exactly on it
+                for c in cuts:
+                    if -.6<k.co.x-fr(c)<.95: k.co.x=fr(c)
+            fc.update(); K=sorted(fc.keyframe_points,key=lambda k:k.co.x)
             for a,b in zip(K,K[1:]):
                 if any(a.co.x<fr(c)-.4<=b.co.x for c in cuts): a.interpolation="CONSTANT"
