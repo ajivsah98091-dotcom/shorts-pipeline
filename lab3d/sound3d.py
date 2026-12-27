@@ -43,7 +43,7 @@ def loop(x,n,cf=.35):
 def scatter(n,names,every,vol,p=(1,1),lp=None):
     """single recorded sounds, spread over the time by chance"""
     out=np.zeros(n+6*SR); t=rng.uniform(0,every)
-    while t*SR<n: x=pitch(load(names[rng.integers(len(names))]),rng.uniform(*p)); a=int(t*SR); out[a:a+len(x)]+=x/loud(x)*vol*rng.uniform(.5,1); t+=rng.uniform(.6,1.4)*every
+    while t*SR<n: x=pitch(load(names[rng.integers(len(names))]),rng.uniform(*p)); a=int(t*SR); m=len(out)-a; out[a:a+len(x)]+=x[:m]/loud(x)*vol*rng.uniform(.5,1); t+=rng.uniform(.6,1.4)*every
     out=out[:n]
     if lp: X=np.fft.rfft(out); f=np.fft.rfftfreq(n,1/SR); out=np.fft.irfft(X/(1+(f/lp)**4),n)
     return out
@@ -115,7 +115,8 @@ def mix(E,dur,out,extra=()):
     mu=np.zeros(n)
     if sp.get("own_music"):   # TEST since 2026-12-26: a track made for this one story, "own_music":["music.mp3",1]; volume 1 = quiet, under the real sounds; softer while somebody speaks
         a=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",E+"/"+sp["own_music"][0],"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32)[:n].astype(np.float64); mu[:len(a)]=a/max(rms(a),1e-9)*.050*sp["own_music"][1]; mu=edge(mu,0,.15)*(1-.45*d)
-    fx=edge(fx[:n],0,.25); y=v+bed*(1-.35*d)+fx*(1-.30*d)+mu; y=np.tanh(y*1.0/.9)*.9
+    q=sp.get("bg",1)   # spec.json "bg":0.42 = all real sounds quieter against the voice
+    bed*=q; fx=edge(fx[:n],0,.25)*q; y=v+bed*(1-.35*d)+fx*(1-.30*d)+mu; y=np.tanh(y*1.0/.9)*.9
     subprocess.run(["ffmpeg","-y","-v","error","-f","f32le","-ar",str(SR),"-ac","1","-i","-","-af","loudnorm=I=-14:TP=-1.5,aresample=44100","-ac","2",out],input=y.astype(np.float32).tobytes(),check=True)
     gaps=[]; a=None
     for i,q in enumerate(list(on)+[True]):
