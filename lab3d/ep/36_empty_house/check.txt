@@ -1,0 +1,14 @@
+Final check of 3d-36-r2 (pictures of 3d-36-r1), 2026-12-27: 46 + 24 pictures, 3 larger ones, cut strip, sound sheet
+OK  result=PASS, QA3D PASS (45.1 s, 1080x1920, words matched 0.99)
+OK  opening: the whole house front swings open like a cupboard, only stairs behind it, shut again by 2.4 s; clear without sound
+OK  paper headline from the first frame; USA tag only in Brooklyn (r2: it stayed one picture too long at 42.6 s in r1), place label London
+OK  captions and labels: readable, spelled right, inside the picture, on time
+OK  voice in sync: shift 0 ms, match 0.84
+OK  motion: nothing flagged; lights in the neighbours' windows go on one by one on purpose
+OK  17 cuts, each on a new idea
+OK  no broken or unintended objects; no house numbers, no subway logos, no brand, no real person
+OK  every sentence has a matching picture
+OK  claims in title, headline, labels and caption are in facts.md; caption has "two real houses once stood there" and the please-don't-visit line
+OK  sound: only real sounds of the picture, no music; 3.3 to 5.8 s is a quiet evening street on purpose
+OK  look at least as good as episode 07, with more movement
+Changed from the storyboard: the camera goes over the roof instead of round the end of the row (the real fronts stand between neighbours); a pigeon at the window; the last picture shows the wall cut from the side
