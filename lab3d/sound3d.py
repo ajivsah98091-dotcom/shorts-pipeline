@@ -98,9 +98,13 @@ def mix(E,dur,out,extra=()):
     sp=json.load(open(E+"/spec.json")); ev=sorted([list(e) for e in list(sp.get("sfx",[]))+list(extra)],key=lambda e:e[1]); bad=check(sp,ev,dur)
     if bad: sys.exit("QA3D: FAIL sound\n - "+"\n - ".join(bad))
     n=int(dur*SR); v=np.zeros(n)
-    if os.path.exists(E+"/voice.mp3"): a=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",E+"/voice.mp3","-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32)[:n]; v[:len(a)]=a
+    front=sp.get("front")   # spec.json "front":1 = narrator always clearly in front, also on a phone speaker (Ajiv, 2026-12-27): less deep bass, more speech range, even loudness, background far down while he speaks
+    af="highpass=f=85,equalizer=f=140:t=q:w=1:g=-3,equalizer=f=2600:t=q:w=.8:g=4,equalizer=f=4500:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=3:attack=8:release=120" if front else "anull"
+    if os.path.exists(E+"/voice.mp3"): a=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",E+"/voice.mp3","-af",af,"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32)[:n]; v[:len(a)]=a
     k=int(.05*SR); en=np.array([rms(v[i:i+k]) for i in range(0,n,k)]); act=en>.1*max(en.max(),1e-6)
     if en.max()>1e-4: v*=.14/np.sqrt(np.mean(en[act]**2))
+    if front and en.max()>1e-4:   # same loudness in the range a phone can play (300 Hz and up), whatever the voice: .12
+        X=np.fft.rfft(v); X[np.fft.rfftfreq(n,1/SR)<300]=0; h=np.fft.irfft(X,n); v*=min(1.8,.12/np.sqrt(np.mean(np.concatenate([h[i*k:(i+1)*k] for i in np.where(act)[0]])**2)))
     d=np.convolve(np.pad(act.astype(float),(3,3),"edge"),np.ones(7)/7,"valid"); d=np.interp(np.arange(n),np.arange(len(d))*k+k/2,d) if en.max()>1e-4 else np.zeros(n)   # 1 while somebody speaks
     bed=np.zeros(n); B=sp["beds"]; c=int(.06*SR)
     for i,(t,name,*vol) in enumerate(B):
@@ -116,7 +120,7 @@ def mix(E,dur,out,extra=()):
     if sp.get("own_music"):   # TEST since 2026-12-26: a track made for this one story, "own_music":["music.mp3",1]; volume 1 = quiet, under the real sounds; softer while somebody speaks
         a=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",E+"/"+sp["own_music"][0],"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32)[:n].astype(np.float64); mu[:len(a)]=a/max(rms(a),1e-9)*.050*sp["own_music"][1]; mu=edge(mu,0,.15)*(1-.45*d)
     q=sp.get("bg",1)   # spec.json "bg":0.42 = all real sounds quieter against the voice
-    bed*=q; fx=edge(fx[:n],0,.25)*q; y=v+bed*(1-.35*d)+fx*(1-.30*d)+mu; y=np.tanh(y*1.0/.9)*.9
+    bed*=q; fx=edge(fx[:n],0,.25)*q; y=v+bed*(1-(.70 if front else .35)*d)+fx*(1-(.60 if front else .30)*d)+mu; y=np.tanh(y*1.0/.9)*.9
     subprocess.run(["ffmpeg","-y","-v","error","-f","f32le","-ar",str(SR),"-ac","1","-i","-","-af","loudnorm=I=-14:TP=-1.5,aresample=44100","-ac","2",out],input=y.astype(np.float32).tobytes(),check=True)
     gaps=[]; a=None
     for i,q in enumerate(list(on)+[True]):
