@@ -213,3 +213,37 @@ def cut_holds(cuts):
             fc.update(); K=sorted(fc.keyframe_points,key=lambda k:k.co.x)
             for a,b in zip(K,K[1:]):
                 if any(a.co.x<fr(c)-.4<=b.co.x for c in cuts): a.interpolation="CONSTANT"
+# ---------- from 10k_24_rat_tails (2026-12-27): crowds, joined spans ----------
+# rat rig, hands with fingers, brick tunnel, pile of strings, official and farmer: copy from lab3d/ep/10k_24_rat_tails/scene.py
+def bake(name,root):
+    """one mesh out of an empty with all its children (then copies are nearly free)"""
+    bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); inv=root.matrix_world.inverted(); v=[];f=[];mi=[];ms=[]
+    for o in kids(root):
+        if o.type not in("MESH","CURVE","FONT"): continue
+        ev=o.evaluated_get(dg); me=ev.to_mesh(); T=inv@o.matrix_world; b=len(v); v+=[tuple(T@q.co) for q in me.vertices]
+        mm=[s.material for s in o.material_slots] or [None]
+        for p in me.polygons:
+            m=mm[min(p.material_index,len(mm)-1)]
+            if m not in ms: ms.append(m)
+            f.append(tuple(b+i for i in p.vertices)); mi.append(ms.index(m))
+        ev.to_mesh_clear()
+    for o in kids(root): bpy.data.objects.remove(o)
+    me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); [me.materials.append(m) for m in ms]
+    for p,k in zip(me.polygons,mi): p.material_index=k; p.use_smooth=True
+    return me
+def inst(name,me,loc,rz=0,s=1,rx=0,ry=0):
+    o=bpy.data.objects.new(name,me); C.objects.link(o); o.location=loc; o.rotation_euler=(rx,ry,rz); o.scale=(s,s,s); return o
+def visible_j(o,spans):
+    """like the kit, but touching spans are joined and a second call replaces the first one"""
+    J_=[]
+    for a,b in sorted(spans):
+        if J_ and a<=J_[-1][1]+.01: J_[-1][1]=max(b,J_[-1][1])
+        else: J_.append([a,b])
+    for q in kids(o):
+        if q.animation_data and q.animation_data.action:
+            for l in q.animation_data.action.layers:
+                for st in l.strips:
+                    for cb in st.channelbags:
+                        for fc in list(cb.fcurves):
+                            if fc.data_path=="hide_render": cb.fcurves.remove(fc)
+    kit3d.visible(o,J_)
