@@ -2,6 +2,7 @@
 
 One story a day, rendered in Blender. `lab3d/ep/01_box_springs/` is the reference episode: open its scene.py and spec.json before you start, and match or beat its look.
 BEST VIDEO SO FAR and the model for all new US vs Europe videos: `lab3d/ep/07_invisible_hydrant/` (Ajiv, 2026-12-25: "The fire hydrant is the best video till yet. Keep this format for further new videos"). Read its scene.py, spec.json and script.txt too, and follow its way of telling, its pace and its look. The US vs Europe format stays exactly as it is: never use the realistic look (`lab3d/real/`) on this channel.
+Weekly learnings (2026-12-26, details at the top of kit/FORMAT.md, S-WEEK 2026-12-26): new stories = one visible object that hides or does something unexpected, no paperwork/contract/fee topics; one sequel per hit (>= 5x median); post title = object + impossible claim, max 6 words before " | US vs EU #NN". The opening test below is not affected.
 
 ## EUROPE IS NOT ONLY GERMANY (Ajiv, 2026-12-27: "Its biased as if only Germany is whole europe")
 - At least every second video shows a European country other than Germany. New scripts follow the same rule.

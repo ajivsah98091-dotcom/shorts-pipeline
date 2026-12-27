@@ -1,3 +1,19 @@
+# === S-WEEK 2026-12-26 RETENTION LEARNINGS (OVERRIDES older format rules where they conflict) ===
+#   EVIDENCE (vidIQ 2026-12-26; YT analytics only up to 12-23, so the 3D videos have public view counts but no stayed % yet):
+#     3D story #45 The Invisible Fire Hydrant = 31,633 views in ~27 h = 29x the median list video (1,080; #32-#39). 3D #44 box springs 1,278 @~55 h.
+#     List videos #32-#39, stayed % (engagedViews/views): home OBJECT lists (kitchen, garden, heating) median 53.4% / 1,088 views;
+#     ADMIN lists (internet contracts 38.9%, moving rules 39.7%, mail 53.3%) median 39.7% / 569 views; holidays 49.0% / 1,260 views.
+#     Titles: curiosity titles 52.5% / 1,145 views vs "X vs Y: 6 differences" 49.5% / 955 (weak, n=4 vs 4).
+#     Slots: every measured video went out at 18:30 (one at 20:30); 14:30/23:30 never ran -> no slot evidence.
+#   CHANGES FOR 2026-12-27 .. 2027-01-02 (3 at most; the OPENING TEST in lab3d/GUIDE.md and every hard rule stay untouched):
+#   W1 TOPIC = A THING YOU CAN SEE THAT HIDES OR DOES SOMETHING UNEXPECTED (hydrant family: street furniture, house parts, appliances).
+#      No paperwork, contracts, fees, registration, tax or customer-service topics (admin lists stayed 39.7% vs 53.4%).
+#   W2 ONE SEQUEL PER HIT: a video at >= 5x the channel median at 48 h gets ONE follow-up story about the same kind of object within 7 days
+#      (#47 "The Fire Hydrant That Says No", 12-27, is the first). Never two in a row; the variety rule stays.
+#   W3 TITLE = OBJECT + IMPOSSIBLE CLAIM, max 6 words before " | US vs EU #NN", no "vs", no "differences" (weak evidence, re-measure).
+#   JUDGE ON 2027-01-02 (one vidiq_channel_analytics call, dimension video): #44-#50 at >= 48 h: views, stayed %, avg % viewed.
+#      W1 works if the median 3D story has >= 55% stayed and >= 2,000 views. W2 works if #47 gets >= 3x the median of the other 3D stories.
+#      W3 is kept unless titled videos fall below 50% stayed. Goal-window target (until 2027-02-13): median stayed >= 60%.
 # VALID SINCE 2026-12-24: BOTH CHANNELS MAKE ONE 3D STORY A DAY, POSTED AUTOMATICALLY AFTER ALL CHECKS. Rules: CLAUDE.md, lab3d/GUIDE.md (US vs EU), lab3d/GUIDE_10KF.md (10,000 Futures).
 #   US vs EU: YouTube through vidIQ, Instagram + Facebook through Metricool (brand 7740729). 10,000 Futures: YouTube, Instagram, Facebook, TikTok through Metricool (brand 7610598). Metricool is paid until 2027-01-24.
 #   Voice: ElevenLabs Theo again since 2026-12-26 (Starter plan until 2027-01-25), only in a chat with Ajiv. Everything below about daily or weekly approvals, three uploads a day, lists, Kokoro as the only voice and "Metricool is not paid" is history.
@@ -55,6 +71,7 @@
 #   viewers in the last 2-3 s at the end card; #26/#27 lost 15-20% at 5-8 s while item 1 built up; #24-#27 kept 32-46% to the 90% mark vs 64% on #21.
 #   1 OPENING A/B TEST (one variable): template ~/hf/usvseu_list OPEN='A' (title card over room 1, like #21) or 'B' (cold open: frame 0 = the
 #     weirdest room already showing both sides + a 2-line surprising fact/question, small 3rd line "US vs GERMAN X · 6 DIFFERENCES").
+#     S31 VERDICT (weekly run 2026-12-26, #32-#39 = 4 B vs 4 A): B median stayed 52.5% vs A 49.5% (+3.0 pts < 5); avg % viewed B 65.7 vs A 65.8 -> A STAYS the default. Moot: the list format was replaced by 3D stories on 12-24.
 #     Schedule: #28 B, #29 A, #30 B, #31 A, #32 B, #33 A. Decision rule (set BEFORE the test): B becomes default only if its median stayed %
 #     at 48 h is >= 5 points above A's AND its average % viewed is not more than 5 points lower; otherwise A stays. Log "open=A/B stayed=xx%"
 #     in video_log.csv notes for every video. Everything else stays the same between A and B (topic family, length, ending).
