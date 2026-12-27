@@ -1,0 +1,6 @@
+job=10k-17-r1 ep=10k_17_paperclip_house result=PASS rc=0 frames=1105/1105
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/10k-17-r1/final.mp4
+SOUND: 142 sounds, 8 places, no music; quietest second without the voice -32 dB; something can be heard happening in every moment
+QA3D: PASS video 46.0s voice 45.7s last word 45.4s size 46 MB captions 55 words matched 0.99
+MOTION: 21 planned cuts, voice shift +0 ms (match 0.91)
+LOOK AT: 6.21 s jump; 6.29 s jump; 29.58 s jump; 29.62 s jump
