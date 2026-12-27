@@ -41,3 +41,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-27T09:45Z 3D daily: started
 2026-12-27T11:10Z 3D daily: scheduled #48 for 2026-12-28 18:30 (slot=2026-12-28 18:30; job=3d-36-r2; post=1a38aa75-7e66-4900-9166-fd8bc013f527; minutes=85; attempts=3d-36-r1,3d-36-r2; fails=0; unknown=0; stills=7; issue=country tag one picture too long at a cut (where-time 42.6 lies after the picture at 42.583: use the picture's own time, rounded down); movements that cross a cut were frozen by cut_holds until they ended before the cut)
 2026-12-27T14:41:58Z 10K 3D: started
+2026-12-27T16:43Z 10K 3D: scheduled #38 for 2026-12-27 18:30 (slot=2026-12-27 18:30; job=10k-24-r2; post=488441404; minutes=1125; attempts=10k-24-r1,10k-24-r2; fails=0; unknown=0; stills=7; issue=two rats floated beside the pile in the last shot, only seen in the full render; check the height of everything that sits on a pile)
