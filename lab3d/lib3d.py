@@ -280,4 +280,24 @@ def hand(name,sleeve="brown",L=1.1):
         v=[];f=[]; tube(v,f,crom([(.10,y,.075),(.05,y*.95,.075),(.012,y*.8,.045),(.002,y*.7,.012)],5),.0155,10,.012); P+=[mesh_("fi",v,f,"skin"),ball("ft",(.002,y*.7,.012),.0125,"skin",seg=10)]
     v=[];f=[]; tube(v,f,crom([(.11,-.03,.01),(.06,-.036,-.012),(.012,-.012,-.008)],5),.018,10,.014); P+=[mesh_("th",v,f,"skin"),ball("tt",(.012,-.012,-.008),.0145,"skin",seg=10)]
     parent(P,e); return e
-
+# from 10k_17_paperclip_house: hands that really reach a thing, both hands on a thing
+def ik(side,t,sw=.9):
+    """shoulder and elbow angles that bring the hand of a figure to t (in the figure's own space, front = +y)"""
+    from mathutils import Quaternion
+    sx=-1 if side=="L" else 1; T=Vector(t)-Vector((sx*.215,0,1.37)); d=min(.545,max(.12,T.length)); e=PI-2*math.asin(d/2/.28); u=Vector((0,0,-.28)); h=u+Euler((e,0,0)).to_matrix()@Vector((0,.005,-.28)); q=h.rotation_difference(T); best=None
+    for i in range(48):
+        w=Quaternion(T.normalized(),2*PI*i/48)@q; el=w@u; sc=-el.z*1.0+sx*el.x*sw-abs(el.y)*.2
+        if best is None or sc>best[0]: best=(sc,w)
+    a=best[1].to_euler("XYZ"); return (tuple(a),e)
+from mathutils import Euler
+def near(L):
+    """no arm turns the long way round between two keys"""
+    o=[]
+    for t,(a,e) in L:
+        if o: a=tuple(x+2*PI*round((p-x)/(2*PI)) for x,p in zip(a,o[-1][1]))
+        o.append((t,a,e))
+    return o
+def hold2(g,L,w):
+    """both hands on the sides of a thing: L=[(t,(x,y,z))] in the figure's space, w = half width"""
+    for k,sx in(("L",-1),("R",1)):
+        X=near([(t,ik(k,(p[0]+sx*w,p[1]-.02,p[2]))) for t,p in L]); limb(g,"sh"+k,[(t,a) for t,a,e in X]); limb(g,"el"+k,[(t,(e,0,0)) for t,a,e in X])

@@ -10,6 +10,8 @@ Building, rendering, saving and recovery: `lab3d/GUIDE.md`. This file has what i
 - ONE A DAY, 18:30 Berlin, from 2026-12-27 (Ajiv, 2026-12-26: "If script is ready the upload will be started from tomorrow"). Order in queue_10kf.md. Stories 02 to 10 (calculations) stay off.
 - Stories 16 to 27: open-loop scripts, ElevenLabs voices, facts.md, words.json and storyboard.md are ready in `kit/v3d/10k_<NN>_<slug>/`. screen.txt becomes script.txt in the episode folder. Title idea and headline are at the top of facts.md. Never voice again.
 - Tools: start scene.py with the three usual lines, then `from lib3d import *` (lab3d/lib3d.py: figures with eyes, walk, keys, water and syrup jets, puddles, `daylight`, `light`, `cut_holds`). Reference: `lab3d/ep/10k_26_syrup_heist/scene.py`. Call `cut_holds([all cuts])` right before finish(), or figures glide from one shot into the next.
+- More ready parts since 2026-12-27: in lib3d.py `ik`, `hold2` (hands reach a thing), `hand`, `tube`, `rope`, `bake`+`inst` (crowds), `visible_j` (use it instead of visible: `import lib3d; visible=lib3d.visible=visible_j`). To copy from the scenes: rats, colonial street, sewer cut, office, farm (10k_24); wooden houses, garden, concert, shelf room, film studio, prairie town, crowd, truck, snow globes (10k_17).
+- Before the render, look at every 6th picture of the whole video at PCT=24 SAMPLES=4 (about 9 minutes): it shows floating things, collisions and still moments that single stills miss.
 
 ## SOUND since 2026-12-26: no music, no clap, only the real sounds of the picture
 Rules, names and check: section SOUND in `lab3d/GUIDE.md`. It is also valid where a task text still speaks of music, music_vol or sfx_vol: leave those out.
