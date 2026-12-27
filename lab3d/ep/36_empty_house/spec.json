@@ -1,0 +1,139 @@
+{
+ "title": "The House That Isn't a House",
+ "hot": [
+  "house",
+  "nobody",
+  "100",
+  "hundred",
+  "black",
+  "stairs",
+  "down",
+  "nine",
+  "subway",
+  "breathe",
+  "out",
+  "london",
+  "fake",
+  "letterbox",
+  "gone",
+  "never",
+  "five",
+  "feet",
+  "tracks",
+  "home"
+ ],
+ "head": [
+  "THE HOUSE THAT",
+  "ISN'T A HOUSE"
+ ],
+ "head_end": 2.75,
+ "where": [
+  [
+   0,
+   "us"
+  ],
+  [
+   26.95,
+   ""
+  ],
+  [
+   40.45,
+   "us"
+  ],
+  [
+   42.6,
+   ""
+  ]
+ ],
+ "labels": [
+  [
+   "BK",
+   "Brooklyn, New York",
+   3.0,
+   5.4,
+   1
+  ],
+  [
+   "LO",
+   "London",
+   27.1,
+   29.6,
+   1
+  ],
+  [
+   "FT",
+   "5 feet = 1.5 m",
+   37.55,
+   38.5,
+   1
+  ]
+ ],
+ "beds": [
+  [
+   0,
+   "street",
+   0.8
+  ],
+  [
+   2.9,
+   "night",
+   0.9
+  ],
+  [
+   5.8,
+   "street",
+   0.9
+  ],
+  [
+   13.3,
+   "street_quiet",
+   0.8
+  ],
+  [
+   15.4,
+   "cave",
+   1
+  ],
+  [
+   19.5,
+   "street_quiet",
+   0.8
+  ],
+  [
+   22.1,
+   "cave",
+   1
+  ],
+  [
+   24.35,
+   "night",
+   0.9
+  ],
+  [
+   26.95,
+   "street_quiet",
+   1
+  ],
+  [
+   32.95,
+   "wind_soft",
+   0.7
+  ],
+  [
+   36.65,
+   "street_quiet",
+   0.8
+  ],
+  [
+   40.45,
+   "night",
+   0.9
+  ],
+  [
+   42.6,
+   "street_quiet",
+   0.9
+  ]
+ ],
+ "sfx": []
+}
