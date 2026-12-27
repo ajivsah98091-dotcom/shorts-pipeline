@@ -3,6 +3,11 @@
 One story a day, rendered in Blender. `lab3d/ep/01_box_springs/` is the reference episode: open its scene.py and spec.json before you start, and match or beat its look.
 BEST VIDEO SO FAR and the model for all new US vs Europe videos: `lab3d/ep/07_invisible_hydrant/` (Ajiv, 2026-12-25: "The fire hydrant is the best video till yet. Keep this format for further new videos"). Read its scene.py, spec.json and script.txt too, and follow its way of telling, its pace and its look. The US vs Europe format stays exactly as it is: never use the realistic look (`lab3d/real/`) on this channel.
 
+## EUROPE IS NOT ONLY GERMANY (Ajiv, 2026-12-27: "Its biased as if only Germany is whole europe")
+- As soon as the stories 38 to 45 are voiced: at least every second video shows a European country other than Germany. New scripts follow the same rule.
+- Texts about the channel say "Europe", not "Germany". A German story says "Germany" in caption and headline, never "Europe".
+- Fair to both sides: no line in which America is only the loser. If the voice of an older story leans (11 power lines, 23 sink machine), the caption adds one true good thing about the American way, with a source.
+
 ## OPENING TEST, 6 videos (Ajiv, 2026-12-25: "Yes compare")
 Question: do more people stay when the first picture shows the American and the German object next to each other? Why: 25 of 33 older videos ended at 1,000 to 1,800 views; the only breakout (13.5K) kept about 69% after the swipe, the usual video 48%. A high average watched alone did not help.
 - SIDE (side-by-side opening): stories 12, 14, 20. ONE (normal opening with one subject, as in the look rules): stories 04, 10, 17. The queue order alternates them; do not change it before all six are out. (Pause of three days: Ajiv put 35, 36 and 37 on 27, 28 and 29 December; the five test stories left follow from 30 December in the same order.) If one of them ends as HELD or FAILED, go on without it and say so in the result.
