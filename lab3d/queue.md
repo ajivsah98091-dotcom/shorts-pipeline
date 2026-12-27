@@ -10,7 +10,7 @@
 07 POSTED slot=2026-12-25 job=3d-07-paper-r1 post=40b86d5e-a301-4a3d-9567-532fe52b527e ep=45 title="The Invisible Fire Hydrant" url="https://www.youtube.com/watch?v=rqhemiXfCJk" meta=484222260
 12 POSTED slot=2026-12-26 job=3d-12-r2 post=eb2c2253-3085-444b-b7c8-512743b8c5eb ep=46 title="US Homes Hide 240 Volts?!" url="https://www.youtube.com/watch?v=ZnvixN5h7Fs" meta=485404060
 35 SCHEDULED slot=2026-12-27 job=3d-35-r2 post=266e75b8-a474-42c8-8df9-3982465108e2 ep=47 title="The Fire Hydrant That Says No" url="https://www.youtube.com/watch?v=Dv4jdlf4p08" meta=487116908
-36 RENDERED run=2026-12-27T1043 slot=2026-12-28 start=2026-12-27T10:45 seen=2026-12-27T12:08 job=3d-36-r2
+36 RENDERED run=2026-12-27T1043 slot=2026-12-28 start=2026-12-27T10:45 seen=2026-12-27T12:08 job=3d-36-r2 upload=d59ddbee-7a31-4eb7-977d-103b1a5ebd78
 37 open
 03 open
 04 open
