@@ -1,4 +1,4 @@
-# 41 picture plan, part 1 (before the voice; shots with seconds follow when words.json exists)
+# 41 picture plan, part 1. The run that builds it first writes the shot list with seconds from words.json (like 37), then follows it
 Method: five anchors and three details per shot from Ajiv's skill history-shot-director (2026-12-27). Look = fire hydrant 07, simple 3D. Not used from that skill: old film, grain, sepia, AI pictures.
 - EMOTION: wonder
 - MOTIF that comes back: rain drops becoming clear

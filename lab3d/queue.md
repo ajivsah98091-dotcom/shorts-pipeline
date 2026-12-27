@@ -5,7 +5,7 @@
 # 35 to 37 = new stories of 2026-12-26 (hydrant code, empty house, moved door): material in kit/v3d, see GUIDE.md "Stories 35 and up", not in Drive.
 # 35, 36, 37 = 27, 28, 29 December (Ajiv, 2026-12-26: "Schedule these 3 for next 3 days").
 # 03 (Czech Republic) moved to 30 December, 34 taken out (Ajiv, 2026-12-27: "Its biased as if only Germany is whole europe"). The opening test goes on from 31 December in the same order.
-# 38 to 45 = eight new stories from other countries (Netherlands, UK, France, Italy, Spain, Poland, Sweden, Iceland): scripts in kit/v3d, waiting for his yes and then the voice. After that they go into this list, every second line, between the German stories.
+# 38 to 45 = eight new stories from other countries (Netherlands, UK, France, Italy, Spain, Poland, Sweden, Iceland), voiced 2026-12-27, material in kit/v3d like 35 to 37. Every second video from 1 January is one of them.
 01 POSTED slot=2026-12-24 job=3d-01-paper-r1 post=3867329a-bd5c-4db3-a7a7-588eacb194ab ep=44 url="https://www.youtube.com/watch?v=vc2r_3f26HI" title="Box Springs With No Springs?!" meta=484228802
 07 POSTED slot=2026-12-25 job=3d-07-paper-r1 post=40b86d5e-a301-4a3d-9567-532fe52b527e ep=45 title="The Invisible Fire Hydrant" url="https://www.youtube.com/watch?v=rqhemiXfCJk" meta=484222260
 12 POSTED slot=2026-12-26 job=3d-12-r2 post=eb2c2253-3085-444b-b7c8-512743b8c5eb ep=46 title="US Homes Hide 240 Volts?!" url="https://www.youtube.com/watch?v=ZnvixN5h7Fs" meta=485404060
@@ -14,13 +14,21 @@
 37 open
 03 open
 04 open
+40 open
 14 open
+45 open
 10 open
+41 open
 20 open
+38 open
 17 open
+39 open
 08 open
+44 open
 27 open
+43 open
 02 open
+42 open
 11 open
 16 open
 22 open

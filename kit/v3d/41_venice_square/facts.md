@@ -4,4 +4,4 @@
 - Bell of the wells opened them in the morning and closed them in the evening, lids locked at night: iamnotmakingthisup.net/28521 ; veneziaautentica.com (bell, morning and evening)
 - Aqueduct from the mainland 1884: both sources.
 - Caption MUST say: in dry times boats brought river water from the mainland, and very high tides could spoil a well with salt water.
-- Status: SCRIPT waits for Ajiv's yes. No voice yet.
+- Status: voiced 2026-12-27 (ElevenLabs Theo, one take, Ajiv's yes). Never re-voice.

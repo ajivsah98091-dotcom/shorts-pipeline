@@ -4,4 +4,4 @@
 - US: tamper-resistant outlets in new homes since the 2008 National Electrical Code, shutters open only when both blades push at the same time: esfi.org/tamper-resistant-receptacles-trr-white-paper
 - Caption MUST say: some sockets work with all three pins together; the big pin is also the safety earth (on some plugs it is plastic and only opens the gates); in the US this is for newer homes. Never put anything into an outlet.
 - Picture: never show a child or a hand putting an object into a socket.
-- Status: SCRIPT waits for Ajiv's yes. No voice yet.
+- Status: voiced 2026-12-27 (ElevenLabs Theo, one take, Ajiv's yes). Never re-voice.

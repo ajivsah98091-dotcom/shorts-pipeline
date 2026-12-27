@@ -6,4 +6,4 @@
 - 1 June 1988, about 10,000 people: Wikipedia ; newhistories.sites.sheffield.ac.uk
 - Hundreds of statues: about 300 in 2014 (wroclaw.pl); first one 2001 in memory of the movement (visitwroclaw.eu, wroclaw.pl)
 - Voice: Wroclaw is spoken "VROTS-wahf". Caption: the Polish word is krasnal, "dwarf" or "gnome". Tone: about people and humour, no party of today.
-- Status: SCRIPT waits for Ajiv's yes. No voice yet.
+- Status: voiced 2026-12-27 (ElevenLabs Theo, one take, Ajiv's yes). Never re-voice.

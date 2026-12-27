@@ -3,4 +3,4 @@
 - Amount: test at 39 C and 42% humidity: water 13 C cooler after 3 hours, 24 C after 7 hours (15 C = 27 F below the air); 1995 study up to 15 C: lowtechmagazine. "More than twenty degrees" = Fahrenheit; show "20+ F" on the label.
 - US: evaporative ("swamp") coolers, wet pads and a fan, best in dry regions, 15 to 40 F cooler: energy.gov/energysaver/evaporative-coolers
 - Caption MUST say: works best in dry air and shade; similar jugs exist in other Mediterranean countries, Mexico and India.
-- Status: SCRIPT waits for Ajiv's yes. No voice yet.
+- Status: voiced 2026-12-27 (ElevenLabs Theo, one take, Ajiv's yes). Never re-voice.
