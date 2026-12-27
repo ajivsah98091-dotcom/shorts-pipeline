@@ -1,0 +1,12 @@
+Final check of 10k-17-r1 (46.0 s), 2026-12-27, looked at 2 pictures per second, the first 3 s at 8 per second, four full-size pictures and every cut
+result PASS, QA3D PASS; voice shift 0 ms; 55 captions, words matched 0.99
+opening: the paperclip bends open by itself, is a house at 1.5 s and a paperclip again at 2.7 s; clear without sound: ok
+paper headline there from the first picture: ok
+captions and the label "Canada, 2005" readable, spelled right, inside the picture, on their words: ok
+flagged 6.2 s = camera flash (meant), 29.6 s = the hand brings the snow globe quickly into the picture (meant); nothing else pops, vanishes, floats or freezes: ok
+21 cuts, each on the new idea; every sentence has its picture: ok
+no brand, logo, real person, band name, party symbol, weapon or banknote; the collector and the young man are invented figures: ok
+claims in title, headline, label and caption are in facts.md; "not every trade is shown", "to become known" and "one year" are in the caption: ok
+sound: no music, 142 real sounds, 8 places, sound sheet looked at: ok (not listened to by a person)
+look: every shot is a real place (room, garden, stage door, concert, collector's room, film studio, prairie, town), richer than 10k_26: ok
+note: the voice was shortened from 54 to 46 s with retime.py before the scene was built (GUIDE_10KF.md, Ajiv: "Currently it's slow"); the original is in long/
