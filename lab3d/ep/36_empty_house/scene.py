@@ -33,7 +33,7 @@ def inst(o,loc):
         for a in("width","segments","limit_method","split_angle"):
             if hasattr(m,a): setattr(k,a,getattr(m,a))
     return q
-nwin=[]
+nwin=[]; RN=random.Random(5)
 def win(x,z,w=.95,h=1.7,y=0,kind="live",lit=False,fb=False,sill="stone",sil=0,pr=None):
     """a window on a front that looks to -y; returns its parts"""
     P=[boxes("wf",[(x,y-.03,z+h/2+.04,w+.16,.09,.08,0),(x,y-.03,z-h/2-.02,w+.16,.09,.06,0),(x-w/2-.04,y-.03,z,.08,.09,h,0),(x+w/2+.04,y-.03,z,.08,.09,h,0),(x,y-.05,z+.02,w,.05,.05,0),(x,y-.045,z+h*.25,.03,.035,h*.5,0)],["frame"],.008)]
@@ -41,10 +41,11 @@ def win(x,z,w=.95,h=1.7,y=0,kind="live",lit=False,fb=False,sill="stone",sil=0,pr
     if kind=="live":
         P.append(box("wr",(x,y-.008,z),(w,.012,h),"room",0))
         for s in(-1,1): P.append(box("wc",(x+s*(w/2-.13),y-.02,z),(.26,.012,h),"curtain",0))
-        if lit: g=box("wl",(x,y-.016,z),(w,.006,h),"glow",0); visible(g,NIGHT); P.append(g)
+        NS=[(c1+RN.choice((0,0,.5,.9,1.3,1.7)),c2),*NIGHT[1:]]
+        if lit: g=box("wl",(x,y-.016,z),(w,.006,h),"glow",0); visible(g,NS); P.append(g)
         if sil:
             b=[(-.20,-.85),(.20,-.85),(.22,-.10),(.15,-.02),(.05,.02),(.09,.10),(.10,.20),(.06,.29),(0,.32),(-.06,.29),(-.10,.20),(-.09,.10),(-.05,.02),(-.15,-.02),(-.22,-.10)]
-            g=plate("sil",[[(a,c) for a,c in b]],.006,"sil",(x,y-.024,z-.02),.001,rot=(math.pi/2,0,0)); visible(g,NIGHT); P.append(g)
+            g=plate("sil",[[(a,c) for a,c in b]],.006,"sil",(x,y-.024,z-.02),.001,rot=(math.pi/2,0,0)); visible(g,NS); P.append(g)
             for a,b_ in NIGHT: keys(g,"location",[(a+(b_-a)*u,x+sil*.16*v) for u,v in((0,-1),(.3,.2),(.55,.1),(.99,1))],"SINE",0)
     else: P.append(box("wg",(x,y-.012,z),(w,.02,h),{"black":"blk","grey":"grey"}[kind],0))
     if fb:
@@ -268,7 +269,7 @@ A=math.radians
 # 0.0 the whole front swings open like a cupboard door and claps shut
 rk(FR,[(0,A(-20)),(.62,A(-84)),(.95,A(-80)),(1.72,A(-82)),(2.27,0),(2.36,A(-2.2)),(2.46,0)],2)
 snd("creak",.02,.9,pitch=.5,dur=.6); snd("wood_heavy",.62,.5,pitch=.6); snd("creak",1.76,.7,pitch=.6,dur=.45); snd("door_close",2.27,1.5,pitch=.55); snd("thud",2.28,1.0,pitch=.5)
-snd("wind",.25,.8,dur=1.7); snd("warehouse",.6,.01,dur=.3)
+snd("wind",.25,.8,dur=1.7); 
 pl=light("POINT","trainflash",(0,2.9,-1.6),(0,4.0,9),0,(1,.95,.82),[(0,c1)],shadow_soft_size=.25)
 for t,v in((0,0),(.85,0),(1.0,2600),(1.12,700),(1.24,2600),(1.36,600),(1.48,2400),(1.6,500),(1.75,0)): pl.data.energy=v; pl.data.keyframe_insert("energy",frame=1+t*FPS)
 snd("truck",.80,.9,dur=1.1,pitch=.7)
@@ -288,7 +289,7 @@ def leaves(name,n,src,sp,vel,t0,t1,spans,seed,life=1.7,floor=.02,s=.075):
 leaves("L1",46,(0,1.0,3.2),(1.9,.6,2.6),(.2,-5.2,2.0),.12,1.5,[(0,c1)],1,life=2.6,s=.12)
 snd("leaves",.45,.8); snd("leaves",1.1,.7)
 # 2.9 evening: the neighbours' windows are lit, this one stays dark
-snd("latch",3.35,.25); snd("dog",4.6,.25)
+
 # 5.8 the row; a neighbour waters flowers, a car and a walker pass
 NG=figure("NG","coat2","beige","hair2"); eyes(NG); stand(NG,c2,-5.05,-1.05,-math.pi/2); visible(NG["root"],[(c2,c3)])
 for k,v,e in(("R",.80,.55),("L",.55,.75)): rk(NG["sh"+k],[(c2,v),(7.4,v+.12),(c3,v)],0); rot(NG["el"+k],c2,e)
@@ -374,7 +375,7 @@ LET=grp("LETTER",[box("e1",(0,0,0),(.012,.24,.16),"env",.002),box("e2",(.008,.07
 visible(PM["root"],[(c9,c13),(c17,60)])
 walk(PM,c9,c10,(lx(-4.9),-2.75),(lx(-2.2),-2.55),step="step_stone",vol=.5,arms=True)
 walk(PM,c10,29.95,(lx(-2.4),-2.9),(lx(-.2),-2.6),step="step_stone",vol=.5,stop=True); rk(PM["root"],[(29.95,PM["root"].rotation_euler[2]),(30.15,0)],2); rk(PM["head"],[(c10,0),(29.9,0),(30.08,.75),(30.22,.75),(30.40,-.75),(30.46,-.75)],2)
-snd("bird",27.4,.4); snd("car_pass",27.0,.35,dur=1.5)
+snd("bird",27.4,.4)
 stand(PM,c11,lx(-4.62),-.62,-.42); rot(PM["elR"],c11,1.1); rk(PM["shR"],[(c11,.75),(30.66,.75),(30.76,1.22),(30.86,.9),(30.98,1.22),(31.08,.9),(31.20,1.22),(31.32,.9),(31.7,.8)],0); [snd("stone",t,.9) for t in(30.76,30.98,31.20)]; rk(PM["head"],[(c11,-.1),(31.35,-.1),(31.6,-.75)],2); rot(PM["shL"],c11,.1); rot(PM["elL"],c11,.3)
 stand(PM,c12,lx(-1.86),-.66,-.30,.22); rk(PM["shR"],[(c12,1.0),(31.90,1.28),(32.02,1.05),(32.20,.80),(32.34,1.10),(32.46,.85),(32.9,.7)],0); rk(PM["shR"],[(c12,.0),(32.02,0),(32.20,-.25),(32.9,-.2)],2); rot(PM["elR"],c12,.55); rk(PM["head"],[(c12,-.25),(32.1,-.25),(32.4,.1),(32.9,-.1)],0); rk(PM["head"],[(c12,-.5),(32.9,-.35)],2)
 rk(PM["shL"],[(c12,.1),(32.35,.1),(32.60,1.55),(32.72,1.45),(32.84,1.58)],0); rk(PM["elL"],[(c12,.3),(32.35,.3),(32.60,2.1),(32.72,1.9),(32.84,2.15)],0)
@@ -382,12 +383,12 @@ snd("paper",31.88,.8); snd("wood",31.90,.6); snd("paper",32.32,.8); snd("wood",3
 # 36.65 the wall is only five feet thick
 BAR=empty("BAR",(lx(5.10),0,2.35)); parent([box("br",(0,.75,0),(.05,1.5,.07),"gold",.008)],BAR); keys(BAR,"scale",[(37.40,(1,.001,1)),(37.85,(1,1,1))]); visible(BAR,[(37.40,c15)])
 for y,t in((0,37.40),(1.5,37.80)): o=box("bt",(lx(5.10),y,2.35),(.05,.05,.42),"gold",.008); grow(o,t,.001,1,.15); visible(o,[(t,c15)])
-snd("belt",37.42,.7); snd("metal_light",37.86,.6); snd("bird",36.8,.5); snd("crow",38.1,.25)
+snd("belt",37.42,.7); snd("metal_light",37.86,.6); snd("bird",36.8,.5)
 # 38.55 behind it: a hole with train tracks
 keys(T2,"location",[(38.55,-.2),(40.40,16.5),(42.6,-4.5),(45.05,12.0)],"LINEAR",1); visible(T2,[(38.3,40.45),(c17,60)])
 snd("truck",38.6,1.4,dur=1.8,pitch=.85); [snd("metal_heavy",38.95+.3*i,.45,pitch=.7) for i in range(5)]
 # 33.0 over the top
-snd("wind_soft",33.4,1.2,dur=3.0); snd("bird",33.2,.4); snd("wings",34.3,.4)
+snd("wind_soft",33.4,1.2,dur=3.0); snd("bird",33.2,.4)
 # 42.6 the mail carrier waits at a door that belongs to no house, and leaves with the letter
 stand(PM,c17,lx(1.42),-.66,0,.22); rot(PM["elR"],c17,1.0); rk(PM["shR"],[(c17,.8),(42.72,1.2),(42.82,.85),(42.94,1.2),(43.06,.85),(43.5,.5)],0); rot(PM["shR"],c17,0,2); [snd("fist",t,.8) for t in(42.72,42.94)]; rot(PM["shL"],c17,.1); rot(PM["elL"],c17,.3)
 rk(PM["head"],[(c17,0),(43.15,0),(43.35,.55),(43.6,-.3)],2); rot(PM["head"],c17,0,0)
@@ -408,7 +409,7 @@ daylight([(0,.62,1.15),(c1,.26,.22),(c2,.62,1.15),(c8,.18,.14),(c9,.62,1.15),(c1
 L=lx
 shots([
  (0,   (1.5,-13.2,8.6),(0,0,7.25),  (1.1,-12.3,8.2),(0,0,7.1)),
- (c1,  (-1.0,-13.6,3.0),(0,0,5.4),  (-.2,-10.8,3.3),(0,0,5.3)),
+ (c1,  (-1.0,-15.2,3.0),(0,0,5.6),  (-.2,-12.8,3.3),(0,0,5.4)),
  (c2,  (-4.6,-14.6,3.3),(-1.9,0,4.1),(-2.6,-13.2,2.7),(-1.3,0,3.9)),
  (c3,  (-3.75,-2.5,1.75),(-3.42,0,1.75),(-1.75,-2.4,1.85),(-1.65,0,1.88)),
  (c4,  (.75,-2.5,4.75),(.05,0,4.62), (1.0,-10.5,5.6),(0,0,5.9)),
@@ -423,7 +424,7 @@ shots([
  (c13, (L(0),-9.5,2.4),(L(0),0,4.4),(L(0),1.4,16.6),(L(0),8.6,-3)),
  (c14, (L(17.5),2.6,3.6),(L(5),.8,2.2),(L(14.8),1.0,2.6),(L(5),.8,1.9)),
  (c15, (L(-3.0),17.5,1.6),(L(.2),1.5,2.4),(L(-2.4),14.8,.4),(L(.3),1.5,1.7)),
- (c16, (1.7,-10.6,2.0),(0,0,4.4),(.7,-8.6,2.1),(0,0,4.0)),
+ (c16, (1.5,-13.6,2.2),(0,0,4.9),(.6,-11.4,2.2),(0,0,4.4)),
  (c17, (L(14.6),.9,2.0),(L(5),.55,1.35),(L(13.0),.4,1.8),(L(5),.15,1.15)),
 ],END)
 def path(pts):
