@@ -1,0 +1,16 @@
+[notice] To update, run: pip install --upgrade pip
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+CMP Agastya: 12s 126 wpm | pitch 153 Hz, melody +-3.7 semitones | loudness range 19 dB | heard on a phone -2.5 dB, clarity -9.1 dB | sureness 0.89
+    कुरुक्षेत्र में रथ तमा था अर्जुन के काप्ते हाथों से दांडीव चुट रहा था तब क्रिश्न बोले उठो पार्थ कर्म तुमहारा है पफल नहीं
+CMP Kuber: 11s 133 wpm | pitch 133 Hz, melody +-4.6 semitones | loudness range 15 dB | heard on a phone -4.9 dB, clarity -11.5 dB | sureness 0.88
+    कुरुक्षेत्र का मैदान दर्म और नीती के सबसे गहरे प्रश्णों का साक्षी बना, जहां हर निर्णए पूरे युक का भविष्य तै करता था.
+CMP Raghav: 8s 168 wpm | pitch 167 Hz, melody +-4.8 semitones | loudness range 14 dB | heard on a phone -4.1 dB, clarity -13.9 dB | sureness 0.88
+    चोटे क्रिष्ण को माखन इतना पसं था कि वो अपनी सखियों के साथ मिलकर रोज नहीं नहीं तरकीबें सोचते थे उसे चुराने की
+CMP Raunak: 8s 174 wpm | pitch 141 Hz, melody +-4.9 semitones | loudness range 14 dB | heard on a phone -2.1 dB, clarity -11.1 dB | sureness 0.90
+    मैं डरता नहीं। उसने कहा था उस पल। पर उसकी आखों में वो सच छुक नहीं पाया जो उसके शबदों ने छुपा लिया था।
+CMP Reyaansh: 10s 151 wpm | pitch 149 Hz, melody +-5.4 semitones | loudness range 18 dB | heard on a phone -4.0 dB, clarity -13.7 dB | sureness 0.86
+    जब अर्जुन यूद्ध भुमी में अपने कर्तव्य से विच्रित हुए तब श्री क्रिश्न ने उन्हें गीता का दिव्य ग्यान दियाँ दियाँ जै श्री क्रिश्न
+CMP Shardul: 11s 173 wpm | pitch 106 Hz, melody +-6.2 semitones | loudness range 18 dB | heard on a phone -3.6 dB, clarity -11.4 dB | sureness 0.90
+    हनुमान जी जब समुत्र पार करने के लिए उठे तो उनके भीतर का विश्वास ही उनकी सब से बड़ी शक्ती बन गया क्योंकि ये शक्ती मन के भरोसे से आई थी
+CMP YatinEpic: 9s 154 wpm | pitch 149 Hz, melody +-4.7 semitones | loudness range 18 dB | heard on a phone -1.5 dB, clarity -11.2 dB | sureness 0.90
+    सबा में बैथी द्रॉपदी ने सिर्फ एक सवाल पूछा था और वो एक सवाल आज तक हजारो सालो बाद भी अनुत्तरित है
