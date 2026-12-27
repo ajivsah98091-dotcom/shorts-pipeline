@@ -247,3 +247,37 @@ def visible_j(o,spans):
                         for fc in list(cb.fcurves):
                             if fc.data_path=="hide_render": cb.fcurves.remove(fc)
     kit3d.visible(o,J_)
+# short names for keys, tubes, limbs and a hand with fingers (comes from +x, fingers meet at its origin). Use with: import lib3d; visible=lib3d.visible=visible_j
+PI=math.pi
+def rk(o,L,kind="SINE"): keys(o,"rotation_euler",L,kind)
+def lk(o,L,kind="SINE"): keys(o,"location",L,kind)
+def sk(o,L,kind="SINE"): keys(o,"scale",[(t,(v,v,v) if isinstance(v,(int,float)) else v) for t,v in L],kind)
+def tube(v,f,P,r,n=6,r1=None):
+    b=len(v); N=len(P); P=[Vector(p) for p in P]; u=None
+    for i,p in enumerate(P):
+        d=(P[min(i+1,N-1)]-P[max(i-1,0)]).normalized()
+        if u is None: u=d.cross(Vector((0,0,1)) if abs(d.z)<.9 else Vector((1,0,0)))
+        u=(u-d*u.dot(d)).normalized(); w=d.cross(u); q=r+((r1 if r1 is not None else r)-r)*i/(N-1)
+        v+=[tuple(p+u*q*math.cos(a)+w*q*math.sin(a)) for a in [2*PI*k/n for k in range(n)]]
+    for i in range(N-1):
+        for k in range(n): j=(k+1)%n; f.append((b+i*n+k,b+i*n+j,b+(i+1)*n+j,b+(i+1)*n+k))
+    f+=[tuple(b+k for k in range(n))[::-1],tuple(b+(N-1)*n+k for k in range(n))]
+def mesh_(name,v,f,m):
+    me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); me.update(); o=link(bpy.data.objects.new(name,me),m); smooth(o); return o
+def rope(name,P,r,r1,m="au"):
+    v=[];f=[]; tube(v,f,crom(P,8),r,10,r1); return mesh_(name,v,f,m)
+def limb(g,k,L): rk(g[k],L)
+def pos(g,t,x,y,z,rz): 
+    r=g["root"]; r.location=(x,y,z); r.rotation_euler=(0,0,rz); r.keyframe_insert("location",frame=fr(t)); r.keyframe_insert("rotation_euler",frame=fr(t))
+def neutral(g,t):
+    for k in("hipL","hipR","knL","knR","elL","elR","head"): g[k].rotation_euler=(0,0,0); g[k].keyframe_insert("rotation_euler",frame=fr(t))
+    for s,k in((-1,"shL"),(1,"shR")): g[k].rotation_euler=(0,-s*.10,0); g[k].keyframe_insert("rotation_euler",frame=fr(t))
+def hand(name,sleeve="brown",L=1.1):
+    """an arm that comes from +x, the fingers meet at the origin"""
+    e=empty(name); P=[ball("pa",(.105,0,.035),.058,"skin",(1.15,.75,.95),20),cyl("wr",(.20,0,.055),.034,.13,"skin",rot=(0,PI/2,0)),lathe("sl",[(.052,.24),(.060,.245),(.075,.40),(.095,L)],sleeve,n=28,rot=(0,PI/2,0)),lathe("sc",[(.056,.235),(.066,.24),(.066,.275),(.058,.28)],"wht" if sleeve=="suit" else sleeve,n=28,rot=(0,PI/2,0))]
+    P[2].location=P[3].location=(0,0,.055)
+    for i,y in enumerate((-.036,-.012,.012,.036)):
+        v=[];f=[]; tube(v,f,crom([(.10,y,.075),(.05,y*.95,.075),(.012,y*.8,.045),(.002,y*.7,.012)],5),.0155,10,.012); P+=[mesh_("fi",v,f,"skin"),ball("ft",(.002,y*.7,.012),.0125,"skin",seg=10)]
+    v=[];f=[]; tube(v,f,crom([(.11,-.03,.01),(.06,-.036,-.012),(.012,-.012,-.008)],5),.018,10,.014); P+=[mesh_("th",v,f,"skin"),ball("tt",(.012,-.012,-.008),.0145,"skin",seg=10)]
+    parent(P,e); return e
+

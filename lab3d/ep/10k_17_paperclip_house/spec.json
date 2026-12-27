@@ -1,0 +1,83 @@
+{
+ "title": "He Traded a Paperclip for a House",
+ "hot": [
+  "paperclip",
+  "house",
+  "2005",
+  "swap",
+  "fish",
+  "doorknob",
+  "stove",
+  "generator",
+  "snowmobile",
+  "truck",
+  "dumb",
+  "globe",
+  "globes",
+  "thousands",
+  "movies",
+  "film",
+  "movie",
+  "town",
+  "14",
+  "swaps",
+  "more"
+ ],
+ "head": [
+  "A PAPERCLIP",
+  "BECOMES A HOUSE"
+ ],
+ "head_end": 2.45,
+ "labels": [
+  [
+   "CA",
+   "Canada, 2005",
+   3.56,
+   4.85,
+   1
+  ]
+ ],
+ "beds": [
+  [
+   0,
+   "room",
+   1
+  ],
+  [
+   8.25,
+   "birds",
+   1
+  ],
+  [
+   17.02,
+   "room",
+   1
+  ],
+  [
+   19.22,
+   "crowd",
+   0.8
+  ],
+  [
+   25.46,
+   "room",
+   1
+  ],
+  [
+   33.4,
+   "warehouse",
+   0.9
+  ],
+  [
+   35.46,
+   "wind_soft",
+   0.8
+  ],
+  [
+   37.7,
+   "birds",
+   0.9
+  ]
+ ],
+ "sfx": []
+}
