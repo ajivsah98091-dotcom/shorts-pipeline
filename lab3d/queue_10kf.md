@@ -4,7 +4,7 @@
 01 POSTED slot=2026-12-25 job=10k-01-r2 ep=35 post=484437260 th=484437593 title="What Do 40 Christmases Really Cost?" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=131775951554497577"
 11 POSTED slot=2026-12-25 job=10k-11-r2 ep=36 post=485840636 th=485840652 title="He Dumped the Cash and Stole the Suitcase" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=-4216121126613138604"
 26 POSTED slot=2026-12-26 job=10k-26-r3 ep=37 post=487358857 title="The Barrel That Gave Away an $18 Million Heist" url=https://www.youtube.com/shorts/MWS-HrlI6Mc
-24 PUBLISHING run=2026-12-27T1541 slot=2026-12-27 start=2026-12-26T22:58 seen=2026-12-27T17:41 job=10k-24-r2 ep=38
+24 PUBLISHING run=2026-12-27T1541 slot=2026-12-27 start=2026-12-26T22:58 seen=2026-12-27T17:42 job=10k-24-r2 ep=38 post=488441404
 17 open
 14 open
 25 open
