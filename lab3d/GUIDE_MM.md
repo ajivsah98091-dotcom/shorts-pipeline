@@ -8,7 +8,7 @@ YouTube refuses channels that look mass-produced: every video has its own place,
 
 ## Material (never write, voice, cut or speed up again in a scheduled run)
 `kit/v3d/mm_<NN>_<slug>/`: script.txt, voice.mp3 (already shortened), words.json, facts.md (headline, title, sources, what the caption MUST say, what the picture must not show), storyboard.md (LOOPS and shot list). Copy script.txt, voice.mp3, words.json, facts.md to `lab3d/ep/mm_<NN>_<slug>/`. Queue lines NEEDS_VOICE are not ready: never build them, never call ElevenLabs.
-Voice: ElevenLabs "Yatin, Expressive Epic Narrator", hB9XGyyml5aa3xMW6WVp, eleven_v4, prompt starts "[warm, reverent, gripping storyteller]", one take, only in a chat with Ajiv. (Story 1 had Raunak M.) New voice: `jobs/<id>.sh` = `bash ~/kit/voice_mm.sh <folder> "<url>"`.
+Voice since 2026-12-28 (Ajiv about Yatin: "Choose some heavy strong and fast. Voice these both are too slow"): ElevenLabs "Shardul K, Hindu Mythology Storyteller", 6EphsklDopDQ6eRkwNHT, eleven_v4, prompt starts "[powerful, commanding, intense, fast-paced]", the text in one block with commas and "!" instead of "..." and line breaks (those make it slow), one take, only in a chat with Ajiv. Never Yatin. (Story 1 had Raunak M.) New voice: `jobs/<id>.sh` = `bash ~/kit/voice_mm.sh <folder> "<url>"`.
 
 ## Look
 - Model for look and craft: `lab3d/ep/mm_01_ram_stone` (scene.py, spec.json). Start scene.py with the usual three lines, then `from myth3d import *` (rock, hand, ram, hanuman, vanara, lanka; lib3d and nature3d come with it). New figures and props go into myth3d.py when a later story can use them.
@@ -22,7 +22,7 @@ Voice: ElevenLabs "Yatin, Expressive Epic Narrator", hB9XGyyml5aa3xMW6WVp, eleve
 - The repo is public, so the machines are free, but at most 20 run at once and one render takes 19. A second render at the same time only waits. US vs Europe renders from about 11:00, 10,000 Futures from about 16:30, this channel from about 21:00.
 - Before every render: `gh run list -R ajivsah98091-dotcom/shorts-pipeline -w video3d -s in_progress` (and `-s queued`). If another render is running, wait (look every 5 minutes, at most 60) instead of starting a second one.
 - Test at home first (small stills, every 6th picture at PCT=24 SAMPLES=4): aim for one render, r2 only for a real fault. A 45% test still stays under 10 s; water, mist and many blades in at most two shots. Changed sound only: recomp3d.sh, no new render.
-- Length 42 to 50 s.
+- Length 36 to 44 s: the voice is fast, so the pictures change faster too.
 
 ## Title, caption, posting
 - Title: from facts.md, at most 100 characters. Caption: strange claim in one line; two or three short lines; the MUST sentence of facts.md; one easy question 👇; "जिसे यह कथा सुननी चाहिए, उसे भेजिए 📤"; "स्रोत: ..."; "🤖 AI से बना वीडियो: 3D दृश्य Blender से, आवाज़ ElevenLabs (AI)। ध्वनियाँ: ज़्यादातर असली रिकॉर्डिंग।"; 5 hashtags. Example: lab3d/ep/mm_01_ram_stone/caption.txt.
