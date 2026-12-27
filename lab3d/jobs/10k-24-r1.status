@@ -1,0 +1,6 @@
+job=10k-24-r1 ep=10k_24_rat_tails result=PASS rc=0 frames=1117/1117
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/10k-24-r1/final.mp4
+SOUND: 209 sounds, 9 places, no music; quietest second without the voice -35 dB; something can be heard happening in every moment
+QA3D: PASS video 46.5s voice 46.2s last word 45.7s size 57 MB captions 53 words matched 0.97
+MOTION: 23 planned cuts, voice shift +0 ms (match 0.94)
+LOOK AT: nothing unusual
