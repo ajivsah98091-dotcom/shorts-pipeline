@@ -15,7 +15,7 @@ a=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",L+"/voice.mp3","-ac",
 log=subprocess.run(["ffmpeg","-i",L+"/voice.mp3","-af","silencedetect=n=-38dB:d=0.12","-f","null","-"],capture_output=True,text=True).stderr
 P=[(float(e)-float(d),float(e)) for e,d in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)",log)]
 last=max(w["e"] for w in W["words"]); P=[p for p in P if p[1]<last]
-ends=[w["e"] for w in W["words"] if w["w"].rstrip('"')[-1:] in ".?!:"]
+ends=[w["e"] for w in W["words"] if w["w"].rstrip('"')[-1:] in ".?!:।"]
 cutsv=[]   # (from, to) taken out of the old voice
 for s,e in P:
     k=next((v for t,v in KEEP if abs(t-s)<.12),None); k=k if k is not None else (BE if any(s-.35<x<e+.05 for x in ends) else PA)

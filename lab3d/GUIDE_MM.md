@@ -1,0 +1,31 @@
+# mythical_Minds in 3D: Hindi devotional stories, Tuesday, Thursday, Saturday 15:00 Berlin (19:30 in India)
+
+Ajiv, 2026-12-28: "Automate this too. As this is also connected to metricool. As i say content hook and script is the best effort choose best devotional hindi voice also. Keep the GitHub computing power in mind". Building, sound, rendering, saving and recovery: `lab3d/GUIDE.md` (work order 1 to 6). This file has what is different. S = `CH=mm python3 lab3d/state.py`. Order: `lab3d/queue_mm.md`.
+
+## Goal
+YouTube monetization of a channel whose subscribers mostly came from paid promotion, so every video must win strangers in the feed. Best Shorts so far: "Krishna vs Creator" (54K), "3 secrets of Shivratri" (44K); the others 1.2K to 4K. Maha Shivratri is 2027-03-06.
+YouTube refuses channels that look mass-produced: every video has its own place, light, first picture and ending. Never reuse a whole shot of an earlier episode.
+
+## Material (never write, voice, cut or speed up again in a scheduled run)
+`kit/v3d/mm_<NN>_<slug>/`: script.txt, voice.mp3 (already shortened), words.json, facts.md (headline, title, sources, what the caption MUST say, what the picture must not show), storyboard.md (LOOPS and shot list). Copy script.txt, voice.mp3, words.json, facts.md to `lab3d/ep/mm_<NN>_<slug>/`. Queue lines NEEDS_VOICE are not ready: never build them, never call ElevenLabs.
+Voice: ElevenLabs "Yatin, Expressive Epic Narrator", hB9XGyyml5aa3xMW6WVp, eleven_v4, prompt starts "[warm, reverent, gripping storyteller]", one take, only in a chat with Ajiv. (Story 1 had Raunak M.) New voice: `jobs/<id>.sh` = `bash ~/kit/voice_mm.sh <folder> "<url>"`.
+
+## Look
+- Model for look and craft: `lab3d/ep/mm_01_ram_stone` (scene.py, spec.json). Start scene.py with the usual three lines, then `from myth3d import *` (rock, hand, ram, hanuman, vanara, lanka; lib3d and nature3d come with it). New figures and props go into myth3d.py when a later story can use them.
+- Gods and holy persons NEVER with simple dot eyes and never comic: from behind, as silhouette, hands, feet, light. No blood, no wounds, no weapon hitting a body. Respect rules in facts.md win over the storyboard.
+- No real temple, no copy of a film, TV series, comic or known painting.
+- THE FIRST THREE SECONDS as in GUIDE.md: the impossible thing happens in one shot, finished by 3 s, clear without sound. Then a new picture every 2 to 4 s, at least three places, one with other light.
+- spec.json: "lang":"hi"; "head" two short Hindi lines (top of facts.md); "head_end"; "where": []; "hot" = 8 to 12 key words; labels in Hindi; beds and sounds. No "| US vs EU", no country tags.
+- Hindi text on screen: look at it full size: matras and joined letters whole, nothing cut off, spelling exactly as in script.txt.
+
+## Computing power (GitHub, shared with two daily channels)
+- The repo is public, so the machines are free, but at most 20 run at once and one render takes 19. A second render at the same time only waits. US vs Europe renders from about 11:00, 10,000 Futures from about 16:30, this channel from about 21:00.
+- Before every render: `gh run list -R ajivsah98091-dotcom/shorts-pipeline -w video3d -s in_progress` (and `-s queued`). If another render is running, wait (look every 5 minutes, at most 60) instead of starting a second one.
+- Test at home first (small stills, every 6th picture at PCT=24 SAMPLES=4): aim for one render, r2 only for a real fault. A 45% test still stays under 10 s; water, mist and many blades in at most two shots. Changed sound only: recomp3d.sh, no new render.
+- Length 42 to 50 s.
+
+## Title, caption, posting
+- Title: from facts.md, at most 100 characters. Caption: strange claim in one line; two or three short lines; the MUST sentence of facts.md; one easy question 👇; "जिसे यह कथा सुननी चाहिए, उसे भेजिए 📤"; "स्रोत: ..."; "🤖 AI से बना वीडियो: 3D दृश्य Blender से, आवाज़ ElevenLabs (AI)। ध्वनियाँ: ज़्यादातर असली रिकॉर्डिंग।"; 5 hashtags. Example: lab3d/ep/mm_01_ram_stone/caption.txt.
+- Metricool brand 9335946 "mythicalminds", YouTube only (channel UCpZvgc6Wxc-Wk3YUygiKDvA). Never another brand, never Instagram here (Ajiv, 2026-12-27: "Ignore insta its not possible").
+- AI label on: youtubeData isAiGeneratedContent true.
+- Metricool is paid until 2027-01-24: last slot 2027-01-23.

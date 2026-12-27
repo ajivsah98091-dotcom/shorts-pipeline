@@ -1,6 +1,6 @@
 # shorts-pipeline: notes for Claude sessions
 
-This repo is Ajiv's Shorts kit for two channels, 10,000 Futures (10KF) and US vs Europe (US vs EU). Valid now: both channels make one 3D story a day (`lab3d/GUIDE.md` for US vs EU, `lab3d/GUIDE_10KF.md` for 10,000 Futures; sections "Since 2026-12-24" and "10,000 Futures again" below). `kit/FORMAT.md` holds the rules of the older 2D formats; account ids are in `kit/POSTING.md`.
+This repo is Ajiv's Shorts kit for three channels: 10,000 Futures (10KF), US vs Europe (US vs EU) and mythical_Minds (MM, last section). Valid now: both channels make one 3D story a day (`lab3d/GUIDE.md` for US vs EU, `lab3d/GUIDE_10KF.md` for 10,000 Futures; sections "Since 2026-12-24" and "10,000 Futures again" below). `kit/FORMAT.md` holds the rules of the older 2D formats; account ids are in `kit/POSTING.md`.
 
 ## Where things run
 
@@ -47,3 +47,6 @@ Ajiv, 2026-12-25: "Keep the usvseu format as it is and update this new video for
 Ajiv, 2026-12-26 (evening): "Simple look like hydrant can also work here. Just script and hook and storytelling is key here": 10,000 Futures uses the simple 3D look again (GUIDE_10KF.md, first section); this replaces "realistic look for every new video" above.
 Ajiv, 2026-12-26 (19:37), after 12 new true stories and a plan for one video a day: "work on each script and focus on tiny details ... If script is ready the upload will be started from tomorrow": 10,000 Futures posts one video a day from 2026-12-27, automatically once every check passes; stories 16 to 27 are voiced with ElevenLabs. Story rule: open loops (skill shorts-storytelling).
 Ajiv, 2026-12-26 (21:00): "Turn of the clap sound and bg music in thr future videos instead use realistic scenarios matching sound effects keep every second sync in mind": both channels, every new video: no music, no artificial effects, real sounds timed to the picture (`lab3d/sound3d.py`, section SOUND in `lab3d/GUIDE.md`).
+
+## mythical_Minds: third channel (since 2026-12-28)
+Ajiv, 2026-12-28: "Automate this too. As this is also connected to metricool": Hindi devotional 3D stories on YouTube (UCpZvgc6Wxc-Wk3YUygiKDvA), Tuesday, Thursday, Saturday 15:00 Berlin, through Metricool brand 9335946 only, posted automatically once every check passes, until 2027-01-23. Rules `lab3d/GUIDE_MM.md`, queue `lab3d/queue_mm.md`, tool `CH=mm python3 lab3d/state.py`, voice Yatin (one take, only in a chat with Ajiv). Renders in the evening so that the two daily channels never wait.
