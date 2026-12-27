@@ -1,0 +1,6 @@
+job=3d-36-r1 ep=36_empty_house result=PASS rc=0 frames=1082/1082
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/3d-36-r1/final.mp4
+SOUND: 119 sounds, 13 places, no music; quietest second without the voice -33 dB; seconds with only the background: 3.3-5.8
+QA3D: PASS video 45.1s voice 44.8s last word 44.3s size 58 MB captions 44 words matched 0.99
+MOTION: 17 planned cuts, voice shift +0 ms (match 0.84)
+LOOK AT: nothing unusual
