@@ -173,7 +173,7 @@ def mug(x,y):
 mug(-.52,.20); boxes("ps",[(-.36,.42,.795,.20,.27,.018,0),(-.37,.42,.812,.18,.25,.016,1)],["gb0","gb3"],.004)
 plant(-1.9,1.05,1.05)
 # the wire bends by its angles, like real wire: one mesh per picture
-N_=190; hs=.054; cs=.36; ZF=.004
+N_=190; hs=.049; cs=.325; ZF=.004
 ww_,hh_,gg_=4.6*hs/2,4.9*hs,1.9*hs; rx=ww_+.30*hs*1.2; rz_=hh_-.30*hs; top_=hh_+gg_+.06*hs; rl=lambda x:top_-(top_-rz_)*abs(x)/rx
 cp=resample([(p[0]*cs,0,p[2]*cs) for p in clip_path()],N_); d0,d1,dh=-1.64*hs,-.66*hs,2.36*hs
 ho=resample([(d0,0,0),(-ww_,0,0),(-ww_,0,rl(ww_)),(-rx,0,rz_),(0,0,top_),(1.10*hs,0,rl(1.10*hs)),(1.10*hs,0,7.12*hs),(1.60*hs,0,7.12*hs),(1.60*hs,0,rl(1.60*hs)),(rx,0,rz_),(ww_,0,rl(ww_)),(ww_,0,0),(d1,0,0),(d1,0,dh),(d0,0,dh),(d0,0,.004)],N_)
@@ -254,9 +254,12 @@ def swap(o,t,z,h_in,first=None,out=None,rz=0,sc=1,grip=.18,lean=(0,0,0),dy=0,hy=
     if out: L+=[(out-.42,c),(out-.36,c+Vector((0,0,.05))),(out-.02,c+Vector((-1.9,0,.18)))]
     lk(o,L+([(18,c)] if not out else [])); o.rotation_euler=(lean[0],lean[1],rz); o.scale=(sc,)*3; visible(o,[(max(8.25,t-.55) if first is None else 8.25,(out if out else 17.02))])
 SW=[]
-yc=clip("yc",.42,.030); swap(yc,0,TZ,0,first=8.25,out=9.0)
-yp=fishpen("yp"); swap(yp,8.74,TZ+.33,0,out=11.50,sc=1.0,lean=(0,.95,0)); yp.rotation_euler=(0,1.25,0)
-yk=knob("yk");  swap(yk,11.19,TZ+.27,0,out=13.06,sc=1.75,rz=-.75); ys_=stove("ys"); swap(ys_,12.76,TZ,0,out=14.0,sc=1.35)
+yc=clip("yc",.42,.030); swap(yc,0,TZ,0,first=8.25,out=8.79)
+yp=fishpen("yp"); swap(yp,8.74,TZ+.195,0,out=11.24,sc=1.0,lean=(0,.95,0)); yp.rotation_euler=(0,1.25,0)
+YPC=Vector((TX,TY,TZ+.195)); FLP=[(9.30,0),(9.42,.30),(9.56,0),(9.68,.20),(9.80,0),(10.40,0),(10.52,.24),(10.66,0)]   # the pen flops like a real fish
+lk(yp,[(8.19,YPC+Vector((1.9,0,.18))),(8.72,YPC+Vector((0,0,.05))),(8.81,YPC)]+[(t,YPC+Vector((0,0,h))) for t,h in FLP]+[(10.82,YPC),(10.88,YPC+Vector((0,0,.05))),(11.22,YPC+Vector((-1.9,0,.18)))]); rk(yp,[(8.25,(0,1.25,0)),(9.30,(0,1.25,0)),(9.42,(0,1.75,0)),(9.56,(0,1.25,0)),(9.68,(0,.85,0)),(9.80,(0,1.25,0)),(10.40,(0,1.25,0)),(10.52,(0,1.70,0)),(10.66,(0,1.25,0)),(11.3,(0,1.25,0))])
+for t in(9.56,9.80,10.66): snd("squish",t,.7,pitch=1.5); snd("wood_light",t,.7,pitch=1.2)
+yk=knob("yk");  swap(yk,11.19,TZ+.27,0,out=12.81,sc=1.75,rz=-.75); rk(yk,[(8.3,(0,0,-.75)),(11.45,(0,0,-.75)),(11.70,(0,0,-.35)),(11.95,(0,0,-1.05)),(12.20,(0,0,-.65)),(12.40,(0,0,-.75))]); snd("latch",11.60,.6); snd("latch",11.90,.6); ys_=stove("ys"); swap(ys_,12.76,TZ,0,out=13.70,sc=1.35)
 def reach(name,sleeve,t,z,side,x0,h=.9):
     """a hand that brings (side 1, from the right) or takes (side -1, to the left) a thing"""
     e=empty(name); a=hand(name+"h",sleeve); a.parent=e; a.scale=(1.5,)*3
@@ -264,7 +267,7 @@ def reach(name,sleeve,t,z,side,x0,h=.9):
     if side>0: L=[(t-.55,(TX+x0+1.9,TY-.05,z+.18)),(t-.02,(TX+x0,TY-.05,z+.05)),(t+.10,(TX+x0+.03,TY-.05,z+.02)),(t+.5,(TX+x0+1.6,TY-.05,z+.3))]; s_=[(max(8.25,t-.55),t+.5)]
     else: L=[(t-.80,(TX+x0-1.6,TY-.05,z+.25)),(t-.44,(TX+x0,TY-.05,z)),(t-.36,(TX+x0,TY-.05,z+.05)),(t-.02,(TX+x0-1.9,TY-.05,z+.18))]; s_=[(max(8.25,t-.80),t)]
     lk(e,L); visible(e,s_)
-reach("r1","hood",9.0,TZ+.30,-1,-.16); reach("r2","plaid",8.74,TZ+.34,1,.30); reach("r3","hood",11.50,TZ+.34,-1,-.30); reach("r4","teal",11.19,TZ+.27,1,.24); reach("r5","hood",13.06,TZ+.27,-1,-.24); reach("r6","must",12.76,TZ+.12,1,.42); reach("r7","hood",14.0,TZ+.12,-1,-.42)
+reach("r1","hood",8.79,TZ+.30,-1,-.16); reach("r2","plaid",8.74,TZ+.22,1,.30); reach("r3","hood",11.24,TZ+.20,-1,-.30); reach("r4","teal",11.19,TZ+.27,1,.24); reach("r5","hood",12.81,TZ+.27,-1,-.24); reach("r6","must",12.76,TZ+.12,1,.42); reach("r7","hood",13.70,TZ+.12,-1,-.42)
 for t in(8.74,11.19,12.76): snd("cloth",t-.45,.5)
 snd("metal_light",8.70,.5,pitch=1.4); snd("wood_light",8.80,1.0,pitch=1.1); snd("wood",11.25,1.1); snd("metal",11.27,.8,pitch=1.1); snd("wood",12.82,1.0,pitch=.8); snd("tin",12.83,1.0,pitch=.8); snd("lighter",12.95,.6); snd("fire_near",13.02,.35,dur=.9)
 def drop(o,t,z,h=5,x=0,y=0,rz=0,sc=1,out=None,amp=.10):
@@ -365,9 +368,9 @@ for s in(-1,1): v=[];f=[]; tube(v,f,[(s*.040+.029*math.cos(a),.116,.112+.029*mat
 MH.append(box("gbr",(0,.118,.114),(.024,.006,.007),"blk",.001)); parent(MH,MV["head"]); MV["root"].parent=DC; MV["root"].location=(0,-.03,-.28)
 for k,s in(("L",-1),("R",1)): MV["hip"+k].rotation_euler=(1.45,-s*.08,0); MV["kn"+k].rotation_euler=(-1.35,0,0)
 rk(DC,[(30.0,(0,0,.12)),(31.95,(0,0,.12)),(32.28,(0,0,PI+.12)),(32.38,(0,0,PI-.05)),(33.4,(0,0,PI))]); visible(DC,sp(13))
-arms(MV,near([(30.0,((.6,.05,0),1.0)),(31.9,((.6,.05,0),1.0)),(32.3,ik("L",(-.215,.56,1.34))),(33.4,ik("L",(-.215,.56,1.34)))]),near([(30.0,((.6,-.05,0),1.0)),(31.9,((.6,-.05,0),1.0)),(32.3,ik("R",(.10,.58,1.60))),(32.42,ik("R",(.10,.58,1.62))),(32.56,ik("R",(.10,.58,1.555))),(33.4,ik("R",(.10,.58,1.555)))])); limb(MV,"head",[(30.0,(-.1,0,0)),(31.3,(0,0,.35)),(31.9,(0,0,0)),(32.4,(0,0,0)),(32.62,(.05,0,.0)),(33.4,(0,.1,0))])
+arms(MV,near([(30.0,((.6,.05,0),1.0)),(31.9,((.6,.05,0),1.0)),(32.3,ik("L",(-.215,.56,1.34))),(33.4,ik("L",(-.215,.56,1.34)))]),near([(30.0,ik("R",(.34,.10,1.95))),(30.9,ik("R",(.34,.10,1.95))),(31.0,ik("R",(.40,.10,1.92))),(31.1,ik("R",(.28,.10,1.95))),(31.2,ik("R",(.40,.10,1.92))),(31.3,ik("R",(.28,.10,1.95))),(31.4,ik("R",(.34,.10,1.95))),(31.75,ik("R",(.20,.46,1.35))),(32.3,ik("R",(.10,.58,1.60))),(32.42,ik("R",(.10,.58,1.62))),(32.56,ik("R",(.10,.58,1.555))),(33.4,ik("R",(.10,.58,1.555)))])); limb(MV,"head",[(30.0,(-.1,0,0)),(31.3,(0,0,.35)),(31.9,(0,0,0)),(32.4,(0,0,0)),(32.62,(.05,0,.0)),(33.4,(0,.1,0))])
 CB=empty("CB",(-.04,.60,1.12)); CT=empty("CT",(-.17,0,.125)); parent([box("cb",(0,0,0),(.34,.02,.24),"blk",.004)]+[box("cs",(-.13+i*.085,.012,.095),(.034,.004,.024),"wht",0,rot=(0,.4,0)) for i in range(4)]+[box("cl",(0,.012,z),(.29,.003,.006),"wht",0) for z in(.05,-.02,-.075)],CB); parent([box("ct",(.17,0,.015),(.34,.022,.035),"blk",.003)]+[box("cu",(.04+i*.085,.0125,.015),(.034,.004,.024),"wht",0,rot=(0,-.4,0)) for i in range(4)],CT); CT.parent=CB; CB.parent=DC; CB.rotation_euler=(0,0,0); rk(CT,[(30.0,(0,-.55,0)),(32.42,(0,-.65,0)),(32.56,(0,0,0)),(32.62,(0,-.05,0)),(32.68,(0,0,0)),(33.4,(0,0,0))])
-visible(DC,sp(13)); snd("creak",30.5,.3,dur=.4); snd("wood",31.98,.7,pitch=.8); snd("creak",32.0,.6,dur=.28); snd("wood_light",32.56,1.5,pitch=1.3)
+visible(DC,sp(13)); snd("creak",30.5,.3,dur=.4); G6=globe("G6",3,1); G6.scale=(.95,)*3; G6.parent=MV["root"]; lk(G6,[(30.0,(.34,.10,1.98)),(30.9,(.34,.10,1.98)),(31.0,(.40,.10,1.95)),(31.1,(.28,.10,1.98)),(31.2,(.40,.10,1.95)),(31.3,(.28,.10,1.98)),(31.4,(.34,.10,1.98)),(31.75,(.12,.42,1.10))]); visible(G6,[(30.0,31.80)]); snd("glass_light",31.0,.5,pitch=1.2); snd("glass_light",31.2,.5,pitch=1.2); snd("cloth",31.5,.4); snd("wood",31.98,.7,pitch=.8); snd("creak",32.0,.6,dur=.28); snd("wood_light",32.56,1.5,pitch=1.3)
 # ========== FILM STUDIO ==========
 X=F; box("ff",(X,0,-.03),(9,8,.06),"grey",0); box("fw",(X,3.4,2.2),(9,.1,4.6),"wallc",0); 
 BD=boxes("bd",[(X-.1,2.6,1.75,4.2,.05,2.7,0)]+[(X-.1+s*2.13,2.58,1.75,.08,.10,2.8,1) for s in(-1,1)]+[(X-.1,2.58,3.13,4.3,.10,.08,1)]+[(X-.1+s*1.7,2.9,.9,.07,.07,1.9,1) for s in(-1,1)],["sky_","pine"],.004)
@@ -422,7 +425,7 @@ snd("wood_heavy",40.05,1.1,pitch=.6); snd("creak",40.15,.7,pitch=.5,dur=.6); [sn
 S19=sp(19); RY=.2; Q=[]
 def ped(x,h): Q.append((X+x,RY,h/2+.03,.62,.62,h,0)); return h+.06
 rw=[(-6.9,.78),(-5.9,.74),(-4.95,.70),(-3.95,.62)]
-o=clip("rc",.95,.030,(X-6.9,RY,ped(-6.9,.66))); visible(o,S19); o.rotation_euler=(0,0,.35); keys(o,"rotation_euler",[(41.86,(0,0,.15)),(43.3,(0,0,.65))])
+o=clip("rc",.95,.030,(X-6.9,RY,ped(-6.9,.66))); visible(o,S19); o.rotation_euler=(0,0,.35); keys(o,"rotation_euler",[(41.86,(0,0,.20)),(43.3,(0,0,-.15))])
 o=fishpen("rp"); o.location=(X-5.8,RY,ped(-5.8,.62)+.50); o.scale=(1.15,)*3; o.rotation_euler=(0,.25,.35); visible(o,S19)
 o=knob("rk"); o.location=(X-4.75,RY,ped(-4.75,.62)+.27); o.scale=(1.8,)*3; o.rotation_euler=(0,0,.5); visible(o,S19)
 o=stove("rs"); o.location=(X-3.65,RY,ped(-3.65,.5)); o.scale=(1.25,)*3; o.rotation_euler=(0,0,.45); visible(o,S19)
@@ -434,7 +437,7 @@ for n_ in("rc","rp","rk","rs","rg","rsn"): pass
 snd("wind_soft",41.9,.6,dur=1.4); snd("bird",42.3,.5); snd("bird",43.0,.4)
 # 20 everybody got what he wanted more: in front of the porch
 S20=sp(20); DXh=X-1.15
-A1=hero("A1"); pos(A1,43.36,X-.62,1.55,.07,PI); neutral(A1,43.36); A2=person("A2","plum","denim","none_"); [ (lambda c:(C.objects.link(c),setattr(c,"parent",A2["head"]),c.animation_data_clear(),setattr(c,"hide_render",False)))(o.copy()) for o in MH]; pos(A2,43.36,X-1.52,1.50,.07,PI-.12); neutral(A2,43.36); A3=person("A3","plaid","jean","hair2"); pos(A3,43.36,X+.28,1.50,.07,PI+.12); neutral(A3,43.36)
+A1=hero("A1"); pos(A1,43.36,X-.62,1.55,.07,PI); neutral(A1,43.36); A2=person("A2","plum","denim","none_"); [ (lambda c:(C.objects.link(c),setattr(c,"parent",A2["head"]),c.animation_data_clear(),setattr(c,"hide_render",False)))(o.copy()) for o in MH]; pos(A2,43.36,X-1.52,1.50,.07,PI-.12); neutral(A2,43.36); A3=person("A3","plaid","jean","hair2"); pos(A3,43.36,X+.14,1.50,.07,PI+.12); neutral(A3,43.36)
 for g in(A1,A2,A3): visible(g["root"],S20)
 ky=empty("KY",(0,.02,-.42)); parent([lathe("k1",[(.030,-.008),(.050,-.008),(.050,.008),(.030,.008)],"au",(0,0,-.02),n=24,rot=(PI/2,0,0)),cyl("k2",(0,0,-.14),.012,.16,"au",n=12),box("k3",(.025,0,-.20),(.045,.012,.018),"au",.002),box("k4",(.020,0,-.165),(.035,.012,.018),"au",.002)],ky); ky.parent=A1["elR"]; ky.scale=(1.5,)*3; visible(ky,S20)
 G4=globe("G4",0,0); G4.scale=(1.25,)*3; G4.location=(X-1.52-.40*math.sin(PI-.12),1.50+.40*math.cos(PI-.12),1.15); visible(G4,S20); T4=ticket("T4"); T4.scale=(1.3,)*3; T4.parent=A3["elL"]; T4.location=(0,.03,-.40); T4.rotation_euler=(PI,0,PI); visible(T4,S20)
@@ -459,7 +462,7 @@ LA1=empty("LA1",(-.55,1.3,2.0));
 # ---------- camera ----------
 X=P
 shots([
- (0,    (.10,-.68,1.13),(.0,.12,1.025),           (-.02,-.59,1.08),(.0,.12,1.01)),
+ (0,    (.10,-.68,1.13),(.0,.12,1.00),           (-.02,-.60,1.08),(.0,.12,.985)),
  (3.30, (-.55,-1.55,1.45),(.12,.8,1.05),         (-.25,-1.25,1.35),(.16,.8,1.07)),
  (5.25, (.10,-.95,1.20),(.0,.2,.93),             (.0,-.62,1.12),(.0,.3,.96)),
  (8.25, (YD+.15,-1.95,1.42),(YD,0,1.06),          (YD-.10,-1.70,1.32),(YD,0,1.05)),
@@ -479,7 +482,7 @@ shots([
  (39.05,(X-18,-29,12),(X+.5,6,1.0),                   (X-14.5,-30,14.5),(X+.5,6,.6)),
  (39.96,(X-1.2,-7.0,1.35),(X,.2,2.55),            (X-.5,-6.6,1.25),(X,.2,2.65)),
  (41.86,(X-9.0,-2.5,1.60),(X-3.6,1.45,1.30),     (X-9.5,-2.15,1.58),(X-3.9,1.5,1.25)),
- (43.36,(X-.2,-3.0,1.45),(X-.66,2.2,1.42),        (X-.62,-2.6,1.45),(X-.66,2.2,1.48)),
+ (43.36,(X-.2,-3.1,1.45),(X-.58,2.2,1.42),        (X-.55,-2.75,1.45),(X-.58,2.2,1.48)),
  (44.75,(X-.70,1.65,1.85),(X-1.12,4.1,1.76),      (X-1.02,2.45,1.90),(X-1.14,4.1,1.90)),
 ],END)
 cut_holds(C_[1:-1])
