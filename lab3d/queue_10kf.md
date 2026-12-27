@@ -5,7 +5,7 @@
 11 POSTED slot=2026-12-25 job=10k-11-r2 ep=36 post=485840636 th=485840652 title="He Dumped the Cash and Stole the Suitcase" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=-4216121126613138604"
 26 POSTED slot=2026-12-26 job=10k-26-r3 ep=37 post=487358857 title="The Barrel That Gave Away an $18 Million Heist" url=https://www.youtube.com/shorts/MWS-HrlI6Mc
 24 SCHEDULED slot=2026-12-27 job=10k-24-r2 ep=38 post=488441404 title="They Paid Cash for Rat Tails" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=-7141946373568507920"
-17 PUBLISHING run=2026-12-27T1541 slot=2026-12-28 start=2026-12-27T17:43 seen=2026-12-27T19:10 job=10k-17-r1 ep=39 post=488565349
+17 SCHEDULED slot=2026-12-28 job=10k-17-r1 ep=39 post=488565349 title="He Traded a Paperclip for a House" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=5995479787876929427"
 14 open
 25 open
 18 open
