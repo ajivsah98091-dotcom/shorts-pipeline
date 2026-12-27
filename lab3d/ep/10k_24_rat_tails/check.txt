@@ -1,0 +1,11 @@
+Final check of 10k-24-r2 (46.5 s), 2026-12-27, looked at 2 pictures per second, three full-size pictures and every cut
+result PASS, QA3D PASS; voice shift 0 ms; 53 captions, words matched 0.97
+opening: the hand pulls, the tail comes off at 1.0 s, the coin lies at 2.2 s, the rat looks at us; clear without sound: ok
+paper headline there from the first picture: ok
+captions and labels ("Hanoi, 1902", "20,000 a day") readable, spelled right, inside the picture, on their words: ok
+motion check: nothing unusual; nothing pops in, vanishes, flickers or freezes; r1 had two rats floating beside the last pile, fixed in r2: ok
+23 cuts, each on the new idea; every sentence has its picture: ok
+no brand, logo, real person, party symbol, weapon or copy of a real coin or banknote: ok
+claims in title, headline, labels and caption are in facts.md; French colonial rule and paid sewer crews are in the caption: ok
+sound: no music, 209 real sounds, 9 places, sound sheet of r1 (same sound list) looked at: ok (not listened to by a person)
+look: every shot is a real place (street, sewer, office, evening street, farm), richer than 10k_26: ok
