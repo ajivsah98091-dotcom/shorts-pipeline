@@ -9,4 +9,4 @@
 07 open
 08 open
 09 open
-10 PUBLISHING run=chat-2026-12-28 slot=2026-12-31 start=2026-12-28T21:10 seen=2026-12-28T23:02 title="मूर्ति के अंदर से निकली असली मूर्ति!" job=mm-10-r1
+10 SCHEDULED slot=2026-12-31 title="मूर्ति के अंदर से निकली असली मूर्ति!" job=mm-10-r1 post=490938163 ep=3 url="https://app.metricool.com/planner/calendar?blogId=9335946"
