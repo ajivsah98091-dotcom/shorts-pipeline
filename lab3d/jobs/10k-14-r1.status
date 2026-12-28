@@ -1,0 +1,6 @@
+job=10k-14-r1 ep=10k_14_heavy_coin result=PASS rc=0 frames=1158/1158
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/10k-14-r1/final.mp4
+SOUND: 172 sounds, 15 places, no music; quietest second without the voice -34 dB; something can be heard happening in every moment
+QA3D: PASS video 48.2s voice 48.0s last word 47.5s size 56 MB captions 47 words matched 0.98
+MOTION: 22 planned cuts, voice shift +0 ms (match 0.89)
+LOOK AT: 9.92 s jump; 15.67 s flash
