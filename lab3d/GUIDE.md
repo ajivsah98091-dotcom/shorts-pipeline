@@ -78,6 +78,7 @@ Ajiv: "Turn of the clap sound and bg music in the future videos instead use real
 
 
 ## Kit cheat sheet (kit3d.py)
+From 37 (2026-12-28): `split(name, colour left, colour right)` in `lab3d/ep/37_door_two_countries/scene.py` = one material with two countries and a glowing border that slides over every surface (move the empty LINE). A movement must END 0.06 s before a cut (never `t1=cut`), otherwise cut_holds() freezes the whole movement. Two boxes with the same front plane must not overlap (black corners).
 Newer and faster (2026-12-26): `from lib3d import *` (lab3d/lib3d.py, both channels): lathe, plate, boxes, paving, figure with eyes, walk, pose, keys, jet (water or syrup), puddle, light, daylight, cut_holds([cuts]) right before finish().
 mat, bump, fabric, wood; M[...] materials; box, cyl, curve, rrect, empty, parent, mattress, text3d; puff (cushions, duvets), sheetcloth, collider, settle; room, sidewalls, nightstand(x,material,style), lamp, plant, bedroom_light, area, world; move, place, grow, spin, visible, ease, shots, finish. Curves and extruded profiles (`curve`, from_pydata) cover pipes, bottles (lathe a profile), signs and coils.
 
