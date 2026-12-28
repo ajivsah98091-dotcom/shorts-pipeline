@@ -1,0 +1,14 @@
+mm_02_tulsi_leaf, render mm-02-r1, checked 2026-12-28 (2 pictures per second, 11 full-size pictures, motion and sound sheets)
+1 result=PASS, QA3D PASS, MOTION nothing unusual: yes
+2 opening: gold is swept off at 1.0 s, leaf falls, Krishna's side rises 2.6 to 3.1 s, clear without sound: yes
+3 paper headline from the first picture: yes
+4 Hindi captions and labels spelled as in script.txt, whole letters, inside the picture, on their words (matched 1.00): yes
+5 voice in sync (+0 ms): yes
+6 every sound belongs to the picture (sound sheet, 104 sounds, no music): yes
+7 nothing pops, vanishes, flickers, floats or freezes: yes; the upturned chest is cut by the upper edge on purpose (no hands shown)
+8 no broken or unintended objects: yes; small flaw accepted: at about 20.4 s the edge of the rolling coin dips into the pan for a few pictures
+9 RESPECT: Satyabhama proud, never ridiculous; Krishna, Rukmini, Narada only from behind or as hands, no eyes, no blood: yes
+10 own design, no copy of a film, series, comic, painting or real temple: yes
+11 every sentence has its own picture: yes
+12 every claim in title, headline, labels and caption is in facts.md, caption has the required sentence: yes
+13 at least as good as mm_01, no shot reused from it: yes
