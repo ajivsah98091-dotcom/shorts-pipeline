@@ -109,7 +109,7 @@ def nod(g,L): rk(g["head"],[(t,(x,0,z)) for t,x,z in L])
 nod(KR,[(0,0,0),(1.2,0,.45),(2.2,0,.45),(2.7,.04,.30),(H2,-.06,.1),(KS,.0,0),(6.8,.0,-.18),(NA,0,.3),(9.2,0,.45),(GT-.1,0,.5),(FU,0,.25),(FL-.1,0,.55),(RU,0,-.2),(24.8,0,-.5),(UP,.05,.1),(31.5,.0,.1),(32.2,-.10,0),(WD,-.05,.1),(BM-.1,-.02,.3),(LAST,0,.35),(38.9,.02,.5)])
 # ========== the gold ==========
 m=M["goldcore"]=mat("goldcore",(1.0,.58,.12),.3,Metallic=1.0); N,LL=nodes(m); tc=N.new("ShaderNodeTexCoord"); vo=N.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value=13; LL(tc.outputs["Object"],vo.inputs["Vector"]); bp_=N.new("ShaderNodeBump"); bp_.inputs["Distance"].default_value=.05; bp_.inputs["Strength"].default_value=1; LL(vo.outputs["Distance"],bp_.inputs["Height"]); bp_.invert=True; LL(bp_.outputs[0],N["Principled BSDF"].inputs["Normal"])
-MH,MR=1.02,.58; hz=lambda r:-.07+MH*(1-min(1,r/MR)**1.22)
+MH,MR=.96,.58; hz=lambda r:-.07+MH*(1-min(1,r/MR)**1.22)
 def corerows(top): return [[(r*math.cos(a)*(1+.05*math.sin(3*a+1)),r*math.sin(a)*(1+.05*math.cos(2*a)),min(top,hz(r)-.045)) for a in[2*math.pi*i/40 for i in range(41)]] for r in[.50*(1-j/24) for j in range(25)]]
 CORE=strip_mesh("CORE",corerows(9),"goldcore",0); CORE.shape_key_add(name="b"); k_=CORE.shape_key_add(name="low"); [setattr(d,"co",p) for d,p in zip(k_.data,[p for r in corerows(-.045) for p in r])]
 FC=Vector((-1.15,-1.72,FZ)); FRX,FRY,FH=1.0,.66,.25; fz=lambda r:FH*(1-min(1,r)**1.25)
@@ -128,8 +128,8 @@ def item(k,r,a,lift=.0,rot=None,s=1.0):
     r=min(r,.525 if k in("coin","bangle") else .45); p=Vector((r*math.cos(a),r*math.sin(a),max(hz(r)+lift,PZ_(r)+{"coin":.038,"bangle":.045,"bar":.07,"neck":.05,"pot":.125,"cup":.095,"crown":.08}[k]))); sl=math.atan2(MH*1.22/MR*(max(.05,r/MR))**.22,1); w=rot or tangent(a,sl,.35); o=bpy.data.objects.new("G"+k,gold_piece(k)); C.objects.link(o); o.rotation_mode="QUATERNION"; o.scale=(s,)*3; IT.append(dict(o=o,k=k,p=p,q=w,r=r,h=hz(r))); return IT[-1]
 upq=lambda j=.2:Euler((q.uniform(-j,j),q.uniform(-j,j),q.uniform(0,6.28))).to_quaternion()
 for n_,r in((7,.44),(5,.30),(4,.19),(2,.09)):
-    for i in range(n_): item("pot",r,2*math.pi*i/n_+r*7,.055,upq(.35),.95)
-for i in range(380): r=MR*(q.random()**.58); item("coin",r,q.uniform(0,6.283),q.uniform(.0,.018))
+    for i in range(n_): item("pot",r,2*math.pi*i/n_+r*7,-.012,upq(.45),.92)
+for i in range(380): r=MR*(q.random()**.58); item("coin",r,q.uniform(0,6.283),q.uniform(.015,.045))
 for i in range(12): item("bar",MR*q.uniform(.35,.95),q.uniform(0,6.28),.02)
 for i in range(9): item("cup",MR*q.uniform(.35,.85),q.uniform(0,6.28),.05,upq(.7))
 for i in range(22): item("bangle",MR*q.uniform(.2,.95),q.uniform(0,6.28),.02)
@@ -177,13 +177,14 @@ for d in IT:   # what lies there already, what comes with the big pour
         for fc in fcurves(o):
             for kp in fc.keyframe_points:
                 if fr(NK)-.5<=kp.co.x<=f1-n_-.5: kp.interpolation="CONSTANT"
-kf(CORE,NK,location=pv(Vector((0,0,0)),NK),rotation_euler=(0,0,0),scale=(1,1,1)); [kf(k_,t_,value=v_) for t_,v_ in((NK,.93),(CR-.05,.93),(CR,.70),(PO,.70),(PO+1.3,0))]
+kf(CORE,NK,location=pv(Vector((0,0,0)),NK),rotation_euler=(0,0,0),scale=(1,1,1)); [kf(k_,t_,value=v_) for t_,v_ in((NK,.80),(CR-.05,.80),(CR,.66),(PO,.66),(PO+1.3,0))]
 for fc in fcurves(CORE.data.shape_keys):
     for kp in fc.keyframe_points: kp.interpolation="LINEAR"
 dump(OFF,2)
 for d in IT: visible(d["o"],[(0,CT),(PO,CO),(RU,TU),(PU,40)] if d["h"]>=.22 else [(0,CT),(NK,CO),(RU,TU),(PU,40)])
 visible(CORE,GSP)
 # loose pieces of the two close shots
+sf=lambda r,v:max((1-v)*(hz(r)-.045)-v*.045,PZ_(r)+.005)
 def loose(k,x,y,z,t_in,span,rot=None,s=1.0,h=.9,zz=None):
     o=bpy.data.objects.new("Q"+k,gold_piece(k)); C.objects.link(o); o.scale=(s,)*3; b=pv(Vector((x,y,z)),PO); rot=rot or (q.uniform(-.25,.25),q.uniform(-.25,.25),q.uniform(0,6.28))
     if t_in is None: o.location=b; o.rotation_euler=rot
@@ -191,11 +192,11 @@ def loose(k,x,y,z,t_in,span,rot=None,s=1.0,h=.9,zz=None):
         for i in range(8): w=i/7; kf(o,t_in-.30+.30*w,location=b+Vector((0,0,h*(1-w*w))),rotation_euler=(rot[0]+1.2*(1-w),rot[1]-.8*(1-w),rot[2]+1.5*(1-w)))
         kf(o,t_in+.07,location=b+Vector((0,0,.018))); kf(o,t_in+.14,location=b)
     visible(o,[(max(span[0],(t_in or 0)-.30),span[1])]); return o
-for i in range(120): r=.50*q.random()**.5; a=q.uniform(0,6.28); loose("coin",r*math.cos(a),r*math.sin(a),max(-.030,PZ_(r)+.025)+.035*(1-r/.5)+q.uniform(0,.014),None,(NK,CR))
-for i in range(150): r=.46*q.random()**.5; a=q.uniform(0,6.28); loose("coin",r*math.cos(a),r*math.sin(a),.135+.05*(1-r/.46)+q.uniform(0,.014),None,(CR,PO))
-for (x,y,t,rz) in((-.16,-.24,15.52,.2),(.20,-.20,15.76,1.0),(.02,.08,15.98,-.5)): loose("neck",x,y,.11,t,(NK,CR),(.12,.05,rz),1.25,.9); snd("chain",t,.75,pitch=1.5); snd("coins",t+.02,.5,pitch=1.1)
-for i,(x,y,rz) in enumerate(((-.27,.02,.3),(.24,.10,1.0),(.02,-.10,2.0))): loose("neck",x,y,.185,None,(CR,PO),(.08,.05,rz),1.2)
-for (x,y,t,s) in((-.22,-.16,16.42,1.35),(.24,-.12,16.68,1.25),(.02,.12,16.93,1.5)): loose("crown",x,y,.255,t,(CR,PO),(.06*q.choice((-1,1)),.05,q.uniform(0,6)),s,1.0); snd("metal_heavy",t,.8,pitch=1.15); snd("coins_hit",t+.02,.6)
+for i in range(120): r=.50*q.random()**.5; a=q.uniform(0,6.28); loose("coin",r*math.cos(a),r*math.sin(a),sf(r,.80)+.012+q.uniform(0,.016),None,(NK,CR))
+for i in range(150): r=.46*q.random()**.5; a=q.uniform(0,6.28); loose("coin",r*math.cos(a),r*math.sin(a),sf(r,.66)+.012+q.uniform(0,.016),None,(CR,PO))
+for (x,y,t,rz) in((-.16,-.24,15.52,.2),(.20,-.20,15.76,1.0),(.02,.08,15.98,-.5)): loose("neck",x,y,sf(math.hypot(x,y),.80)+.055,t,(NK,CR),(.12,.05,rz),1.25,.9); snd("chain",t,.75,pitch=1.5); snd("coins",t+.02,.5,pitch=1.1)
+for i,(x,y,rz) in enumerate(((-.27,.02,.3),(.24,.10,1.0),(.02,-.10,2.0))): loose("neck",x,y,sf(math.hypot(x,y),.66)+.050,None,(CR,PO),(.08,.05,rz),1.2)
+for (x,y,t,s) in((-.22,-.16,16.42,1.35),(.24,-.12,16.68,1.25),(.02,.12,16.93,1.5)): loose("crown",x,y,sf(math.hypot(x,y),.66)+.085,t,(CR,PO),(.06*q.choice((-1,1)),.05,q.uniform(0,6)),s,1.0); snd("metal_heavy",t,.8,pitch=1.15); snd("coins_hit",t+.02,.6)
 snd("coins",.24,.6); snd("metal",.25,.9,pitch=1.1); snd("creak",.45,.4,pitch=.7); snd("coins_hit",1.42,1.0); snd("coin_bag",1.50,.8); snd("coins_hit",1.68,1.2,pitch=.85); snd("coins",1.95,.6,pitch=.9)
 # ========== the leaf ==========
 LF=tulsi_leaf(.25,"LF")
@@ -240,17 +241,17 @@ def pilemesh(n,seed,R0,H0):
     parent(P,r); return bake("PILE%d"%seed,r)
 PM=pilemesh(420,1,1.05,.95); PM2=pilemesh(90,2,.27,.13); TS=[(SA,NK)]; TT=[]
 TT+=archplate(TX,1.2,1.12,2.0,.95,7,6.2,"warmw",.5); TT+=[boxes("tf",[(TX+i*.9,j*.9,-.03,.888,.888,.06,(i+j)%2) for i in range(-5,6) for j in range(-7,10)],["tA","tB_"],.008)]; TT+=column(TX-1.55,.75,3.6,.16,0,"dstone")+column(TX+1.55,.75,3.6,.16,0,"dstone"); TT+=[box("tb",(TX,6.6,3),(9,.2,7),"twall",0),box("tl",(TX-3.4,4,3),(.2,5.2,7),"twall",0),box("tr",(TX+3.4,4,3),(.2,5.2,7),"twall",0),box("tc",(TX,4,5),(7,5.2,.2),"twall",0)]
-for x,y,s,a in((-1.35,4.4,1.25,0),(1.3,4.7,1.35,1),(.0,5.5,1.7,2)): TT.append(inst("pm",PM,(TX+x,y,0),a,s))
-for i,(x,y,s,rz) in enumerate(((-.80,2.75,1.0,.35),(.82,2.85,1.05,-.4),(.02,3.55,1.15,.0))):
+for x,y,s,a in((-1.40,4.8,1.25,0),(1.4,5.0,1.35,1),(.0,5.7,1.7,2)): TT.append(inst("pm",PM,(TX+x,y,0),a,s))
+for i,(x,y,s,rz) in enumerate(((-.74,3.25,1.0,.35),(.76,3.35,1.05,-.4),(.02,3.85,1.15,.0))):
     e,l=chest("CH%d"%i,s); e.location=(TX+x,y,0 if i<2 else .0); e.rotation_euler=(0,0,rz); p=inst("pm",PM2,(0,0,.33)); p.parent=e; rk(l,[(SA,(0,0,0)),(13.5+i*.18,(0,0,0)),(13.92+i*.18,(-1.75,0,0)),(14.05+i*.18,(-1.65,0,0)),(NK-.06,(-1.65,0,0))]); TT.append(e); snd("wood",13.92+i*.18,.6,pitch=1.0-.1*i); snd("coins",13.75+i*.18,.35)
-for x,y in((-1.75,3.0),(1.8,3.1)): o=inst("po",gold_piece("pot"),(TX+x,y,.33),0,2.5); TT.append(o)
+for x,y in((-1.75,3.4),(1.8,3.5)): o=inst("po",gold_piece("pot"),(TX+x,y,.33),0,2.5); TT.append(o)
 for s in(-1,1):   # door leaves
-    h=empty("DO",(TX+s*1.10,.98,0)); pts=[]
-    P=[box("dl",(-s*.55,0,1.45),(1.08,.09,2.9),"bowm",.012)]+[box("db",(-s*.55,-.055,z),(1.02,.03,.09),"goldm",.008) for z in(.25,1.0,1.75,2.5)]+[ball("ds",(-s*(.18+.25*i),-.075,z),.032,"goldm",(1,.6,1),14) for i in range(4) for z in(.62,1.37,2.12)]+[curve("ri",[(-s*.98+.075*math.cos(a),-.10,1.32+.075*math.sin(a)) for a in[k*2*math.pi/24 for k in range(24)]],.013,"goldm",True)]
+    h=empty("DO",(TX+s*1.12,1.52,0)); pts=[]
+    P=[box("dl",(-s*.56,0,1.55),(1.11,.09,3.1),"bowm",.012)]+[box("db",(-s*.55,-.055,z),(1.02,.03,.09),"goldm",.008) for z in(.25,1.0,1.75,2.5)]+[ball("ds",(-s*(.18+.25*i),-.075,z),.032,"goldm",(1,.6,1),14) for i in range(4) for z in(.62,1.37,2.12)]+[curve("ri",[(-s*.98+.075*math.cos(a),-.10,1.32+.075*math.sin(a)) for a in[k*2*math.pi/24 for k in range(24)]],.013,"goldm",True)]
     parent(P,h); rk(h,[(SA,(0,0,0)),(12.55,(0,0,0)),(12.75,(0,0,s*-.06)),(TR,(0,0,s*-.30)),(13.65,(0,0,s*-1.62)),(NK-.06,(0,0,s*-1.68))]); TT.append(h)
 [visible(o,TS) for o in TT]
 st(SB,SA,TX,-1.35,0); arm(SB,SA,"L",(.15,.12,0),.35); arm(SB,SA,"R",(.15,-.12,0),.35); rk(SB["skirt"],[(SA,(0,0,0))]); nod(SB,[(SA,.08,0),(12.0,-.04,0),(12.45,-.10,.10),(TR,-.10,.05),(14.0,-.05,-.40),(14.8,-.06,.35),(NK-.06,-.06,.40)])
-for k,s in(("L",-1),("R",1)): rk(SB["sh"+k],[(12.1,(.15,-s*.12,0)),(12.55,(1.35,-s*.10,0)),(TR,(1.30,s*-.75,0)),(13.7,(.95,-s*1.05,0)),(NK-.06,(.85,-s*1.0,0))]); rk(SB["el"+k],[(12.1,(.35,0,0)),(12.55,(.45,0,0)),(13.7,(.30,0,0)),(NK-.06,(.35,0,0))])
+for k,s in(("L",-1),("R",1)): rk(SB["sh"+k],[(12.1,(.15,-s*.12,0)),(12.55,(1.35,-s*.10,0)),(TR,(1.05,s*-.65,0)),(13.5,(.25,-s*.20,0)),(NK-.06,(.20,-s*.15,0))]); rk(SB["el"+k],[(12.1,(.35,0,0)),(12.55,(.45,0,0)),(13.7,(.30,0,0)),(NK-.06,(.35,0,0))])
 snd("chain",12.3,.45,pitch=1.9); snd("cloth",12.35,.5); snd("door_open",12.62,1.0,pitch=.7); snd("creak",13.0,.9,pitch=.7); snd("thud",13.62,.9,pitch=.6); snd("chain",14.35,.3,pitch=1.9)
 # ---------- 17.1 the chest is emptied ----------
 CE,CL=chest("CE",1.12); rk(CL,[(PO,(-1.9,0,0)),(FU-.06,(-1.9,0,0))]); visible(CE,[(PO,FU)])
@@ -290,12 +291,12 @@ st(RK,TU,BX+.10,-.98,.0); rk(RK["skirt"],[(TU,(0,0,0)),(PL,(0,0,0))]); rk(RK["sh
 def orient(F,P):
     y=Vector(F).normalized(); z=Vector(P); z=(z-y*z.dot(y)).normalized(); x=y.cross(z); return Matrix((x,y,z)).transposed()
 LP=tulsi_leaf(.150,"LP"); lx,ly,lz=BX+.02,-.02,AZ+.80; tw=curve("tw",crom([(BX+.0,.45,AZ+.55),(BX+.0,.20,AZ+.74),(BX-.02,-.06,AZ+.80)]),.006,"bark"); tk=[tw]
-for i,(a,s) in enumerate(((2.6,.10),(1.9,.11),(3.6,.09),(.6,.10))): e=tulsi_leaf(s,"tx%d"%i); e.location=(BX-.012,-.03+.03*i,AZ+.79-.012*i); e.rotation_euler=(.1,.1,a); tk.append(e)
+for i,(a,s) in enumerate(((2.6,.10),(1.9,.11),(3.6,.09),(.6,.10))): e=tulsi_leaf(s,"tx%d"%i); e.location=(BX-.012,-.03+.03*i,AZ+.79-.012*i); e.rotation_euler=orient(((-.55,-.2,.8),(.35,-.3,.9),(-.45,-.4,-.8),(.7,-.3,-.5))[i],(0,-.9,.35)).to_euler(); tk.append(e)
 [visible(o,[(PL,PR)]) for o in tk]
 HP=hand("HP","skinF",.92,True); hp=HP["root"]; showhand(HP,[(PL,PR)]); showhand
 bend(HP,[(PL,.22),(27.40,.40),(27.60,.50),(PR-.06,.50)],1.30,(.95,1.05,1.25,1.35)); PK_=27.66; OM=orient((-.86,.30,-.30),(-.25,.10,-1)); lx,ly,lz=BX-.02,-.06,AZ+.80
 for f in range(fr(PL),fr(PR)):
-    t=(f-1)/FPS; a=ss((t-PL)/.42); b=ss((t-PK_)/.32); sn=.018*math.sin(math.pi*max(0,min(1,(t-27.46)/.2))); d=Vector((.20*(1-a)+.09*b+sn,-.03*b-.03*(1-a),.07*(1-a)+.05*b)); hp.location=Vector((lx,ly,lz))-OM@Vector((-.012,.118,.062))+d; hp.rotation_euler=OM.to_euler(); dl=Vector((.09*b+sn*.5,-.03*b,.05*b)); LP.location=Vector((lx,ly,lz))+dl; LP.rotation_euler=(.55,.20,1.75-.2*b); [o.keyframe_insert(p,frame=f) for o in(hp,LP) for p in("location","rotation_euler")]
+    t=(f-1)/FPS; a=ss((t-PL)/.42); b=ss((t-PK_)/.32); sn=.018*math.sin(math.pi*max(0,min(1,(t-27.46)/.2))); d=Vector((.20*(1-a)+.09*b+sn,-.03*b-.03*(1-a),.07*(1-a)+.05*b)); hp.location=Vector((lx,ly,lz))-OM@Vector((-.012,.118,.062))+d; hp.rotation_euler=OM.to_euler(); dl=Vector((.09*b+sn*.5,-.03*b,.05*b)); LP.location=Vector((lx,ly,lz))+dl; LP.rotation_euler=orient((-1,-.15,-.25+.25*b),(-.10,-.85,.50)).to_euler(); [o.keyframe_insert(p,frame=f) for o in(hp,LP) for p in("location","rotation_euler")]
 visible(LP,[(PL,PR)]); snd("twig",27.66,.8,pitch=1.5); snd("leaves",27.70,.7,pitch=1.1)
 # folded hands, the leaf between them, a lamp behind
 ha,hb=hand("HA","skinF",1.0),hand("HB","skinF",1.0,True); PX=BX+.0; PY,PZ=-1.55,1.22; bend(ha,[(PR,.02),(PU,.02)],.25); bend(hb,[(PR,.02),(PU,.02)],.25); [showhand(h,[(PR,PU)]) for h in(ha,hb)]
@@ -354,16 +355,16 @@ for i,(x,y,z,e) in enumerate(((0,3.0,3.7,190),(-1.9,3.2,2.4,60),(1.9,3.2,2.4,60)
     l=light("POINT","t2",(TX+x,y,z),(TX+x,y,0),e,(1,.80,.52),TS,shadow_soft_size=.35); keys(l.data,"energy",[(SA,e*.6),(TR,e),(NK-.06,e)])
 light("AREA","cw",(CX-4.2,1.0,2.6),(CX,1.0,.6),1500,(.34,.50,1),CS,shape="RECTANGLE",size=9.5,size_y=1.6); light("AREA","cw2",(CX,-5.2,2.6),(CX,0,1.2),30,(.45,.55,1),CS,shape="DISK",size=1.6); light("POINT","cd",(CX,6.0,1.5),(CX,6,0),75,(1,.58,.24),CS,shadow_soft_size=.12); light("POINT","cd2",(CX+.1,7.5,1.5),(CX,6,0),120,(1,.66,.32),CS,shadow_soft_size=.2)
 dk_=light("SUN","dk",(-5,-5,4.5),(0,0,0),1.15,(.62,.62,1),DUSK,angle=.2); dk2_=light("SUN","dk2",(2.5,9,2.3),(0,0,0),2.0,(1,.42,.24),DUSK,angle=.05)
-for l_,e_ in((dk_,1.15),(dk2_,2.0)): keys(l_.data,"energy",[(PRD,e_),(35.7,e_),(37.0,e_*.16),(LAST-.05,e_*.16),(LAST,e_)],"LINEAR")
+for l_,e_ in((dk_,1.15),(dk2_,2.0)): keys(l_.data,"energy",[(PRD,e_),(35.7,e_),(37.0,e_*.16),(LAST-.05,e_*.16),(LAST,e_*.38)],"LINEAR")
 for x,y,z,e in((-2.6,.6,1.5,34),(2.6,.6,1.5,34)): light("POINT","dl",(x,y,z),(x,y,0),e,(1,.56,.22),DUSK,shadow_soft_size=.10)
-light("AREA","dw",(-1.6,-4.6,3.7),(-.2,0,.8),165,(1,.84,.66),[(RU,TU),(PU,PRD),(LAST,40)],shape="DISK",size=1.1); pk=light("AREA","pr",(-2.4,-3.2,2.6),(-1.1,-1.3,.2),120,(1,.70,.40),[(PRD,LAST)],shape="DISK",size=.7); keys(pk.data,"energy",[(PRD,130),(35.8,120),(37.0,9),(LAST-.06,7)])
-pl=light("SPOT","ls",(-1.0,-.9,3.0),(-1.05,-.12,.1),90,(1,.86,.58),[(PU,40)],spot_size=.50,spot_blend=.8,shadow_soft_size=.10); keys(pl.data,"energy",[(PU,35),(UP,60),(LAST,70),(38.2,70),(38.7,170),(39.2,175)])
+light("AREA","dw",(-1.6,-4.6,3.7),(-.2,0,.8),165,(1,.84,.66),[(RU,TU),(PU,PRD)],shape="DISK",size=1.1); light("AREA","dw3",(-.4,-3.6,3.4),(1.0,0,1.4),75,(1,.82,.62),[(LAST,40)],shape="DISK",size=.9); pk=light("AREA","pr",(-2.4,-3.2,2.6),(-1.1,-1.3,.2),120,(1,.70,.40),[(PRD,LAST)],shape="DISK",size=.7); keys(pk.data,"energy",[(PRD,130),(35.8,120),(37.0,9),(LAST-.06,7)])
+pl=light("SPOT","ls",(-1.0,-.9,3.0),(-1.05,-.12,.1),90,(1,.86,.58),[(PU,40)],spot_size=.50,spot_blend=.8,shadow_soft_size=.10); keys(pl.data,"energy",[(PU,35),(UP,60),(LAST,130),(38.2,140),(38.7,230),(39.2,240)])
 light("SUN","bm",(-4,-4,7),(0,0,0),1.1,(.60,.68,1),BS,angle=.15); light("AREA","bk",(BX-1.7,-2.6,2.7),(BX,.2,1.2),70,(1,.80,.56),BS,shape="DISK",size=1.0); light("POINT","bl",(BX,-.35,1.35),(BX,0,0),9,(1,.55,.20),BS,shadow_soft_size=.08); light("POINT","bl2",(BX-1.9,3.6,.7),(BX,0,0),26,(1,.52,.2),BS,shadow_soft_size=.08); light("POINT","bl3",(BX+1.9,3.6,.7),(BX,0,0),26,(1,.52,.2),BS,shadow_soft_size=.08)
 m_("sund",(1,.7,.35),.5,Emission_Color=(1,.52,.18,1),Emission_Strength=2.0)
 def disc(x,y,z,r,spans): o=ball("SUND",(x,y,z),r,"sund",seg=48); o.visible_shadow=False; o.visible_diffuse=False; visible(o,spans)
 disc(GX+10,620,74,58,[(GT,SA)]); disc(55,620,42,24,DAYB); disc(-20,620,18,26,DUSK)
 B1=((1,.80,.55),(.16,.42,.80)); B2=((1.0,.66,.34),(.26,.40,.66)); B3=((1.0,.36,.20),(.07,.08,.30)); BN=((.16,.20,.46),(.03,.05,.19))
-sky([(0,*B1,1.0),(CT,*B2,1.0),(KS,*B2,.85),(GT,(1.0,.45,.15),(.20,.14,.36),.9),(SA,(.5,.35,.25),(.3,.25,.25),.30),(NK,*B2,.85),(CO,*BN,.25),(RU,*B3,.62),(TU,*BN,.75),(PU,*B3,.62)]+[(35.7+.1*i,*B3,.62-.032*i) for i in range(14)]+[(LAST,*B3,.62)])
+sky([(0,*B1,1.0),(CT,*B2,1.0),(KS,*B2,.85),(GT,(1.0,.45,.15),(.20,.14,.36),.9),(SA,(.5,.35,.25),(.3,.25,.25),.30),(NK,*B2,.85),(CO,*BN,.25),(RU,*B3,.62),(TU,*BN,.75),(PU,*B3,.62)]+[(35.7+.1*i,*B3,.62-.032*i) for i in range(14)]+[(LAST,*B3,.40)])
 # ========== camera ==========
 R0=panpos("R",20); L0=panpos("L",20); LD=panpos("L",36); RU_=panpos("R",36)
 shots([
@@ -374,7 +375,7 @@ shots([
  (NA,  (.75,-6.2,1.75),(-.10,0,1.40),             (.45,-5.5,1.70),(-.18,0,1.48)),
  (GT,  (GX+.05,-3.4,1.15),(GX,4,1.55),            (GX-.05,-2.7,1.15),(GX,4,1.65)),
  (SA,  (TX+.55,-4.7,1.55),(TX,0,1.35),            (TX+.25,-4.3,1.55),(TX,0,1.38)),
- (TR,  (TX+.25,-3.6,1.75),(TX,2,1.20),            (TX+.75,-.95,1.85),(TX+.02,3.6,.80)),
+ (TR,  (TX+.75,-3.7,1.75),(TX,2,1.20),            (TX+.62,-.75,1.75),(TX+.02,3.9,.80)),
  (NK,  (-1.35,-1.85,2.05),(-1.03,0,1.20),         (-1.22,-1.60,1.95),(-1.03,0,1.22)),
  (CR,  (-.55,-1.95,1.95),(-1.02,0,1.40),          (-.72,-1.65,1.85),(-1.03,0,1.43)),
  (PO,  (-1.35,-3.45,1.75),(-1.06,0,1.74),          (-1.10,-3.15,1.80),(-1.06,0,1.80)),
