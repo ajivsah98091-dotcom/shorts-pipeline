@@ -4,7 +4,7 @@
 3 Brass plate with sindoor and bangles beside the statue's foot.
 4 Ayodhya, morning room. Sita from behind at the window, small gold box, hand to the parting. Label "अयोध्या".
 5 Two fingers, one pinch.
-6 Hanuman big from behind in the doorway, she turns a little.
+6 Hanuman big from behind in the doorway, she turns a little (the words "वो मुस्कुराती हैं" were cut from the take).
 7 The pinch glows in her hand.
 8 Hanuman alone, from behind; his tail becomes a question mark; left a tiny box, right a pot as big as he is.
 9 BIG MOMENT: he lifts the pot and empties it over himself, colour runs down his back.
