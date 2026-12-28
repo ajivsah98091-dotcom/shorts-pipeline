@@ -50,3 +50,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-28T16:01Z 10K 3D: scheduled #40 for 2026-12-29 18:30 (slot=2026-12-29 18:30; job=10k-14-r1; post=490273796; minutes=79; attempts=10k-14-r1; fails=0; unknown=0; stills=6; issue=the banker's coat stuck through the open chest lid and sheets of paper vanished in the air, both found in the every-6th-picture check before the render)
 2026-12-28T19:10:49Z MM 3D: started
 2026-12-28T19:42Z daily check: OK
+2026-12-28T20:49Z MM 3D: scheduled #2 for 2026-12-29 15:00 (slot=2026-12-29 15:00; job=mm-02-r1; post=490811417; minutes=99; attempts=1; fails=0; unknown=0; stills=6; issue=a lathe() ring closes with a flat cap and hid the leaf in the pan: use an open strip for rings; a rolling coin dips into the pan for a few pictures at 20.4 s, seen only in the full render)

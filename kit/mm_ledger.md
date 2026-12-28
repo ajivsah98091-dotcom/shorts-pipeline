@@ -1,2 +1,3 @@
 # mythical_Minds: what went out
 - 2026-12-27 | MM #1 | devotional_story | "राम का फेंका पत्थर क्यों डूब गया?" | facts: kit/v3d/mm_01_ram_stone/facts.md
+- 2026-12-29 15:00 | MM #2 | devotional_story | "कृष्ण को किसने तौला? सोना हारा, एक पत्ता जीता" | facts: kit/v3d/mm_02_tulsi_leaf/facts.md (Prabhat Khabar 2026; Zee News)
