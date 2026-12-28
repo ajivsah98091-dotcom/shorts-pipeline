@@ -44,3 +44,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-27T16:43Z 10K 3D: scheduled #38 for 2026-12-27 18:30 (slot=2026-12-27 18:30; job=10k-24-r2; post=488441404; minutes=1125; attempts=10k-24-r1,10k-24-r2; fails=0; unknown=0; stills=7; issue=two rats floated beside the pile in the last shot, only seen in the full render; check the height of everything that sits on a pile)
 2026-12-27T18:11Z 10K 3D: scheduled #39 for 2026-12-28 18:30 (slot=2026-12-28 18:30; job=10k-17-r1; post=488565349; minutes=88; attempts=10k-17-r1; fails=0; unknown=0; stills=6; issue=things on the table ran into each other during the swaps, found in the every-6th-picture check before the render)
 2026-12-27T19:42Z daily check: OK
+2026-12-28T09:45Z 3D daily: started
