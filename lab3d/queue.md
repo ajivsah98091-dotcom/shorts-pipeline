@@ -11,7 +11,7 @@
 12 POSTED slot=2026-12-26 job=3d-12-r2 post=eb2c2253-3085-444b-b7c8-512743b8c5eb ep=46 title="US Homes Hide 240 Volts?!" url="https://www.youtube.com/watch?v=ZnvixN5h7Fs" meta=485404060
 35 SCHEDULED slot=2026-12-27 job=3d-35-r2 post=266e75b8-a474-42c8-8df9-3982465108e2 ep=47 title="The Fire Hydrant That Says No" url="https://www.youtube.com/watch?v=Dv4jdlf4p08" meta=487116908
 36 SCHEDULED slot=2026-12-28 job=3d-36-r2 post=1a38aa75-7e66-4900-9166-fd8bc013f527 ep=48 title="The House That Isn't a House" url="https://www.youtube.com/watch?v=ojT-tr7QAeY" meta=488032861
-37 BUILDING run=2026-12-28T1045 slot=2026-12-29 start=2026-12-28T10:45 seen=2026-12-28T10:45
+37 RENDERING run=2026-12-28T1045 slot=2026-12-29 start=2026-12-28T10:45 seen=2026-12-28T11:23 job=3d-37-r1
 03 open
 04 open
 40 open
