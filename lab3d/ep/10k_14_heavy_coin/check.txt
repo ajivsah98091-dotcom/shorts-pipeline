@@ -1,0 +1,12 @@
+Final check of 10k-14-r1 (48.2 s), 2026-12-28, looked at 2 pictures per second, five full-size pictures, every cut and the sound sheet
+result PASS, QA3D PASS; voice shift 0 ms; 47 captions, words matched 0.98
+opening: the coin falls at 0.4 s, the table breaks at 0.7 s, it is over by 1.2 s; clear without sound: ok
+paper headline there from the first picture: ok
+captions and labels (Sweden, 1644 / Stockholm, 1661 / Europe's first) readable, spelled right, inside the picture, on their words: ok
+flagged 9.9 s = the stamp comes down (meant), 15.7 s = the man hops just before the cut (meant); nothing pops, vanishes, floats or freezes: ok
+22 cuts, each on the new idea; every sentence has its picture: ok
+no brand, logo, real person, party symbol, weapon or real banknote; coin and notes are neutral designs, the banker is an invented figure: ok
+claims in title, headline, labels and caption are in facts.md; "within a short time", China, 1661 to 1664 and 1668 are in the caption: ok
+sound: no music, 172 real sounds, 15 places, sound sheet looked at: ok (not listened to by a person)
+look: every shot is a real place (market, quay, mint, bank, print room, court, prison, market today), richer than 10k_26: ok
+note: the voice is unchanged (48.0 s), not shortened
