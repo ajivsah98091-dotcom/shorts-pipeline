@@ -47,3 +47,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-28T09:45Z 3D daily: started
 2026-12-28T11:17Z 3D daily: scheduled #49 for 2026-12-29 18:30 (slot=2026-12-29 18:30; job=3d-37-r1; post=83d2e62b-812d-4fd1-8b20-150017401ddb; minutes=92; attempts=3d-37-r1; fails=0; unknown=0; stills=7; issue=movements whose last key sat exactly on a cut stood still for the whole shot (airplane, bikes, smoke): end them 0.06 s before the cut; black corners where two boxes of one front lie in the same plane)
 2026-12-28T14:42Z 10K 3D: started
+2026-12-28T16:01Z 10K 3D: scheduled #40 for 2026-12-29 18:30 (slot=2026-12-29 18:30; job=10k-14-r1; post=490273796; minutes=79; attempts=10k-14-r1; fails=0; unknown=0; stills=6; issue=the banker's coat stuck through the open chest lid and sheets of paper vanished in the air, both found in the every-6th-picture check before the render)
