@@ -306,7 +306,7 @@ def finish(end,labels,exposure=-.28,look="AgX - High Contrast"):
     except Exception as e: print(e)
     S.view_settings.exposure=exposure
     out={k:[] for k in labels}
-    for f in range(1,N+1):
+    for f in ([1] if os.environ.get("FAST") else range(1,N+1)):   # FAST=1: only for quick stills at home
         q=old(f); S.frame_set(int(q),subframe=q-int(q))
         for k,(o,p) in labels.items(): q=w2c(S,co,o.matrix_world@Vector(p)); out[k].append([round(q.x,4),round(1-q.y,4),round(q.z,2)])
     json.dump(dict(frames=N,fps=FPS,cuts=cuts,anchors=out,sounds=sorted(snds,key=lambda e:e[1])),open("anchors.json","w")); S.frame_set(1)
