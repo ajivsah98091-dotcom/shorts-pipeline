@@ -1,0 +1,6 @@
+job=mm-10-r1 ep=mm_10_sindoor result=PASS rc=0 frames=1143/1143
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/mm-10-r1/final.mp4
+SOUND: 79 sounds, 13 places, no music; quietest second without the voice -35 dB; seconds with only the background: 15.8-17.9, 20.5-22.7, 31.4-33.5, 42.2-46.4
+QA3D: PASS video 47.6s voice 47.3s last word 47.2s size 57 MB captions 53 words matched 1.00
+MOTION: 24 planned cuts, voice shift +0 ms (match 0.95)
+LOOK AT: nothing unusual
