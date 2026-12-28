@@ -47,8 +47,14 @@ def soles(P):
     return r
 root=V();old=None;track=[]
 hand={}
+GRIP=.30;_,FIST,_=p.solve(lib.at("Idle_Loop",0))
 for f in range(1,N+1):
-    q,add=pose(f);P,L,l=p.solve(q,add);p.key(f,L,l)
+    q,add=pose(f);P,L,l=p.solve(q,add)
+    # held object: fingers keep the open hand of the grab (78) and close only a little, so nothing cuts through
+    if f==78: OPEN={n:L[n].copy() for n in ARM[4:]}
+    if f>=78:
+        for n in OPEN: L[n]=OPEN[n].slerp(FIST[n] if FIST[n].dot(OPEN[n])>=0 else -FIST[n],GRIP*ease(f,78,84))
+    p.key(f,L,l)
     so=soles(P);pts=[(s,i,so[s][i]) for s in"LR" for i in range(3)]
     z=-min(x[2].z for x in pts)
     if old:
@@ -127,7 +133,7 @@ for a in(("Bookshelf",(-2.25,.9,0),1.9,90),("Houseplant_3",(-2.1,-.55,0),1.1,0),
     try:asset(*a)
     except Exception as e:print("asset",a[0],e)
 g=78;HW=Hw(g);tip=HW@V((0,.10,0));print("hand at grab",[round(x,3) for x in tip])
-TZ=tip.z-.045
+TZ=tip.z-.072
 desk=box((tip.x-.1,tip.y-.18,TZ-.025),(1.5,.62,.05),wood)
 for sx in(-1,1): box((tip.x-.1+sx*.68,tip.y-.18,TZ/2-.025),(.06,.56,TZ-.05),dark)
 box((tip.x-.1,tip.y-.42,TZ-.23),(1.36,.03,.40),dark)
