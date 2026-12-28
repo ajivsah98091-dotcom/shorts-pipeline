@@ -1,0 +1,137 @@
+{
+ "title": "The House That Changed Country",
+ "hot": [
+  "house",
+  "changed",
+  "countries",
+  "inch",
+  "baarle",
+  "two",
+  "border",
+  "streets",
+  "shops",
+  "houses",
+  "belgium",
+  "netherlands",
+  "belgian",
+  "bed",
+  "where",
+  "live",
+  "door",
+  "country",
+  "nineteen",
+  "ninety-five",
+  "measured",
+  "suddenly",
+  "stay",
+  "moved",
+  "side",
+  "back",
+  "passport",
+  "carpenter"
+ ],
+ "head": [
+  "THE HOUSE THAT",
+  "CHANGED COUNTRY"
+ ],
+ "head_end": 2.75,
+ "where": [
+  [
+   0,
+   ""
+  ],
+  [
+   37.54,
+   "us"
+  ],
+  [
+   40.08,
+   ""
+  ]
+ ],
+ "labels": [
+  [
+   "BE",
+   "Belgium",
+   0.0,
+   1.25,
+   0
+  ],
+  [
+   "NL",
+   "Netherlands",
+   0.0,
+   2.6,
+   0
+  ],
+  [
+   "BA",
+   "Baarle",
+   3.3,
+   5.2,
+   1
+  ],
+  [
+   "M1",
+   "Belgium",
+   5.9,
+   8.2,
+   0
+  ],
+  [
+   "M2",
+   "Netherlands",
+   6.1,
+   8.2,
+   0
+  ]
+ ],
+ "beds": [
+  [
+   0,
+   "birds",
+   0.8
+  ],
+  [
+   3.17,
+   "street_quiet",
+   1
+  ],
+  [
+   5.33,
+   "birds",
+   0.7
+  ],
+  [
+   8.42,
+   "room",
+   1
+  ],
+  [
+   9.71,
+   "room",
+   0.9
+  ],
+  [
+   10.96,
+   "room",
+   0.7
+  ],
+  [
+   17.92,
+   "birds",
+   0.8
+  ],
+  [
+   37.54,
+   "crowd",
+   0.45
+  ],
+  [
+   40.08,
+   "birds",
+   0.8
+  ]
+ ],
+ "sfx": []
+}
