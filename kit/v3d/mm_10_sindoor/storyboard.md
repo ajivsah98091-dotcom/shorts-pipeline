@@ -16,3 +16,4 @@
 15 Blue feet come down the steps.
 16 Two blue arms close around an orange back.
 17 LAST: the piece from shot 2, layer after layer lights up like lamps, the old statue behind it, a hand puts one new pinch at its feet.
+OPENINGS compared as pictures (0.3, 1.0, 1.5, 2.5 s): A frontal and far, B closer from slightly below, C from the side. B won: the statue fills the picture and the layers of the shell can be seen.
