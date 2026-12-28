@@ -1,0 +1,6 @@
+job=3d-37-r1 ep=37_door_two_countries result=PASS rc=0 frames=1021/1021
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/3d-37-r1/final.mp4
+SOUND: 118 sounds, 9 places, no music; quietest second without the voice -37 dB; seconds with only the background: 24.8-27.1
+QA3D: PASS video 42.5s voice 42.2s last word 41.7s size 43 MB captions 49 words matched 0.98
+MOTION: 15 planned cuts, voice shift +0 ms (match 0.90)
+LOOK AT: 20.88 s flash
