@@ -12,7 +12,7 @@
 35 SCHEDULED slot=2026-12-27 job=3d-35-r2 post=266e75b8-a474-42c8-8df9-3982465108e2 ep=47 title="The Fire Hydrant That Says No" url="https://www.youtube.com/watch?v=Dv4jdlf4p08" meta=487116908
 36 SCHEDULED slot=2026-12-28 job=3d-36-r2 post=1a38aa75-7e66-4900-9166-fd8bc013f527 ep=48 title="The House That Isn't a House" url="https://www.youtube.com/watch?v=ojT-tr7QAeY" meta=488032861
 37 SCHEDULED slot=2026-12-29 job=3d-37-r1 post=83d2e62b-812d-4fd1-8b20-150017401ddb ep=49 title="The House That Changed Country" url="https://www.youtube.com/watch?v=NfKGK0KLNMY" meta=489769401
-03 RENDERED run=2026-12-29T1044 slot=2026-12-30 start=2026-12-29T10:45 seen=2026-12-29T12:16 job=3d-03-r2 upload=bef98e51-d2e2-4961-a827-6e0c96b2cf48
+03 DRAFTED run=2026-12-29T1044 slot=2026-12-30 start=2026-12-29T10:45 seen=2026-12-29T12:16 job=3d-03-r2 upload=bef98e51-d2e2-4961-a827-6e0c96b2cf48 post=633cae41-2390-48f1-95eb-2be3ad14e7ef ep=50
 04 open
 40 open
 14 open
