@@ -8,11 +8,13 @@ from parts import *
 import parts
 m_("skinB",(.050,.135,.300),.42,Subsurface_Weight=.12)
 _l=lambda a,b,u:tuple(x+(y-x)*u for x,y in zip(a,b))
-KIND=[dict(a=(.40,.215,.095),b=(.20,.095,.040),f=(.60,.36,.24),cloth="cYe",gold="goldm"),dict(a=(.215,.120,.070),b=(.095,.050,.030),f=(.50,.29,.19),cloth="cRo",gold="goldm"),dict(a=(.50,.34,.18),b=(.27,.165,.085),f=(.64,.42,.30),cloth="cTe",gold="goldm"),dict(a=(.34,.30,.255),b=(.165,.140,.120),f=(.46,.31,.24),cloth="cPu",gold="goldm")]
+KIND=[dict(a=(.40,.215,.095),b=(.20,.095,.040),f=(.60,.36,.24),cloth="cYe",gold="goldm"),dict(a=(.300,.165,.092),b=(.145,.077,.043),f=(.50,.29,.19),cloth="cRo",gold="goldm"),dict(a=(.50,.34,.18),b=(.27,.165,.085),f=(.64,.42,.30),cloth="cTe",gold="goldm"),dict(a=(.34,.30,.255),b=(.165,.140,.120),f=(.46,.31,.24),cloth="cPu",gold="goldm")]
 for i,k in enumerate(KIND): k["f"]=tuple(c*f for c,f in zip(k["f"],(.80,.66,.60))); m_("vf%d"%i,k["f"],.55,Subsurface_Weight=.12); bump(M["vf%d"%i],45,.16,.003); m_("vl%d"%i,tuple(c*.62 for c in k["f"]),.5)
 m_("eyeI",(.115,.045,.010),.12,Coat_Weight=1.0); m_("eyeB",(.86,.82,.74),.18,Coat_Weight=1.0); m_("tooth",(.88,.84,.74),.25,Coat_Weight=.5); m_("mouthD",(.13,.012,.012),.55); m_("tongue",(.62,.14,.13),.4,Subsurface_Weight=.2)
 def vanara2(name="VA",kind=0,dens=1.0,scale=.86,cloth=True,tail_=True):
-    fur=(lambda o,n,*a,r=.0003,**k:globals()["fur"](o,n,*a,r=r*(1 if dens>=.8 else dens**-.45),**k))
+    def fur(o,n,ln,*a,r=.0003,**k):   # figures in the distance: fewer, longer, wilder hairs, so that the fur still shows
+        if dens>=.8: return globals()["fur"](o,n,ln,*a,r=r,**k)
+        L=(lambda p:1.55*ln(p)) if callable(ln) else 1.55*ln; k["lift"]=.52; k["jit"]=.42; return globals()["fur"](o,n,L,*a,r=r*1.7,**k)
     K=KIND[kind]; m=name+"m"; furmat_(m); fm="vf%d"%kind; g=muscles(name,m,.92,K["gold"],("hold","hold")); g["mat"]=M[m]; e=g["root"]
     bc=lambda p,u:_l(_l(K["b"],K["a"],u),_l(K["a"],(.8,.66,.48),.55),.55*max(0,min(1,(p.y-.03)/.09))*max(0,1-abs(p.x)/.17))
     T=g["torso"]; paint(T,bc); fur(T,int(21000*dens),lambda p:.034-.010*max(0,min(1,(p.y)/.1)),bc,lambda p:(p.x*.6,-.12,-1),m,r=.00105,lift=.30,seed=kind+1,jit=.30)

@@ -268,7 +268,7 @@ SB=(FX,FY-.010,PAL[2]+PZ); top=lambda y,z=.0885:(SB[0],SB[1]+y,SB[2]+z)
 stroke(HR,28.60,29.45,top(.050,.0925),top(-.082,.082),(.16,PI,0),[(HE,(.02,-.10,.30)),(28.0,(.0,-.04,.14)),(ST-.05,(0,.0,.020)),(ST,(0,0,.018)),(TO-.05,(0,-.07,.05))])
 # a vanara takes her
 VH=hand("VH","vf1",1.18,False,False); [bpy.data.objects.remove(o) for o in list(kids(VH["root"])) if o.name.startswith("arm")]
-furmat_("vhm"); fa=sculpt("vfa",[tb([(0,-.055,-.002),(0,-.10,0),(0,-.17,0),(0,-.32,0),(0,-.52,.01),(0,-.80,.02)],[.024,.031,.038,.052,.062,.075]),el((.0,.006,-.012),.031,(1.05,1.35,.50))],"vhm",.007,10); lc_=lambda p,u:tuple(a+(b-a)*u for a,b in zip((.095,.050,.030),(.215,.120,.070))); paint(fa,lc_); fur(fa,7000,.030,lc_,lambda p:(0,1,-.1),"vhm",r=.0010,lift=.32,seed=4,jit=.28); fa.parent=VH["root"]; VH["all"]=[o for o in kids(VH["root"]) if o.type!="EMPTY"]; showhand(VH,[(GR,TH)])
+furmat_("vhm"); fa=sculpt("vfa",[tb([(0,-.055,-.002),(0,-.10,0),(0,-.17,0),(0,-.32,0),(0,-.52,.01),(0,-.80,.02)],[.024,.031,.038,.052,.062,.075]),el((.0,.006,-.012),.031,(1.05,1.35,.50))],"vhm",.007,10); lc_=lambda p,u:tuple(a+(b-a)*u for a,b in zip((.145,.077,.043),(.300,.165,.092))); paint(fa,lc_); fur(fa,7000,.030,lc_,lambda p:(0,1,-.1),"vhm",r=.0010,lift=.32,seed=4,jit=.28); fa.parent=VH["root"]; VH["all"]=[o for o in kids(VH["root"]) if o.type!="EMPTY"]; showhand(VH,[(GR,TH)])
 bend(VH,[(GR,.18),(19.0,.22),(19.18,.86),(TH,.92)],1.35); vh=VH["root"]
 for t,x,y,z in((GR,.10,-1.16,Z+.62),(19.02,.030,-1.050,Z+.205),(19.18,.026,-1.036,Z+.172),(TH-.05,.036,-1.066,Z+.660)): kf(vh,t,location=(x,y,z),rotation_euler=(-PI*.62,.0,.10))
 # she hangs by the skin of her neck: the scruff stays between his fingers
@@ -278,7 +278,7 @@ for f in range(fr(19.18),fr(TH-.05)+1):
     if OF is None: OF=a-b
     k_=max(0,1-(f-fr(19.18))/5); R.location=R.location+(a-b-OF*k_); R.keyframe_insert("location",frame=f)
 # ================= vanaras =================
-VA=[vanara2("VA%d"%i,i,1.0,.84+.03*(i==0)) for i in range(3)]; VC=[vanara2("VC%d"%i,(i*2+1)%4,.30,.84) for i in range(5)]
+VA=[vanara2("VA%d"%i,i,1.0,.84+.03*(i==0)) for i in range(3)]; VC=[vanara2("VC%d"%i,(0,2,0,2,0)[i],.55 if i<2 else .42,.84) for i in range(5)]
 def leg0(g,t): [kf(g["leg"+k],t,rotation_euler=(0,0,0)) for k in "LR"]
 rockmat("hill",(.42,.33,.24),(.22,.16,.11),(.12,.27,.05),2.6,.05,.62)
 def hill(name,s,seed):
@@ -405,7 +405,7 @@ def gull(x,y,z,t0,t1,dx,spans,s=1.0):
     for f in range(fr(t0),fr(t1)+1,2):
         for k,w in Wg: w.rotation_euler[1]=-k*.55*math.sin(f*.55+x); w.keyframe_insert("rotation_euler",index=1,frame=f)
     visible(e,spans)
-gull(-3,24,8,SE,MT,4,[(SE,MT)],1.8); gull(6,20,5,FL,CA,-4,[(FL,CA)],1.4); gull(-5,26,8,PA,RU,5,[(PA,RU)],1.8)
+gull(-3,24,8,SE,MT,4,[(SE,MT)],1.8); gull(6,20,5,FL,CA,-4,[(FL,CA)],1.4)
 # ================= sounds =================
 for a in((.95,"cloth",.30,dict(pitch=1.4)),(4.05,"cloth",.25,dict(pitch=1.6)),(5.0,"stone",.7,dict(pitch=.6)),(5.55,"stone",.6,dict(pitch=.5)),(5.3,"seagull",.25,{}),(8.0,"stone",.35,dict(pitch=1.5)),(8.5,"cloth",.35,dict(pitch=1.7)),(9.76,"splash",1.1,dict(pitch=1.25)),(10.1,"spray",.7,{}),(10.12,"drips",.6,dict(dur=.42)),(10.62,"sprinkle",.7,dict(dur=.4,pitch=.8)),(10.95,"step_gravel",.6,dict(pitch=1.3)),(11.25,"sprinkle",.7,dict(dur=.45,pitch=.85)),(11.35,"step_gravel",.5,dict(pitch=1.4)),(12.52,"cloth",.5,dict(pitch=1.5)),(12.55,"sprinkle",1.0,dict(dur=.8)),(12.95,"cloth",.45,dict(pitch=1.6)),(13.5,"sprinkle",.8,dict(dur=.95,pitch=1.2)),(15.9,"cloth",.5,dict(pitch=.8)),(16.35,"cloth",.4,dict(pitch=.8)),(19.02,"cloth",.7,dict(pitch=.9)),(19.18,"fist",.5,dict(pitch=1.2)),(19.4,"cloth",.5,dict(pitch=1.3)),(20.18,"wings",.6,dict(pitch=.8)),(20.2,"cloth",1.0,dict(pitch=.7)),(20.7,"wind",.7,dict(dur=1.0)),(21.97,"fist",.75,dict(pitch=.9)),(22.0,"cloth",.6,dict(pitch=1.0)),(23.3,"cloth",.5,dict(pitch=.7)),(23.9,"wave",.5,{}),(24.9,"wave",.4,dict(pitch=.9)),(26.6,"wave",.5,dict(pitch=.85)),(26.95,"cloth",.3,{}),(27.9,"cloth",.35,dict(pitch=1.0)),(28.62,"cloth",.40,dict(pitch=1.5)),(29.0,"cloth",.35,dict(pitch=1.6)),(31.4,"wave",.6,{}),(32.3,"seagull",.3,{}),(34.9,"cloth",.25,dict(pitch=1.6)),(30.35,"bird",.4,{}),(2.4,"bird",.35,{}),(33.6,"bird",.35,dict(pitch=1.1))): snd(a[1],a[0],a[2],**a[3])
 # ================= camera =================
@@ -425,7 +425,7 @@ LH0=av([hw(g,LA+.1) for g in VA[:3]]); LH1=av([hw(g,HA-.15) for g in VA[:3]]); H
 film([
  (HK,  *S0,                                              (HX+.028,HY-.322,HZ+.278),(HX+.002,HY+.006,HZ+.060),            sb,sb,6),
  (HK2, (HX-.255,HY-.135,HZ+.150),(HX-.004,HY+.030,HZ+.105),(HX-.235,HY-.105,HZ+.142),(HX-.006,HY+.034,HZ+.110),            hd,hd,8),
- (SE,  (.08,-4.02,Z+.15),(-.02,2.0,Z+.42),                (.06,-3.94,Z+.17),(-.04,2.0,Z+.55),                              (.17,-3.4,.6),(.1,-3.0,.6),16),
+ (SE,  (.08,-4.02,Z+.15),(-.02,2.0,Z+.42),                (.06,-3.94,Z+.17),(-.04,2.0,Z+.55),                              (.17,-3.3,.6),(.1,-2.8,.6),32),
  (MT,  (.24,-1.35,Z+.16),(.05,1.6,1.66),                 (.20,-1.15,Z+.13),(.02,.80,1.92),                                (.1,1.6,1.6),(.05,.6,1.6),16),
  (GI,  (cr[0]-.15,cr[1]-.68,Z+.085),(cr[0]-.01,cr[1]-.2,Z+.080),(cr[0]-.08,cr[1]-.47,Z+.100),(cr[0]-.005,cr[1]-.18,Z+.078),  (cr[0],cr[1]-.25,Z+.06),(cr[0],cr[1]-.20,Z+.08),10),
  (WA,  (wx+.30,wy-.72,WZ+.34),(wx-.12,wy,WZ+.10),(wx+.17,wy-.48,WZ+.22),(wx,wy,WZ+.035),      (wx-.2,wy-.1,.15),(wx,wy,.1),11),
@@ -474,4 +474,4 @@ for o in SQK:
     if o in kids(g1)+kids(g2): continue
     visible_only(o,[(HK,MT),(GI,LA),(TE,DA),(HE,END+1)])
 cut_holds(CUTS_); S.render.resolution_x,S.render.resolution_y=720,1280; S.cycles.sample_clamp_direct=6
-finish(END,{"SQ":(R,(0,0,.18)),"SE":(empty("lbS",(0,14,4.4)),(0,0,0))},exposure=.02)
+finish(END,{"SQ":(R,(0,0,.18)),"SE":(empty("lbS",(0,14,6.6)),(0,0,0))},exposure=.02)

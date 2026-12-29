@@ -46,3 +46,8 @@ Voice since 2026-12-28 (Ajiv about Yatin: "Choose some heavy strong and fast. Vo
 
 ## Maps (since 2026-12-29)
 Almost never here. Rules in lab3d/GUIDE.md, section MAPS. Never a map with modern borders and never the outline of India (wrong borders hurt viewers and are a legal risk there). A route from a holy story only as a drawn, borderless picture, and only when facts.md calls it tradition.
+
+## New tools (2026-12-29, story 11)
+- `lab3d/squirrel3d.py`: furry palm squirrel in real size (15 cm), blinks, ears, sits, runs, shakes; stripes, glow, wet and sand by `val()`. `lab3d/vanar3d.py`: furry vanaras with faces (`face`, `gaze`, `laugh`), heavy walk `strut`, `ram2` = Ram from behind. Figures in the distance: dens .4 to .55 (longer, wilder hairs, so that they still look like vanaras and never like people); never the darkest kinds far away.
+- `lab3d/look3d.py`: glow, warm colour grading, soft dark edge; only when spec.json has `"look":{"bloom":0.5,"warm":0.6,"vig":0.22}`. Haze over the sea: `haze()` in `lab3d/ep/mm_11_squirrel/scene.py` (colour follows the time of day).
+- spec.json `"head_y"` moves the headline (default 384, 258 = higher). In the first picture the headline must never cover the head of the main figure.

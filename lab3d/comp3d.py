@@ -86,7 +86,7 @@ def overlay(im,t):
         q=paper(PN[c],60,PC[c],-2.0,c); k=1 if since==0 else pop((t-since)/.22); put(im,q,64+q.width/2-34,232-(1-k)*150)
     if HEAD and t<HE+.3:
         o=max(0,(t-HE)/.3)**2
-        for i,l in enumerate(HEAD): q=paper(l,HS,CREAM if i==0 else GOLD,(-1.6,1.2)[i%2]); put(im,q,W/2+(-1 if i==0 else 1)*o*(1600 if WIDE else 1150),(130 if WIDE else 384)+i*HS*1.28)
+        for i,l in enumerate(HEAD): q=paper(l,HS,CREAM if i==0 else GOLD,(-1.6,1.2)[i%2]); put(im,q,W/2+(-1 if i==0 else 1)*o*(1600 if WIDE else 1150),sp.get("head_y",130 if WIDE else 384)+i*HS*1.28)
 lf=font("Bold",42); CY=sp.get("caption_y",950 if WIDE else 1430)
 ONLY=[int(x) for x in os.environ.get("STILLS","").split(",") if x]   # STILLS=1,40,90 python comp3d.py ep frames outfolder  -> only these pictures
 ff=None if ONLY else subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(fps),"-i","-","-vf","unsharp=5:5:0.5","-c:v","libx264","-crf","17","-preset","medium","-pix_fmt","yuv420p","v.mp4"],stdin=subprocess.PIPE)
