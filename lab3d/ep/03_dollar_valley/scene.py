@@ -294,6 +294,11 @@ def yv(t): u=min(1,(t-8.42)/2.7); return -15+20.5*(1-(1-u)**2.1)
 roll(WG2,WW2,[(8.42+.1*i,(VX-.9,yv(8.42+.1*i),0)) for i in range(29)]); rk(WG2,[(10.9,(0,0,0)),(11.12,(.07,0,0)),(11.35,(-.03,0,0)),(11.55,(0,0,0))]); visible(WG2,sp(4))
 snd("machine",8.45,.8,dur=2.2,pitch=1.2); snd("brake",10.3,.5,dur=.8); snd("metal",11.1,.7)
 FC=empty("FC",(VX+.45,7.4,0)); fcz=flagon("FZ",0,-.05,3.55,3.0,1.95,"cz"); fcz.parent=FC; parent([cyl("fzp",(0,0,2.8),.07,5.6,"wht",n=12),ball("fzb",(0,0,5.62),.15,"goldl")],FC); lk(FC,[(8,(VX+.45,7.4,-7.5)),(11.12,(VX+.45,7.4,-7.5)),(11.5,(VX+.45,7.4,.25)),(11.66,(VX+.45,7.4,-.08)),(11.8,(VX+.45,7.4,0))]); visible(FC,[(11.12,B[5])]); snd("wood_heavy",11.5,1.0); snd("cloth",11.75,.7)
+for i,(x,y,j,h,sk_) in enumerate(((-3.6,5.6,"lred",("scarf","ochr"),"brwn"),(-2.75,7.0,"blue",("cap","wine"),None),(1.2,5.2,"ochr",("wide","brwn"),None),(-4.4,7.4,"leaft",("wide","wine"),None))):
+    g=guy("VG%d"%i,j,"brwn","hair",h,s=sk_); z=max(0,hz(x,y)); a=PI+(.5 if x<0 else -.5)*0+math.atan2(-1.6-x,14)*0; visible(g["root"],sp(4)); q0=[]
+    walk(g,8.42,10.3,(VX+x*1.9,y+3.2),(VX+x,y),z=z); keys(g["root"],"rotation_euler",[(10.3,tuple(g["root"].rotation_euler)),(10.55,(0,0,PI))]); arms(g,[(10.3,(.26,.1,.9)),(10.7+.05*i,(.34,.10,1.88))]+[(10.88+.05*i+.18*k,(.30 if k%2 else .40,.10,1.80 if k%2 else 1.90)) for k in range(11)])
+    for k in("hipL","hipR","knL","knR"): keys(g[k],"rotation_euler",[(10.3,tuple(g[k].rotation_euler)),(10.5,(0,0,0))])
+    for k in range(3): t=11.15+.08*i+.42*k; lk(g["root"],[(t,(VX+x,y,z)),(t+.14,(VX+x,y,z+.16)),(t+.28,(VX+x,y,z))])
 # the name on the hillside
 NAME="JOACHIMSTHAL"; o=text3d("nmw",NAME,(0,0,0),1,"creaml",.1); bpy.context.view_layer.update(); 
 def widths(s,sz):
@@ -317,7 +322,7 @@ def nug(k):
 NG=[nug(k) for k in range(6)]; RK=[]
 for k in range(4): m=nug(20+k); m.materials.clear(); m.materials.append(M["rockb"]); RK.append(m)
 VC=(.28,1.38); q=random.Random(4); TH=13.60
-for i in range(95): a=q.uniform(0,6.28); r=math.sqrt(q.random()); x=VC[0]+.72*r*math.cos(a); z=VC[1]+.50*r*math.sin(a)+.28*(r*math.cos(a)); s=q.uniform(.07,.13); inst("ng",NG[i%6],(IX+x,rockw(x,z)-.05,z),q.random()*6,s,q.random()*6)
+for i in range(95): a=q.uniform(0,6.28); r=math.sqrt(q.random()); x=VC[0]+.66*r*math.cos(a); z=VC[1]-.05+.40*r*math.sin(a)+.28*(r*math.cos(a)); s=q.uniform(.07,.13); vis1(inst("ng",NG[i%6],(IX+x,rockw(x,z)-.05,z),q.random()*6,s,q.random()*6),[(TH,B[6])])
 for i in range(64):   # the rock in front of it breaks off
     a=q.uniform(0,6.28); r=math.sqrt(q.random()); x=VC[0]+.88*r*math.cos(a); z=VC[1]+.68*r*math.sin(a)+.28*r*math.cos(a); s=q.uniform(.15,.24); o=inst("rk",RK[i%4],(IX+x,rockw(x,z)-.17,z),q.random()*6,s); p=tuple(o.location); lk(o,[(12.9,p),(TH,p)]); toss(o,TH+.012*(i%5),14.45,p,(q.uniform(-1.1,1.1),q.uniform(-2.4,-.7),q.uniform(-.2,1.8)),s*.6,.25,(q.uniform(-7,7),q.uniform(-7,7),0))
 for i in range(18): o=inst("ns",NG[i%6],(IX+VC[0],1,VC[1]),0,q.uniform(.035,.06)); toss(o,TH+.05,14.45,(IX+VC[0]+q.uniform(-.4,.4),.9,VC[1]+q.uniform(-.2,.3)),(q.uniform(-1.2,1.2),q.uniform(-2.2,-.8),q.uniform(.6,2.6)),.04,.4,(9,5,0)); visible(o,[(TH+.05,B[6])])
@@ -535,7 +540,7 @@ closeset(sp(12,13))
 box("dw",(DX,3.2,2.2),(12,.2,5),"skyscr2",0); box("dfl",(DX,0,-.05),(12,9,.1),"floorU" if 0 else "plv",0); boxes("dwn",[(DX,3.08,.5,12,.06,1.0,0),(DX,3.05,1.02,12,.12,.08,0)],["wht"],0)
 for x in(-1.75,1.75): boxes("dwi",[(DX+x,3.05,2.3,1.0,.05,1.9,0)],["skyb"] if "skyb" in M else ["wing"],0); boxes("dwf",[(DX+x+a,3.0,2.3,.07,.1,2.0,0) for a in(-.52,0,.52)]+[(DX+x,2.99,2.3+b,1.12,.1,.07,0) for b in(-.98,-.33,.33,.98)],["wht"],0)
 # a flag with a ring of stars
-FB=empty("FB",(DX,3.0,2.95)); parent([boxes("fs",[(0,0,.42-.14*k,1.3 if 1 else 0,.03,.14,k%2) for k in range(7)]+[(-.35,-.012,.21,.60,.03,.56,2)],["redp","wht","bluep"],0)]+[ball("fst",(-.35+.19*math.cos(a),-.04,.21+.19*math.sin(a)),.028,"wht",seg=8) for a in[k*2*PI/13 for k in range(13)]],FB)
+FB=empty("FB",(DX,3.0,2.62)); parent([boxes("fs",[(0,0,.42-.14*k,1.3 if 1 else 0,.03,.14,k%2) for k in range(7)]+[(-.35,-.012,.21,.60,.03,.56,2)],["redp","wht","bluep"],0)]+[ball("fst",(-.35+.19*math.cos(a),-.04,.21+.19*math.sin(a)),.028,"wht",seg=8) for a in[k*2*PI/13 for k in range(13)]],FB)
 box("dt",(DX,.05,.93),(2.7,1.15,.12),"table",.02); boxes("dtl",[(DX+s*1.2,y,.44,.12,.12,.88,0) for s in(-1,1) for y in(-.35,.45)],["dkw"],.01); boxes("dtp",[(DX+k*.82,-.42,.45,.78,.05,.80,0) for k in(-1,0,1)]+[(DX,-.38,.45,2.4,.04,.86,1)],["us","dkw"],.015)
 def pcoin(name,ch,r,m,mt):
     c=grp(name,[lathe("pc",[(.95*r,-.03),(r,-.024),(r,.024),(.95*r,.03)],m,n=56),lathe("pr",[(.86*r,.028),(.87*r,.040),(.93*r,.040),(.94*r,.028)],m,n=56)]); 
@@ -557,7 +562,7 @@ WR=grp("WR",[box("wrb",(0,0,0),(1.30,.05,.34),"cardb",.015),fold("wrt","DOLLAR",
 HNDS=[]
 for s in(-1,1):
     h=hand("WH%d"%s,"blue" if s<0 else "wine",1.3); h.scale=(s,1,1); HNDS.append(h); P0=[(34.5,(-.05,-.55,2.35)),(34.72,(0,-.50,1.95)),(34.95,(0,-.44,1.62)),(35.06,(0,-.215,1.53))]; lk(h,[(t,(DX+x+s*.60,y+.0,z+.02)) for t,(x,y,z) in P0]+[(35.18,(DX+s*.62,-.24,1.55)),(35.50,(DX+s*1.5,-.6,2.1)),(35.9,(DX+s*2.2,-.7,2.4))]); rk(h,[(34.5,(0,-s*.45,s*.1)),(35.9,(0,-s*.45,s*.1))]); visible(h,[(34.5,35.86)])
-G3=guy("G3","blue","aww","hair",("wig","wigm"),c="blue"); G4=guy("G4","wine","aww","hair",("wig","wigm"),c="wine"); put(G3,0,DX-.50,1.35,PI-.1); put(G4,0,DX+.50,1.35,PI+.1)
+G3=guy("G3","blue","aww","hair",("wig","wigm"),c="blue"); G4=guy("G4","wine","aww","hair",("wig","wigm"),c="wine"); put(G3,0,DX-.98,.82,PI-.3); put(G4,0,DX+.98,.82,PI+.3)
 for g in(G3,G4):
     parent([box("jb",(0,.128,1.40),(.09,.03,.16),"aww",.012)],g["root"]); visible(g["root"],sp(15)); L=[(34.5,(.16,.34,1.2)),(35.1,(.16,.34,1.2))]
     for k in range(5): L+=[(35.25+.2*k-.1,(.16,.34,1.30)),(35.25+.2*k-.0,(.05,.36,1.30))]
@@ -627,7 +632,7 @@ sh=[
  (B[12],(SX-.5,-11.8,2.5),(SX,0,2.05),(SX+.3,-11.0,2.3),(SX+.05,0,1.95)),
  (B[13],(SX+.4,-11.8,2.5),(SX,0,2.05),(SX+.15,-11.2,2.3),(SX+.05,0,1.90)),
  (B[14],(DX+.25,-3.3,2.05),(DX+.05,.5,1.36),(DX+.10,-2.9,1.95),(DX+.15,.5,1.32)),
- (B[15],(DX-.25,-3.0,1.9),(DX,0,1.52),(DX+.10,-2.6,1.80),(DX,0,1.50)),
+ (B[15],(DX-.20,-3.6,1.95),(DX,0,1.50),(DX+.08,-3.25,1.85),(DX,0,1.50)),
  (B[16],(OX+1.3,-5.0,1.8),(OX,1.2,1.15),(OX+.6,-4.1,1.45),(OX+.05,.9,.95)),
  (B[17],(AX+.4,-3.6,1.7),(AX+.05,1.5,1.45),(AX+.1,-3.2,1.65),(AX+.02,1.5,1.45)),
  (B[18],(UX-.4,-3.6,1.7),(UX-.05,1.5,1.45),(UX-.1,-3.2,1.65),(UX-.02,1.5,1.45)),
