@@ -301,3 +301,24 @@ def hold2(g,L,w):
     """both hands on the sides of a thing: L=[(t,(x,y,z))] in the figure's space, w = half width"""
     for k,sx in(("L",-1),("R",1)):
         X=near([(t,ik(k,(p[0]+sx*w,p[1]-.02,p[2]))) for t,p in L]); limb(g,"sh"+k,[(t,a) for t,a,e in X]); limb(g,"el"+k,[(t,(e,0,0)) for t,a,e in X])
+
+# from 10k_25_wooden_money (2026-12-29)
+def fist(name,sleeve,L=1.2,cuff="wht"):
+    """closed hand that knocks; the arm goes to +x, the knuckles are at the origin and look to -x"""
+    e=empty(name); P=[ball("pa",(.070,0,0),.050,"skin",(1.05,1.0,.92),20),cyl("wr",(.155,0,-.004),.034,.12,"skin",rot=(0,PI/2,0)),lathe("sl",[(.050,.20),(.060,.205),(.075,.36),(.095,L)],sleeve,n=28,rot=(0,PI/2,0)),lathe("sc",[(.055,.193),(.066,.198),(.066,.232),(.058,.238)],cuff if cuff in M else sleeve,n=28,rot=(0,PI/2,0))]
+    for z in(.034,.012,-.011,-.033): v=[];f=[]; tube(v,f,crom([(.060,-.036,z),(.018,-.032,z),(.012,.004,z*.97),(.020,.034,z*.95),(.055,.036,z*.9)],5),.0155,10,.013); P.append(mesh_("fi",v,f,"skin"))
+    v=[];f=[]; tube(v,f,crom([(.085,-.030,.036),(.050,-.054,.022),(.026,-.050,-.004)],5),.017,10,.014); P+=[mesh_("th",v,f,"skin"),ball("tt",(.026,-.050,-.004),.0145,"skin",seg=10)]
+    parent(P,e); return e
+def rain(name,x0,x1,y0,y1,n,spans,h=5.0,seed=1,w=.0035,l=.20,z=0,m="spray"):
+    """falling lines over an area; the pattern repeats every 12 pictures, so it never ends. Keep y0 at least 1.5 m behind the camera, near drops look like sticks"""
+    q=random.Random(seed); v=[];f=[]; per=4.2
+    for i in range(n):
+        x,y,z0=q.uniform(x0,x1),q.uniform(y0,y1),q.uniform(0,per); ll=l*q.uniform(.6,1.2)
+        for k in range(int(h/per)+3):
+            zz=z0+k*per
+            if zz>h+per: continue
+            b=len(v); v+=[(x-w,y,zz),(x+w,y,zz),(x+w+.02,y,zz+ll),(x-w+.02,y,zz+ll)]; f.append((b,b+1,b+2,b+3))
+    o=mesh_(name,v,f,m); o.visible_shadow=False
+    for a,b in spans:
+        for g in range(fr(a),fr(b)+1): o.location=(0,0,z-per*((g-fr(a))%12)/12); o.keyframe_insert("location",frame=g)
+    const(o); visible_j(o,spans); return o
