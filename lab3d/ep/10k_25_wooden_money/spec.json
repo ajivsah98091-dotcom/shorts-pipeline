@@ -1,6 +1,113 @@
-{"title":"This Money Is Made of Wood",
-"hot":["real","money.","wood.","closed,","inside.","bread","idea.","trees.","paper","promise.","dollars.","Wooden","money!","world","$10,000","scary.","$40.","closed.","printing.","1931."],
-"head":["REAL MONEY","MADE OF WOOD"],"head_end":3.75,
-"labels":[["WA","Tenino, Washington",4.75,5.9,1],["DA","December 1931",6.1,7.4,1],["MO","$10,000 more",37.35,39.25,1],["FO","$40",45.26,46.12,1]],
-"beds":[[0,"room",1],[5.95,"rain",0.8],[9.97,"room",1],[19.58,"forest",0.8],[21.42,"room",1],[31.42,"rain",0.7],[34.38,"room",1],[46.16,"wind_soft",0.9],[48.9,"forest_birds",0.7],[50.04,"room",1]],
-"sfx":[]}
+{
+"title": "This Money Is Made of Wood",
+"hot": [
+"real",
+"money.",
+"wood.",
+"closed,",
+"inside.",
+"bread",
+"idea.",
+"trees.",
+"paper",
+"promise.",
+"dollars.",
+"Wooden",
+"money!",
+"world",
+"$10,000",
+"scary.",
+"$40.",
+"closed.",
+"printing.",
+"1931."
+],
+"head": [
+"REAL MONEY",
+"MADE OF WOOD"
+],
+"head_end": 3.6,
+"labels": [
+[
+"WA",
+"Tenino, Washington",
+4.75,
+5.9,
+1
+],
+[
+"DA",
+"December 1931",
+6.1,
+7.4,
+1
+],
+[
+"MO",
+"$10,000 more",
+37.35,
+39.25,
+1
+],
+[
+"FO",
+"$40",
+45.26,
+46.12,
+1
+]
+],
+"beds": [
+[
+0,
+"room",
+1
+],
+[
+5.95,
+"rain",
+0.8
+],
+[
+9.97,
+"room",
+1
+],
+[
+19.58,
+"forest",
+0.8
+],
+[
+21.42,
+"room",
+1
+],
+[
+31.42,
+"rain",
+0.7
+],
+[
+34.38,
+"room",
+1
+],
+[
+46.16,
+"wind_soft",
+0.9
+],
+[
+48.9,
+"forest_birds",
+0.7
+],
+[
+50.04,
+"room",
+1
+]
+],
+"sfx": []
+}
