@@ -1,0 +1,1 @@
+bash ~/kit/voice_mm.sh mm_11_squirrel "https://elevenlabsusercontent.com/database/workspace/0a95cc3c310f4b549dd4139c93261054/content_generation/1pMLTm92Ro5sEdJFoGi9/KfnYIPe7VsVoI2VMMljV/content.mp3?Expires=1798660800&KeyName=assets-cdn-key-1&Signature=-hkKrcw5epPn9h_F9N8z_498gaw=" 36
