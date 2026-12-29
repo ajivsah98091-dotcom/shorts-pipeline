@@ -12,6 +12,10 @@ for i in range(3,len(F)-2):
     around=sorted(D[max(1,i-4):i]+D[i+1:i+5])
     if not near(i) and D[i]>5 and D[i]>3.0*around[len(around)//2]+1: flag.append((i,"jump"))
     if D[i]>4 and df(F[i-1],F[i+1])<.45*D[i]: flag.append((i,"flash"))
+for c in cuts:   # the picture just before and just after a cut must belong to its shot (2026-12-29: camera jumped one picture before the cut)
+    r=round(c*fps)
+    for i,o in((r-1,D[max(1,r-6):r-1]),(r+1,D[r+2:r+7])):
+        if 0<i<len(F) and o and D[i]>3 and D[i]>2.5*sorted(o)[len(o)//2]+1: flag.append((i,"jump beside a cut"))
 run=0
 for i in range(1,len(F)+1):
     if i<len(F) and D[i]<.12: run+=1

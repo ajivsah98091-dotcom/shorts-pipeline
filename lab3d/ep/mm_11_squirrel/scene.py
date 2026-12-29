@@ -4,7 +4,7 @@ from vanar3d import *
 import lib3d,myth3d,nature3d,parts,squirrel3d,vanar3d
 visible=lib3d.visible=myth3d.visible=nature3d.visible=parts.visible=squirrel3d.visible=vanar3d.visible=visible_j
 END=36.25; q=random.Random(11); W=100.0; Z=.50; ONLY=os.environ.get("ONLY","")
-c=[0,3.68,4.60,5.98,7.68,9.30,10.58,11.86,13.46,14.58,15.56,16.86,18.56,19.96,20.58,21.76,23.18,24.46,26.46,27.28,28.46,29.68,31.10,32.98]; CUTS_=c[1:]
+c=[0,3.68,4.60,5.98,7.68,9.30,10.58,11.86,13.46,14.58,15.56,16.86,18.56,19.96,20.58,21.76,23.18,24.46,26.46,27.28,28.46,29.68,31.10,32.98]; c=[(fr(x)-1)/FPS for x in c]; CUTS_=c[1:]   # every cut exactly on a picture
 HK,HK2,SE,MT,GI,WA,SA,SH,PI_,LA,HA,TE,GR,TH,FL,CA,RA,DA,CH,HE,ST,TO,PA,RU=c
 TOD=[(HK,SE),(TO,PA),(RU,END+1)]; DAY=[(SE,FL)]; GOLD=[(FL,TO)]; DUSK=[(PA,RU)]; OLD=[(SE,TO),(PA,RU)]
 ss=lambda u:(lambda u:u*u*(3-2*u))(max(0,min(1,u)))
@@ -416,7 +416,7 @@ def film(L,end):
         t1=L[i+1][0] if i<len(L)-1 else end+eps
         for tt,p in((t,f0),(t1-eps,f1)): fo.location=p; fo.keyframe_insert("location",frame=fr(tt))
         cam.dof.aperture_fstop=st; cam.dof.keyframe_insert("aperture_fstop",frame=fr(t))
-    const(cam)
+    const(cam.data)   # only the aperture; const(cam) would freeze the camera moves
 sb=(HX,HY,HZ+.075); hd=(HX,HY+.06,HZ+.13); FQ=(FX,FY,PAL[2]+.09)
 S0=((HX+.050,HY-.372,HZ+.262),(HX+.006,HY+.012,HZ+.062))
 def hw(g,t,o=(0,.06,.07)): S.frame_set(fr(t)); bpy.context.view_layer.update(); return g["head"].matrix_world@Vector(o)
