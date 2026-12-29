@@ -1,0 +1,24 @@
+words: 746
+VOICE_OK raw 256.679184s voice 256.626939s words 746
+VOICE_LONG 256.6 s 746 words heard, 756 in the script, match 0.96
+  script: ninetyfour | heard: 94 @18.4
+  script: builds | heard: built @24.1
+  script: sixteen sixtysix | heard: 1666 @31.7
+  script: thirteen thousand | heard: 13 000 @39.4
+  script: sixty | heard: 60 @56.8
+  script: five percent | heard: 5  @67.7
+  script: eighteen thirties | heard: 1830s @120.7
+  script: eighteen seventyone | heard: 1871 @129.3
+  script: bonedry | heard: bone dry @130.9
+  script: seventeen thousand five hundred | heard: 17 500 @133.7
+  script: ninety thousand | heard: 90 000 @135.9
+  script: nineteen oh eight | heard: 1908 @167.9
+  script: thirty thousand | heard: 30 000 @174.4
+  script: seven hundred and fifty | heard: 750 @178.2
+  script:  | heard: and @181.1
+  script: ten | heard: 10 @193.7
+  script: eleven eighty | heard: 1180 @199.5
+  script: twenty twentyfour | heard: 2024 @204.9
+  script: twentynine percent | heard: 29  @207.9
+  script: twentyeight | heard: 28 @210.5
+  script: okay | heard: ok @219.3
