@@ -6,6 +6,15 @@ Ajiv, 2026-12-28: "Automate this too. As this is also connected to metricool. As
 YouTube monetization of a channel whose subscribers mostly came from paid promotion, so every video must win strangers in the feed. Best Shorts so far: "Krishna vs Creator" (54K), "3 secrets of Shivratri" (44K); the others 1.2K to 4K. Maha Shivratri is 2027-03-06.
 YouTube refuses channels that look mass-produced: every video has its own place, light, first picture and ending. Never reuse a whole shot of an earlier episode.
 
+## OUR FIRST HIT: story 10, sindoor (Instagram insights from Ajiv, 2026-12-29, 18 h after posting)
+306,737 views, 210,535 viewers, 18,400 likes, 326 new followers, average 23 of 47 s, skip rate 18.9 %. Shares not shown. Ajiv also reports about 50 new YouTube subscribers from the three 3D videos.
+Who was still watching: 100 % at 0 s, 64 % at 8 to 9 s, about 61 % at 13 s, 50 % at 14 s, 39 % at 18 s, then almost flat, about 33 % at 47 s. So:
+1. Biggest loss = 13 to 18 s, right after the jump from the statue to "Ayodhya": new place, calm picture, the exciting thing (falling sindoor) is gone. When a story jumps to the past, carry the object of the hook into the first picture there and let it move, name the new danger or secret in the first sentence, and be at the first action within 2 s.
+2. Second loss = 3 to 7 s: place and year right after the hook. Put the "why?" question directly after the hook; place and year only as a label.
+3. Whoever heard the question AND the first act stayed to the end. Joke, question of Rama, embrace: keep this second half as it is.
+4. What pulled people in: a thing everybody knows from the temple does something impossible, then "why do we do this?". One video is a hint, not proof: compare with the next ones. Never copy whole shots of story 10.
+Voices are never changed for this; use it in pictures now, and in new scripts.
+
 ## What passed a million (vidIQ, 2026-12-28; read before new scripts)
 59 Shorts above 1M views on channels under 300K subscribers, almost all from the last two months. Stories, not songs: Hanuman and the sindoor 8.7M in 6 days (channel 13.1K subscribers), 4.9M (20.2K), 2.8M (24.3K); Hanuman burns Lanka and finds Shani 5.3M (13.6K); why Ganesha has an elephant head 4.6M (76K); Vamana's three steps 2.8M (76K); Ram shares his meal with Hanuman 2.6M (24.3K). Pattern: Hanuman and Ram, one tender or funny act of love, "why do we do this today?" about a thing everybody knows from the temple, 30 to 60 s. The usual video of these channels had a few thousand views: a hit is possible for a small channel, not the rule.
 Never copy their first picture or line: find an own opening (story 10: the sindoor shell that falls off an old statue).

@@ -12,7 +12,7 @@ Stages: open > BUILDING > RENDERING > RENDERED > DRAFTED > PUBLISHING > SCHEDULE
   state.py meta NN <metricool id>     remembers that post; refuses a second one
   state.py done NN <run> k=v ..       SCHEDULED + one row with the production numbers in kit/video_log.csv + run log"""
 # CH=mm python3 lab3d/state.py ..     the same for mythical_Minds: lab3d/queue_mm.md, slots Tuesday, Thursday, Saturday 15:00 Berlin (19:30 in India), post = the Metricool id
-# CH=10kf python3 lab3d/state.py ..   the same for 10,000 Futures: lab3d/queue_10kf.md, one slot a day 18:30 since 2026-12-27, post = the Metricool id
+# CH=10kf python3 lab3d/state.py ..   the same for 10,000 Futures: lab3d/queue_10kf.md, one slot a day 18:30 from 2026-12-27, from 2027-01-04 only Monday, Wednesday, Friday, post = the Metricool id
 import csv,datetime as D,glob,io,os,re,shlex,subprocess,sys
 from zoneinfo import ZoneInfo
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); K10=os.environ.get("CH")=="10kf"; MM=os.environ.get("CH")=="mm"; HM="15:00" if MM else "18:30"; Q="lab3d/queue_mm.md" if MM else "lab3d/queue_10kf.md" if K10 else "lab3d/queue.md"; TZ=ZoneInfo("Europe/Berlin")
@@ -62,7 +62,7 @@ def taken(but=None): return {r[2]["slot"] for r in rows() if "slot" in r[2] and 
 def free(first,but=None,days=3):
     for i in range(days+1):
         d=(first+D.timedelta(i)).isoformat()
-        if d<=LAST and (first+D.timedelta(i)).weekday() in DAYS and d not in taken(but) and D.datetime.fromisoformat(d+"T"+HM).replace(tzinfo=TZ)>now()+D.timedelta(minutes=30): return d
+        if d<=LAST and (first+D.timedelta(i)).weekday() in ((0,2,4) if K10 and d>="2027-01-04" else DAYS) and d not in taken(but) and D.datetime.fromisoformat(d+"T"+HM).replace(tzinfo=TZ)>now()+D.timedelta(minutes=30): return d
 def stamp(k): k["seen"]=now().strftime("%Y-%m-%dT%H:%M"); return k
 def main(a):
     c=a[0]
