@@ -1,0 +1,1 @@
+bash ~/kit/voice_long.sh long_01_wood_house "https://elevenlabsusercontent.com/database/workspace/0a95cc3c310f4b549dd4139c93261054/content_generation/UfvPYW7FmhzoD1lRK1hO/jndQvWd0SDv6zbmIccHn/content.mp3?Expires=1798650000&KeyName=assets-cdn-key-1&Signature=utyKzdg-iBfjnZI59Uc1VbltMGc="
