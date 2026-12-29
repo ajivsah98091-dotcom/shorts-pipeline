@@ -54,3 +54,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-28T22:03Z MM 3D: scheduled #3 for 2026-12-31 15:00 (slot=2026-12-31 15:00; job=mm-10-r1; post=490938163; minutes=113; attempts=1; fails=0; unknown=0; note=flagship made in the chat with Ajiv)
 2026-12-29 09:44 UTC 3D daily: started
 2026-12-29T10:36Z MM 3D: #2 moved from 15:00 to 11:40 because Ajiv wrote 'Upload it now'; new Metricool id 491807885
+2026-12-29T11:18Z 3D daily: scheduled #50 for 2026-12-30 18:30 (slot=2026-12-30 18:30; job=3d-03-r2; post=633cae41-2390-48f1-95eb-2be3ad14e7ef; minutes=93; attempts=3d-03-r1,3d-03-r2; fails=0; unknown=0; stills=6; issue=children parented after visible() stayed visible in the first shot; flag made of square cells had a jagged edge; walls and floors too short showed slivers of sky, seen only full size in r1)
