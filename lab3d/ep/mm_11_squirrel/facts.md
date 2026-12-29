@@ -1,4 +1,4 @@
-# mythical_Minds 11_squirrel (2026-12-29). NOT approved, NO voice yet, not in the queue.
+# mythical_Minds 11_squirrel (2026-12-29). Approved by Ajiv 2026-12-29, voiced (one take, Shardul K), for Thursday 2026-12-31 15:00.
 Headline: ये तीन धारियाँ / किसकी उँगलियाँ हैं?
 Title: गिलहरी की पीठ पर तीन धारियाँ किसने बनाईं? 🐿️ राम सेतु की कथा | Ram and the Squirrel
 WHY: same story 20.8M views in 7 days on a channel with 24.6K subscribers (vidIQ 2026-12-29, G9QbTleckSY). Theirs: English dialogue, Hanuman holds a stone, one pebble. Ours: starts with the squirrel of today and the question whose fingers, then sand, thrown, caught. Never copy their pictures or lines.

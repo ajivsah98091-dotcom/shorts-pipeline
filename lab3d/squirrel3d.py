@@ -43,7 +43,7 @@ def furmat_(n):
             else: L(x,q.inputs[i])
         return q.outputs[2]
     col=A("col","Color"); st=A("st","Fac"); yy=A("yy","Fac"); dk=A("dk","Fac"); W=V("W",-.12); GL=V("GL",0); WET=V("WET",0); SA=V("SAND",0)
-    drawn=X("MULTIPLY",X("SUBTRACT",yy,W),160,True); on=X("MULTIPLY",st,drawn); c=mix(X("MULTIPLY",dk,drawn),col,(.085,.050,.028)); c=mix(on,c,(.95,.86,.66)); c=mix(X("MULTIPLY",WET,.72),c,(.075,.045,.026)); nz=N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value=95; tc=N.new("ShaderNodeTexCoord"); L(tc.outputs["Object"],nz.inputs["Vector"])
+    drawn=X("MULTIPLY",X("SUBTRACT",yy,W),160,True); on=X("MULTIPLY",st,drawn); c=mix(X("MULTIPLY",dk,drawn),col,(.085,.050,.028)); c=mix(on,c,(.95,.86,.66)); c=mix(X("MULTIPLY",WET,.42),c,(.20,.115,.062)); nz=N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value=95; tc=N.new("ShaderNodeTexCoord"); L(tc.outputs["Object"],nz.inputs["Vector"])
     c=mix(X("MULTIPLY",SA,X("MULTIPLY",X("SUBTRACT",nz.outputs[0],.36),5,True)),c,(.86,.56,.22)); L(c,B.inputs["Base Color"]); L(X("SUBTRACT",.62,X("MULTIPLY",WET,.38)),B.inputs["Roughness"])
     # the glow: all stripes a little, the moving front edge a lot
     edge=X("SUBTRACT",1,X("MULTIPLY",X("ABSOLUTE",X("SUBTRACT",yy,W)),42),True); B.inputs["Emission Color"].default_value=(1,.62,.20,1); L(X("MULTIPLY",on,X("MULTIPLY",GL,X("ADD",1,X("MULTIPLY",edge,2.2)))),B.inputs["Emission Strength"]); return m
@@ -98,13 +98,15 @@ def squirrel(name="SQ",dens=1.0,seed=1):
     fur(s,int(13000*dens),lambda p:.0052 if p.y<.022 else .0030,hc_,lambda p:(p.x*1.2,-1,.15),m,r=.00026,lift=.36,seed=seed+3,skip=lambda p:ed(p)<.0098 or math.dist(p,(0,.0465,-.0055))<.0042)
     P=[]
     for sg,k in((-1,"L"),(1,"R")):
-        ey=empty(name+"E"+k,(sg*.0195,.0160,.0075)); ey.scale=(.93,)*3; ey.parent=hd; Q["eye"+k]=ey; P=[ball("ey",(0,0,0),.0102,"eyeS",(.92,1,1.06),28),ball("hl",(sg*.0050,.0070,.0048),.0018,"eyeW",seg=10),ball("hl2",(sg*.0074,.0038,-.0038),.0011,"eyeW",seg=8)]; parent(P,ey)
-        lid=empty(name+"lid"+k); lid.parent=ey; v=[];f=[]; nu,nv=22,9
+        ey=empty(name+"E"+k,(sg*.0195,.0160,.0075)); ey.scale=(.93,)*3; ey.parent=hd; Q["eye"+k]=ey; P=[ball("ey",(0,0,0),.0102,"eyeS",(.92,1,1.06),28),ball("hl",(sg*.0047,.0065,.0045),.0016,"eyeW",seg=10),ball("hl2",(sg*.0074,.0038,-.0038),.0011,"eyeW",seg=8)]; parent(P,ey)
+        yw=empty(name+"yw"+k); yw.parent=ey; yw.rotation_euler=(0,0,-sg*1.12); lid=empty(name+"lid"+k); lid.parent=yw; v=[];f=[]; nu,nv=22,9
         for j in range(nv+1):
             a=PI*.5*j/nv
             for i in range(nu+1): t=PI*i/nu; v.append((.0109*math.cos(t)*.95,-.0113*math.sin(t)*math.cos(a)*-1*0+.0113*math.sin(t)*math.cos(a+PI/2),.0113*math.sin(t)*math.sin(a+PI/2)*1.06))
             if j: c=j*(nu+1); f+=[(c-nu-1+i,c-nu+i,c+1+i,c+i) for i in range(nu)]
-        l=mesh_("lid",v,f,m); so=l.modifiers.new("s","SOLIDIFY"); so.thickness=.0007; paint(l,lambda p,u:_lerp(BR,PALE,.18)); l.parent=lid; Q["lid"+k]=lid; lid.rotation_euler=(0,0,sg*-.0)
+        l=mesh_("lid",v,f,m); so=l.modifiers.new("s","SOLIDIFY"); so.thickness=.0007; paint(l,lambda p,u:_lerp(BR2,BR,.6)); l.parent=lid
+        if l.data.vertices[(nu+1)*4+nu//2].normal.dot(l.data.vertices[(nu+1)*4+nu//2].co)<0: l.data.flip_normals()
+        fur(l,int(900*dens),.0030,lambda p,u:_lerp(BR2,BR,u),lambda p:(0,0,1),m,r=.00022,lift=.22,seed=seed+9,jit=.12); la=curve("lash",[tuple(Vector(v[i])*1.03) for i in range(1,nu)],.00050,"eyeS"); la.parent=lid; Q["lid"+k]=lid; lid.rotation_euler=(0,0,sg*-.0)
         ea=empty(name+"A"+k,(sg*.0170,-.006,.0245)); ea.rotation_euler=(-.12,sg*.42,sg*-.35); ea.parent=hd; Q["ear"+k]=ea
         eo=fuse("ea",[e_((0,0,.0065),.0108,(.95,.34,1.10)),e_((0,.001,-.002),.0085,(.9,.55,.8))],m,.0011,2); eo.parent=ea; paint(eo,lambda p,u:_lerp(BR2,BR,u)); fur(eo,int(1500*dens),.0032,lambda p,u:_lerp(BR,GR,u),lambda p:(0,-.4,1),m,r=.00020,lift=.3,seed=seed+5,skip=lambda p:p.y>.0020 and p.z>-.001 and math.hypot(p.x,p.z-.0065)<.0078)
         parent([ball("ei",(0,.0022,.0066),.0074,"earS",(.95,.28,1.12),20)],ea)
@@ -151,7 +153,7 @@ def shake(Q,t0,t1,a=.40,hz=7.5):
         for i in range(9): Q["t%d"%i].rotation_euler=(TAILREST[i]*.7,0,.16*e*math.sin(2*PI*hz*(t-t0)-1.2-.5*i)); Q["t%d"%i].keyframe_insert("rotation_euler",frame=f)
 def lids(Q,L):
     """[(t, 0 open .. 1 closed)]"""
-    for k in "LR": keys(Q["lid"+k],"rotation_euler",[(t,(.35-2.55*v,0,0)) for t,v in L])
+    for k in "LR": keys(Q["lid"+k],"rotation_euler",[(t,(.35-2.22*v,0,0)) for t,v in L])
 def blink(Q,t,d=.13): lids(Q,[(t-.05,0),(t+.02,1),(t+d,0)])
 def tail(Q,L,wave=(0,0,0)):
     """L=[(t, list of 9 x-angles, side angle z per joint)]"""
@@ -167,7 +169,7 @@ def gallop(Q,t0,t1,path,cyc=.34,hop=.030,ph0=0,step=None,vol=.4,ease_=False,seen
     def at(s):
         s=max(0,min(D[-1]-1e-6,s)); i=next(k for k in range(len(D)-1) if D[k+1]>=s); w=(s-D[i])/max(1e-9,D[i+1]-D[i]); return Vector(P[i]).lerp(Vector(P[i+1]),w),Vector(P[i+1])-Vector(P[i])
     for f in range(fr(t0),fr(t1)+1):
-        t=(f-1)/FPS; u=(t-t0)/(t1-t0); u=1-(1-u)**1.7 if ease_ else u; p,d=at(u*D[-1]); amp=min(1,(1-u)*6) if ease_ else 1; a=2*PI*((t-t0)/cyc)+ph0; air=max(0,math.sin(a)); r.location=p+Vector((0,0,hop*air*amp)); hz=math.hypot(d.x,d.y); r.rotation_euler=(math.atan2(d.z,hz)*.8,0,math.atan2(d.y,d.x)-PI/2); [r.keyframe_insert(k,frame=f) for k in("location","rotation_euler")]
+        t=(f-1)/FPS; u=min(1,(t-t0)/(t1-t0)); u=1-(1-u)**1.7 if ease_ else u; p,d=at(u*D[-1]); amp=min(1,(1-u)*6) if ease_ else 1; a=2*PI*((t-t0)/cyc)+ph0; air=max(0,math.sin(a)); r.location=p+Vector((0,0,hop*air*amp)); hz=math.hypot(d.x,d.y); r.rotation_euler=(math.atan2(d.z,hz)*.8,0,math.atan2(d.y,d.x)-PI/2); [r.keyframe_insert(k,frame=f) for k in("location","rotation_euler")]
         c=math.cos(a); Q["body"].rotation_euler=(.24*c*amp,0,0); Q["head"].rotation_euler=(-.20*c*amp,0,0)
         for k,o in(("fl",.0),("fr",.35)): q=math.cos(a+o); Q[k+"1"].rotation_euler=(1.05*q*amp,0,0); Q[k+"2"].rotation_euler=((-.35-.55*q)*amp,0,0)
         for k,o in(("hl",.0),("hr",.30)): q=math.cos(a+PI*.95+o); Q[k+"1"].rotation_euler=(.85*q*amp,0,0); Q[k+"2"].rotation_euler=((-.25-.55*q)*amp,0,0)

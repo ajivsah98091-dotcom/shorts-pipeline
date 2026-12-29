@@ -2,6 +2,7 @@
 Adds word-synced captions, labels that follow 3D objects, voice and the real sounds of the picture. Reads script.txt, words.json, anchors.json, spec.json, voice.mp3."""
 import json,os,sys,re,glob,random,subprocess,difflib
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
+import look3d
 E,FD,OUT=sys.argv[1:4]; ROOT=os.path.dirname(os.path.abspath(__file__)); K=os.path.join(ROOT,"..","kit"); W,H=1080,1920
 A=json.load(open(E+"/anchors.json")); sp=json.load(open(E+"/spec.json")); WIDE=bool(sp.get("wide")); W,H=(1920,1080) if WIDE else (W,H); fps,N,an=A["fps"],A["frames"],A["anchors"]
 # Ajiv, 2026-12-24: "apply this new format on each and every video including the 10 futures"
@@ -92,7 +93,7 @@ ff=None if ONLY else subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo
 miss=[f for f in ONLY or range(1,N+1) if not os.path.exists(f"{FD}/f_{f:04d}.jpg")]
 assert len(miss)==0,("missing frames",miss[:20])
 for f in ONLY or range(1,N+1):
-    t=(f-1)/fps; im=Image.open(f"{FD}/f_{f:04d}.jpg").convert("RGB").resize((W,H),Image.LANCZOS); d=ImageDraw.Draw(im,"RGBA"); used=[]
+    t=(f-1)/fps; im=Image.open(f"{FD}/f_{f:04d}.jpg").convert("RGB").resize((W,H),Image.LANCZOS); im=look3d.grade(im,sp.get("look")); d=ImageDraw.Draw(im,"RGBA"); used=[]
     for k,tx,a,b,h in sp.get("labels",[]):
         if a<=t<b:
             p=pop((t-a)/.25)*pop((b-t)/.18); x,y,z=an[k][f-1]
