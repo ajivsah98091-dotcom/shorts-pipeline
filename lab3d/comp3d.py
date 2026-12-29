@@ -3,9 +3,9 @@ Adds word-synced captions, labels that follow 3D objects, voice and the real sou
 import json,os,sys,re,glob,random,subprocess,difflib
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 E,FD,OUT=sys.argv[1:4]; ROOT=os.path.dirname(os.path.abspath(__file__)); K=os.path.join(ROOT,"..","kit"); W,H=1080,1920
-A=json.load(open(E+"/anchors.json")); sp=json.load(open(E+"/spec.json")); fps,N,an=A["fps"],A["frames"],A["anchors"]
+A=json.load(open(E+"/anchors.json")); sp=json.load(open(E+"/spec.json")); WIDE=bool(sp.get("wide")); W,H=(1920,1080) if WIDE else (W,H); fps,N,an=A["fps"],A["frames"],A["anchors"]
 # Ajiv, 2026-12-24: "apply this new format on each and every video including the 10 futures"
-if not(1<=len(sp.get("head",[]))<=2): sys.exit('QA3D: FAIL spec.json has no paper headline: add "head" (one or two short lines) and "head_end", see "Paper look" in lab3d/GUIDE.md')
+if not WIDE and not(1<=len(sp.get("head",[]))<=2): sys.exit('QA3D: FAIL spec.json has no paper headline: add "head" (one or two short lines) and "head_end", see "Paper look" in lab3d/GUIDE.md')
 if "where" not in sp and not os.path.basename(os.path.abspath(E)).startswith("10k_"): sys.exit('QA3D: FAIL spec.json has no country tags: add "where" [[0,"us"],[12.3,"de"],...], see "Paper look" in lab3d/GUIDE.md')
 HI=sp.get("lang")=="hi"   # Hindi captions: spec.json "lang":"hi"
 def font(w,s):
@@ -24,14 +24,14 @@ for t,i,j,k,l in difflib.SequenceMatcher(None,[n(x) for x in S],[n(x["w"]) for x
         else: st[q]=a+(b-a)*(q-i)/(j-i); en[q]=a+(b-a)*(q-i+1)/(j-i)
 ch=[]; cur=[]
 for i,x in enumerate(S):
-    if cur and (len(cur)>=4 or len(" ".join(S[c] for c in cur)+" "+x)>17): ch.append(cur); cur=[]
+    if cur and (len(cur)>=(8 if WIDE else 4) or len(" ".join(S[c] for c in cur)+" "+x)>(36 if WIDE else 17)): ch.append(cur); cur=[]
     cur.append(i)
     if x[-1] in ".?!:,;।": ch.append(cur); cur=[]
 if cur: ch.append(cur)
 i=1
 while i<len(ch):   # no lonely last word when it still fits on the line before
     a=" ".join(S[c] for c in ch[i-1]); b=" ".join(S[c] for c in ch[i])
-    if len(ch[i])==1 and a[-1] not in ".?!:।" and len(a+" "+b)<=22: ch[i-1]+=ch.pop(i)
+    if len(ch[i])==1 and a[-1] not in ".?!:।" and len(a+" "+b)<=(42 if WIDE else 22): ch[i-1]+=ch.pop(i)
     else: i+=1
 caps=[[st[c[0]]," ".join(S[i] for i in c).upper().rstrip(",;।" if HI else ",;")] for c in ch]
 caps=[(a,(caps[i+1][0] if i+1<len(caps) else N/fps),tx) for i,(a,tx) in enumerate(caps)]
@@ -41,7 +41,7 @@ def pop(k): k=max(0,min(1,k)); return 1-(1-k)**3
 _c={}
 def capimg(tx,z):
     if (tx,z) in _c: return _c[tx,z]
-    s=104
+    s=74 if WIDE else 104
     while font("Black",s).getlength(tx)>W-110: s-=4
     f=font("Black",int(s*z)); wd=int(f.getlength(tx)); im=Image.new("RGBA",(wd+80,230)); x=40
     d=ImageDraw.Draw(im); d.text((x,121),tx,font=f,fill=(0,0,0,220),anchor="lm",stroke_width=8,stroke_fill=(0,0,0,220)); im=im.filter(ImageFilter.GaussianBlur(8)); d=ImageDraw.Draw(im)
@@ -70,7 +70,7 @@ def put(im,q,cx,cy,z=1.0):
     if z<.05: return
     if z<.995: q=q.resize((max(1,int(q.width*z)),max(1,int(q.height*z))),Image.BILINEAR)
     im.paste(q,(int(cx-q.width/2),int(cy-q.height/2)),q)
-HEAD=sp.get("head",[]); HE=sp.get("head_end",2.4); WH=sp.get("where",[]); HS=fit(max(HEAD,key=lambda x:font("Black",100).getlength(x)),118,930) if HEAD else 0
+HEAD=sp.get("head",[]); HE=sp.get("head_end",2.4); WH=sp.get("where",[]); HS=fit(max(HEAD,key=lambda x:font("Black",100).getlength(x)),104 if WIDE else 118,930) if HEAD else 0
 def country(t):
     c,since="",0
     for a,w in WH:
@@ -85,8 +85,8 @@ def overlay(im,t):
         q=paper(PN[c],60,PC[c],-2.0,c); k=1 if since==0 else pop((t-since)/.22); put(im,q,64+q.width/2-34,232-(1-k)*150)
     if HEAD and t<HE+.3:
         o=max(0,(t-HE)/.3)**2
-        for i,l in enumerate(HEAD): q=paper(l,HS,CREAM if i==0 else GOLD,(-1.6,1.2)[i%2]); put(im,q,W/2+(-1 if i==0 else 1)*o*1150,384+i*HS*1.28)
-lf=font("Bold",42); CY=sp.get("caption_y",1430)
+        for i,l in enumerate(HEAD): q=paper(l,HS,CREAM if i==0 else GOLD,(-1.6,1.2)[i%2]); put(im,q,W/2+(-1 if i==0 else 1)*o*(1600 if WIDE else 1150),(130 if WIDE else 384)+i*HS*1.28)
+lf=font("Bold",42); CY=sp.get("caption_y",950 if WIDE else 1430)
 ONLY=[int(x) for x in os.environ.get("STILLS","").split(",") if x]   # STILLS=1,40,90 python comp3d.py ep frames outfolder  -> only these pictures
 ff=None if ONLY else subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(fps),"-i","-","-vf","unsharp=5:5:0.5","-c:v","libx264","-crf","17","-preset","medium","-pix_fmt","yuv420p","v.mp4"],stdin=subprocess.PIPE)
 miss=[f for f in ONLY or range(1,N+1) if not os.path.exists(f"{FD}/f_{f:04d}.jpg")]
@@ -97,7 +97,7 @@ for f in ONLY or range(1,N+1):
         if a<=t<b:
             p=pop((t-a)/.25)*pop((b-t)/.18); x,y,z=an[k][f-1]
             if z<0: continue
-            q=paper(tx,58 if HI else 40,PC[country(t)[0]] if h else CREAM,(1.6,-1.4)[len(tx)%2]); x=max(50+q.width/2,min(W-120-q.width/2,x*W+q.width/2-34)); y=max(300,min(CY-170,y*H))
+            q=paper(tx,58 if HI else 40,PC[country(t)[0]] if h else CREAM,(1.6,-1.4)[len(tx)%2]); x=max(50+q.width/2,min(W-120-q.width/2,x*W+q.width/2-34)); y=max(70 if WIDE else 300,min(CY-(110 if WIDE else 170),y*H))
             for u in ([] if country(t)[0]=="both" else used):   # side by side: the two labels stand next to each other
                 if abs(u-y)<92: y=u+92
             used.append(y); put(im,q,x,y,p)
@@ -117,5 +117,5 @@ sound3d.sheet(E,EV,OUT,dur,"sound.jpg")
 # --- checks
 info=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration,size:stream=codec_type,width,height","-of","json",OUT]))
 D=float(info["format"]["duration"]); v=float(subprocess.check_output(["ffprobe","-v","0","-show_entries","format=duration","-of","csv=p=0",E+"/voice.mp3"]))
-vs=[s for s in info["streams"] if s["codec_type"]=="video"][0]; ok=vs["width"]==1080 and vs["height"]==1920 and len(info["streams"])==2 and D>=en[-1]+.1 and 20<D<60 and MATCH>.7   # below .7 the word timing belongs to another recording
+vs=[s for s in info["streams"] if s["codec_type"]=="video"][0]; ok=vs["width"]==W and vs["height"]==H and len(info["streams"])==2 and D>=en[-1]+.1 and 20<D<60 and MATCH>.7   # below .7 the word timing belongs to another recording
 print("QA3D:","PASS" if ok else "FAIL",f"video {D:.1f}s voice {v:.1f}s last word {en[-1]:.1f}s size {int(info['format']['size'])//1000000} MB captions {len(caps)} words matched {MATCH:.2f}"); sys.exit(0 if ok else 1)

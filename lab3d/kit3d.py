@@ -7,7 +7,7 @@ random.seed(4)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 addon_utils.enable("cycles")
 S=bpy.context.scene; FPS=24
-S.render.fps=FPS; S.frame_start=1; S.render.resolution_x,S.render.resolution_y=720,1280   # portrait before anything is measured, else labels drift to the middle
+S.render.fps=FPS; S.frame_start=1; WIDE=os.path.exists("spec.json") and bool(json.load(open("spec.json")).get("wide")); S.render.resolution_x,S.render.resolution_y=(1280,720) if WIDE else (720,1280)   # before anything is measured, else labels drift to the middle. "wide":true in spec.json = 16:9 (long videos, GUIDE_LONG.md)
 C=S.collection
 def fr(t): return int(round(t*FPS))+1
 
@@ -271,7 +271,7 @@ def world(col=(.55,.65,.85),strength=.13):
     w=bpy.data.worlds.new("w"); S.world=w; w.use_nodes=True; n=w.node_tree.nodes["Background"]; n.inputs[0].default_value=(*col,1); n.inputs[1].default_value=strength
 
 # ---------- camera ----------
-cam=bpy.data.cameras.new("cam"); co=bpy.data.objects.new("cam",cam); C.objects.link(co); S.camera=co; cam.lens=31.5; cam.sensor_fit="VERTICAL"; cam.sensor_height=36; cam.dof.use_dof=True; cam.dof.aperture_fstop=2.8
+cam=bpy.data.cameras.new("cam"); co=bpy.data.objects.new("cam",cam); C.objects.link(co); S.camera=co; cam.lens=46 if WIDE else 31.5; cam.sensor_fit="VERTICAL"; cam.sensor_height=36; cam.dof.use_dof=True; cam.dof.aperture_fstop=2.8
 tg=empty("tg"); _c=co.constraints.new("TRACK_TO"); _c.target=tg; _c.track_axis="TRACK_NEGATIVE_Z"; _c.up_axis="UP_Y"; cam.dof.focus_object=tg
 def shots(seq,end):
     """seq = [(start_s, cam_from, target_from, cam_to, target_to), ...]; hard cut at every start; never a static camera"""
@@ -299,6 +299,8 @@ def finish(end,labels,exposure=-.28,look="AgX - High Contrast"):
         def ip(x,a,b): i=max(0,min(len(a)-2,next((j for j in range(len(a)-1) if x<a[j+1]),len(a)-2))); return b[i]+(x-a[i])*(b[i+1]-b[i])/(a[i+1]-a[i])
         N=int(round(tm["end"]*FPS)); old=lambda f:1+ip((f-1)/FPS,tm["new"],tm["old"])*FPS; S["tmap"]=[round(old(f),4) for f in range(1,N+1)]; cuts=[round(ip(c,tm["old"],tm["new"]),2) for c in cuts]; now_=lambda t:round(ip(t,tm["old"],tm["new"]),3)
         snds=[[e[0],now_(e[1]),e[2]]+([dict(e[3],dur=round(now_(e[1]+e[3]["dur"])-now_(e[1]),2))] if len(e)>3 and "dur" in e[3] else e[3:]) for e in SOUNDS]
+    S["wide"]=int(WIDE)
+    if WIDE: S.render.resolution_x,S.render.resolution_y=1280,720
     S.frame_end=N; R=S.render; R.engine="CYCLES"; c=S.cycles; c.device="CPU"; c.use_adaptive_sampling=True; c.use_denoising=True; c.denoiser="OPENIMAGEDENOISE"; c.sample_clamp_indirect=4
     R.use_persistent_data=True; R.image_settings.file_format="JPEG"; R.image_settings.quality=95
     S.view_settings.view_transform="AgX"

@@ -1,0 +1,21 @@
+# Long 16:9 videos for US vs Europe (Ajiv, 2026-12-29: "Every Saturday morning one long video", "Go with number one. Just schedule it", "Great review the script and schedule it")
+One long video, first slot Saturday 2027-01-09, 15:00 Berlin, only on the US vs Europe YouTube channel. Topics after that (16 and 23 January) need Ajiv's yes to the script and to the voice first.
+GUIDE.md stays valid for look, sound, truth and saving; this file says what is different. Never touch the daily queues; a daily render always goes first.
+
+## Tools (built and tested 2026-12-29)
+- A long video is made of PARTS. Each part is a normal episode folder lab3d/ep/long_01_p1 .. p6 (voice.mp3, words.json, script.txt are already cut to length). spec.json has "wide":true, "where":[], "beds", "labels", "hot"; "head" only in p1.
+- "wide":true makes the kit render 1280x720, lens 46, captions at the bottom, output 1920x1080. comp3d.py, render3d.py and the render machine know it. Vertical videos are not changed.
+- scene.py: END = length of the part minus 1/24 (finish() adds one picture). p1 30.500, p2 44.125, p3 49.500, p4 41.917, p5 53.292, p6 37.708 s.
+- Sets are seen much wider than in a Short: the picture shows about 65 degrees sideways. Build sets wide enough, no edges, no empty sides.
+- Render: lab3d/jobs/long-01-p1-r1.txt with the folder name, one part at a time, only when no other video3d run is running or queued (about 30 to 50 minutes each; daily ones start about 11:00, 16:30, 21:00).
+- Join, on GitHub: jobs/long-01-join-r1.sh with  `bash ~/kit/join_long.sh long-01-p1-r1 long-01-p2-r1 ...`  then bash ci/wait.sh. The url is in jobs/<id>.urls. Test at home: python3 lab3d/long.py join out.mp4 a.mp4 b.mp4
+- Figures, houses, fire (nature3d, lib3d `flame` in ep/mm_01), Chicago and London streets: put what several parts need into lab3d/long01.py, so that all parts look the same.
+
+## Story material: kit/v3d/long_01_wood_house (script.txt, facts.md, storyboard.md, parts.json). Never re-voice.
+
+## Stages: the line below is the memory. Change it right after every step and save.
+STATUS long_01 | slot=2027-01-09T15:00 | voice=done | p1=open | p2=open | p3=open | p4=open | p5=open | p6=open | join=open | thumb=open | upload=open | notes=
+Values: open > built (scene ready, stills looked at) > rendering:<job> > rendered:<job> ; join and upload > the url or post id.
+
+## Checks before the upload (all must be true)
+Every part PASS; the whole joined video looked at with one picture per second, every joint with 4 pictures before and after; captions spelled as in script.txt; the hook (empty house burns, a hand lifts one nail out of the ashes) is clear without sound; a new picture every 3 to 4 s; no part looks weaker than the others; every claim, label and number is in facts.md; Germany label says "permits 2024"; map only as in the storyboard; fires show houses, light and smoke, never people suffering; voice in sync at 0:10, 2:10 and 4:10; no click at the joints.
