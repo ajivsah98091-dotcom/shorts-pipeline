@@ -2,3 +2,4 @@
 - 2026-12-27 | MM #1 | devotional_story | "राम का फेंका पत्थर क्यों डूब गया?" | facts: kit/v3d/mm_01_ram_stone/facts.md
 - 2026-12-29 11:40 | MM #2 | devotional_story | "कृष्ण को किसने तौला? सोना हारा, एक पत्ता जीता" | facts: kit/v3d/mm_02_tulsi_leaf/facts.md (Prabhat Khabar 2026; Zee News)
 - 2026-12-28 | MM #3 | devotional_story | "मूर्ति के अंदर से निकली असली मूर्ति!" | facts: kit/v3d/mm_10_sindoor/facts.md
+- 2026-12-31 | MM #4 | devotional_story | "गिलहरी की पीठ पर तीन धारियाँ किसने बनाईं?" | facts: kit/v3d/mm_11_squirrel/facts.md (Ranganatha Ramayana; Sanskriti Magazine; Indianetzone)

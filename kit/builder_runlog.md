@@ -58,3 +58,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-29T14:41Z 10K 3D: started
 2026-12-29T17:06Z 10K 3D: scheduled #41 for 2026-12-30 18:30 (slot=2026-12-30 18:30; job=10k-25-r2; post=492485967; minutes=144; attempts=10k-25-r1,10k-25-r2; fails=0; unknown=0; stills=7; issue=shadows behind a door jumped to full size because their first key lay just before the cut, seen only in the full render; put the first key on the cut)
 2026-12-29T19:41Z daily check: OK
+2026-12-29T21:31Z MM 3D: scheduled #4 for 2026-12-31 15:00 (slot=2026-12-31 15:00; job=mm-11-r4; post=492955344; minutes=116)
