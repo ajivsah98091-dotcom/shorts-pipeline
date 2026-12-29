@@ -101,7 +101,7 @@ def hus(k,wall,roof="tiler",w=2.6,d=3.4,ev=2.3,ri=3.9,timber=True):
     L=[(x,-.02,z,.55,.05,.7,0) for x,z in((-.72,1.45),(.72,1.45),(0,2.75))]+[(0,-.02,.62,.62,.06,1.24,1)]
     L+=[(x+s*.32,-.035,z,.07,.06,.82,2) for x,z in((-.72,1.45),(.72,1.45),(0,2.75)) for s in(-1,1)]+[(x,-.035,z+s*.40,.72,.06,.07,2) for x,z in((-.72,1.45),(.72,1.45),(0,2.75)) for s in(-1,1)]+[(0,-.03,ev-.02,w,.06,.10,2)]
     L+=[(s*w/2,y,1.4,.05,.6,.75,0) for s in(-1,1) for y in(1.0,2.4)]
-    o+=[boxes("hd",L,["glass","redp" if k%2 else "door","dkw" if timber else "wht"],0),box("ch",(.6,d*.6,ri-.1),(.35,.35,.9),"slab3",.01)]; return bake("hus%d"%k,grp("h",o))
+    o+=[boxes("hd",L,["glass","redp" if k%2 else "door","dkw" if timber else "wht"],0),box("ch",(.6,d*.6,ri-.1),(.35,.35,.9),"slab3",.01),box("hrg",(0,d/2,ri+.06),(.24,d+.44,.24),roof,.02,rot=(0,PI/4,0))]; return bake("hus%d"%k,grp("h",o))
 HU=[hus(0,"plaster"),hus(1,"plaster2",w=3.0,ri=4.2),hus(2,"plaster3",ev=2.7,ri=4.4),hus(3,"plaster",d=4.2,w=2.9)]
 CHU=bake("chu",grp("c",[box("n",(0,3.2,1.6),(3,5,3.2),"plaster",.02),*[box("r",(s*.85,3.2,3.85),(2.25,5.3,.14),"tiler",.02,rot=(0,s*.72,0)) for s in(-1,1)],plate("g",[[(-1.5,0),(1.5,0),(0,1.35)]],.2,"plaster",(0,.8,3.2),.004,rot=(PI/2,0,0)),box("tw",(0,.0,3.4),(1.7,1.7,6.8),"plaster",.03),lathe("sp",[(1.3,6.8),(1.25,6.95),(.55,8.6),(.05,11.2)],"con1",n=8),boxes("w",[(0,-.87,5.4,.5,.05,1.0,0),(0,-.87,3.4,.5,.05,.9,0),(0,-.87,.8,.9,.05,1.6,1)],["glass","dkw"],0),cyl("ck",(0,-.88,4.4),.36,.05,"wht",rot=(PI/2,0,0),n=20)]))
 def tile(name,ch,w=.62,h=None,m="cardb",mi="inkd",d=.06): h=h or w*1.25; t=text3d(name+"t",ch,(0,0,0),h*.86,mi,.008); t.location=(0,-d/2-.004,-h*.31); return grp(name,[box(name+"b",(0,0,0),(w,d,h),m,.012),t])
@@ -209,12 +209,13 @@ cyl("fp",(RX+3.6,32,4.5),.07,9,"wht",n=12); ball("fpb",(RX+3.6,32,9.05),.16,"gol
 def flagmesh(name,w,h,kind):
     nx,ny=(26,13) if kind=='us' else (84,56); v=[];f=[];mi=[]
     for j in range(ny+1):
-        for i in range(nx+1): v.append((w*i/nx,0,h*j/ny))
+        for i in range(nx+1):
+            wt=.5*(1-abs(2*j/ny-1)); u=i/nx if kind=='us' else (wt*i/28 if i<=28 else wt+(1-wt)*(i-28)/(nx-28)); v.append((w*u,0,h*j/ny))
     for j in range(ny):
         for i in range(nx):
             f.append((j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i)); u=(i+.5)/nx; t=(j+.5)/ny
             if kind=="us": m=2 if u<.42 and t>.46 else (0 if j%2==0 else 1)
-            elif kind=="cz": m=2 if u<.5*(1-abs(2*t-1)) else (1 if t>.5 else 0)
+            elif kind=="cz": m=2 if i<28 else (1 if t>.5 else 0)
             mi.append(m)
     me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); o=link(bpy.data.objects.new(name,me)); [me.materials.append(M[m]) for m in("redp","wht","bluep")]
     for p,m in zip(me.polygons,mi): p.material_index=m
@@ -399,7 +400,7 @@ def coinmesh(name,r=.30,t=.05,letters=False,mark="hill"):
         for s in(-1,1): P+=[box("hh",(0,-.32*r,t/2+.12*t),(.46*r,.045*r,.12*t),"silvl",.002,rot=(0,0,s*.8)),box("hd",(s*.15*r,-.32*r+.155*r,t/2+.13*t),(.07*r,.19*r,.16*t),"silvl",.003,rot=(0,0,s*.8))]
     e=grp(name,P); return bake(name,e)
 CO=coinmesh("CO"); BL=bake("BLK",grp("b",[lathe("c",[(.96*.30,-.025),(.30,-.019),(.30,.019),(.96*.30,.025)],"silvd",n=64)]))
-box("nw",(NX,3.0,2.5),(12,.2,6),"wallm",0); box("nf",(NX,0,-.05),(12,9,.1),"plv",0); boxes("nb",[(NX-2.6+1.3*i,2.85,2.2,.16,.14,4.6,0) for i in range(5)]+[(NX,2.85,3.3,6,.15,.2,0)],["dkw"],.01)
+box("nw",(NX,3.0,3.2),(12,.2,7.4),"wallm",0); box("nf",(NX,0,-.05),(12,9,.1),"plv",0); boxes("nb",[(NX-2.6+1.3*i,2.85,2.2,.16,.14,4.6,0) for i in range(5)]+[(NX,2.85,3.3,6,.15,.2,0)],["dkw"],.01)
 box("nt",(NX,0,.93),(2.3,1.0,.14),"plk",.02); boxes("ntl",[(NX+s*1.0,y,.43,.14,.14,.86,0) for s in(-1,1) for y in(-.38,.38)],["plv"],.01)
 box("ntp",(NX,-.40,.44),(2.0,.05,.80),"plk",.01); cyl("ns",(NX,.06,1.05),.36,.12,"iron",.40,n=40); THT=1.115
 KA=16.98; NC=inst("NC",CO,(NX,.06,THT+.025)); NB=inst("NB",BL,(NX,.06,THT+.025)); visible(NB,[(16.5,KA)]); visible(NC,[(KA,B[8])])
@@ -427,7 +428,7 @@ for i,ch in enumerate(LONG):
     a=math.radians(214-248*i/13); r=.785*CR_+.012; l=text3d("CL%d"%i,ch,(0,0,0),.245,"inkd" if i<12 else "redp",.022,rot=(PI/2,0,0)); e=empty("CLe%d"%i,(r*math.cos(a)*1.045,-.052,r*math.sin(a)*1.045)); l.parent=e; l.location=(0,-.01,-.089); l.rotation_euler=(PI/2,0,0); e.rotation_euler=(0,PI/2-a,0); e.parent=CE
     t=21.30+.135*i; t=t if i<12 else 21.30+.135*12+.12+.09*(i-12); sk(e,[(21.12,.001),(t,.001),(t+.12,1.35),(t+.2,.95),(t+.26,1)]); visible(e,[(t,B[10])]); snd("metal_light",t+.1,.45,pitch=1.0+.03*i)
 rk(CE,[(21.12,(0,0,-.75)),(21.55,(0,0,.10)),(22.2,(0,0,-.10)),(22.9,(0,0,.08)),(23.42,(0,0,0))]); lk(CE,[(21.12,(CX,0,2.1)),(21.34,(CX,0,1.80)),(21.44,(CX,0,1.90)),(21.54,(CX,0,1.80)),(23.4,(CX,0,1.80))]); snd("metal_plate",21.34,1.0,pitch=.7)
-box("ct",(CX,.3,.95),(6,1.9,.14),"table",.02); boxes("ctf",[(CX+k*.7,-.50,.42,.66,.08,.92,0) for k in range(-4,5)],["dkw"],.02); box("ctb",(CX,-.40,.42),(6,.05,.94),"plv",0); box("cwl",(CX,2.2,2),(9,.1,6),"wallk",0)
+box("ct",(CX,.3,.95),(6,1.9,.14),"table",.02); boxes("ctf",[(CX+k*.7,-.50,.42,.66,.08,.92,0) for k in range(-4,5)],["dkw"],.02); box("ctb",(CX,-.40,.42),(6,.05,.94),"plv",0); box("cwl",(CX,2.2,2),(9,.1,6),"wallk",0); box("cfl",(CX,0,-.10),(12,9,.1),"plv",0)
 box("cst",(CX,0,1.045),(.5,.24,.06),"dkw",.01)
 for i in range(30): k=(i%10); x,y=((-1.12,.42),(1.12,.42),(-.95,-.25) if 0 else (1.45,.05))[i//10]; inst("cs",CO,(CX+x+.01*(i%3),y,1.045+.05*k*.9),i,.82)
 for i in range(9): inst("cl",CO,(CX+(-1.0+.25*i),-.42+.10*(i%3),1.04),i,.42)
@@ -537,7 +538,7 @@ for o in list(S.objects):
     if o.name not in _seen and o.name.split(".")[0] in("CLF","CLG","lh","lh2","lh3","lh4","et","eh"): vis1(o,sp(13))
 closeset(sp(12,13))
 # ========== 14 + 15 AMERICA CHOOSES ITS OWN MONEY ==========
-box("dw",(DX,3.2,2.2),(12,.2,5),"skyscr2",0); box("dfl",(DX,0,-.05),(12,9,.1),"floorU" if 0 else "plv",0); boxes("dwn",[(DX,3.08,.5,12,.06,1.0,0),(DX,3.05,1.02,12,.12,.08,0)],["wht"],0)
+box("dw",(DX,3.2,3.2),(12,.2,7),"skyscr2",0); box("dfl",(DX,0,-.05),(12,9,.1),"floorU" if 0 else "plv",0); boxes("dwn",[(DX,3.08,.5,12,.06,1.0,0),(DX,3.05,1.02,12,.12,.08,0)],["wht"],0)
 for x in(-1.75,1.75): boxes("dwi",[(DX+x,3.05,2.3,1.0,.05,1.9,0)],["skyb"] if "skyb" in M else ["wing"],0); boxes("dwf",[(DX+x+a,3.0,2.3,.07,.1,2.0,0) for a in(-.52,0,.52)]+[(DX+x,2.99,2.3+b,1.12,.1,.07,0) for b in(-.98,-.33,.33,.98)],["wht"],0)
 # a flag with a ring of stars
 FB=empty("FB",(DX,3.0,2.62)); parent([boxes("fs",[(0,0,.42-.14*k,1.3 if 1 else 0,.03,.14,k%2) for k in range(7)]+[(-.35,-.012,.21,.60,.03,.56,2)],["redp","wht","bluep"],0)]+[ball("fst",(-.35+.19*math.cos(a),-.04,.21+.19*math.sin(a)),.028,"wht",seg=8) for a in[k*2*PI/13 for k in range(13)]],FB)
@@ -557,7 +558,7 @@ look(G1,[(31.6,.15,.3),(32.2,.05,-.2),(32.9,.2,0),(33.5,.2,.3),(33.95,.15,.7),(3
 snd("wood_light",31.95,.4); snd("cloth",32.3,.4); snd("coin",33.38,.7,pitch=.7); snd("coin_stack",33.6,.8,pitch=.7); snd("coin",34.33,1.2,pitch=.6); snd("coin",34.42,.5,pitch=.7)
 for h,a in(("PO",sp(14)),): visible(PO,a)
 # 15 the new coin gets the word
-NCN=pcoin("NCN",None,.56,"silvl","inkd"); NCN.location=(DX,-.10,1.52); rk(NCN,[(34.5,(1.36,0,-.5)),(34.78,(1.36,0,0)),(35.05,(1.36,0,0)),(35.12,(1.48,0,0)),(35.24,(1.33,0,0)),(35.4,(1.36,0,0)),(35.98,(1.36,0,.10))]); visible(NCN,sp(15)); box("nst",(DX,-.06,1.03),(.40,.22,.09),"dkw",.01); visible(S.objects["nst"],sp(15))
+NCN=pcoin("NCN",None,.56,"silvl","inkd"); NCN.location=(DX,-.10,1.565); rk(NCN,[(34.5,(1.36,0,-.5)),(34.78,(1.36,0,0)),(35.05,(1.36,0,0)),(35.12,(1.48,0,0)),(35.24,(1.33,0,0)),(35.4,(1.36,0,0)),(35.98,(1.36,0,.10))]); visible(NCN,sp(15)); box("nst",(DX,-.06,1.03),(.40,.22,.09),"dkw",.01); visible(S.objects["nst"],[(-2,-1)])
 WR=grp("WR",[box("wrb",(0,0,0),(1.30,.05,.34),"cardb",.015),fold("wrt","DOLLAR",1.14,"redp",.02,(0,-.035,-.095))]); lk(WR,[(34.5,(DX-.05,-.55,2.35)),(34.72,(DX,-.50,1.95)),(34.95,(DX,-.44,1.62)),(35.06,(DX,-.215,1.53)),(35.98,(DX,-.215,1.53))]); rk(WR,[(34.5,(.3,.35,0)),(34.8,(.1,-.10,0)),(35.06,(-.20,.0,0)),(35.98,(-.20,0,.10))]); visible(WR,sp(15)); snd("wood",35.06,1.4,pitch=.8); snd("metal_plate",35.08,.8); snd("fist",35.45,.5,pitch=1.6); snd("fist",35.65,.5,pitch=1.6); snd("cloth",34.6,.5)
 HNDS=[]
 for s in(-1,1):
