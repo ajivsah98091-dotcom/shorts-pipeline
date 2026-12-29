@@ -34,3 +34,6 @@ Voice since 2026-12-28 (Ajiv about Yatin: "Choose some heavy strong and fast. Vo
 - Metricool brand 9335946 "mythicalminds", YouTube only (channel UCpZvgc6Wxc-Wk3YUygiKDvA). Never another brand, never Instagram here (Ajiv, 2026-12-27: "Ignore insta its not possible").
 - AI label on: youtubeData isAiGeneratedContent true.
 - Metricool is paid until 2027-01-24: last slot 2027-01-23.
+
+## Maps (since 2026-12-29)
+Almost never here. Rules in lab3d/GUIDE.md, section MAPS. Never a map with modern borders and never the outline of India (wrong borders hurt viewers and are a legal risk there). A route from a holy story only as a drawn, borderless picture, and only when facts.md calls it tradition.

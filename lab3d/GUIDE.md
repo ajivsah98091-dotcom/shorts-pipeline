@@ -50,6 +50,16 @@ Ajiv: "Turn of the clap sound and bg music in the future videos instead use real
 - CHECK (all in the log and in lab3d/jobs/<id>-sound.jpg): the machine stops before the render when a name is wrong, a place is missing or an artificial sound is used. After the render look at <id>-sound.jpg with Read: one picture per second with its sounds. Every sound must belong to what you see in that picture, at the moment it happens; every visible hit, step, splash and door must have one. The log line SOUND names the seconds in which only the background can be heard: more than 2 s are only right if really nothing happens there.
 - To change only the sound: correct spec.json, then a job `bash ~/kit/recomp3d.sh <run id> <episode folder>` (3 minutes, no new render). Sounds written with snd() are in anchors.json of the old render, so for that kind use a new render or move them to spec.json first.
 
+## MAPS (Ajiv, 2026-12-29: "Great suggestion implement it from next rendering"), all channels
+Tool: `from map3d import *` (lab3d/map3d.py, read its first lines): turning globe, 3D map of Europe, the USA (with states), the world or any place; countries rise and light up, pins, routes, true-size comparison. Free data (Natural Earth, public domain).
+- USE ONE when the place itself carries the story: which countries do it which way, where it happened, how far, how big. Not for decoration: most stories need none, and one map per Short is the limit.
+- Length 2 to 4 s, on the word that names the place, always with movement (a country rises, a line grows, the globe turns). NEVER the first picture of a Short (the object of the story stays there) and never the last.
+- Every coloured country needs a source in facts.md or the Drive document. "Europe does it" is never coloured as all of Europe unless the source says so: colour only the countries the source names. No source, no map.
+- Portrait picture: make the map taller than wide (W=4, H=5.8), the camera about 45 degrees above it, the country in the middle, above the captions. Name the place with one paper label: `finish(END,{"IT":m.anchor("ITA")})` and "labels" in spec.json.
+- Call `m.done(spans)` last. Sounds come with it (wood on wood). Example with three maps: lab3d/maps/example_scene.py.
+- Borders are political. Crimea is shown with Ukraine (as the UN does). Never make a disputed border the subject, never colour Kashmir, Taiwan, Kosovo, Western Sahara or Palestine/Israel as part of a claim.
+- Existing stories and their storyboards stay as they are; a map may replace one shot if it fits these rules. The stories of the OPENING TEST keep their opening.
+
 ## Work order
 1. Print the sentences with their start and end times. Write a shot list first: one shot per idea, 2 to 4.5 s each, 9 to 14 shots.
 2. Model the objects, then the action, then the camera. Everything is timed in seconds of the voice.

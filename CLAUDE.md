@@ -50,3 +50,6 @@ Ajiv, 2026-12-26 (21:00): "Turn of the clap sound and bg music in thr future vid
 
 ## mythical_Minds: third channel (since 2026-12-28)
 Ajiv, 2026-12-28: "Automate this too. As this is also connected to metricool": Hindi devotional 3D stories on YouTube (UCpZvgc6Wxc-Wk3YUygiKDvA), Tuesday, Thursday, Saturday 15:00 Berlin, through Metricool brand 9335946 only, posted automatically once every check passes, until 2027-01-23. Rules `lab3d/GUIDE_MM.md`, queue `lab3d/queue_mm.md`, tool `CH=mm python3 lab3d/state.py`, voice Shardul K, heavy and fast (one take, only in a chat with Ajiv). Renders in the evening so that the two daily channels never wait.
+
+## Maps (since 2026-12-29)
+Ajiv, 2026-12-29, about animated maps in the videos: "Great suggestion implement it from next rendering". Tool `lab3d/map3d.py`, rules in `lab3d/GUIDE.md`, section MAPS: only where the place carries the story, 2 to 4 s, never the first picture, every coloured country with a source.
