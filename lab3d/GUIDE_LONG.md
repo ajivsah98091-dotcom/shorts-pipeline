@@ -1,5 +1,5 @@
 # Long 16:9 videos for US vs Europe (Ajiv, 2026-12-29: "Every Saturday morning one long video", "Go with number one. Just schedule it", "Great review the script and schedule it")
-One long video, first slot Saturday 2027-01-09, 15:00 Berlin, only on the US vs Europe YouTube channel. Topics after that (16 and 23 January) need Ajiv's yes to the script and to the voice first.
+One long video, first slot Saturday 2027-01-02, 15:00 Berlin (moved from 01-09; Ajiv, 2026-12-29 evening: "Okay good suggestion appply it"), only on the US vs Europe YouTube channel. Topics after that need Ajiv's yes to the script and to the voice first.
 GUIDE.md stays valid for look, sound, truth and saving; this file says what is different. Never touch the daily queues; a daily render always goes first.
 
 ## Tools (built and tested 2026-12-29)
@@ -13,8 +13,9 @@ GUIDE.md stays valid for look, sound, truth and saving; this file says what is d
 
 ## Story material: kit/v3d/long_01_wood_house (script.txt, facts.md, storyboard.md, parts.json). Never re-voice.
 
+## Only one run at a time: a run writes run=<its start> seen=<Berlin time> into STATUS at its start and after every step. If another run was seen less than 75 minutes ago, stop at once and change nothing.
 ## Stages: the line below is the memory. Change it right after every step and save.
-STATUS long_01 | slot=2027-01-09T15:00 | voice=done | p1=open | p2=open | p3=open | p4=open | p5=open | p6=open | join=open | thumb=open | upload=open | notes=
+STATUS long_01 | slot=2027-01-02T15:00 | run=none seen=none | voice=done | p1=open | p2=open | p3=open | p4=open | p5=open | p6=open | join=open | thumb=open | upload=open | notes=
 Values: open > built (scene ready, stills looked at) > rendering:<job> > rendered:<job> ; join and upload > the url or post id.
 
 ## Checks before the upload (all must be true)
@@ -26,4 +27,4 @@ Story: kit/v3d/long_mm_01_hunter (script.txt, facts.md, storyboard.md). Slot Sat
 - Voice: only after Ajiv's yes to the script, in a chat with him, one take (Shardul K, see GUIDE_MM.md), before the ElevenLabs credits renew or end on 25 January. Then jobs/long-mm-01-voice-r1.sh = `bash ~/kit/voice_mm.sh long_mm_01_hunter "<url>" <seconds>`, parts.json (six parts of 20 to 59 s, cut in pauses), `python3 lab3d/long.py split long_mm_01_hunter long_mm_01` (understands Hindi since 2026-12-29).
 - Shared things: lab3d/longmm01.py. Jobs: long-mm-01-p1-r1 and so on, long-mm-01-join-r1.
 - Metricool was paid until 2027-01-24. If it cannot post on 13 February, Ajiv uploads the finished file by hand in YouTube Studio.
-STATUS long_mm_01 | slot=2027-02-13T15:00 | script=waiting for Ajiv | voice=open | p1=open | p2=open | p3=open | p4=open | p5=open | p6=open | join=open | thumb=open | upload=open | notes=
+STATUS long_mm_01 | slot=2027-02-13T15:00 | script=approved | voice=open | p1=open | p2=open | p3=open | p4=open | p5=open | p6=open | join=open | thumb=open | upload=open | notes=
