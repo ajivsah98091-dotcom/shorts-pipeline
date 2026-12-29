@@ -1,4 +1,4 @@
-# LONG 01 storyboard. 16:9. One question: why wood? LOOPS (never close one without opening the next)
+# LONG 01 storyboard. 16:9. Times are a plan for 5:00; at Theo's usual speed the voice is about 4:10, then scale them. One question: why wood? LOOPS (never close one without opening the next)
 brick that isn't > who builds with sticks? > why did Europe stop? > law > but an OLDER order, why? > warships, no forest > America has forest, but something small is missing > nails > crazy idea > a city of thin wood > it burns > same law, so why not Europe? > money > house by mail > Sweden?! > Germany a tie > which is better? > back to the first wall
 | time | part | new picture | keeps them |
 | 0:00-0:25 | brick pulled out, bricks fall away, house still stands | 6 pictures | impossible object, no intro |
