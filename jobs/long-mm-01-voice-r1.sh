@@ -1,0 +1,1 @@
+bash ~/kit/voice_long_hi.sh long_mm_01_hunter "https://elevenlabsusercontent.com/database/workspace/0a95cc3c310f4b549dd4139c93261054/content_generation/mzBRQo18w7X6hC0cSeLy/M4hUdtoXHb9NxzsyWEAM/content.mp3?Expires=1798657200&KeyName=assets-cdn-key-1&Signature=8DXfo7Nes2YaYq2j_4DOXPjp6Q8="
