@@ -53,3 +53,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-28T20:49Z MM 3D: scheduled #2 for 2026-12-29 15:00 (slot=2026-12-29 15:00; job=mm-02-r1; post=490811417; minutes=99; attempts=1; fails=0; unknown=0; stills=6; issue=a lathe() ring closes with a flat cap and hid the leaf in the pan: use an open strip for rings; a rolling coin dips into the pan for a few pictures at 20.4 s, seen only in the full render)
 2026-12-28T22:03Z MM 3D: scheduled #3 for 2026-12-31 15:00 (slot=2026-12-31 15:00; job=mm-10-r1; post=490938163; minutes=113; attempts=1; fails=0; unknown=0; note=flagship made in the chat with Ajiv)
 2026-12-29 09:44 UTC 3D daily: started
+2026-12-29T10:36Z MM 3D: #2 moved from 15:00 to 11:40 because Ajiv wrote 'Upload it now'; new Metricool id 491807885
