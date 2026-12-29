@@ -1,0 +1,12 @@
+Final check of 10k-25-r2 (52.3 s), 2026-12-29 19:10, looked at 2 pictures per second, every cut, three full-size pictures and the sound sheet
+result PASS, QA3D PASS; voice shift 0 ms; 50 captions, words matched 0.97
+opening: the note lands on its edge like a board at 0.3 s, is knocked on at 2.0 to 2.4 s and splinters at 3.05 s; headline there from the first picture: ok
+captions and labels readable, spelled right, inside the picture, on screen with their words: ok
+flagged 0.29, 0.67, 0.71 s = the note hits the counter (meant), 26.71 s = the baker takes the note out of his mouth (meant); nothing pops in, floats or freezes inside a shot: ok
+fixed after r1: the shadows behind the door popped to full size (movement began before the cut), the car stood still, the headline stayed on the map
+objects: no broken or unintended things seen: ok
+no brand, logo, real person, weapon or real banknote; the wooden note is our own design: ok
+every sentence has its picture: ok
+claims in title, headline, labels and caption are in facts.md; the $40 / first issue sentence is in the caption: ok
+sound: no music, 152 real sounds, placed beside their movements: ok (not listened to by a person)
+look compared with 10k_26: at least as good, more places and people
