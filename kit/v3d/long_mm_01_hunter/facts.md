@@ -1,0 +1,12 @@
+# mythical_Minds long 1: the hunter of Shivratri (2026-12-29). 16:9, about 4 minutes
+Title: शिकारी ने तीर चढ़ाया, और शिव प्रसन्न हो गए! 😱 महाशिवरात्रि की कथा | Shivratri Katha   (at most 100 characters)
+Headline (part 1): शिकारी ने तीर चढ़ाया / शिव प्रसन्न हो गए!
+SOURCE OF THE STORY: Shiva Purana, Kotirudra Samhita, chapter 40.
+- Verse list https://vedapath.app/en/shiva-purana/kotirudra/40 : 4 Gurudruha, strong and cruel; 5-7 kills deer, steals, does not know the day; 8-10 family begs for food, finds nothing until sunset; 15 climbs a bilva tree with water; first watch doe, asks him what he intends, offers her body, wants to leave her children with her sister, swears by truth; second watch her sister; third watch the stag, "a body not used for others is wasted", hunter says nobody came back; 67-76 the three argue who goes, the children come too; 77-78 he aims once more, water and leaves fall, fourth worship; 80-85 he lowers the arrow and lets them go; 86 THEN Shiva appears; 87-91 new name Guha, Shringaverapura, Rama will come to his house; 93-94 the deer are freed and go to heaven.
+- Same, retold with sources and other versions (Skanda, Garuda Purana): https://hindutone.com/festivals/masik-shivaratri-vrat-katha/ ; same story told by a column: https://openthemagazine.com/columns/a-hunters-penance
+- Popular version with another name (Chitrabhanu, moneylender, three does and a stag): https://www.bhaktibharat.com/amp/katha/shivaratri-vrat-katha . NOT used.
+- Guha, ruler of the Nishadas, friend of Rama "dear as his own life": Valmiki Ramayana, Ayodhya 50 https://sanskritdocuments.org/sites/valmikiramayan/ayodhya/sarga50/ayodhya_50_prose.htm
+- 6 March 2027 in India: https://www.prokerala.com/festivals/maha-shivaratri.html
+OURS, not in the text: "the stove stayed cold", "he laughed", "deer family eats the whole house full", fast/vigil/worship put side by side, and the last thought (Shiva came when the arrow came down; the order of the verses is right: arrow down 80-85, Shiva 86). Never call these quotes from the Purana.
+CAPTION MUST: यह कथा शिव पुराण (कोटिरुद्र संहिता, अध्याय 40) पर आधारित है। दूसरे पुराणों और लोककथाओं में शिकारी का नाम और कुछ बातें अलग हैं। संवाद सरल शब्दों में हैं।
+PICTURE: no arrow ever flies, no wound, no dead animal. Deer gentle, with real eyes, never comic. Shiva only as light, silhouette or from behind (jata, moon, trishul), never dot eyes. Shivling simple, never touched by feet; the hunter climbs down on the other side. Rama only from behind. No real temple, no copy of a film or painting.

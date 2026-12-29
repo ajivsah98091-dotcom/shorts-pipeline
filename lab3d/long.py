@@ -4,7 +4,7 @@ python3 lab3d/long.py join <out.mp4> <part1.mp4> ...       puts finished parts t
 import json,os,re,subprocess,sys,difflib
 R=os.path.dirname(os.path.abspath(__file__)); F=24
 def split(src,name):
-    K=f"{R}/../kit/v3d/{src}"; W=json.load(open(K+"/words.json"))["words"]; P=json.load(open(K+"/parts.json")); S=open(K+"/script.txt").read().split(); n=lambda x:re.sub(r"[^a-z0-9]","",x.lower())
+    K=f"{R}/../kit/v3d/{src}"; W=json.load(open(K+"/words.json"))["words"]; P=json.load(open(K+"/parts.json")); S=open(K+"/script.txt").read().split(); n=lambda x:re.sub(r"[^a-z0-9\u0900-\u0963\u0966-\u097f]","",x.lower())
     st=[None]*len(S); T=[n(w["w"]) for w in W]
     for t,i,j,k,l in difflib.SequenceMatcher(None,[n(x) for x in S],T,autojunk=False).get_opcodes():
         for q in range(i,j): st[q]=W[k+q-i]["s"] if t=="equal" else (W[min(k,len(W)-1)]["s"]+(W[max(k,l-1)]["e"]-W[min(k,len(W)-1)]["s"])*(q-i)/max(1,j-i) if l>k else W[min(k,len(W)-1)]["s"]-.01)

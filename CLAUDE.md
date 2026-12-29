@@ -56,3 +56,4 @@ Ajiv, 2026-12-29, about animated maps in the videos: "Great suggestion implement
 
 ## Long videos (since 2026-12-29)
 Ajiv, 2026-12-29: "Every Saturday morning one long video on us vs eu ?", "Go with number one. Just schedule it", "Great review the script and schedule it". First one: "Why American Houses Are Made of Wood", US vs Europe YouTube, Saturday 2027-01-09 15:00 Berlin, made by its own scheduled task (1 to 8 January, 04:37). Rules, tools and the STATUS line: `lab3d/GUIDE_LONG.md`. Later long videos need his yes to script and voice first.
+Ajiv, 2026-12-29 (evening): "Schedule long video too": one long Hindi video for mythical_Minds, the hunter of Shivratri, Saturday 2027-02-13 15:00 Berlin, made by its own scheduled task (1 to 10 February). STATUS line at the end of `lab3d/GUIDE_LONG.md`. 10,000 Futures posts only Monday, Wednesday, Friday from 2027-01-04.

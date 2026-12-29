@@ -19,3 +19,11 @@ Values: open > built (scene ready, stills looked at) > rendering:<job> > rendere
 
 ## Checks before the upload (all must be true)
 Every part PASS; the whole joined video looked at with one picture per second, every joint with 4 pictures before and after; captions spelled as in script.txt; the hook (empty house burns, a hand lifts one nail out of the ashes) is clear without sound; a new picture every 3 to 4 s; no part looks weaker than the others; every claim, label and number is in facts.md; Germany label says "permits 2024"; map only as in the storyboard; fires show houses, light and smoke, never people suffering; voice in sync at 0:10, 2:10 and 4:10; no click at the joints.
+
+# mythical_Minds: long Hindi video for Maha Shivratri (Ajiv, 2026-12-29: "Schedule long video too")
+Story: kit/v3d/long_mm_01_hunter (script.txt, facts.md, storyboard.md). Slot Saturday 2027-02-13, 15:00 Berlin (19:30 in India), three weeks before 6 March, only YouTube mythical_Minds (UCpZvgc6Wxc-Wk3YUygiKDvA, Metricool brand 9335946). Same tools and checks as above, with these differences:
+- GUIDE_MM.md wins for look, respect, Hindi text and caption (section OUR FIRST HIT: the object of the hook travels through the whole video). spec.json also has "lang":"hi"; headline, labels and captions in Hindi at 16:9 were tested as stills on 2026-12-29 and fit.
+- Voice: only after Ajiv's yes to the script, in a chat with him, one take (Shardul K, see GUIDE_MM.md), before the ElevenLabs credits renew or end on 25 January. Then jobs/long-mm-01-voice-r1.sh = `bash ~/kit/voice_mm.sh long_mm_01_hunter "<url>" <seconds>`, parts.json (six parts of 20 to 59 s, cut in pauses), `python3 lab3d/long.py split long_mm_01_hunter long_mm_01` (understands Hindi since 2026-12-29).
+- Shared things: lab3d/longmm01.py. Jobs: long-mm-01-p1-r1 and so on, long-mm-01-join-r1.
+- Metricool was paid until 2027-01-24. If it cannot post on 13 February, Ajiv uploads the finished file by hand in YouTube Studio.
+STATUS long_mm_01 | slot=2027-02-13T15:00 | script=waiting for Ajiv | voice=open | p1=open | p2=open | p3=open | p4=open | p5=open | p6=open | join=open | thumb=open | upload=open | notes=
