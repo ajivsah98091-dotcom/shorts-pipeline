@@ -56,3 +56,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-29T10:36Z MM 3D: #2 moved from 15:00 to 11:40 because Ajiv wrote 'Upload it now'; new Metricool id 491807885
 2026-12-29T11:18Z 3D daily: scheduled #50 for 2026-12-30 18:30 (slot=2026-12-30 18:30; job=3d-03-r2; post=633cae41-2390-48f1-95eb-2be3ad14e7ef; minutes=93; attempts=3d-03-r1,3d-03-r2; fails=0; unknown=0; stills=6; issue=children parented after visible() stayed visible in the first shot; flag made of square cells had a jagged edge; walls and floors too short showed slivers of sky, seen only full size in r1)
 2026-12-29T14:41Z 10K 3D: started
+2026-12-29T17:06Z 10K 3D: scheduled #41 for 2026-12-30 18:30 (slot=2026-12-30 18:30; job=10k-25-r2; post=492485967; minutes=144; attempts=10k-25-r1,10k-25-r2; fails=0; unknown=0; stills=7; issue=shadows behind a door jumped to full size because their first key lay just before the cut, seen only in the full render; put the first key on the cut)
