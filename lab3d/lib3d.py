@@ -310,7 +310,7 @@ def fist(name,sleeve,L=1.2,cuff="wht"):
     v=[];f=[]; tube(v,f,crom([(.085,-.030,.036),(.050,-.054,.022),(.026,-.050,-.004)],5),.017,10,.014); P+=[mesh_("th",v,f,"skin"),ball("tt",(.026,-.050,-.004),.0145,"skin",seg=10)]
     parent(P,e); return e
 def rain(name,x0,x1,y0,y1,n,spans,h=5.0,seed=1,w=.0035,l=.20,z=0,m="spray"):
-    """falling lines over an area; the pattern repeats every 12 pictures, so it never ends. Keep y0 at least 1.5 m behind the camera, near drops look like sticks"""
+    """falling lines over an area; the pattern repeats every 12 pictures, so it never ends. Keep y0 at least 1.5 m in front of the camera, near drops look like sticks"""
     q=random.Random(seed); v=[];f=[]; per=4.2
     for i in range(n):
         x,y,z0=q.uniform(x0,x1),q.uniform(y0,y1),q.uniform(0,per); ll=l*q.uniform(.6,1.2)
