@@ -1,0 +1,6 @@
+job=mm-11-r2 ep=mm_11_squirrel result=PASS rc=0 frames=871/871
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/mm-11-r2/final.mp4
+SOUND: 60 sounds, 5 places, no music; quietest second without the voice -36 dB; seconds with only the background: 17.0-19.0
+QA3D: PASS video 36.3s voice 35.7s last word 35.7s size 62 MB captions 37 words matched 1.00
+MOTION: 23 planned cuts, voice shift +0 ms (match 0.98)
+LOOK AT: nothing unusual
