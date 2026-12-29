@@ -7,7 +7,7 @@
 24 SCHEDULED slot=2026-12-27 job=10k-24-r2 ep=38 post=488441404 title="They Paid Cash for Rat Tails" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=-7141946373568507920"
 17 SCHEDULED slot=2026-12-28 job=10k-17-r1 ep=39 post=488565349 title="He Traded a Paperclip for a House" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=5995479787876929427"
 14 SCHEDULED slot=2026-12-29 job=10k-14-r1 ep=40 post=490273796 title="This One Coin Weighs 43 Pounds" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=-5215619331688152726"
-25 BUILDING run=2026-12-29T1541 slot=2026-12-30 start=2026-12-29T15:42 seen=2026-12-29T15:42
+25 RENDERING run=2026-12-29T1541 slot=2026-12-30 start=2026-12-29T15:42 seen=2026-12-29T16:16 job=10k-25-r1
 18 open
 13 open
 20 open
