@@ -21,7 +21,7 @@ MOOD=dict(street=((.70,.80,1),1.15,(.80,.88,.95),(.30,.55,.90),1.1,(1,.88,.70),4
  grey=((.70,.76,.84),.70,(.80,.82,.84),(.52,.60,.70),1.0,(1,.95,.88),1.7,(-4,-6,8)),
  studio=((.80,.84,.95),.46,(.86,.60,.34),(.55,.30,.14),.9,(1,.92,.80),2.9,(-4,-5,7)),
  studiob=((.76,.84,1),.48,(.34,.55,.68),(.10,.24,.40),.9,(1,.93,.82),2.9,(-4,-5,7)),
- inside=((.60,.52,.46),.22,(.12,.07,.04),(.05,.03,.02),.7,(1,.72,.42),1.5,(-5,-5,6)))
+ inside=((.66,.57,.50),.36,(.12,.07,.04),(.05,.03,.02),.7,(1,.76,.48),2.3,(-5,-5,6)))
 def mood(L):
     w=bpy.data.worlds.new("w"); S.world=w; w.use_nodes=True; nt=w.node_tree; N=nt.nodes; K=nt.links.new; bg=N["Background"]; b2=N.new("ShaderNodeBackground"); ms=N.new("ShaderNodeMixShader"); lp=N.new("ShaderNodeLightPath")
     tc=N.new("ShaderNodeTexCoord"); s=N.new("ShaderNodeSeparateXYZ"); K(tc.outputs["Generated"],s.inputs[0]); r=N.new("ShaderNodeMapRange"); r.interpolation_type="SMOOTHSTEP"; r.inputs["From Min"].default_value=.0; r.inputs["From Max"].default_value=.42; K(s.outputs[2],r.inputs["Value"]); mx=N.new("ShaderNodeMix"); mx.data_type="RGBA"; K(r.outputs[0],mx.inputs[0]); K(mx.outputs[2],b2.inputs[0])
@@ -443,3 +443,48 @@ def paperhouse(name,loc,s=1.0,m="paper"):
     for s_,k in((-1,"rf"),(1,"rb")):
         q=empty(name+k,(0,0,h+g+.004)); b=B(); L=math.hypot(g,d/2)+.025; b.box(0,s_*L/2,0,w+.04,L,T,m); o=b.obj(name+k+"o",bev=0); o.parent=q; q.parent=e; q.rotation_euler=(-s_*math.atan2(g,d/2),0,0); H[k]=q
     e.scale=(s,)*3; return e,H
+# ================= from part 2 on =================
+def loft(b,rows,m,closed=False,caps=True):
+    """skin over rows of points (all rows the same length)"""
+    n=len(rows[0]); F=[]
+    for i in range(len(rows)-1):
+        for k in range(n if closed else n-1): j=(k+1)%n; F.append((i*n+k,(i+1)*n+k,(i+1)*n+j,i*n+j))
+    if caps: F+=[tuple(range(n)),tuple((len(rows)-1)*n+i for i in range(n))[::-1]]
+    return b.poly([p for r in rows for p in r],F,m)
+def ship(name,loc,s=1.0,guns=True,sails=True):
+    """old sailing ship, 22 m, bow to +x, water line at z=0"""
+    fabric_("sail",(.82,.74,.58)); b=B(); xs=[-10+20*i/24 for i in range(25)]
+    def hw(x): u=(x+10)/20; return 2.75*(1-max(0,(u-.55)/.45)**2.4)*(1 if u>.12 else .80+1.66*u)+.03
+    def dk(x): u=x/10; return 2.0+1.5*max(0,-u-.15)**1.2*1.6+.9*max(0,u-.45)
+    R1=[]
+    for x in xs:
+        w,d=hw(x),dk(x); q=max(0,(x-7)/3); K=-1.6+1.9*q*q; R1.append([(x+(.9*q)*(k/16-.0),(-1 if k<8 else 1)*w*abs(math.sin(abs(k-8)/8*PI/2))**.55*(1-.12*max(0,(abs(k-8)/8-.6)/.4)),K+(d-K)*(abs(k-8)/8)**1.35) for k in range(17)])
+    loft(b,R1,"tarredx"); 
+    for s_ in(-1,1):
+        for z_,m,h_ in((.62,"goldm_" if "goldm_" in M else "freshx",.30),(1.25,"oakbx",.12)):
+            for x,x2 in zip(xs[1:-2],xs[2:-1]): f=lambda X:(X+.9*max(0,(X-7)/3)*.8,s_*(hw(X)*.985+.02),z_*dk(X)/2.0); b.bar(f(x),f(x2),.09,h_,m)
+        if guns: [b.box(-7+i*1.6,s_*(hw(-7+i*1.6)+.03),.62*dk(-7+i*1.6)/2.0,.46,.10,.42,"hole") for i in range(9)]; [b.cyl(-7+i*1.6,s_*(hw(-7+i*1.6)+.20),.62*dk(-7+i*1.6)/2.0,.10,.45,"nail",10,rot=(PI/2,0,0)) for i in range(9)]
+        for x,x2 in zip(xs[1:-1],xs[2:]): b.bar((x,s_*hw(x)*.90,dk(x)+.35),(x2,s_*hw(x2)*.90,dk(x2)+.35),.10,.10,"oakbx"); b.bar((x,s_*hw(x)*.90,dk(x)-.1),(x,s_*hw(x)*.90,dk(x)+.35),.07,.07,"oakbz")
+    for x in xs[1:-1]: b.box(x,0,dk(x)-.22,.86,2*hw(x)*.90,.08,"freshx")
+    b.box(-9.9,0,2.2,.12,4.0,2.4,"oakby"); [b.box(-9.98,(i-1.5)*.95,2.6,.05,.62,.8,"lit2") for i in range(4)]; b.bar((9.0,0,2.9),(14.2,0,5.0),.24,.24,"oakbx")
+    M_=[(-6.0,11.0),(0,14.5),(5.4,12.4)]; S_=[]
+    for mx,h in M_:
+        b.cyl(mx,0,h/2+.6,.24,h,"oakbz",12,.11); b.cyl(mx,0,h*.60,.85,.35,"oakbz",14,.95)
+        for zz,wy,hh in((h*.33+1.1,3.9,h*.30),(h*.63+.9,3.1,h*.25),(h*.88+.7,2.0,h*.16)):
+            b.bar((mx+.25,-wy,zz+hh*.5),(mx+.25,wy,zz+hh*.5),.15,.15,"oakbx")
+            if sails: loft(b,[[(mx+.35+1.0*math.sin(PI*u)*math.sin(PI*(.12+.80*v)),-wy*.94*(1+.06*u)+2*wy*.94*(1+.06*u)*v,zz+hh*.5-hh*1.02*u) for v in[k/8 for k in range(9)]] for u in[j/6 for j in range(7)]],"sail",caps=False)
+        for s_ in(-1,1): [b.bar((mx-.6+.6*k,s_*2.55,dk(mx)+.3),(mx,s_*.2,h*.58),.035,.035,"ink") for k in range(3)]
+        b.poly([(mx,0,h+1.0),(mx+1.7,.15,h+.8),(mx,0,h+.45)],[(0,1,2)],"cRd")
+    o=b.obj(name+"o",bev=0); e=empty(name,loc); o.parent=e; e.scale=(s,)*3; return e
+def stump(b,x,y,z=0,r=.34): b.cyl(x,y,z+.18,r*1.15,.40,"trunk",12,r*.95); b.cyl(x,y,z+.385,r*.92,.03,"cut",12)
+def city(x0,rows,cols,meshes,dy=11.2,dx=4.66,y0=0,seed=0,spans=None):
+    """rows of houses back to back with narrow streets; returns the places [(x,y,facing)]"""
+    q=random.Random(seed); P=[]
+    for j in range(rows):
+        for k,(rz,yy) in enumerate(((0,0),(PI,5.3))):
+            for i in range(cols):
+                x=x0+(i-(cols-1)/2)*dx+(j%2)*1.5+q.uniform(-.05,.05); y=y0+j*(dy+4.6)+yy; inst("ct",meshes[q.randrange(len(meshes))],(x,y,0),rz); P.append((x,y,rz))
+    return P
+def brickobj(m="bricksolid"):
+    """one loose brick .215 x .10 x .065"""
+    if m not in M: bump(m_(m,(.50,.13,.07),.85),22,.5,.006); [bump(m_(m+str(i),c,.85),22,.5,.006) for i,c in enumerate(((.52,.14,.075),(.42,.095,.052),(.58,.19,.105)))]

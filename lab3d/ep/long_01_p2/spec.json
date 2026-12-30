@@ -1,0 +1,4 @@
+{"title":"Why American Houses Are Made of Wood","wide":true,"where":[],"look":{"bloom":0.45,"warm":0.5,"vig":0.18},
+ "hot":["September","sixteen","sixty-six","bakery","fire","wood","thirteen","thousand","law","brick","stone","safer","comely","Prettier","strange","king","trees","warships","England","forest","five","percent","precious"],
+ "labels":[["SEP","September 1666",0.7,2.35,1],["GON","13,200 houses",9.5,11.4,1],["KIN","1605",26.1,27.6,1],["BRI","Britain, around 1900: 5%",37.2,38.85,1]],
+ "beds":[[0,"night",0.9],[2.4,"fire_near",0.9],[4.15,"fire",1],[5.95,"fire_near",0.9],[7.45,"fire",1],[9.35,"wind_soft",0.9],[11.45,"room",0.8],[13.2,"street_quiet",0.7],[17.1,"wind_soft",0.7],[18.7,"street_quiet",0.8],[20.4,"birds",0.8],[22.65,"room",0.8],[25.9,"room",0.8],[27.5,"warehouse",0.8],[29.5,"room",0.8],[31.15,"forest_birds",0.9],[32.6,"sea",0.9],[33.65,"forest",0.8],[35.6,"wind_soft",0.7],[38.9,"birds",0.6],[41.4,"room",0.8]],"sfx":[]}
