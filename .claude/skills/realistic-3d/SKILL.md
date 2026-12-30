@@ -48,3 +48,6 @@ Status 2026-12-25: chosen by Ajiv for every new 10,000 Futures video. Never for 
 - Test pictures: `try.sh` (several at once are fine). Full clip: `clip.sh <id> "<scene.py> <frames>"` (about 35 min each, clips queue). Join + captions: see `jobs/10k-11-r2.sh` (it makes the ignored anchors.json itself).
 - Look for: objects that float beside a hand (move the person closer, arms reach about 0.5 m), stacks that do not touch, clothes shining through a hem (`tuck`), faces hidden by caps or fringes, planes that must face the camera, upper third free in the first shot for the headline.
 - Download the published file completely and compare its size before posting.
+
+## Ready people who speak (2026-12-30)
+First choice for modern people: lab3d/real/rbox.py (115 people, movements, mouth shapes), see lab3d/GUIDE.md, section PEOPLE WHO SPEAK. MPFB stays the choice for Indian and historical figures. Skin lesson: a colour multiplied into every skin map turns red or orange; use the skin map as it is or change it once.
