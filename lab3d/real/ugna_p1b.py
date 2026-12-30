@@ -65,8 +65,7 @@ drops(26,lambda t:(HX,HY,.80+HZ),lambda q:(q.gauss(0,.25),q.gauss(-.1,.25),q.uni
 drops(90,lambda t:(LX+.085*math.cos(t*37),LY+.085*math.sin(t*37),.205),lambda q:(q.gauss(0,.10),q.gauss(0,.10),-.1),2.6,N/FPS,.0,seed=8,me=D1,spread=.004)
 wet=bpy.data.objects.new("wet",None); C.objects.link(wet); wet.location=(LX,LY,0)
 for t,s in((0,.07),(2.5,.14),(4.0,.34)): wet.scale=(s,s,s); wet.keyframe_insert("scale",frame=F(t))
-g1,_=ground("near",5.0,0,0,wet=wet); g2,_=ground("far",240,0,60,n=60,amp=.0,scale=3.2)
-g2.location.z=-.035
+g2,_=ground("far",460,0,120,n=60,amp=.0,scale=2.4,wet=wet)
 for i in range(70):   # small stones and clods
     r=random.Random(i); a=r.uniform(-3,3); b=r.uniform(-1.6,6); 
     if abs(a)<.35 and b<.4: continue
@@ -77,9 +76,8 @@ hills(260,16,(.36,.27,.22),2); hills(170,8,(.42,.29,.20),7); baretree(-4.2,13,1.
 sunny(58,24,e=6.0,col=(1,.76,.48),sky=.75); haze((16,34,80),(.02,.05,.13),col=(1,.78,.50),e=1.0)
 for o in S.objects:
     if o.name.startswith("Plane"): o.scale=(900,300,1)
-fill((1.6,-2.0,1.2),(0,-.5,.6),26,1.3,(1,.90,.78))
 for k_,(x_,y_,s_) in enumerate(((9,24,1.1),(-17,38,1.5),(26,60,1.7),(-38,85,1.6))): baretree(x_,y_,s_,seed=11+k_)
-camera([(30,8,(1.5,-3.2,1.25),(0,-.4,.55),(7.5,-19,11.5),(-1.0,9,0))],shake=.01)
+camera([(30,8,(2.4,-4.9,1.9),(0,-.2,.55),(7.5,-19,11.5),(-1.0,9,0))],shake=.01)
 # water runs over the rim and down the belly of the lota
 OUTP=[(r,z) for r,z in LP[3:16]][::-1]
 for i,(a,t0) in enumerate(((-1.9,2.55),(-1.2,2.7),(-.5,2.85),(-2.7,2.8),(.4,3.0),(-1.55,3.05))):
