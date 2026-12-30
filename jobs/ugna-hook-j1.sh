@@ -1,0 +1,3 @@
+set -e; W=$(mktemp -d); cd "$W"; gh run download 52749137189 -R "$GITHUB_REPOSITORY" -p 'fr-*' -D a; mkdir f; find a -name '*.jpg' -exec mv {} f/ \;; ls f | wc -l
+S="$REPO/lab3d/sounds"; ffmpeg -y -v error -framerate 24 -pattern_type glob -i 'f/*.jpg' -i "$REPO/lab3d/ep/long_mm_02_p1/voice.mp3" -stream_loop -1 -i "$S/water_flow-1.mp3" -i "$S/pour-1.mp3" -stream_loop -1 -i "$S/wind-1.mp3" -filter_complex "[0:v]scale=1920:-2:flags=lanczos[v];[1:a]volume=1[a1];[2:a]volume=.30[a2];[3:a]volume=.55[a3];[4:a]volume=.22[a4];[a1][a2][a3][a4]amix=inputs=4:normalize=0,alimiter=limit=.9,afade=t=out:st=3.9:d=.14[a]" -map "[v]" -map "[a]" -t 4.04 -c:v libx264 -crf 15 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart final.mp4
+ls -la final.mp4; echo "$W/final.mp4" >> "$PUBLISH"
