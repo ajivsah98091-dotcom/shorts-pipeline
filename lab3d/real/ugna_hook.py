@@ -9,7 +9,7 @@ U=Actor(ur,ground=.0); U.curl("l",74); U.curl("r",74)
 HX,HY,HZ=.0,-.56,-.04; tl=bpy.data.objects.new("TL",None); C.objects.link(tl); trr=bpy.data.objects.new("TR",None); C.objects.link(trr); U.grip("l",tl); U.grip("r",trr)
 for f in range(1,N+1):
     t=(f-1)/FPS; w=math.sin(t*3.6-1.1); s=.5+.5*w
-    U.pose(f,0,0,0,drop=.42,hip=.10,feet=((-.24,.02,62),(-.27,.02,62)),bend=(16+2*s,16+3*s,14+2*s),twist=7*w,side=2*w,neck=22,head=(24,4,0),armL=(36,46,-74,22),armR=(36,34,-66,22),spread=14)
+    U.pose(f,0,0,0,drop=.42,hip=.10,feet=((-.24,.02,62),(-.27,.02,62)),bend=(16+2*s,16+3*s,14+2*s),twist=4*w,side=2*w,neck=22,head=(28,0,0),armL=(36,46,-74,22),armR=(36,34,-66,22),spread=14)
     tl.location=(HX+.030+.030*s,HY-.012*w,.93+HZ-.022*s); trr.location=(HX-.030-.030*s,HY-.005+.014*w,.785+HZ+.03*s)
     for o in(tl,trr): o.keyframe_insert("location",frame=f)
 S.frame_set(1); hd=bonepos(ur,"head"); ht=bonepos(ur,"head",True); print("HEAD",tuple(round(q,3) for q in hd),tuple(round(q,3) for q in ht),"HANDS",[tuple(round(q,3) for q in bonepos(ur,n)) for n in("hand_l","hand_r","middle_01_l","middle_01_r","index_03_l","index_03_r")],"FEET",[tuple(round(q,3) for q in bonepos(ur,n)) for n in("foot_l","foot_r")],"SCALE",ur.scale[0])
@@ -22,25 +22,30 @@ for f in range(1,N+1): t=(f-1)/FPS; sw.value=.5+.5*math.sin(t*3.6-1.9); sw.keyfr
 # waist roll
 wr=smooth_line([(px+.150*math.cos(a)*1.12,py-.012+.118*math.sin(a),pz+.062+.014*math.sin(a*2+1)-.012*math.sin(a)) for a in [i*math.pi/8 for i in range(17)]],4); v_,f_=tube(wr,lambda s_:.017+.004*math.sin(s_*31)+.003*math.sin(s_*77),10); me=bpy.data.meshes.new("roll"); me.from_pydata(v_,[],f_); obj("roll",me,cot)
 # ---------- jata: rope locks from the skull over the front, through both fists, open end below ----------
-ax=(ht-hd).normalized(); sc=hd+(ht-hd)*.62; back=(Vector((0,1,0))-ax*ax.y).normalized(); side_=ax.cross(back)
+def headat(f):
+    """skull at picture f: the hair is built for both ends of the movement, so it follows the head"""
+    global hd,ht,ax,sc,back,side_
+    S.frame_set(f); hd=bonepos(ur,"head"); ht=bonepos(ur,"head",True); ax=(ht-hd).normalized(); sc=hd+(ht-hd)*.62; back=(Vector((0,1,0))-ax*ax.y).normalized(); side_=ax.cross(back); return sc+back*.012
+FLO,FHI=F(1.6144),F(.7419)   # s = 0 and s = 1
 q=random.Random(7); keys_=[]; mesh=None
 def lock(i,tw):
-    r=random.Random(100+i); a=r.uniform(0,2*math.pi); el=r.uniform(-.15,1.0); R=.102
+    r=random.Random(100+i); a=r.uniform(0,2*math.pi); el=r.uniform(-.80,1.0); R=.102
     n=(ax*el+(back*math.cos(a)+side_*math.sin(a))*math.sqrt(max(0,1-min(1,el*el)))).normalized(); p0=sc+n*R*Vector((1,1,1)).x; g=Vector((HX,HY,.99+HZ)); P=[p0,p0+n*.03]
     d=(g-sc).normalized(); m=(n+d*.9).normalized(); P.append(sc+m*(R+.035)); P.append(sc.lerp(g,.55)+side_*r.uniform(-.045,.045)+Vector((0,-.02,r.uniform(.0,.05))))
     ph0=r.uniform(0,6.28); rr=.030*math.sqrt(r.random())
     for k in range(13):
         z=1.0-.040*k; u_=k/12; body=.5+.5*abs(math.cos((z-.86)/.075*math.pi/2)) if .77<z<.95 else 1; ang=ph0+k*(.35+tw*.55); rad=rr*(1 if z>.74 else 1+ (.74-z)*4.2)*(1.15-.25*tw*math.exp(-((z-.86)/.05)**2)); P.append(Vector((HX+rad*math.cos(ang)+.006*math.sin(k+ph0),HY+rad*math.sin(ang),z+HZ-(r.uniform(0,.09) if k==12 else 0))))
     return smooth_line(P,5)
-NL=88
+NL=128
 def build(tw):
     V_=[];F_=[]
     for i in range(NL):
         L=lock(i,tw); r0=random.Random(i).uniform(.0055,.0105); v,f=tube(L,lambda s,r0=r0,i=i:r0*(1+.22*math.sin(s*70+i)+.12*math.sin(s*173+i*3))*(1 if s<.86 else max(.18,1-(s-.86)*5.6)),7); k=len(V_); V_+=v; F_+=[tuple(k+x for x in g) for g in f]
     return V_,F_
-V0,F0=build(0); V1,_=build(1); me=bpy.data.meshes.new("jata"); me.from_pydata(V0,[],F0); jo=obj("jata",me,hairm); jo.shape_key_add(name="b"); k1=jo.shape_key_add(name="tw"); k1.data.foreach_set("co",[c for v in V1 for c in v])
+c0=headat(FLO); V0,F0=build(0); c1=headat(FHI); V1,_=build(1); print('SKULL',c0,c1); me=bpy.data.meshes.new("jata"); me.from_pydata(V0,[],F0); jo=obj("jata",me,hairm); jo.shape_key_add(name="b"); k1=jo.shape_key_add(name="tw"); k1.data.foreach_set("co",[c for v in V1 for c in v])
 for f in range(1,N+1): t=(f-1)/FPS; k1.value=.5+.5*math.sin(t*3.6-1.1); k1.keyframe_insert("value",frame=f)
-sk_=obj("scalp",(lambda m:m)(bpy.data.meshes.new("sc")),hairm); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=4,radius=.101); bm.to_mesh(sk_.data); bm.free(); sk_.location=sc+back*.012
+sk_=obj("scalp",(lambda m:m)(bpy.data.meshes.new("sc")),hairm); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=4,radius=.101); bm.to_mesh(sk_.data); bm.free(); 
+for f in range(1,N+1): sk_.location=c0.lerp(c1,.5+.5*math.sin((f-1)/FPS*3.6-1.1)); sk_.keyframe_insert("location",frame=f)
 # ---------- lota and water ----------
 LX,LY=HX-.01,HY-.01; lo=lota("LOTA",br,(LX,LY,.005)); lo.rotation_euler=(.03,-.02,.5)
 top=.44+HZ
