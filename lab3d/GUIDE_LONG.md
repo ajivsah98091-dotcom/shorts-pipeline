@@ -11,11 +11,14 @@ GUIDE.md stays valid for look, sound, truth and saving; this file says what is d
 - Join, on GitHub: jobs/long-01-join-r1.sh with  `bash ~/kit/join_long.sh long-01-p1-r1 long-01-p2-r1 ...`  then bash ci/wait.sh. The url is in jobs/<id>.urls. Test at home: python3 lab3d/long.py join out.mp4 a.mp4 b.mp4
 - Figures, houses, fire (nature3d, lib3d `flame` in ep/mm_01), Chicago and London streets: put what several parts need into lab3d/long01.py, so that all parts look the same.
 
+- Learned with long_01 (2026-12-30): ready to use in lab3d/long01.py: houses (old, London, Chicago, Sweden, suburb, brick skin), frames, fire, smoke, sparks, tornado (part 6), ship, train, people with hats, trees, mood([(t,"day"),..]) for light per shot, `with Set((a,b)):` = things seen only in these seconds. A movement may run on through a cut there. A part of 30 to 53 s renders in 30 to 40 minutes.
+- vidIQ takes a video by link only up to 299 MB: write `CRF=19 bash ~/kit/join_long.sh ...` in the join job (4:17 = 250 MB). The thumbnail goes with the draft (vidiq_upload_image, then thumbnailImageId).
+
 ## Story material: kit/v3d/long_01_wood_house (script.txt, facts.md, storyboard.md, parts.json). Never re-voice.
 
 ## Only one run at a time: a run writes run=<its start> seen=<Berlin time> into STATUS at its start and after every step. If another run was seen less than 75 minutes ago, stop at once and change nothing.
 ## Stages: the line below is the memory. Change it right after every step and save.
-STATUS long_01 | slot=2027-01-02T15:00 | run=1230-0438 seen=2026-12-30T09:42 | voice=done | p1=rendered:long-01-p1-r2 | p2=rendered:long-01-p2-r1 | p3=rendered:long-01-p3-r1 | p4=rendered:long-01-p4-r1 | p5=rendered:long-01-p5-r1 | p6=rendered:long-01-p6-r1 | join=long-01-join-r2 | thumb=done | upload=publishing:da3c1a3c-ce51-46ed-b5bf-dba19bfebde6 | notes=
+STATUS long_01 | slot=2027-01-02T15:00 | run=none seen=none | voice=done | p1=rendered:long-01-p1-r2 | p2=rendered:long-01-p2-r1 | p3=rendered:long-01-p3-r1 | p4=rendered:long-01-p4-r1 | p5=rendered:long-01-p5-r1 | p6=rendered:long-01-p6-r1 | join=long-01-join-r2 | thumb=done | upload=done:da3c1a3c-ce51-46ed-b5bf-dba19bfebde6:zrEq33ZSZiQ | notes=
 Values: open > built (scene ready, stills looked at) > rendering:<job> > rendered:<job> ; join and upload > the url or post id.
 
 ## Checks before the upload (all must be true)
