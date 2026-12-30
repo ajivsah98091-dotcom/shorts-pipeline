@@ -2,14 +2,14 @@
 exec(open("/home/user/real/ubase.py").read())
 cuts([0])
 br=brass(); br.use_fake_user=True; keep()
-u,ur=man("UGNA",age=.5,weight=.42,muscle=.78,height=.6,tone=(.50,.34,.25))
-dh=wrap(u,ur,"dhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.022,cot,folds=.03,zmin=.36 if ur.scale[0]>.5 else None,zmax=1.03)
+u,ur=man("UGNA",age=.5,weight=.42,muscle=.78,height=.6,tone=(.60,.46,.36))
+dh=wrap(u,ur,"dhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.034,cot,folds=.016,zmin=.27,zmax=1.12)
 U=Actor(ur,ground=.0); U.curl("l",74); U.curl("r",74)
 # hands hold the rope of hair in front of him; he faces -Y, the camera looks at him from there
 HX,HY=.0,-.60; tl=bpy.data.objects.new("TL",None); C.objects.link(tl); trr=bpy.data.objects.new("TR",None); C.objects.link(trr); U.grip("l",tl); U.grip("r",trr)
 for f in range(1,N+1):
     t=(f-1)/FPS; w=math.sin(t*2.6-.6); s=.5+.5*w
-    U.pose(f,0,0,0,drop=.40,hip=-.06,feet=((.16,0,0),(-.02,0,0)),bend=(24,20,14),neck=20,head=(24,4,0),armL=(30,48,-70,20),armR=(30,40,-60,20),spread=16)
+    U.pose(f,0,0,0,drop=.40,hip=-.06,feet=((.16,0,0),(-.02,0,0)),bend=(26,24,18),neck=24,head=(28,4,0),armL=(30,48,-70,20),armR=(30,40,-60,20),spread=16)
     tl.location=(HX+.030+.012*s,HY,.93-.012*s); trr.location=(HX-.030-.012*s,HY-.005,.785+.02*s)
     for o in(tl,trr): o.keyframe_insert("location",frame=f)
 S.frame_set(1); hd=bonepos(ur,"head"); ht=bonepos(ur,"head",True); print("HEAD",tuple(round(q,3) for q in hd),tuple(round(q,3) for q in ht),"HANDS",[tuple(round(q,3) for q in bonepos(ur,n)) for n in("hand_l","hand_r","middle_01_l","middle_01_r","index_03_l","index_03_r")],"FEET",[tuple(round(q,3) for q in bonepos(ur,n)) for n in("foot_l","foot_r")],"SCALE",ur.scale[0])
@@ -22,7 +22,7 @@ def lock(i,tw):
     d=(g-sc).normalized(); m=(n+d*.9).normalized(); P.append(sc+m*(R+.035)); P.append(sc.lerp(g,.55)+side_*r.uniform(-.045,.045)+Vector((0,-.02,r.uniform(.0,.05))))
     ph0=r.uniform(0,6.28); rr=.030*math.sqrt(r.random())
     for k in range(13):
-        z=1.0-.045*k; u_=k/12; body=.5+.5*abs(math.cos((z-.86)/.075*math.pi/2)) if .77<z<.95 else 1; ang=ph0+k*(.35+tw*.55); rad=rr*(1 if z>.74 else 1+ (.74-z)*4.2)*(1.15-.25*tw*math.exp(-((z-.86)/.05)**2)); P.append(Vector((HX+rad*math.cos(ang)+.006*math.sin(k+ph0),HY+rad*math.sin(ang),z+(r.uniform(-.05,.05) if k==12 else 0))))
+        z=1.0-.045*k; u_=k/12; body=.5+.5*abs(math.cos((z-.86)/.075*math.pi/2)) if .77<z<.95 else 1; ang=ph0+k*(.35+tw*.55); rad=rr*(1 if z>.74 else 1+ (.74-z)*4.2)*(1.15-.25*tw*math.exp(-((z-.86)/.05)**2)); P.append(Vector((HX+rad*math.cos(ang)+.006*math.sin(k+ph0),HY+rad*math.sin(ang),z-(r.uniform(0,.09) if k==12 else 0))))
     return smooth_line(P,5)
 NL=88
 def build(tw):
@@ -58,7 +58,9 @@ for i in range(70):   # small stones and clods
     me=bpy.data.meshes.new("st"); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=3,radius=r.uniform(.008,.035)); 
     for v in bm.verts: v.co*=1+.5*noise.noise(v.co*40+Vector((i,0,0))); v.co.z*=.6
     bm.to_mesh(me); bm.free(); o=obj("st",me,bpy.data.materials["farM"]); o.location=(a,b,.004)
-sunny(118,33,e=4.6,col=(1,.86,.66),sky=.85); haze((14,30,70),(.05,.12,.25),col=(1,.86,.66),e=.9)
-fill((-1.5,-2.0,1.1),(0,-.5,.6),14,1.2,(1,.90,.78))
-camera([(48,3.2,(.52,-2.05,.42),(.0,-.52,.50),(.36,-1.72,.36),(.0,-.54,.44))],shake=.004)
+sunny(62,26,e=5.5,col=(1,.78,.50),sky=.55); haze((16,34,80),(.06,.14,.30),col=(1,.74,.44),e=.85)
+for o in S.objects:
+    if o.name.startswith("Plane"): o.scale=(900,300,1)
+fill((1.6,-2.0,1.2),(0,-.5,.6),26,1.3,(1,.90,.78))
+camera([(35,3.2,(.55,-2.55,.40),(.02,-.55,.54),(.34,-2.12,.34),(.0,-.56,.50))],shake=.004)
 save([ur,tl,trr],exposure=.0)

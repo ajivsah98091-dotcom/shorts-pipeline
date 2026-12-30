@@ -50,7 +50,7 @@ def skin_tone(b,tint,rough=None):
         for n in trees:
             for t in [t for t in n.nodes if t.type=="TEX_IMAGE" and t.image and t.outputs[0].is_linked]:
                 nm_=(t.image.name+t.name+t.label).lower()
-                if "normal" in nm_ or "bump" in nm_ or "rough" in nm_ or "spec" in nm_: continue
+                if "normal" in nm_ or "bump" in nm_ or "rough" in nm_ or "spec" in nm_ or "sss" in nm_: continue
                 x=n.nodes.new("ShaderNodeMix"); x.data_type="RGBA"; x.blend_type="MULTIPLY"; x.inputs[0].default_value=1; x.inputs[7].default_value=(*tint,1); to=[l.to_socket for l in t.outputs[0].links]; n.links.new(t.outputs[0],x.inputs[6]); [n.links.new(x.outputs[2],q) for q in to]; print("SKIN",t.image.name)
 def man(name,tone=(.60,.43,.32),skin="middleage_caucasian_male",hair=None,ex=None,race=(.55,.1,.35),**kw):
     b,r=human(name,skin=sk(skin),hair=hr(hair) if hair else None,expr=(lambda b:expr(b,**ex)) if ex else None,**kw); skin_tone(b,tone); keep(); return b,r
@@ -73,9 +73,9 @@ def wrap(b,rig,name,bones,off,m,zmin=None,zmax=None,folds=.012,freq=38,extra=Non
         for g in b.data.vertices[i].groups:
             if gi[g.group] in bn: o.vertex_groups[gi[g.group]].add([ix[i]],g.weight,"REPLACE")
     for v,n in zip(me.vertices,NN): v.co+=n*off
-    bm=bmesh.new(); bm.from_mesh(me); [bmesh.ops.smooth_vert(bm,verts=bm.verts,factor=.5,use_axis_x=True,use_axis_y=True,use_axis_z=True) for _ in range(6)]; bm.to_mesh(me); bm.free()
+    bm=bmesh.new(); bm.from_mesh(me); [bmesh.ops.smooth_vert(bm,verts=bm.verts,factor=.5,use_axis_x=True,use_axis_y=True,use_axis_z=True) for _ in range(14)]; bm.to_mesh(me); bm.free()
     s=o.modifiers.new("s","SUBSURF"); s.levels=1; s.render_levels=2
-    t=bpy.data.textures.new(name,"MARBLE"); t.noise_scale=.10; t.turbulence=9; e=bpy.data.objects.new(name+"T",None); C.objects.link(e); e.scale=(.5,.5,2.6); e.rotation_euler=(.12,.2,0)
+    t=bpy.data.textures.new(name,"MARBLE"); t.noise_scale=.055; t.turbulence=6; e=bpy.data.objects.new(name+"T",None); C.objects.link(e); e.scale=(.5,.5,2.6); e.rotation_euler=(.12,.2,0)
     d=o.modifiers.new("f","DISPLACE"); d.texture=t; d.strength=folds; d.mid_level=.35; d.texture_coords="LOCAL"
     a=o.modifiers.new("a","ARMATURE"); a.object=rig; so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.004; print("WRAP",name,len(use)); return o
 def bonepos(rig,n,tail=False):
@@ -116,6 +116,6 @@ def ground(name,size,cx,cy,n=520,amp=.045,scale=1.6,wet=None,tint=(.95,.80,.62))
         rs=b.inputs["Roughness"].links[0].from_socket; y=nt.nodes.new("ShaderNodeMix"); nt.links.new(mr.outputs[0],y.inputs[0]); nt.links.new(rs,y.inputs[2]); y.inputs[3].default_value=.16; nt.links.new(y.outputs[0],b.inputs["Roughness"])
     return o,m
 hairm=pm("jata",(.020,.012,.008),.42); hairm.use_fake_user=True
-_n=hairm.node_tree; _t=_n.nodes.new("ShaderNodeTexCoord"); _w=_n.nodes.new("ShaderNodeTexNoise"); _w.inputs["Scale"].default_value=220; _w.inputs["Detail"].default_value=6; _bp=_n.nodes.new("ShaderNodeBump"); _bp.inputs["Distance"].default_value=.003; _n.links.new(_t.outputs["Object"],_w.inputs[0]); _n.links.new(_w.outputs[0],_bp.inputs["Height"]); _n.links.new(_bp.outputs[0],_n.nodes["Principled BSDF"].inputs["Normal"])
-_r=_n.nodes.new("ShaderNodeValToRGB"); _r.color_ramp.elements[0].color=(.010,.006,.004,1); _r.color_ramp.elements[1].color=(.075,.040,.022,1); _r.color_ramp.elements[1].position=.75; _n.links.new(_w.outputs[0],_r.inputs[0]); _n.links.new(_r.outputs[0],_n.nodes["Principled BSDF"].inputs["Base Color"])
-cot=ph.tex(["rough_linen","cotton_jersey","fabric_pattern_05","hessian_230","denim_fabric"],.35,tint=(.62,.50,.36),name="cotton"); cot.use_fake_user=True
+_n=hairm.node_tree; _t=_n.nodes.new("ShaderNodeTexCoord"); _w=_n.nodes.new("ShaderNodeTexNoise"); _w.inputs["Scale"].default_value=220; _w.inputs["Detail"].default_value=6; _bp=_n.nodes.new("ShaderNodeBump"); _bp.inputs["Distance"].default_value=.0012; _n.links.new(_t.outputs["Object"],_w.inputs[0]); _n.links.new(_w.outputs[0],_bp.inputs["Height"]); _n.links.new(_bp.outputs[0],_n.nodes["Principled BSDF"].inputs["Normal"])
+_r=_n.nodes.new("ShaderNodeValToRGB"); _r.color_ramp.elements[0].color=(.0035,.0022,.0016,1); _r.color_ramp.elements[1].color=(.030,.016,.009,1); _r.color_ramp.elements[1].position=.75; _n.links.new(_w.outputs[0],_r.inputs[0]); _n.links.new(_r.outputs[0],_n.nodes["Principled BSDF"].inputs["Base Color"])
+cot=ph.tex(["rough_linen","cotton_jersey","fabric_pattern_05","hessian_230","denim_fabric"],.35,tint=(1.0,.80,.54),name="cotton"); cot.use_fake_user=True
