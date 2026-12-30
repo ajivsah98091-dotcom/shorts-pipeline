@@ -1,4 +1,7 @@
 # Long 16:9 videos for US vs Europe (Ajiv, 2026-12-29: "Every Saturday morning one long video", "Go with number one. Just schedule it", "Great review the script and schedule it")
+
+**HOOK AND STORY RULE, FIRST OF ALL (Ajiv, 2026-12-30: "This is the most important part"): read `kit/HOOK_STORY.md` completely before any script, scene or opening picture, and fill `hook.json` in the episode folder. It wins over every older hook or opening rule in this file. `state.py set .. RENDERING` and the render itself refuse a video without a passed card (`python3 kit/hook_gate.py <folder>`). Waiting stories: points and first picture are in `kit/hook_openings.md`.**
+
 One long video, first slot Saturday 2027-01-02, 21:00 Berlin (15:00 until Ajiv changed it on 2026-12-30; moved from 01-09; Ajiv, 2026-12-29 evening: "Okay good suggestion appply it"), only on the US vs Europe YouTube channel. Topics after that need Ajiv's yes to the script and to the voice first.
 GUIDE.md stays valid for look, sound, truth and saving; this file says what is different. Never touch the daily queues; a daily render always goes first.
 

@@ -1,5 +1,8 @@
 # mythical_Minds in 3D: Hindi devotional stories, Tuesday, Thursday, Saturday 15:00 Berlin (19:30 in India)
 
+**HOOK AND STORY RULE, FIRST OF ALL (Ajiv, 2026-12-30: "This is the most important part"): read `kit/HOOK_STORY.md` completely before any script, scene or opening picture, and fill `hook.json` in the episode folder. It wins over every older hook or opening rule in this file. `state.py set .. RENDERING` and the render itself refuse a video without a passed card (`python3 kit/hook_gate.py <folder>`). Waiting stories: points and first picture are in `kit/hook_openings.md`.**
+
+
 Ajiv, 2026-12-28: "Automate this too. As this is also connected to metricool. As i say content hook and script is the best effort choose best devotional hindi voice also. Keep the GitHub computing power in mind". Building, sound, rendering, saving and recovery: `lab3d/GUIDE.md` (work order 1 to 6). This file has what is different. S = `CH=mm python3 lab3d/state.py`. Order: `lab3d/queue_mm.md`.
 
 ## Goal

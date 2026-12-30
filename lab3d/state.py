@@ -105,6 +105,10 @@ def main(a):
     if c=="set":
         st=a[3]; assert st in OPEN_STAGES+("HELD","FAILED","STOPPED","POSTED"),"unknown stage"
         if "post" in k and "post" in new and new["post"]!=k["post"]: sys.exit(f"story {n} already has post {k['post']}: use that one, never a second draft")
+        if st=="RENDERING" and run>="2026-12-31T06":   # hook gate (Ajiv, 2026-12-30), rule: kit/HOOK_STORY.md
+            E=glob.glob(f"lab3d/ep/{'mm_' if MM else '10k_' if K10 else ''}{n}_*/")
+            if not E: sys.exit(f"story {n} has no folder in lab3d/ep yet")
+            if any(subprocess.run([sys.executable,"kit/hook_gate.py",e]).returncode for e in E if not e.endswith("_en/")): sys.exit("NOT RENDERING: the hook card did not pass, stage unchanged. Rule: kit/HOOK_STORY.md")
         k.update(new); stamp(k); write(n,st,k); push(f"{NAME} {n}: {st}",[Q],(n,st,k)); print(fmt(n,st,k)); return
     if c=="done":
         k.update({x:y for x,y in new.items() if x in("title","url","ep","post")}); mins=int((now()-D.datetime.fromisoformat(k["start"]).replace(tzinfo=TZ)).total_seconds()/60) if "start" in k else ""

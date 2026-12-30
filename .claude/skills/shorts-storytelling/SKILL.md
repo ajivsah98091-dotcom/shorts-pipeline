@@ -1,9 +1,11 @@
 ---
 name: "shorts-storytelling"
-description: "Turn a true topic for US vs Europe or 10,000 Futures into one fact-checked 40-56 second story with six steps (hook, place, worse, question, click, last line) before any script, voice or 3D scene is made."
+description: Use for EVERY new video of any channel (US vs Europe, 10,000 Futures, mythical_Minds, Dingkunde, long videos), in chat or scheduled, before the hook, script, voice or 3D scene. Hook points, story chain, facts first.
 ---
 
 # Shorts storytelling
+
+**Read `kit/HOOK_STORY.md` first: the hook points, the story chain and the card `hook.json` that every video needs. It wins where this text differs (place and year are a small label there, not a sentence after the hook).**
 
 Use before any script or scene. Pair with million-view-shorts (hooks, gates) and the channel rules in ~/kit/FORMAT.md (S29). Where this skill and an older format rule disagree (for example the six-item list), this skill wins for 3D videos.
 

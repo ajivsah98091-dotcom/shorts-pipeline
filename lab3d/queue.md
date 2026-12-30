@@ -6,6 +6,7 @@
 # 35, 36, 37 = 27, 28, 29 December (Ajiv, 2026-12-26: "Schedule these 3 for next 3 days").
 # 03 (Czech Republic) moved to 30 December, 34 taken out (Ajiv, 2026-12-27: "Its biased as if only Germany is whole europe"). The opening test goes on from 31 December in the same order.
 # 38 to 45 = eight new stories from other countries (Netherlands, UK, France, Italy, Spain, Poland, Sweden, Iceland), voiced 2026-12-27, material in kit/v3d like 35 to 37. Every second video from 1 January is one of them.
+# 2026-12-30: open stories sorted by hook points (kit/hook_openings.md); every second video stays one from another country while they last.
 01 POSTED slot=2026-12-24 job=3d-01-paper-r1 post=3867329a-bd5c-4db3-a7a7-588eacb194ab ep=44 url="https://www.youtube.com/watch?v=vc2r_3f26HI" title="Box Springs With No Springs?!" meta=484228802
 07 POSTED slot=2026-12-25 job=3d-07-paper-r1 post=40b86d5e-a301-4a3d-9567-532fe52b527e ep=45 title="The Invisible Fire Hydrant" url="https://www.youtube.com/watch?v=rqhemiXfCJk" meta=484222260
 12 POSTED slot=2026-12-26 job=3d-12-r2 post=eb2c2253-3085-444b-b7c8-512743b8c5eb ep=46 title="US Homes Hide 240 Volts?!" url="https://www.youtube.com/watch?v=ZnvixN5h7Fs" meta=485404060
@@ -14,40 +15,40 @@
 37 SCHEDULED slot=2026-12-29 job=3d-37-r1 post=83d2e62b-812d-4fd1-8b20-150017401ddb ep=49 title="The House That Changed Country" url="https://www.youtube.com/watch?v=NfKGK0KLNMY" meta=489769401
 03 SCHEDULED slot=2026-12-30 job=3d-03-r2 post=633cae41-2390-48f1-95eb-2be3ad14e7ef ep=50 title="The Dollar Is Named After a Valley" url="https://www.youtube.com/watch?v=Bzs9CUUgVuQ" meta=491871646
 04 SCHEDULED slot=2026-12-31 job=3d-04-r2 post=5be060a0-e33d-4a97-b472-37e45baafd67 ep=51 title="German Chocolate Cake Isn't German" url="https://www.youtube.com/watch?v=OfCE0obfgMM" meta=493910195
-40 open
-14 open
 45 open
 10 open
-41 open
-20 open
 38 open
-17 open
-39 open
-08 open
-44 open
-27 open
-43 open
 02 open
+39 open
+09 open
+40 open
+14 open
 42 open
-11 open
-16 open
-22 open
-26 open
-29 open
-25 open
 21 open
-33 open
-05 open
-34 STOPPED why="unfair to America: many towns outside the ten deposit states recycle too (Ajiv, 2026-12-27)"
-15 open
-18 open
-32 open
-19 open
+41 open
 23 open
+44 open
+19 open
+43 open
+24 open
+20 open
+22 open
+33 open
+26 open
+18 open
+29 open
+32 open
+17 open
+34 STOPPED why="unfair to America: many towns outside the ten deposit states recycle too (Ajiv, 2026-12-27)"
+16 open
 30 open
+11 open
+31 open
+06 open
+27 open
+25 open
+05 open
+08 open
 13 open
 28 open
-31 open
-09 open
-24 open
-06 open
+15 open

@@ -1,0 +1,59 @@
+{
+ "voiced": true,
+ "object": "a red fire hydrant",
+ "claim": "On many German streets the fire hydrant is invisible",
+ "belief": "a fire hydrant stands on the sidewalk where everybody sees it",
+ "first_picture": "the red hydrant, half of the picture, bright sidewalk, nothing else",
+ "by_1s": "it sinks into the ground",
+ "until_3s": "the iron lid slides over it, the sidewalk is empty",
+ "headline": "THE INVISIBLE FIRE HYDRANT",
+ "scores": {
+  "known": [
+   2,
+   "everybody walks past one or knows it from films"
+  ],
+  "impossible": [
+   2,
+   "a fire hydrant must be easy to see, this one is hidden"
+  ],
+  "seen": [
+   2,
+   "it sinks and the lid closes, clear without sound"
+  ],
+  "one": [
+   2,
+   "one hydrant, one shot without a cut until 3 s"
+  ],
+  "pull": [
+   2,
+   "Germans go and look for the sign in their own street"
+  ]
+ },
+ "hooks": [
+  [
+   "On many German streets, the fire hydrant is invisible.",
+   10
+  ]
+ ],
+ "loops": [
+  [
+   "So where's the water?",
+   "under a small iron lid"
+  ],
+  [
+   "How do firefighters find a lid at night, under snow?",
+   "a small sign on a wall"
+  ],
+  [
+   "What do the strange numbers mean?",
+   "meters to the left, meters ahead"
+  ],
+  [
+   "Who knows that?",
+   "many Germans pass it for years and do not"
+  ]
+ ],
+ "turn": "the strange sign is a map",
+ "last_line": "It's a treasure map, for firefighters.",
+ "share": "A German sends this to a friend because both walked past that sign for years"
+}

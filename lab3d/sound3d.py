@@ -146,6 +146,10 @@ if __name__=="__main__":
         miss=[k for k,p in {**HIT,**RUN}.items() if p[0]!="@" and not files(p)]
         print("ONE MOMENT (sfx):",", ".join(list(HIT)+list(PASS))); print("LONG (beds, or sfx with dur):",", ".join(RUN)); print("NEVER:",", ".join(BANNED)); assert not miss,("no file for",miss)
     elif sys.argv[1:2]==["check"]:   # before the render: names, places, times
+        import datetime,zoneinfo; F=os.path.abspath(sys.argv[2]); g=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),"kit/hook_gate.py")   # hook gate (Ajiv, 2026-12-30): no card, no render
+        if not re.match(r"(test|long)_",os.path.basename(F)) and datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Berlin")).strftime("%Y-%m-%dT%H")>=os.environ.get("HOOK_FROM","2026-12-31T06"):
+            r=subprocess.run([sys.executable,g,F],capture_output=True,text=True); print(r.stdout+r.stderr[-300:])
+            if r.returncode: print("HOOK GATE FAIL (kit/HOOK_STORY.md): "+" | ".join(l[6:] for l in r.stdout.split("\n") if l.startswith("FAIL: "))); sys.exit(1)
         E=sys.argv[2]; A=json.load(open(E+"/anchors.json")); sp=json.load(open(E+"/spec.json")); b=check(sp,list(sp.get("sfx",[]))+A.get("sounds",[]),A["frames"]/A["fps"]); print("SOUND LIST "+("ok" if not b else "FAIL: "+" | ".join(b))); sys.exit(bool(b))
     elif sys.argv[1:2]==["mix"]:
         E,_,o,s=sys.argv[2:6]; A=json.load(open(E+"/anchors.json")) if os.path.exists(E+"/anchors.json") else {}; mix(E,float(s),o,A.get("sounds",[]))

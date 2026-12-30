@@ -1,5 +1,8 @@
 # 10,000 Futures in 3D: true, strange money stories, ONE VIDEO A DAY since 2026-12-27
 
+**HOOK AND STORY RULE, FIRST OF ALL (Ajiv, 2026-12-30: "This is the most important part"): read `kit/HOOK_STORY.md` completely before any script, scene or opening picture, and fill `hook.json` in the episode folder. It wins over every older hook or opening rule in this file. `state.py set .. RENDERING` and the render itself refuse a video without a passed card (`python3 kit/hook_gate.py <folder>`). Waiting stories: points and first picture are in `kit/hook_openings.md`.**
+
+
 ## THREE A WEEK FROM 2027-01-04 (Ajiv, 2026-12-29, "Okay schedule" to this plan)
 Until 2027-01-03 one video a day; from Monday 2027-01-04 only Monday, Wednesday, Friday 18:30. The saved time goes into long videos. This wins over every "one a day" below and in task texts; state.py gives only these days. `NONE` on another day is normal: stop quietly.
 Why: the four true stories with numbers so far had 1,479 to 3,253 Instagram views (calculations: about 1,376) but only 3 shares and about 2 new followers together.
