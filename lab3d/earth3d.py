@@ -91,10 +91,10 @@ def cloud_dive(t,d=.9,n=20,seed=1,K=.045):
     if cam.data.dof.use_dof:      # close clouds stay sharp: no depth blur during the dive
         fs=cam.data.dof.aperture_fstop
         for f,v in((max(1,fr(t-d)-1),fs),(fr(t-d),900),(fr(t+d),900),(fr(t+d)+1,fs)): cam.data.dof.aperture_fstop=v; cam.data.dof.keyframe_insert("aperture_fstop",frame=f)
-     ms=[_cloudmat("cl%d_%d"%(seed,i),seed*10+i,1.5) for i in range(5)]; me=bpy.data.meshes.new("sheet"); me.from_pydata([(-1.6,-1.6,0),(1.6,-1.6,0),(1.6,1.6,0),(-1.6,1.6,0)],[],[(0,1,2,3)])
+    ms=[_cloudmat("cl%d_%d"%(seed,i),seed*10+i,1.5) for i in range(5)]; me=bpy.data.meshes.new("sheet"); me.from_pydata([(-1.6,-1.6,0),(1.6,-1.6,0),(1.6,1.6,0),(-1.6,1.6,0)],[],[(0,1,2,3)])
     def put(name,m): e=me.copy(); e.materials.append(m); o=bpy.data.objects.new(name,e); S.collection.objects.link(o); o.parent=cam; o.visible_shadow=o.visible_diffuse=o.visible_glossy=False; return o
     def al(o,f,a): o.color=(a,a,a,1); o.keyframe_insert("color",frame=f); o.hide_render=a<=.002; o.keyframe_insert("hide_render",frame=f)
-    f0,f1=fr(t-d),fr(t+d)
+    f0,f1=fr(t-d),fr(t+d); S.cycles.transparent_max_bounces=64
     for i in range(n):      # each sheet flies from 7 m to 0.25 m in front of the camera
         o=put("cloud%d"%i,ms[i%5]); L=.55*d*q.uniform(.8,1.2); c=t-d+L+(2*d-L)*(i+.5)/n; x,y=q.uniform(-1,1),q.uniform(-1,1); al(o,1,0); rz=q.uniform(0,6.28); s_=q.uniform(.62,.95)
         for f in range(fr(c-L)-1,fr(c)+2):
