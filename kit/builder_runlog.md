@@ -61,3 +61,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-29T21:31Z MM 3D: scheduled #4 for 2026-12-31 15:00 (slot=2026-12-31 15:00; job=mm-11-r4; post=492955344; minutes=116)
 2026-12-30T09:45Z 3D daily: started
 2026-12-30T11:14Z 3D daily: scheduled #51 for 2026-12-31 18:30 (slot=2026-12-31 18:30; job=3d-04-r2; post=5be060a0-e33d-4a97-b472-37e45baafd67; minutes=89; attempts=3d-04-r1,3d-04-r2; fails=0; unknown=0; stills=7; open=one; issue=the straight apostrophe of the font stood alone on the road and read as the letter I, seen only in the full render r1; use the round apostrophe from glyph() in ep 04)
+2026-12-30T14:41Z 10K 3D: started
