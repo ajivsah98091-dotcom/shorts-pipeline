@@ -1,0 +1,14 @@
+[notice] To update, run: pip install --upgrade pip
+-rw-r--r-- 1 runner runner 27216225 Dec 30 21:57 /tmp/satmap/bm21600.jpg
+RINGS 32 [30, 234, 957, 35, 5, 18, 42, 13, 15, 26, 47, 39, 23, 23, 6, 24, 120, 52, 83, 34, 68, 5, 22, 9, 6, 202, 15, 22, 10, 22, 5, 570]
+CREDIT Earth pictures: NASA Earth Observatory | Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017) | Luchtfoto: Beeldmateriaal Nederland / PDOK (CC BY 4.0)
+
+real	0m41.879s
+user	0m17.755s
+sys	0m2.008s
+SATMAP /tmp/map.mp4 CREDIT Earth pictures: NASA Earth Observatory | Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017) | Luchtfoto: Beeldmateriaal Nederland / PDOK (CC BY 4.0)
+
+real	5m59.038s
+user	5m55.183s
+sys	0m22.481s
+2434
