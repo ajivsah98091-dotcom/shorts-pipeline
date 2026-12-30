@@ -1,0 +1,12 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+SOUND: 66 sounds, 3 places, own music; quietest second without the voice -34 dB; seconds with only the background: 22.8-24.6, 38.3-41.5
+MOTION: 21 planned cuts, voice shift +0 ms (match 0.92)
+LOOK AT: nothing unusual
+Input Integrated:    -15.4 LUFS
+Input True Peak:      -3.8 dBTP
+Input Threshold:     -25.4 LUFS
+h264,1080,1920
+aac
+41.458333,56518367
