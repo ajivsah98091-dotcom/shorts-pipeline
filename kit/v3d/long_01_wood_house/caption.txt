@@ -39,6 +39,6 @@ Germany: dena Gebäudereport 2026, figure 41
 Brick skin: Brick Industry Association, Technical Notes 28 and 28A
 Earthquake and storm: NIST, JLC, Practical Engineering
 
-🤖 AI-generated video: 3D scenes made with Blender by AI. Voice AI-generated (ElevenLabs). Sound effects: mostly real recordings.
+🤖 AI-generated video: 3D scenes made with Blender by AI. Voice and music AI-generated (ElevenLabs). Sound effects: mostly real recordings.
 
 #history #architecture #usa #europe #houses
