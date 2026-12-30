@@ -1,0 +1,76 @@
+{
+ "voiced": false,
+ "engine": "DUEL",
+ "object": "a quarter",
+ "claim": "its ridges are a burglar alarm",
+ "belief": "the ridges are decoration",
+ "first_picture": "one quarter, standing on its edge, half of the picture, ridges bright",
+ "by_1s": "a file bites into the ridges, silver dust flies",
+ "until_3s": "the coin turns and shows one smooth bald spot between the ridges",
+ "headline": "YOUR QUARTER HAS AN ALARM",
+ "scores": {
+  "known": [
+   2,
+   "in every American pocket"
+  ],
+  "impossible": [
+   2,
+   "nobody thinks a coin can guard itself"
+  ],
+  "seen": [
+   2,
+   "the file leaves a bald spot, clear without sound"
+  ],
+  "one": [
+   2,
+   "one coin, one shot until 3 s"
+  ],
+  "pull": [
+   1,
+   "people feel the edge of their own coin, not sure they send it"
+  ]
+ },
+ "hooks": [
+  [
+   "The ridges on your quarter are a burglar alarm.",
+   9
+  ],
+  [
+   "The lines on this quarter stopped a crime.",
+   8
+  ],
+  [
+   "This coin was robbed, and it still buys the same bread.",
+   8
+  ],
+  [
+   "Shake this bag, and it makes gold.",
+   7
+  ],
+  [
+   "Your quarter is guarding silver that isn't there.",
+   7
+  ]
+ ],
+ "loops": [
+  [
+   "Who robs a quarter?",
+   "people who cut slivers of silver"
+  ],
+  [
+   "What does the mint do?",
+   "ridges, a cut leaves a bald spot"
+  ],
+  [
+   "Do the thieves give up?",
+   "no, they shake coins in a bag"
+  ],
+  [
+   "Whose bags had gold dust too?",
+   "the U.S. Treasury's, twelve cents"
+  ]
+ ],
+ "turn": "the Treasury's own bags had gold dust in them",
+ "last_line": "But the alarm is still on.",
+ "share": "An American sends this to a friend because both can feel the ridges right now"
+}
