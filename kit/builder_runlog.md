@@ -64,3 +64,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-30T14:41Z 10K 3D: started
 2026-12-30T15:56Z 10K 3D: scheduled #42 for 2026-12-31 18:30 (slot=2026-12-31 18:30; job=10k-18-c1; post=494394652; minutes=75; attempts=10k-18-r1,10k-18-c1; fails=0; unknown=0; stills=6; issue=the headline covered the man's face in the first picture and slid over the first cut; fixed by a lower camera aim and head_end 0.4 s before the cut)
 2026-12-30T19:11Z MM 3D: started
+2026-12-30T19:42Z daily check: 10KF Instagram was disconnected at 18:30, posted again 19:52 (published); all other posts OK; tomorrow ready
