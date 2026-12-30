@@ -10,7 +10,7 @@ import lib3d,kit3d,nature3d
 from nature3d import terrain,rockmat,blades,wave,ocean,sea,linear_nodes,animated
 from mathutils import noise,Euler,Matrix
 visible=lib3d.visible=nature3d.visible=visible_j
-RR=random.Random(41)
+RR=random.Random(41); S.cycles.transparent_max_bounces=40
 # ================= light =================
 MOOD=dict(street=((.70,.80,1),1.15,(.80,.88,.95),(.30,.55,.90),1.1,(1,.88,.70),4.2,(-5.5,-6,7.5)),  # ambient colour, strength | horizon, top, strength | sun colour, energy, direction the light comes from
  day=((.62,.76,1),.62,(.74,.86,.97),(.26,.52,.90),1.12,(1,.92,.80),3.3,(-4,-6,7)),
@@ -157,9 +157,9 @@ def whouse(w=6.4,d=4.8,h=2.9,g=2.3,wall="old",rf="shin",frame="oldz",doorm="oakb
             b.box(s*w*.315,-d/2-1.80,z0+.85,w*.29,.05,.07,"whtx"); [b.box(s*w*.315+(k-4)*.21,-d/2-1.80,z0+.42,.04,.04,.82,"whtz") for k in range(9)]
         b.box(0,-d/2-2.15,.08,1.4,.5,.16,"oldx")
     return b
-def frame(w=6.0,d=4.4,h=2.7,g=2.1,m="fresh",sp=.5,t=.05,dp=.11,floor=True):
+def frame(w=6.0,d=4.4,h=2.7,g=2.1,m="fresh",sp=.5,t=.05,dp=.11,floor=True,b=None):
     """balloon frame: many thin boards"""
-    b=B(); z0=.14
+    b=b or B(); z0=.14
     if floor:
         n=int(w/.25); [b.box(-w/2+.25*(i+.5)*w/(n*.25),0,.05,w/n-.012,d,.05,m+"y") for i in range(n)]
     for s in(-1,1): b.box(0,s*(d/2-dp/2),z0-.03,w,dp,t,m+"x"); b.box(s*(w/2-dp/2),0,z0-.03,dp,d,t,m+"y"); b.box(0,s*(d/2-dp/2),z0+h,w,dp,t*1.6,m+"x"); b.box(s*(w/2-dp/2),0,z0+h,dp,d-2*dp,t*1.6,m+"y")
@@ -488,3 +488,31 @@ def city(x0,rows,cols,meshes,dy=11.2,dx=4.66,y0=0,seed=0,spans=None):
 def brickobj(m="bricksolid"):
     """one loose brick .215 x .10 x .065"""
     if m not in M: bump(m_(m,(.50,.13,.07),.85),22,.5,.006); [bump(m_(m+str(i),c,.85),22,.5,.006) for i,c in enumerate(((.52,.14,.075),(.42,.095,.052),(.58,.19,.105)))]
+
+# ================= from part 3 on =================
+class Pieces(B):
+    """like B, but every box and bar becomes its own object (.o = list), so that it can fly in"""
+    def __init__(s,loc=(0,0,0),bev=0): B.__init__(s); s.o=[]; s.loc=Vector(loc); s.bev=bev
+    def poly(s,V,F,m,T=None):
+        q=B(); q.poly(V,F,m); T=T or Matrix(); o=bpy.data.objects.new("pc",q.mesh("pc")); C.objects.link(o); o.location=T.to_translation()+s.loc; o.rotation_euler=T.to_euler(); s.o.append(o); bevel(o,s.bev) if s.bev else None; return s
+def on_slope(g,fz):
+    """after walk(): the feet follow the height fz(x,y)"""
+    F={fc.array_index:fc for fc in fcurves(g["root"]) if fc.data_path=="location"}
+    for k in F[2].keyframe_points: f=k.co.x; k.co.y+=fz(F[0].evaluate(f),F[1].evaluate(f))
+    F[2].update()
+def link2(o,fa,fb,t0,t1,step=1):
+    """a pole or rope (length 1 along x) between two moving points fa(t), fb(t)"""
+    for f in range(fr(t0),fr(t1)+1,step):
+        t=(f-1)/FPS; a,b_=Vector(fa(t)),Vector(fb(t)); d=b_-a; o.location=(a+b_)/2; o.rotation_euler=d.to_track_quat("X","Z").to_euler(); o.scale=(d.length,1,1); [o.keyframe_insert(p,frame=f) for p in("location","rotation_euler","scale")]
+def pole(name,r=.03,m="oakbx"): b=B(); b.box(0,0,0,1,r*2,r*2,m); return b.obj(name,bev=0)
+def easein(o):
+    for fc in fcurves(o): [setattr(k,"easing","EASE_IN") for k in fc.keyframe_points]
+def anvil(loc,s=1.0):
+    b=B(); b.box(0,0,.36,.62,.52,.72,"oldz"); b.box(0,0,.76,.34,.26,.08,"nail"); b.box(0,0,.85,.20,.15,.12,"nail"); b.box(.02,0,.965,.50,.20,.12,"nail"); b.cyl(-.36,0,.975,.02,.26,"nail",20,.085,rot=(0,PI/2,0)); o=b.obj("anvil",bev=.012); o.location=loc; o.scale=(s,)*3; return o
+def hammer(name,L=.36):
+    e=empty(name); b=B(); b.bar((0,0,0),(L,0,0),.028,.034,"freshx"); b.box(0,0,-.005,.052,.052,.13,"nailb"); b.obj(name+"o",bev=.006).parent=e; return e
+def ring(b,r0,r1,h,m,n=48,loc=(0,0,0),ax="z"):
+    """flat ring (wheel rim)"""
+    rows=[]
+    for i in range(n+1): a=2*PI*i/n; rows.append([{"z":(r*math.cos(a)+loc[0],r*math.sin(a)+loc[1],z+loc[2]),"y":(r*math.cos(a)+loc[0],z+loc[1],r*math.sin(a)+loc[2]),"x":(z+loc[0],r*math.cos(a)+loc[1],r*math.sin(a)+loc[2])}[ax] for r,z in((r0,-h/2),(r1,-h/2),(r1,h/2),(r0,h/2))])
+    return loft(b,rows,m,closed=True,caps=False)
