@@ -1,0 +1,10 @@
+total 2824
+-rw-r--r-- 1 runner runner    1095 Dec 30 22:34 facts.md
+drwxr-xr-x 2 runner runner    4096 Dec 30 22:34 long
+-rw-r--r-- 1 runner runner 1026322 Dec 30 22:35 music_raw.mp3
+-rw-r--r-- 1 runner runner  853923 Dec 30 22:34 raw.mp3
+-rw-r--r-- 1 runner runner    1658 Dec 30 22:34 script.txt
+-rw-r--r-- 1 runner runner    1043 Dec 30 22:34 storyboard.md
+-rw-r--r-- 1 runner runner  977441 Dec 30 22:34 voice.mp3
+-rw-r--r-- 1 runner runner      42 Dec 30 22:34 voice_source.txt
+-rw-r--r-- 1 runner runner    7812 Dec 30 22:34 words.json
