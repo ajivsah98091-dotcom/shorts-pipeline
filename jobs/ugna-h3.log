@@ -1,0 +1,27 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+TEX rough_linen
+TEX rusty_metal_04
+PR Principled BSDF True 0.0 True 0.5 ['Base Color', 'Roughness', 'Alpha', 'Normal', 'Subsurface Weight', 'Subsurface Radius', 'Coat Weight', 'Coat Roughness']
+SKIN middleage_lightskinned_male_diffuse.png
+PR Principled BSDF True 0.0 True 0.5 ['Base Color', 'Roughness', 'Alpha', 'Normal', 'Subsurface Weight', 'Subsurface Radius', 'Coat Weight', 'Coat Roughness']
+SKIN middleage_lightskinned_male_diffuse.png
+PR Principled BSDF True 0.0 True 0.5 ['Base Color', 'Roughness', 'Alpha', 'Normal', 'Subsurface Weight', 'Subsurface Radius', 'Coat Weight', 'Coat Roughness']
+SKIN middleage_lightskinned_male_diffuse.png
+PR Principled BSDF True 0.0 True 0.5 ['Base Color', 'Roughness', 'Alpha', 'Normal', 'Subsurface Weight', 'Subsurface Radius', 'Coat Weight', 'Coat Roughness']
+SKIN middleage_lightskinned_male_diffuse.png
+PR Principled BSDF True 0.0 True 0.5 ['Base Color', 'Roughness', 'Alpha', 'Normal', 'Subsurface Weight', 'Subsurface Radius', 'Coat Weight', 'Coat Roughness']
+SKIN middleage_lightskinned_male_diffuse.png
+PR Principled BSDF True 0.0 True 0.5 ['Base Color', 'Roughness', 'Alpha', 'Normal', 'Subsurface Weight', 'Subsurface Radius', 'Coat Weight', 'Coat Roughness']
+SKIN middleage_lightskinned_male_diffuse.png
+PR Principled BSDF True 0.0 True 0.5 ['Base Color', 'Roughness', 'Alpha', 'Normal', 'Subsurface Weight', 'Subsurface Radius', 'Coat Weight', 'Coat Roughness']
+SKIN middleage_lightskinned_male_diffuse.png
+WRAP dhoti 1219
+HEAD (0.002, -0.531, 1.056) (0.007, -0.691, 1.052) HANDS [(0.033, -0.56, 0.827), (-0.033, -0.565, 0.689), (-0.006, -0.656, 0.889), (0.01, -0.677, 0.692), (-0.026, -0.604, 0.926), (0.034, -0.65, 0.748)] FEET [(0.324, 0.243, 0.135), (-0.324, 0.273, 0.135)] SCALE 1.0
+TEX mud_cracked_dry_03
+TEX mud_cracked_dry_03
+SKY kloofendal_28d_misty_puresky
+SAVED objects 347 MB 68
+FRAME 2 37.7
+FRAME 40 35.8
+FRAME 80 36.2
