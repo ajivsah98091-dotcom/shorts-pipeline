@@ -71,7 +71,7 @@ class Map:
             M=np.zeros(((y1-y0+1)*256,(x1-x0+1)*256,3),np.uint8); ok=0
             for (x,y),t in zip(J,T):
                 if t is not None: M[(y-y0)*256:(y-y0+1)*256,(x-x0)*256:(x-x0+1)*256]=t; ok+=1
-            A=np.array([[1/(256*n),0,x0/n],[0,1/(256*n),y0/n],[0,0,1.]]); G=H@A; o=cv2.warpPerspective(M,G,(s.w,s.h),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32); m=cv2.warpPerspective(cv2.GaussianBlur(cv2.erode(((M.max(2)>0)&(cv2.boxFilter(M.min(2),-1,(25,25))<246)).astype(np.float32),np.ones((31,31))),(0,0),12),G,(s.w,s.h)) if src!="s2" else 1.      # outside the country the aerial photo is white: soft edge to the satellite picture; return o,m
+            A=np.array([[1/(256*n),0,x0/n],[0,1/(256*n),y0/n],[0,0,1.]]); G=H@A; o=cv2.warpPerspective(M,G,(s.w,s.h),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32); m=cv2.warpPerspective(cv2.GaussianBlur(cv2.erode(((M.max(2)>0)&(cv2.boxFilter(M.min(2),-1,(25,25))<246)).astype(np.float32),np.ones((31,31))),(0,0),12),G,(s.w,s.h)) if src!="s2" else 1.; return o,m      # outside the country the aerial photo is white: soft edge to the satellite picture
         def pyr(src):
             """two neighbouring zoom levels, mixed: nothing jumps"""
             top=SRC[src][1]; Z=min(z,top); a=int(math.floor(Z)); k=Z-a; o,m=layer(src,a)

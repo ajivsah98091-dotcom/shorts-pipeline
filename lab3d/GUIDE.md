@@ -116,7 +116,7 @@ Say and show only what the Drive document says (stories 35 and up: facts.md of t
 Only for videos that are SCHEDULED on YouTube. `python3 lab3d/state.py meta` lists what is still missing. For each DUE line: look in Metricool (getScheduledPosts, brand 7740729, that day) first; if a post is there already, only save its id; otherwise create ONE post for that slot, then `python3 lab3d/state.py meta NN <id>`. A problem here never stops or delays YouTube.
 
 ## SATELLITE MAPS (Ajiv, 2026-12-30: "3d map like these", model: geoglobe_tales)
-Tool `lab3d/satmap.py` (how to use: first lines of the file), example `lab3d/maps/example_satmap.py`, job `jobs/satmap-r2.sh` (pip install opencv-python-headless; about 6 minutes for 10 s). Satellite Earth with sea floor, coloured or hatched countries, growing borders, tilted labels, flags, dive down to houses. Town borders: `lab3d/maps/osm_area.py`.
+Tool `lab3d/satmap.py` (how to use: first lines of the file), example `lab3d/maps/example_satmap.py`, job `jobs/satmap-r3.sh` (pip install opencv-python-headless; about 6 minutes for 10 s). Satellite Earth with sea floor, coloured or hatched countries, growing borders, tilted labels, flags, dive down to houses. Town borders: `lab3d/maps/osm_area.py`.
 - Every picture that goes on the map is a claim: check in the last frame that each flag stands on its own country's ground.
 - Caption needs the credit line that `render` prints, plus "Borders: © OpenStreetMap contributors" when osm_area.py was used.
 - Allowed pictures: NASA, Sentinel-2 cloudless 2016, PDOK (Netherlands), USGS (USA, not tested yet). Not allowed: Google Earth, Bing, Esri, Sentinel-2 cloudless 2018 and later. Other countries: only after reading the licence.
