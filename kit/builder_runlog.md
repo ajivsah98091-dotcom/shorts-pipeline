@@ -65,3 +65,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-30T15:56Z 10K 3D: scheduled #42 for 2026-12-31 18:30 (slot=2026-12-31 18:30; job=10k-18-c1; post=494394652; minutes=75; attempts=10k-18-r1,10k-18-c1; fails=0; unknown=0; stills=6; issue=the headline covered the man's face in the first picture and slid over the first cut; fixed by a lower camera aim and head_end 0.4 s before the cut)
 2026-12-30T19:11Z MM 3D: started
 2026-12-30T19:42Z daily check: 10KF Instagram was disconnected at 18:30, posted again 19:52 (published); all other posts OK; tomorrow ready
+2026-12-30T22:06Z MM 3D: scheduled #5 for 2027-01-02 15:00 (slot=2027-01-02 15:00; job=mm-04-r2; post=495059815; minutes=175; attempts=mm-04-r1,mm-04-r2; fails=0; unknown=0; stills=9; issue=Hanuman stood 4 cm above the floor, seen only full size in r1; measure the lowest foot point and set the root height)
