@@ -1,0 +1,26 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+TEX rough_linen
+TEX rusty_metal_04
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN middleage_lightskinned_male_diffuse.png
+WRAP dhoti 1219
+HEAD (-0.033, -0.532, 1.053) (-0.043, -0.691, 1.036) HANDS [(0.032, -0.549, 0.889), (-0.032, -0.577, 0.747), (-0.006, -0.623, 0.976), (0.012, -0.686, 0.775), (-0.028, -0.562, 0.996), (0.034, -0.646, 0.824)] FEET [(0.324, 0.243, 0.135), (-0.324, 0.273, 0.135)] SCALE 1.0
+PELVIS (0.0, -0.10766508430242538, 0.6026244163513184) KNEES (0.26929283142089844, -0.21566274762153625, 0.1554560363292694) (-0.2708851099014282, -0.1860945224761963, 0.14906954765319824)
+SKULL <Vector (-0.0508, -0.6268, 1.0366)> <Vector (0.0479, -0.6569, 0.9691)>
+TEX mud_cracked_dry_03
+TEX bark_brown_02
+SKY qwantani_puresky
+TEX bark_brown_02
+TEX bark_brown_02
+TEX bark_brown_02
+TEX bark_brown_02
+SAVED objects 360 MB 70
+FRAME 2 19.8
+FRAME 40 19.6
+FRAME 100 20.1
