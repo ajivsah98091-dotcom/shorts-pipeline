@@ -1,0 +1,5 @@
+97
+[Parsed_afade_7 @ 0x5649a3d92e80] Unable to parse option value ".14" as duration
+Error applying option 'd' to filter 'afade': Invalid argument
+Failed to set value '[0:v]scale=1920:-2:flags=lanczos[v];[1:a]volume=1[a1];[2:a]volume=.30[a2];[3:a]volume=.55[a3];[4:a]volume=.22[a4];[a1][a2][a3][a4]amix=inputs=4:normalize=0,alimiter=limit=.9,afade=t=out:st=3.9:d=.14[a]' for option 'filter_complex': Invalid argument
+Error parsing global options: Invalid argument
