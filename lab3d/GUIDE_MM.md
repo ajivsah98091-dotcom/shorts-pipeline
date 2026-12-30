@@ -56,3 +56,7 @@ Almost never here. Rules in lab3d/GUIDE.md, section MAPS. Never a map with moder
 - spec.json `"head_y"` moves the headline (default 384, 258 = higher). In the first picture the headline must never cover the head of the main figure.
 - Music: normally none (Ajiv, 2026-12-26). For story 11 he asked in the chat (2026-12-29): "Just add background devotional music which matches story". Only this video until he says more. How: one ElevenLabs track for the story (eleven_music_v2_5, instrumental, 37 s = 278 credits, only in a chat with him), check that it is not silent in the first seconds, then `lab3d/post_music.sh` on the runner (no new render).
 - Camera: `const(cam)` freezes the camera moves, write `const(cam.data)`. `motioncheck.py` now reports "jump beside a cut"; `dejump.py` repairs single wrong pictures in a finished video.
+
+## New tools (2026-12-30, story 04)
+- `lab3d/hanuman3d.py`: `hanu()` = Hanuman from behind with real fur and hands that grip (his feet hang 4 cm above his root: set root z to -FT as in scene.py of story 04), `bighand()` for close pictures (furry or human), `pearl`, `half`, `psim` (falling pearls with physics and the moments of the hits), `fly`, `man`/`putman` (a whole court for little memory, heads turn).
+- `rays`, `raymat`, `rimglow` in lab3d/ep/mm_04_hanuman_pearls/scene.py: soft rays of light, holy figures as shining silhouettes without faces. The green marble hall belongs to story 04: use another place and colour next time.
