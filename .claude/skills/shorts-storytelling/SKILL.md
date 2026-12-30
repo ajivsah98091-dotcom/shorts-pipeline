@@ -88,6 +88,9 @@ When Jake is in the story, each beat runs: expectation, German reality, why in o
 
 Write five hooks in different shapes. Keep the one a stranger would understand with the sound off.
 
+## Map and speaking person
+Decide for every story, without asking Ajiv: does a place carry it (satellite map shot, 2 to 5 s)? Does somebody say or think a line (speaking 3D person, 2 to 4 s)? Rules: lab3d/GUIDE.md, section MAP AND SPEAKING PERSON.
+
 ## Step 5 - gate before the voice and the scene
 - Would a stranger stop at the first frame and care within 3 seconds?
 - Is there one belief, one break, a cost, one turn and one feeling?

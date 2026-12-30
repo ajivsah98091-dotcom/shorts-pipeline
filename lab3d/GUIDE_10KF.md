@@ -61,5 +61,7 @@ Compared picture by picture, #37 (syrup) lost against the hydrant video for one 
 YouTube 10,000 Futures, Instagram, Facebook, TikTok (all 10000futuressimulated) in ONE post; its id goes into the queue line: post=<id>. Never Threads (Ajiv, 2026-12-25: "Remove threads"). Look first (getScheduledPosts for that day), create once, write the id down at once.
 AI label ON everywhere (Ajiv's rule of 2026-10-30): youtubeData isAiGeneratedContent true, instagramData isAiGenerated true, tiktokData isAigc true, and the "🤖 AI-generated video" line in the text. Metricool has no AI switch for Facebook: only Ajiv can set it there by hand, so never report the Facebook label as done.
 
+## Map and speaking person: default where they fit (since 2026-12-31)
+Rule, tools and the check in spec.json "fit": lab3d/GUIDE.md, section MAP AND SPEAKING PERSON. Read it for every story.
 ## Maps (since 2026-12-29)
 `from map3d import *`, rules in lab3d/GUIDE.md, section MAPS. Good here: where a true story happened, or its route (2 to 4 s, never the first or the last picture, place and route must be in facts.md).

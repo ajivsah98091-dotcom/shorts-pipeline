@@ -6,6 +6,9 @@ This repo is Ajiv's Shorts kit for three channels: 10,000 Futures (10KF), US vs 
 "whichever video, whenever we make a new video, either in chat or scheduled, it should use that skills or the rule ... This is the most important part, because some videos got almost 500,000 views, but some are 1,000 only."
 Before any script, voice, scene or opening picture, on every channel (US vs Europe, 10,000 Futures, mythical_Minds, Dingkunde, any new one) and also for long videos: read `kit/HOOK_STORY.md`, fill `hook.json`, run `python3 kit/hook_gate.py <episode folder>`. In a chat: show Ajiv the 5 hooks with points and the script before a voice is recorded. Examples of winners and before/after: `kit/hook_examples.md`. Waiting stories: `kit/hook_openings.md`. Results: `kit/hook_log.csv` (`kit/hook_learn.py`).
 
+## SECOND RULE FOR EVERY VIDEO: map and speaking person where they fit (Ajiv, 2026-12-31)
+"Should be used on every videos where it fits without saying". For every new story (US vs Europe, 10,000 Futures, Dingkunde, long videos), in chat or scheduled: decide about a satellite map shot and a speaking 3D person, never ask him. When yes, when no, tools: `lab3d/GUIDE.md`, section MAP AND SPEAKING PERSON. The decision goes into spec.json `"fit"`; `kit/fit_gate.py` checks it and `lab3d/state.py` starts no render without it. mythical_Minds: neither. mapcast (github.com/21prnv/mapcast, MIT) was allowed by Ajiv on 2026-12-31 for flag, paper and number maps, only in the version fixed in `lab3d/satshots.py`.
+
 ## Where things run
 
 **In this session (local):**

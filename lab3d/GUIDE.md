@@ -115,9 +115,22 @@ Say and show only what the Drive document says (stories 35 and up: facts.md of t
 ## Instagram + Facebook (Ajiv, 2026-12-24; last slot 2027-01-23)
 Only for videos that are SCHEDULED on YouTube. `python3 lab3d/state.py meta` lists what is still missing. For each DUE line: look in Metricool (getScheduledPosts, brand 7740729, that day) first; if a post is there already, only save its id; otherwise create ONE post for that slot, then `python3 lab3d/state.py meta NN <id>`. A problem here never stops or delays YouTube.
 
-## SATELLITE MAPS (Ajiv, 2026-12-30: "3d map like these", model: geoglobe_tales)
-Tool `lab3d/satmap.py` (how to use: first lines of the file), example `lab3d/maps/example_satmap.py`, job `jobs/satmap-r4.sh` (pip install opencv-python-headless; about 6 minutes for 10 s). Satellite Earth with sea floor, coloured or hatched countries, growing borders, tilted labels, flags, dive down to houses. Town borders: `lab3d/maps/osm_area.py`.
-- Every picture that goes on the map is a claim: check in the last frame that each flag stands on its own country's ground.
-- Caption needs the credit line that `render` prints, plus "Borders: © OpenStreetMap contributors" when osm_area.py was used.
-- Allowed pictures: NASA, Sentinel-2 cloudless 2016, PDOK (Netherlands), USGS (USA, not tested yet). Not allowed: Google Earth, Bing, Esri, Sentinel-2 cloudless 2018 and later. Other countries: only after reading the licence.
-- The rules of section MAPS (short, never the first picture) stay valid for the 3D stories until Ajiv decides on a map format.
+## MAP AND SPEAKING PERSON: default in every video where they fit (Ajiv, 2026-12-31: "Should be used on every videos where it fits without saying")
+US vs Europe, 10,000 Futures, Dingkunde, long videos; in chat and scheduled. Decide for EVERY new story, while writing the storyboard, and write it into spec.json (`"fit"`, checked by `python3 kit/fit_gate.py <episode folder>`; state.py does not start a render without it). mythical_Minds: no maps with borders, no such people (GUIDE_MM.md).
+**Map: YES when** the place carries the story: it names where something happened, a border, a route, a distance, a size, or which countries do it. **NO when** the country is only mentioned.
+| What the shot has to show | Tool |
+|---|---|
+| a real place, a border, a route, from far away down to the town | `sat.py` with lab3d/satmap.py (first choice) |
+| a flag lying on its country, an old story as a paper map, countries coloured by numbers | `mapcast.json` (lab3d/satshots.py, first lines) |
+| the map as an object in the 3D scene, true-size comparison | lab3d/map3d.py |
+| the Earth from space, dive through the clouds | lab3d/earth3d.py |
+- sat.py / mapcast.json lie in the episode folder; the render puts them in by itself. Times = seconds of the finished video. Cut on the words; scene.py needs a cut at the same second before and after. 2 to 5 s, one map shot per Short, never the first and never the last picture; section MAPS stays valid (source for every coloured country, no disputed borders).
+- The status file of the render shows lines "CAPTION CREDIT": they MUST go into the caption. With osm_area.py also "Borders: © OpenStreetMap contributors".
+- Every thing on the map is a claim: in the finished pictures check that each flag stands on its own country and each pin on the right place.
+- Our own tool: allowed pictures are NASA, Sentinel-2 cloudless 2016, PDOK (Netherlands), USGS (USA, not tested yet). Never Google Earth, Bing, Esri, Sentinel-2 cloudless 2018 and later. Single houses only in the Netherlands; elsewhere stop at zoom 12. Example: lab3d/maps/example_satmap.py.
+- result=UNKNOWN with "map pictures did not load": start the same job again under a new id. Down a second time: take the shot out, use map3d or nothing.
+**Speaking person: YES when** a line of the script is something a person says or thinks: a quote, a question to the viewer, a salesman, an official, a customer. 2 to 4 s on exactly these words, waist up. **NO when** nobody speaks, or the object carries the shot better.
+- `from speak3d import *` (first lines of lab3d/speak3d.py): 115 people, lips follow words.json. NEVER as a real, named person and never as the "real witness" of a true story: they are examples. Clothes and time must fit (they wear clothes of today: no historical stories). No close-up of the face alone. No logos or badges readable. Not in the first picture as long as we have no numbers that it holds.
+- Caption: "Characters: Microsoft Rocketbox (MIT)".
+- Working example with both: lab3d/ep/test_map_people.
+
