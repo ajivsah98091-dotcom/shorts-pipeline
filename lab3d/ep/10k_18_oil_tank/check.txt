@@ -1,0 +1,14 @@
+Video checked: releases/download/10k-18-c1/final.mp4 (render 10k-18-r1, headline and sounds put on again, no new render)
+result=PASS, QA3D PASS: yes (43.0 s, words matched 0.99, voice shift 0 ms)
+Opening: front wall slides down from 0.55 to 1.5 s, shows a thin gold layer, blue water and a fish; clear without sound
+Paper headline from the first picture, gone before the first cut (r1 had it sliding over the cut, fixed in c1)
+Captions and labels: readable, spelled right, inside the picture, on their words
+Voice in sync: yes
+Nothing pops, floats, flickers: checked in every 12th and 6th picture and in motion.jpg, LOOK AT: nothing unusual
+Cuts on the new idea: yes, 19 cuts
+No broken or unintended objects: yes
+No brands, real people, flags, weapons, copied banknotes: yes, no company name; the money is our own design
+Every sentence has its picture: yes
+Claims in facts.md: 138 tanks (exactly 138 are built), 51 banks and companies, more than $150 million, New Jersey 1963, more oil than the country. The two barrel piles only show "more", no ratio
+Caption: many tanks not all, some inspectors helped, the owner got 20 years: all in; no company name
+Look compared with 10k_26 and 3d-07: at least as rich, 6 places, no empty studio
