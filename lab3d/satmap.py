@@ -71,14 +71,14 @@ class Map:
             M=np.zeros(((y1-y0+1)*256,(x1-x0+1)*256,3),np.uint8); ok=0
             for (x,y),t in zip(J,T):
                 if t is not None: M[(y-y0)*256:(y-y0+1)*256,(x-x0)*256:(x-x0+1)*256]=t; ok+=1
-            A=np.array([[1/(256*n),0,x0/n],[0,1/(256*n),y0/n],[0,0,1.]]); G=H@A; o=cv2.warpPerspective(M,G,(s.w,s.h),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32); m=cv2.warpPerspective((M.max(2)>0).astype(np.float32),G,(s.w,s.h)) if ok<len(J) or src!="s2" else 1.; return o,m
+            A=np.array([[1/(256*n),0,x0/n],[0,1/(256*n),y0/n],[0,0,1.]]); G=H@A; o=cv2.warpPerspective(M,G,(s.w,s.h),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32); m=cv2.warpPerspective(cv2.GaussianBlur(cv2.erode(((M.max(2)>0)&(cv2.boxFilter(M.min(2),-1,(25,25))<246)).astype(np.float32),np.ones((31,31))),(0,0),12),G,(s.w,s.h)) if src!="s2" else 1.      # outside the country the aerial photo is white: soft edge to the satellite picture; return o,m
         def pyr(src):
             """two neighbouring zoom levels, mixed: nothing jumps"""
             top=SRC[src][1]; Z=min(z,top); a=int(math.floor(Z)); k=Z-a; o,m=layer(src,a)
             if k>.02 and a<top: o2,m2=layer(src,a+1); w=ease((k-.15)/.7); o=o*(1-w)+o2*w; m=m*(1-w)+m2*w
             return o,m
         out=None
-        if z<8.2:
+        if z<10.4:
             F=s._far(); n=F.shape[0]; lv=max(0,int(math.floor(math.log2(max(1,n/(256*2**z)))))); key=("bm",lv)
             if key not in s.mem: s.mem[key]=F if lv==0 else cv2.resize(F,(n>>lv,)*2,interpolation=cv2.INTER_AREA)
             G=s.mem[key]; g=G.shape[0]; out=cv2.warpPerspective(G,H@np.diag([1/g,1/g,1.]),(s.w,s.h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32); hsv=out/255; out=np.clip((hsv**.86)*255*1.06+np.array([10,8,2],np.float32),0,255); wt=np.clip((out[...,0:1]-out[...,2:3]-20)/50,0,1); out=out*(1-wt)+wt*np.stack([out[...,0]*.62+8,out[...,1]*.80+14,out[...,2]*.70],-1)      # sea: teal instead of bright blue
@@ -86,7 +86,7 @@ class Map:
             o,_=pyr("s2"); o=np.clip(((o/255)**.80)*255*1.03,0,255)
             if out is None: out=o
             else:
-                w=ease((z-5.2)/1.2); sea=np.clip((out[...,0]-out[...,2]-14)/22,0,1); sea=cv2.GaussianBlur(sea,(0,0),2)*(1-ease((z-6.9)/1.3)); a=(w*(1-sea))[...,None]; out=out*(1-a)+o*a
+                w=ease((z-5.2)/1.2); sea=np.clip((out[...,0]-out[...,2]-14)/22,0,1); sea=cv2.GaussianBlur(sea,(0,0),2)*(1-ease((z-8.8)/1.5)); a=(w*(1-sea))[...,None]; out=out*(1-a)+o*a
         if s.near and z>13.2: o,m=pyr(s.near); w=ease((z-13.2)/1.0)*(m[...,None] if hasattr(m,"shape") else m); out=out*(1-w)+o*w
         return out
     # ---------- things on the map ----------
