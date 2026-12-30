@@ -1,0 +1,121 @@
+"""Shared base for the realistic Ugna video (16:9): exec it first. Indian people, dhoti from the body mesh, jata, lota, water, cracked ground."""
+import sys; sys.path.insert(0,"/home/user/real")
+from people import *
+import ph,walk,act,numpy as np,bmesh
+from mathutils import Vector,Matrix,Euler,Quaternion,noise
+from PIL import Image,ImageDraw,ImageFont
+from act import Actor,tr,ez
+random.seed(9); S=bpy.context.scene; C=S.collection; FPS=24; N=int(sys.argv[1]) if len(sys.argv)>1 else 97; S.render.fps=FPS; S.frame_start=1; S.frame_end=N
+_b=open("/home/user/real/base.py").read()
+exec(_b[_b.index("def pm("):_b.index("class Mesh")])
+nm=pm("note_",(.5,.5,.4))
+exec(_b[_b.index("def expr("):_b.index("src=open(")])
+exec(_b[_b.index("def twin("):_b.index("def text(")])
+exec(_b[_b.index("def save("):].replace("1080,1920","1920,1080").replace("max_bounces=5","max_bounces=9").replace("glossy_bounces=3","glossy_bounces=4;c.transmission_bounces=8"))
+cam.sensor_fit="HORIZONTAL"; cam.sensor_width=36
+def keep():
+    for q in list(bpy.data.materials)+list(bpy.data.images)+list(bpy.data.meshes): q.use_fake_user=True
+def obj(name,me,m=None,parent=None,smooth=True):
+    o=bpy.data.objects.new(name,me); C.objects.link(o); o.parent=parent
+    if m: me.materials.append(m)
+    if smooth: me.polygons.foreach_set("use_smooth",[True]*len(me.polygons))
+    return o
+def lathe(name,prof,m,loc=(0,0,0),n=64,dent=0,parent=None):
+    q=random.Random(4); v=[];f=[]
+    for j,(r,z) in enumerate(prof):
+        for i in range(n):
+            a=2*math.pi*i/n; k=1+dent*noise.noise(Vector((math.cos(a)*1.7,math.sin(a)*1.7,z*9))); v.append((r*k*math.cos(a),r*k*math.sin(a),z))
+    f=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(len(prof)-1) for i in range(n)]
+    me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); o=obj(name,me,m,parent); o.location=loc; s=o.modifiers.new("s","SUBSURF"); s.levels=1; s.render_levels=2; return o
+def smooth_line(P,k=6):
+    """Catmull-Rom through points"""
+    P=[Vector(p) for p in P]; Q=[P[0]*2-P[1]]+P+[P[-1]*2-P[-2]]; o=[]
+    for i in range(1,len(Q)-2):
+        a,b,c,d=Q[i-1:i+3]
+        for j in range(k): t=j/k; o.append(.5*((2*b)+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3))
+    return o+[P[-1]]
+def tube(L,rad,n=8,vf=None):
+    """mesh data of a tube along points L; rad(i/len)"""
+    v=[];f=[]; up=Vector((.3,1,.2)).normalized(); m=len(L)
+    for i,p in enumerate(L):
+        d=(L[min(i+1,m-1)]-L[max(i-1,0)]).normalized(); a=d.cross(up).normalized(); b=d.cross(a); up=b*-1 if 0 else up; r=rad(i/(m-1))
+        for q in range(n): w=2*math.pi*q/n; v.append(p+(a*math.cos(w)+b*math.sin(w))*r)
+    f=[(i*n+q,i*n+(q+1)%n,(i+1)*n+(q+1)%n,(i+1)*n+q) for i in range(m-1) for q in range(n)]; f+=[tuple(range(n))[::-1],tuple((m-1)*n+q for q in range(n))]; return v,f
+# ---------- people ----------
+def skin_tone(b,tint,rough=None):
+    """brown skin: multiplies every colour map of the skin"""
+    for m in b.data.materials:
+        if not m or not m.use_nodes: continue
+        trees=[m.node_tree]+[n.node_tree for n in m.node_tree.nodes if n.type=="GROUP" and n.node_tree]
+        for n in trees:
+            for t in [t for t in n.nodes if t.type=="TEX_IMAGE" and t.image and t.outputs[0].is_linked]:
+                nm_=(t.image.name+t.name+t.label).lower()
+                if "normal" in nm_ or "bump" in nm_ or "rough" in nm_ or "spec" in nm_: continue
+                x=n.nodes.new("ShaderNodeMix"); x.data_type="RGBA"; x.blend_type="MULTIPLY"; x.inputs[0].default_value=1; x.inputs[7].default_value=(*tint,1); to=[l.to_socket for l in t.outputs[0].links]; n.links.new(t.outputs[0],x.inputs[6]); [n.links.new(x.outputs[2],q) for q in to]; print("SKIN",t.image.name)
+def man(name,tone=(.60,.43,.32),skin="middleage_caucasian_male",hair=None,ex=None,race=(.55,.1,.35),**kw):
+    b,r=human(name,skin=sk(skin),hair=hr(hair) if hair else None,expr=(lambda b:expr(b,**ex)) if ex else None,**kw); skin_tone(b,tone); keep(); return b,r
+def wrap(b,rig,name,bones,off,m,zmin=None,zmax=None,folds=.012,freq=38,extra=None):
+    """cloth cut out of the body: same bones, pushed outwards, with folds"""
+    gi={g.index:g.name for g in b.vertex_groups}; bn=set(rig.data.bones.keys()); body=next((g.index for g in b.vertex_groups if g.name=="body"),None); co_=(b.data.shape_keys and [k.co.copy() for k in b.shape_key_add(name="tmp_",from_mix=True).data]) or [v.co.copy() for v in b.data.vertices]
+    if b.data.shape_keys: b.shape_key_remove(b.data.shape_keys.key_blocks["tmp_"])
+    ok=set()
+    for v in b.data.vertices:
+        G={g.group:g.weight for g in v.groups}
+        if body is not None and body not in G: continue
+        w=[(x,gi[k]) for k,x in G.items() if gi[k] in bn]
+        if w and max(w)[1] in bones and (zmin is None or co_[v.index].z>zmin) and (zmax is None or co_[v.index].z<zmax): ok.add(v.index)
+    F=[tuple(p.vertices) for p in b.data.polygons if all(i in ok for i in p.vertices)]; use=sorted({i for f in F for i in f}); ix={i:k for k,i in enumerate(use)}
+    me=bpy.data.meshes.new(name); me.from_pydata([co_[i] for i in use],[],[tuple(ix[i] for i in f) for f in F]); me.update(); o=obj(name,me,m); o.parent=rig; o.matrix_parent_inverse=Matrix(); o.matrix_basis=b.matrix_basis.copy(); o.matrix_parent_inverse=b.matrix_parent_inverse.copy()
+    k=1/max(1e-6,rig.scale[0]); NN=[v.normal.copy() for v in me.vertices]
+    for g in b.vertex_groups:
+        if g.name in bn: o.vertex_groups.new(name=g.name)
+    for i in use:
+        for g in b.data.vertices[i].groups:
+            if gi[g.group] in bn: o.vertex_groups[gi[g.group]].add([ix[i]],g.weight,"REPLACE")
+    for v,n in zip(me.vertices,NN): v.co+=n*off
+    bm=bmesh.new(); bm.from_mesh(me); [bmesh.ops.smooth_vert(bm,verts=bm.verts,factor=.5,use_axis_x=True,use_axis_y=True,use_axis_z=True) for _ in range(6)]; bm.to_mesh(me); bm.free()
+    s=o.modifiers.new("s","SUBSURF"); s.levels=1; s.render_levels=2
+    t=bpy.data.textures.new(name,"MARBLE"); t.noise_scale=.10; t.turbulence=9; e=bpy.data.objects.new(name+"T",None); C.objects.link(e); e.scale=(.5,.5,2.6); e.rotation_euler=(.12,.2,0)
+    d=o.modifiers.new("f","DISPLACE"); d.texture=t; d.strength=folds; d.mid_level=.35; d.texture_coords="LOCAL"
+    a=o.modifiers.new("a","ARMATURE"); a.object=rig; so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.004; print("WRAP",name,len(use)); return o
+def bonepos(rig,n,tail=False):
+    bpy.context.view_layer.update(); p=rig.pose.bones[n]; return rig.matrix_world@(p.tail if tail else p.head)
+# ---------- things ----------
+def brass():
+    m=ph.tex(["rusty_metal_04","metal_plate_02","rusty_metal_02","metal_plate"],.35,tint=(1,1,1),name="brass"); n=m.node_tree; b=n.nodes["Principled BSDF"]; src=b.inputs["Base Color"].links[0].from_socket; bw=n.nodes.new("ShaderNodeRGBToBW"); n.links.new(src,bw.inputs[0]); r=n.nodes.new("ShaderNodeValToRGB"); r.color_ramp.elements[0].color=(.13,.065,.022,1); r.color_ramp.elements[0].position=.03; r.color_ramp.elements[1].color=(.83,.52,.20,1); r.color_ramp.elements[1].position=.36; n.links.new(bw.outputs[0],r.inputs[0])
+    # one green spot, always the same
+    g=n.nodes.new("ShaderNodeTexCoord"); vm=n.nodes.new("ShaderNodeVectorMath"); vm.operation="DISTANCE"; vm.inputs[1].default_value=(.055,-.085,.115); n.links.new(g.outputs["Object"],vm.inputs[0]); no=n.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value=60; ad=n.nodes.new("ShaderNodeMath"); ad.operation="MULTIPLY_ADD"; ad.inputs[1].default_value=.05; n.links.new(no.outputs[0],ad.inputs[0]); n.links.new(vm.outputs["Value"],ad.inputs[2]); q=n.nodes.new("ShaderNodeMapRange"); q.inputs["From Min"].default_value=.055; q.inputs["From Max"].default_value=.040; n.links.new(ad.outputs[0],q.inputs[0]); x=n.nodes.new("ShaderNodeMix"); x.data_type="RGBA"; n.links.new(q.outputs[0],x.inputs[0]); n.links.new(r.outputs[0],x.inputs[6]); x.inputs[7].default_value=(.10,.30,.22,1); n.links.new(x.outputs[2],b.inputs["Base Color"])
+    b.inputs["Metallic"].default_value=1; 
+    for l in list(b.inputs["Roughness"].links): n.links.remove(l)
+    rr=n.nodes.new("ShaderNodeMapRange"); rr.inputs["To Min"].default_value=.52; rr.inputs["To Max"].default_value=.22; rr.inputs["From Max"].default_value=.4; n.links.new(bw.outputs[0],rr.inputs[0]); n.links.new(rr.outputs[0],b.inputs["Roughness"]); 
+    for z in n.nodes:
+        if z.type=="BUMP": z.inputs["Strength"].default_value=.10; z.inputs["Distance"].default_value=.004
+    return m
+LP=[(.001,.004),(.045,.0),(.052,.004),(.050,.012),(.062,.022),(.088,.045),(.102,.075),(.106,.100),(.100,.128),(.082,.152),(.064,.166),(.058,.176),(.060,.186),(.074,.197),(.084,.203),(.086,.206),(.083,.208),(.072,.200),(.057,.188),(.054,.176),(.060,.166),(.078,.150),(.096,.126),(.101,.100),(.097,.076),(.083,.048),(.058,.026),(.001,.020)]
+def lota(name,m,loc=(0,0,0)): return lathe(name,LP,m,loc,dent=.045)
+wat=pm("water",(.93,.97,1.0),.02,Transmission_Weight=1.0,IOR=1.333); wat.use_fake_user=True
+def drop(r=.006):
+    me=bpy.data.meshes.new("drop"); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=2,radius=r); bm.to_mesh(me); bm.free(); me.materials.append(wat); me.polygons.foreach_set("use_smooth",[True]*len(me.polygons)); me.use_fake_user=True; return me
+def drops(n,src,vel,t0,t1,ground,seed=1,r=(.6,1.4),life=1.2,me=None,spread=.01):
+    """drops that fly in an arc: src(t), vel(rng) in metres; each one leaves once in [t0,t1]"""
+    q=random.Random(seed); me=me or drop()
+    for i in range(n):
+        o=bpy.data.objects.new("dr",me); C.objects.link(o); T=t0+(t1-t0)*(i+q.random())/n; p=Vector(src(T))+Vector((q.gauss(0,spread),q.gauss(0,spread),0)); v=Vector(vel(q)); s=q.uniform(*r); f0=F(T); o.scale=(0,)*3; o.keyframe_insert("scale",frame=max(1,f0-1))
+        for f in range(f0,min(N,f0+int(life*FPS))+1):
+            u=(f-f0)/FPS; x=p+v*u+Vector((0,0,-4.9*u*u)); dead=x.z<ground; o.location=x; sp=abs(v.z-9.8*u); k=1+min(1.6,sp*.35); o.scale=(0,)*3 if dead else(s/k**.5,s/k**.5,s*k); o.keyframe_insert("location",frame=f); o.keyframe_insert("scale",frame=f)
+            if dead: break
+def ground(name,size,cx,cy,n=520,amp=.045,scale=1.6,wet=None,tint=(.95,.80,.62)):
+    """cracked clay with real depth"""
+    m=ph.tex(["mud_cracked_dry_03","mud_cracked_dry"],scale,tint=tint,name=name+"M",res="4k"); a=ph.first("textures",["mud_cracked_dry_03","mud_cracked_dry"]); f=ph.get("https://api.polyhaven.com/files/"+a); im=ph.img(f["Displacement"]["1k"]["jpg"]["url"],"Non-Color"); w,h=im.size; px=np.empty(w*h*4,np.float32); im.pixels.foreach_get(px); H=px.reshape(h,w,4)[...,0]
+    g=np.linspace(-size/2,size/2,n+1); X_,Y_=np.meshgrid(g+cx,g+cy); u=((X_/scale)%1*w).astype(int)%w; v=((Y_/scale)%1*h).astype(int)%h; Z_=(H[v,u]-H.mean())*amp; V_=np.stack([X_.ravel(),Y_.ravel(),Z_.ravel()],1); I=np.arange((n+1)**2).reshape(n+1,n+1); Q_=np.stack([I[:-1,:-1],I[:-1,1:],I[1:,1:],I[1:,:-1]],-1).reshape(-1,4)
+    me=bpy.data.meshes.new(name); me.from_pydata(V_.tolist(),[],Q_.tolist()); o=obj(name,me,m)
+    b=m.node_tree.nodes["Principled BSDF"]
+    if wet:   # dark wet patch that grows: empty wet, radius = its scale
+        nt=m.node_tree; tc=nt.nodes.new("ShaderNodeTexCoord"); tc.object=wet; ln=nt.nodes.new("ShaderNodeVectorMath"); ln.operation="LENGTH"; nt.links.new(tc.outputs["Object"],ln.inputs[0]); no=nt.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value=2.2; nt.links.new(tc.outputs["Object"],no.inputs[0]); ad=nt.nodes.new("ShaderNodeMath"); ad.operation="MULTIPLY_ADD"; ad.inputs[1].default_value=.9; nt.links.new(no.outputs[0],ad.inputs[0]); nt.links.new(ln.outputs["Value"],ad.inputs[2]); mr=nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value=1.45; mr.inputs["From Max"].default_value=1.2; nt.links.new(ad.outputs[0],mr.inputs[0])
+        src=b.inputs["Base Color"].links[0].from_socket; x=nt.nodes.new("ShaderNodeMix"); x.data_type="RGBA"; x.blend_type="MULTIPLY"; x.inputs[7].default_value=(.30,.27,.25,1); nt.links.new(mr.outputs[0],x.inputs[0]); nt.links.new(src,x.inputs[6]); nt.links.new(x.outputs[2],b.inputs["Base Color"])
+        rs=b.inputs["Roughness"].links[0].from_socket; y=nt.nodes.new("ShaderNodeMix"); nt.links.new(mr.outputs[0],y.inputs[0]); nt.links.new(rs,y.inputs[2]); y.inputs[3].default_value=.16; nt.links.new(y.outputs[0],b.inputs["Roughness"])
+    return o,m
+hairm=pm("jata",(.020,.012,.008),.42); hairm.use_fake_user=True
+_n=hairm.node_tree; _t=_n.nodes.new("ShaderNodeTexCoord"); _w=_n.nodes.new("ShaderNodeTexNoise"); _w.inputs["Scale"].default_value=220; _w.inputs["Detail"].default_value=6; _bp=_n.nodes.new("ShaderNodeBump"); _bp.inputs["Distance"].default_value=.003; _n.links.new(_t.outputs["Object"],_w.inputs[0]); _n.links.new(_w.outputs[0],_bp.inputs["Height"]); _n.links.new(_bp.outputs[0],_n.nodes["Principled BSDF"].inputs["Normal"])
+_r=_n.nodes.new("ShaderNodeValToRGB"); _r.color_ramp.elements[0].color=(.010,.006,.004,1); _r.color_ramp.elements[1].color=(.075,.040,.022,1); _r.color_ramp.elements[1].position=.75; _n.links.new(_w.outputs[0],_r.inputs[0]); _n.links.new(_r.outputs[0],_n.nodes["Principled BSDF"].inputs["Base Color"])
+cot=ph.tex(["rough_linen","cotton_jersey","fabric_pattern_05","hessian_230","denim_fabric"],.35,tint=(.62,.50,.36),name="cotton"); cot.use_fake_user=True
