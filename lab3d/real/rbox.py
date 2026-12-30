@@ -37,6 +37,7 @@ class rbox:
         s.me.data.polygons.foreach_set("use_smooth",[True]*len(s.me.data.polygons)); sk_=s.me.data.shape_keys.key_blocks; s.K={}
         for k in sk_: s.K.setdefault(re.sub(r"[^a-z]","",re.sub(r"^(AA_VI|AK)_\d+_","",k.name).lower()),k) if k.name[:3] in("AA_","AK_") else None
         for k in sk_: k.value=0
+        [bpy.data.images.remove(i) for i in list(bpy.data.images) if i.source=='FILE' and not i.packed_file and not os.path.exists(bpy.path.abspath(i.filepath))]      # dead links of the makers
         s.bn={b.name.lower().replace("bip01 ","").strip():b.name for b in s.arm.data.bones}; print("RBOX",who,len(sk_),"shapes",len(s.bn),"bones")
     def key(s,n): return s.K.get(re.sub(r"[^a-z]","",n.lower()))
     def put(s,n,t,v):
@@ -61,4 +62,5 @@ class rbox:
                 b.rotation_mode="QUATERNION"; r_,l_=P[b.name]; b.rotation_quaternion=r_; b.keyframe_insert("rotation_quaternion",frame=1+t0*s.fps+i)
                 if b.parent is None or "pelvis" in b.name.lower(): b.location=l_; b.keyframe_insert("location",frame=1+t0*s.fps+i)
         for o in new: bpy.data.objects.remove(o)
+        [bpy.data.images.remove(i) for i in list(bpy.data.images) if i.source=='FILE' and not i.packed_file and not os.path.exists(bpy.path.abspath(i.filepath))]
         S_.frame_set(1); return s
