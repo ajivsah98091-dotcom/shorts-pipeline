@@ -1,0 +1,27 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+TEX cobblestone_floor_04
+TEX concrete_pavement
+TEX plastered_wall_02
+TEX grey_plaster
+TEX red_brick_03
+TEX worn_plaster_wall
+TEX concrete
+TEX brown_planks_03
+TEX wood_table_worn
+TEX poly_wool_herringbone
+TEX wool_boucle
+TEX dark_wood
+TEX herringbone_parquet
+TEX beige_wall_001
+PARTS ['TALK', 'TALK.eyebrow001', 'TALK.eyelashes01', 'TALK.high-poly', 'TALK.short04', 'TALK.teeth_base', 'TALK.toigo_ankle_boots_male', 'TALK.toigo_basic_tucked_t-shirt', 'TALK.toigo_wool_pants']
+FACE TARGETS ['browDownLeft', 'browDownRight', 'browInnerUp', 'browOuterUpLeft', 'browOuterUpRight', 'cheekPuff', 'cheekSquintLeft', 'cheekSquintRight', 'eyeBlinkLeft', 'eyeBlinkRight', 'eyeLookDownLeft', 'eyeLookDownRight', 'eyeLookInLeft', 'eyeLookInRight', 'eyeLookOutLeft', 'eyeLookOutRight', 'eyeLookUpLeft', 'eyeLookUpRight', 'eyeSquintLeft', 'eyeSquintRight', 'eyeWideLeft', 'eyeWideRight', 'jawForward', 'jawLeft', 'jawOpen', 'jawRight', 'mouthClose', 'mouthDimpleLeft', 'mouthDimpleRight', 'mouthFrownLeft', 'mouthFrownRight', 'mouthFunnel', 'mouthLeft', 'mouthLowerDownLeft', 'mouthLowerDownRight', 'mouthPressLeft', 'mouthPressRight', 'mouthPucker', 'mouthRight', 'mouthRollLower', 'mouthRollUpper', 'mouthShrugLower', 'mouthShrugUpper', 'mouthSmileLeft', 'mouthSmileRight', 'mouthStretchLeft', 'mouthStretchRight', 'mouthUpperUpLeft', 'mouthUpperUpRight', 'noseSneerLeft', 'noseSneerRight
+MOUTH 41 shapes, missing: set()
+HEADZ (0.0, -0.08051715791225433, 1.6190130710601807)
+SAVED objects 57 MB 121
+FRAME 6 28.6
+FRAME 20 28.1
+FRAME 34 28.1
+FRAME 48 28.1
+FRAME 74 28.4
+FRAME 100 28.8
