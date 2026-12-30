@@ -63,6 +63,19 @@ class Map:
         x,y,z,b,p=c; sc=256*2**z*s.w/1080*2; b,p=math.radians(b),math.radians(p); f=1.6*s.h; T=np.array([[1,0,-x],[0,1,-y],[0,0,1.]]); S=np.diag([sc,sc,1.]); R=np.array([[math.cos(b),math.sin(b),0],[-math.sin(b),math.cos(b),0],[0,0,1.]]); P=np.array([[f,0,0],[0,f*math.cos(p),0],[0,-math.sin(p),f]]); C=np.array([[1,0,s.w/2],[0,1,s.h/2],[0,0,1.]]); return C@P@R@S@T
     @staticmethod
     def pt(H,P): q=np.c_[np.asarray(P,float).reshape(-1,2),np.ones(np.asarray(P).size//2)]@H.T; return q[:,:2]/q[:,2:]
+    @staticmethod
+    def cut(H,P,closed):
+        """points on the map -> pieces on the picture; everything behind the camera is cut off (else it comes back mirrored)"""
+        q=np.c_[np.asarray(P,float),np.ones(len(P))]@H.T; e=460.; inn=q[:,2]>e; out=[]; cur=[]; n=len(q)
+        if inn.all(): return [q[:,:2]/q[:,2:]]
+        if not inn.any(): return []
+        for i in range(n):
+            if inn[i]: cur.append(q[i])
+            j=(i+1)%n
+            if (closed or i<n-1) and inn[i]!=inn[j]: k=(e-q[i,2])/(q[j,2]-q[i,2]); cur.append(q[i]+(q[j]-q[i])*k)
+            if not closed and i<n-1 and inn[i] and not inn[j]: out.append(cur); cur=[]
+        if cur: out.append(cur)
+        return [np.array(c)[:,:2]/np.array(c)[:,2:] for c in out if len(c)>1]
     def _ground(s,H,c):
         z=c[2]+1; q=s.pt(np.linalg.inv(H),[(0,0),(s.w,0),(s.w,s.h),(0,s.h),(s.w/2,0),(s.w/2,s.h)]); lo,hi=q.min(0),q.max(0)
         def layer(src,Z):
@@ -99,8 +112,7 @@ class Map:
             v=s.vis(t,t0,t1,d)
             if v<=0: return img
             m=np.zeros((s.h,s.w),np.uint8); Q=[]
-            for r in R:
-                q=s.pt(H,r); 
+            for q in [x for r in R for x in s.cut(H,r,True)]:
                 if q[:,0].max()<0 or q[:,1].max()<0 or q[:,0].min()>s.w or q[:,1].min()>s.h: continue
                 Q.append(np.round(np.clip(q,-30000,30000)*16).astype(np.int32))
             if not Q: return img
@@ -120,8 +132,8 @@ class Map:
             k=ease((t-t0)/d)*L[-1]; i=int(np.searchsorted(L,k)); q=R[:max(1,i)]
             if 0<i<len(R): q=np.r_[q,[R[i-1]+(R[i]-R[i-1])*(k-L[i-1])/max(1e-15,L[i]-L[i-1])]]
             if len(q)<2: return img
-            q=np.round(np.clip(s.pt(H,q),-30000,30000)*16).astype(np.int32); v=1-ease((t-t1+.3)/.3)
-            for col,ww,a in(((0,0,0),w+5,.35),(color[::-1],w,1)): e=np.zeros((s.h,s.w),np.uint8); cv2.polylines(e,[q],False,255,ww,cv2.LINE_AA,4); e=(e.astype(np.float32)/255*a*v)[...,None]; img=img*(1-e)+np.array(col,np.float32)*e
+            q=[np.round(np.clip(x,-30000,30000)*16).astype(np.int32) for x in s.cut(H,q,False)]; v=1-ease((t-t1+.3)/.3)
+            for col,ww,a in(((0,0,0),w+5,.35),(color[::-1],w,1)): e=np.zeros((s.h,s.w),np.uint8); cv2.polylines(e,q,False,255,ww,cv2.LINE_AA,4); e=(e.astype(np.float32)/255*a*v)[...,None]; img=img*(1-e)+np.array(col,np.float32)*e
             return img
         return s._add(z,f)
     def border(s,a,b,t0,t1,d=.9,color=WHITE,w=6):
