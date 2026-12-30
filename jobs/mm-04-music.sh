@@ -1,0 +1,1 @@
+curl -sfL --retry 3 -o "$REPO/kit/v3d/mm_04_hanuman_pearls/music_raw.mp3" 'https://elevenlabsusercontent.com/database/workspace/0a95cc3c310f4b549dd4139c93261054/content_generation/t3nk5S4iC5Qp5trvinxo/FULQRXcUVCqzYjrHX6Aw/content.mp3?Expires=1798761600&KeyName=assets-cdn-key-1&Signature=cQFbkLfvuj5j8H3a3Woh9vYYSHI=' && ls -l "$REPO/kit/v3d/mm_04_hanuman_pearls"
