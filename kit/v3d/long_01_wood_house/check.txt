@@ -1,4 +1,5 @@
 LONG 01, checked 2026-12-30 on the joined file (release long-01-join-r1, 4:17.04, 1920x1080, 330 MB)
+Uploaded file: release long-01-join-r2, the same parts joined again at 250 MB (vidIQ takes at most 299 MB by link)
 OK every part PASS: p1-r2, p2-r1, p3-r1, p4-r1, p5-r1, p6-r1
 OK whole video looked at, one picture per second (257 pictures)
 OK five joints (0:30.5, 1:14.6, 2:04.1, 2:46.0, 3:39.3), 4 pictures before and after: clean hard cuts
