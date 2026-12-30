@@ -1,6 +1,6 @@
 {"title":"This Tank Was Not Full of Salad Oil",
 "hot":["full","oil.","oil?","wrong.","1963.","miss?","floats.","thin","water.","138","No.","shortcut","pipes.","fake","banks","$150","million.","clue.","more","country.","51","longer","stick."],
 "head":["THIS TANK IS FULL","OF SALAD OIL?"],"head_end":3.75,
-"labels":[["NJ","New Jersey, 1963",4.05,5.72,1],["TK","138 tanks",18.15,19.6,1],["MI","More than $150 million",31.1,33.05,1],["CO","The company, on paper",35.95,38.75,1],["US","The whole country",37.55,38.75,0]],
+"labels":[["NJ","New Jersey, 1963",4.05,5.72,1],["LO","Oil",14.65,16.12,1],["LW","Water",15.0,16.12,0],["TK","138 tanks",18.15,19.6,1],["MI","More than $150 million",31.1,33.05,1],["CO","The company, on paper",35.95,38.75,1],["US","The whole country",37.55,38.75,0]],
 "beds":[[0,"sea_far",1],[10.80,"room",1],[16.17,"sea_far",0.9],[26.70,"room",1],[38.85,"street_quiet",0.9],[40.72,"sea_far",1]],
 "sfx":[]}

@@ -54,7 +54,7 @@ def bend(o,r,z):
     n=bpy.data.objects.new(o.name+"b",me); C.objects.link(n); bpy.data.objects.remove(o); return n
 OPEN=62
 def sign(r=R0+.012):
-    t1=text3d("sg1","SALAD",(0,0,0),.62,"txt",.012); t2=text3d("sg2","OIL",(0,0,-.62),.62,"txt",.012); d=plate("sg3",[drop(.26)],.02,"oild",(0,0,-.98),.004,rot=(PI/2,0,0)); return [bend(t,r,1.62) for t in(t1,t2,d)]
+    t1=text3d("sg1","SALAD",(0,0,0),.62,"txt",.012); t2=text3d("sg2","OIL",(0,0,-.62),.62,"txt",.012); d=plate("sg3",[drop(.26)],.02,"oild",(0,0,-.98),.004,rot=(PI/2,0,0)); return [bend(t,r,1.98) for t in(t1,t2,d)]
 def ladder(a=80,z1=ZR+.75):
     P=[]
     for s in(-1,1): P.append(rope("ld",[P3(a+s*7,R0+.16,z) for z in(0,1,2,ZR-.1,z1)],.022,.022,"rail"))
@@ -110,8 +110,8 @@ sea=box("sea",(0,-60,-1.3),(260,104,.2),"sea_",0); boxes("qw",[(-40+i*1.6,-7.95,
 [parent([],None) for _ in()]
 for x in(-7.4,-3.2,4.4,8.6): lathe("bo",[(.16,0),(.15,.05),(.11,.10),(.11,.30),(.19,.36),(.19,.42),(.10,.46),(.01,.47)],"iron",(x,-7.2,.02),n=24)
 T1=tank_cut("T1",0,0); visible(T1["water"],HARB); 
-PN=empty("PN"); parent([arc("pa",-OPEN-.8,OPEN+.8,R0+.012,.0,H0-.10,"tnk",.05)]+[arc("pb",-OPEN-.8,OPEN+.8,R0+.034,z-.035,z+.035,"tnkb",.03) for z in(1.95,)]+[o for o in sign(R0+.014)],PN)
-W0,W1=.80,1.78; lk(PN,[(0,(0,0,0)),(W0,(0,0,0))]); keys(PN,"location",[(W0,(0,0,0)),(W1,(0,0,-2.98)),(3.8,(0,0,-2.98)),(C_[1],(0,0,0)),(9.3,(0,0,0)),(C_[4],(0,0,-2.98)),(17.4,(0,0,-2.98)),(C_[8],(0,0,0)),(21.2,(0,0,0)),(C_[19],(0,0,-2.98)),(43.2,(0,0,-2.98))]); snd("stone",W0+.04,1.2,pitch=.5); snd("metal_heavy",W0,.9,pitch=.6); snd("thud",W1-.03,1.5,pitch=.55)
+PN=empty("PN"); parent([arc("pa",-OPEN-.8,OPEN+.8,R0+.012,.0,H0-.10,"tnk",.05)]+[arc("pb",-OPEN-.8,OPEN+.8,R0+.034,z-.035,z+.035,"tnkb",.03) for z in(.42,)]+[o for o in sign(R0+.014)],PN)
+W0,W1=.55,1.50; lk(PN,[(0,(0,0,0)),(W0,(0,0,0))]); keys(PN,"location",[(W0,(0,0,0)),(W1,(0,0,-2.98)),(3.8,(0,0,-2.98)),(C_[1],(0,0,0)),(9.3,(0,0,0)),(C_[4],(0,0,-2.98)),(17.4,(0,0,-2.98)),(C_[8],(0,0,0)),(21.2,(0,0,0)),(C_[19],(0,0,-2.98)),(43.2,(0,0,-2.98))]); snd("stone",W0+.04,1.2,pitch=.5); snd("metal_heavy",W0,.9,pitch=.6); snd("thud",W1-.03,1.5,pitch=.55)
 visible(PN,[(0,W1+.05)]+sp(1,3)+sp(8,9))
 light("POINT","wl",(0,-.75,1.5),(0,0,0),34,(.55,.8,1),CUT,shadow_soft_size=.5); light("AREA","wl2",(0,-3.8,2.3),(0,0,1.6),32,(.85,.93,1),CUT,shape="DISK",size=1.6)
 FI=fish("FI")
@@ -149,7 +149,7 @@ def gull(x,y,z,s,ph,spans,vx=1.2):
     e.scale=(s,)*3; a,b=spans[0]; lk(e,[(a,(x,y,z)),(b,(x+vx*(b-a),y+.3,z+.25))],"LINEAR"); e.rotation_euler[2]=-PI/2 if vx>0 else PI/2; visible(e,spans)
 gull(-1.6,-8.5,3.6,.8,0,WIDE_,-.9); gull(1.0,-8.0,4.3,.7,1,WIDE_,-1.0); gull(-9,-6,9,1.3,0,ALL,2.5); gull(-4,-3,8.4,1.1,1,ALL,2.5); snd("seagull",4.1,.7); snd("seagull",18.1,.6)
 for i,(x,y,z,s) in enumerate(((-17,75,17,3.2),(9,85,24,4.2),(30,70,15,3),(-40,80,26,4))): 
-    qq=random.Random(i); e=empty("cl",(x,y,z)); parent([ball("c",(qq.uniform(-1.6,1.6)*s,0,qq.uniform(0,.5)*s),qq.uniform(.5,.9)*s,"cloud",(1.2,1,.8),14) for k in range(9)],e); visible(e,HARB)
+    qq=random.Random(i); e=empty("cl",(x,y,z)); parent([ball("c",(qq.uniform(-1.6,1.6)*s,0,qq.uniform(0,.5)*s),qq.uniform(.5,.9)*s,"cloud",(1.2,1,.8),14) for k in range(9)],e); visible(e,HARB); [setattr(o,"visible_shadow",False) for o in kids(e)]
 # 2 up the ladder
 LA=80; lx,ly,_=P3(LA,R0+.52,0); lz=math.atan2(-lx,ly)+PI   # looks at the tank
 lz=math.atan2(-(0-lx),(0-ly)); z0,z1=.55,1.72; n=6
@@ -212,14 +212,14 @@ RG,HG,WG=.50,1.62,1.12
 lathe("gl",[(RG-.06,0),(RG-.04,.02),(RG+.02,HG)],"glas",(K,0,0),n=56); lathe("gb",[(RG-.08,.0),(RG-.055,.01),(RG-.05,.10),(.01,.10)],"glae",(K,0,0),n=48); v=[];f=[]; tube(v,f,[((RG+.02)*math.cos(a),(RG+.02)*math.sin(a),HG) for a in[2*PI*i/60 for i in range(61)]],.018,8); parent([mesh_("gr",v,f,"glae")],empty("gre",(K,0,0)))
 gw=lathe("gw",[(RG-.075,.10),(RG-.035,WG-.01),(RG-.05,WG),(.01,WG)],"wat4",(K,0,0),n=56)
 for n_ in[o for o in S.objects if o.location.x==K and o.name.startswith(("gl","gw"))]: n_.visible_shadow=False
-OL=lathe("ol",[(.01,0),(RG-.052,0),(RG-.045,.02),(RG-.043,.98),(RG-.05,1),(.01,1)],"oil",(K,0,WG-.01),n=56); keys(OL,"scale",[(10.8,(1,1,.001)),(12.7,(1,1,.001)),(13.5,(.985,.985,.04)),(14.9,(1,1,.17)),(17,(1,1,.17))]); visible(OL,[(12.72,C_[7])])
+OL=lathe("ol",[(.01,0),(RG-.052,0),(RG-.045,.02),(RG-.043,.98),(RG-.05,1),(.01,1)],"oil",(K,0,WG-.01),n=56); keys(OL,"scale",[(10.8,(1,1,.001)),(12.7,(1,1,.001)),(13.5,(.985,.985,.04)),(14.9,(1,1,.17)),(17,(1,1,.17))]); visible(OL,[(12.72,C_[7])]); rk(OL,[(13.4,(0,0,0))]+[(13.6+i*.21,(.05*(-1)**i*(1-i/14),.045*(-1)**(i//2)*(1-i/14),0)) for i in range(12)]); LO=empty("LO",(K+.62,0,WG+.10)); LW=empty("LW",(K+.62,0,.62))
 BO=empty("BO",(K,0,0)); parent([lathe("b1",[(.085,0),(.10,-.02),(.10,-.12),(.085,-.14),(.085,-.42),(.13,-.55),(.27,-.80),(.29,-.95),(.29,-1.85),(.25,-1.92),(.01,-1.92)],"glas",n=36),lathe("b2",[(.07,-.10),(.07,-.43),(.115,-.56),(.25,-.81),(.27,-.96),(.27,-1.83),(.23,-1.89),(.01,-1.89)],"oil",n=36),lathe("b3",[(.292,-1.05),(.297,-1.06),(.297,-1.62),(.292,-1.63)],"pap2",n=36),plate("b4",[drop(.17)],.012,"oild",(0,-.300,-1.33),.003,rot=(PI/2,0,0))],BO)
 HK=hand("HK","forg",1.6); HK.scale=(3.4,)*3; HK.parent=BO; HK.location=(.0,-.30,-.95); HK.rotation_euler=(PI/2,PI/2-.10,-.12)
 TP,TE=11.92,13.02; lk(BO,[(C_[5],(K+1.35,-.05,2.75)),(11.35,(K+.75,-.05,2.55)),(11.85,(K+.16,0,2.02)),(TE,(K+.16,0,2.0)),(13.28,(K+.35,0,2.3))]); rk(BO,[(C_[5],(0,-1.30,0)),(11.35,(0,-1.40,0)),(11.88,(0,-1.78,0)),(TE-.1,(0,-1.85,0)),(13.28,(0,-1.35,0))]); visible(BO,KIT1)
 SR=lathe("sr",[(.050,0),(.034,-.25),(.028,-.6),(.030,-.90)],"oil",(K+.15,0,2.0),n=16); keys(SR,"scale",[(TP,(1,1,.01)),(TP+.12,(1,1,1)),(TE,(1,1,1)),(TE+.02,(1,1,1)),(TE+.10,(.05,.05,1))]); visible(SR,[(TP,TE+.10)]); snd("pour",TP+.10,1.1,dur=.95); snd("bubbles",12.3,.6)
 q=random.Random(11)
-for i in range(17):
-    r=q.uniform(.055,.115); t=TP+.14+i*.065; o=ball("bl",(0,0,0),r,"oil",(1,1,.92),18); x,y=q.uniform(-.24,.24),q.uniform(-.26,.12); zd=q.uniform(.26,.72); tu=t+q.uniform(.5,.75); te=max(tu+q.uniform(1.0,1.5),13.62+i*.05); tm=(tu+te)/2
+for i in range(20):
+    r=q.uniform(.055,.115); t=TP+.14+(i if i<17 else i-7)*.065; o=ball("bl",(0,0,0),r,"oil",(1,1,.92),18); x,y=q.uniform(-.24,.24),q.uniform(-.26,.12); zd=q.uniform(.26,.72); tu=t+q.uniform(.5,.75); te=max(tu+q.uniform(1.0,1.5),13.62+i*.05) if i<17 else 15.1+(i-17)*.36; tm=(tu+te)/2
     lk(o,[(t,(K+.13,0,WG-.02)),(t+.16,(K+.13+x*.4,y*.4,zd+.22)),(tu,(K+x,y,zd)),(tm,(K+x*1.1,y,(zd+WG)/2)),(te,(K+x*1.2,y*1.1,WG-.03)),(te+.3,(K+x*1.2,y*1.1,WG+.05))]); sk(o,[(t,(.6,.6,1.2)),(t+.16,(.8,.8,1.2)),(tu,(1.08,1.08,.9)),(tm,(.95,.95,1.08)),(te,(1.1,1.1,.8)),(te+.3,(1.0,1.0,.55))]); visible(o,[(t,C_[7])])
 snd("drip",13.45,.6); snd("drip",13.9,.5); snd("bubbles",13.6,.5)
 light("AREA","k1",(K-3.2,-4.2,5.2),(K,0,.9),390,(1,.92,.80),KIT,shape="DISK",size=2.2); light("AREA","k2",(K+3.8,-3.2,3.2),(K,.2,.9),120,(.80,.90,1),KIT,shape="DISK",size=3); light("AREA","k3",(K+.2,1.9,3.2),(K,0,.7),80,(.85,.95,1),KIT,shape="DISK",size=1.6)
@@ -336,7 +336,7 @@ D=DX; box("dt",(D,1,-.10),(14,12,.2),"plk",0); boxes("dtb",[(D-6+i*.9,1,.004,.88
 def drum():
     e=empty("dr"); parent([lathe("d",[(.150,0),(.165,.01),(.168,.05),(.160,.06),(.160,.19),(.168,.20),(.168,.23),(.160,.24),(.160,.37),(.168,.38),(.165,.42),(.150,.43),(.148,.415),(.01,.415)],"oil",n=24),cyl("b",(.07,0,.425),.025,.02,"tin_",n=12,bev=0)],e); return bake("DRM",e)
 DRM=drum(); py=1.15
-PS=empty("PS",(D,py,.02)); parent([box("p",(0,0,0),(2.5,2.0,.02),"pap2",.004),text3d("pt","OIL",(-.70,.55,.012),.34,"inkg",.003,rot=(0,0,0)),plate("pd",[drop(.15)],.006,"oild",(-.05,.68,.014),.001)]+[boxes("pl",[(-.1+.0*i,.28-i*.18,.012,1.9 if i%3 else 1.5,.035,.004,0) for i in range(7)],["inkg"],0)],PS)
+PS=empty("PS",(D,py,.02)); parent([box("p",(0,0,0),(2.5,2.0,.02),"pap2",.004),text3d("pt","OIL",(-.70,.55,.012),.34,"inkg",.003,rot=(0,0,0)),plate("pd",[drop(.15)],.006,"oild",(-.05,.68,.014),.001)]+[boxes("pl",[(-.1+.0*i,.28-i*.18,.012,1.9 if i%3 else 1.5,.035,.004,0) for i in range(7)],["inkg"],0)],PS); PDR=next(o for o in kids(PS) if o.name.startswith('pd')); sk(PDR,[(C_[16],1),(34.00,1),(34.10,.01),(34.90,.01),(C_[17],1),(38.8,1)])
 # 16 the magnifying glass finds it
 MG=empty("MG"); v=[];f=[]; tube(v,f,[(.42*math.cos(a),.42*math.sin(a),0) for a in[2*PI*i/60 for i in range(61)]],.045,12); parent([mesh_("mr",v,f,"brass"),cyl("ml",(0,0,0),.40,.015,"lens",n=56),cyl("mh",(.80,-.30,0),.055,.80,"dkv",rot=(PI/2,0,PI/2-.36),n=20)],MG); GD=plate("gd",[drop(.24)],.02,"oil",(0,0,-.02),.004); GD.parent=MG; sk(GD,[(C_[16],.02),(34.02,.02),(34.30,1.12),(34.42,1.0),(34.9,1.0)]); visible(MG,CLUE); 
 HM=hand("HM","forg" if False else "gry",1.4); HM.scale=(2.6,)*3; HM.parent=MG; HM.location=(1.02,-.40,.0); HM.rotation_euler=(0,0,-.36)
@@ -360,7 +360,7 @@ def pile(x,y,z0,nx,ny,nl,t0,t1,dz=None,name="co"):
 c=mp.pt(-97.5,38.6); ZU=.02+mp.thick+.10; pile(D+.0,py+.10,.03,3,3,4,35.25,36.55); pile(D+c.x,-1.02+c.y,ZU,4,3,2,37.05,38.0,None,"cu")
 light("AREA","d1",(D-3.0,-3.2,5.6),(D,.4,.3),560,(1,.88,.70),DESK,shape="DISK",size=1.6); light("AREA","d2",(D+3.6,-2.6,4),(D,.2,.6),190,(.72,.84,1),DESK,shape="DISK",size=2.4); box("dw",(D,7.0,3),(20,.2,8),"wgr",0)
 for i,(x,m,h) in enumerate(((-2.5,"wrd",1.5),(-2.05,"ochr",1.3),(-1.62,"sblu",1.6),(1.75,"visg",1.4),(2.2,"wrd",1.6),(2.62,"ochr",1.35))): box("bk",(D+x,3.3,h/2),(.38,1.0,h),m,.03); boxes("bkl",[(D+x,2.79,h*.75,.30,.02,.05,0),(D+x,2.79,h*.25,.30,.02,.05,0)],["wht"],0)
-LCO=empty("LCO",(D+.72,py-.1,1.72)); LUS=empty("LUS",(D+c.x+.75,-1.55,.62))
+LCO=empty("LCO",(D+.05,py-.1,2.02)); LUS=empty("LUS",(D+c.x+.98,-1.72,.35))
 
 # ========== SQUARE: 51 bankers fall for it ==========
 Z=ZX; paving("zp",Z-9,Z+9,-6,40,1.0,.8,["slab0","slab1","slab2","slab3"],off=.5); BYZ=17.5
@@ -398,7 +398,7 @@ daylight(((0,.46,1.0),(C_[5],.26,.8),(C_[7],.46,1.0),(C_[13],.24,1.0),(C_[14],.2
 K,P,O,B,D,Z=KX,PX,OX,BX,DX,ZX
 def track(x0,x1): return x0,x1
 shots([
- (0,       (.75,-8.0,3.30),(.02,0,3.02),            (.15,-7.3,3.10),(.02,0,3.00)),
+ (0,       (.75,-8.5,3.35),(.02,0,3.42),            (.15,-7.8,3.15),(.02,0,3.38)),
  (C_[1],   (5.6,-2.5,2.0),(-1.75,-6.9,1.50),    (5.0,-2.45,1.9),(-.75,-6.2,1.45)),
  (C_[2],   (4.6,-3.8,1.6),(1.85,-.45,1.75),       (4.3,-3.6,2.9),(1.85,-.45,2.65)),
  (C_[3],   (1.55,-3.55,4.75),(.08,-.70,3.72),     (1.05,-3.05,4.55),(.16,-.72,3.86)),
@@ -421,4 +421,4 @@ shots([
 ],END)
 cam.dof.aperture_fstop=8
 cut_holds(C_[1:-1])
-finish(END,{"NJ":(LNJ,(0,0,0)),"TK":(L138,(0,0,0)),"MI":(L150,(0,0,0)),"CO":(LCO,(0,0,0)),"US":(LUS,(0,0,0))},exposure=-.12)
+finish(END,{"NJ":(LNJ,(0,0,0)),"TK":(L138,(0,0,0)),"MI":(L150,(0,0,0)),"CO":(LCO,(0,0,0)),"US":(LUS,(0,0,0)),"LO":(LO,(0,0,0)),"LW":(LW,(0,0,0))},exposure=-.12)
