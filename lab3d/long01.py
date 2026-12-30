@@ -516,3 +516,40 @@ def ring(b,r0,r1,h,m,n=48,loc=(0,0,0),ax="z"):
     rows=[]
     for i in range(n+1): a=2*PI*i/n; rows.append([{"z":(r*math.cos(a)+loc[0],r*math.sin(a)+loc[1],z+loc[2]),"y":(r*math.cos(a)+loc[0],z+loc[1],r*math.sin(a)+loc[2]),"x":(z+loc[0],r*math.cos(a)+loc[1],r*math.sin(a)+loc[2])}[ax] for r,z in((r0,-h/2),(r1,-h/2),(r1,h/2),(r0,h/2))])
     return loft(b,rows,m,closed=True,caps=False)
+# ================= from part 4 on =================
+def toy(m,rf,ch=True):
+    """small model house about 1 x .8 x 1.2"""
+    b=B(); b.box(0,0,.35,.95,.80,.70,m); b.prismx([(-.40,.70),(.40,.70),(0,1.18)],-.475,.475,m); [b.box(0,s*.27,.98,1.10,.66,.06,rf,(-s*.876,0,0)) for s in(-1,1)]; b.box(-.18,-.41,.22,.20,.03,.44,"oakbz"); b.box(.20,-.41,.38,.24,.03,.22,"pane"); b.box(.20,-.415,.38,.03,.03,.22,"whtz"); [b.box(.20+k*.14,-.415,.38,.03,.04,.27,"whtz") for k in(-1,1)]
+    if ch: b.box(.27,.12,1.13,.13,.13,.34,"bred")
+    return b
+CROWS=((5.2,0),(16.8,PI),(32.2,0),(43.8,PI),(59.2,0),(70.8,PI),(86,0))
+def chicago(X,ground_="meadow",lake=True,roads="dry"):
+    """streets of the prairie town; returns the places of the houses [(x,y,rz,row)]"""
+    ground("gch",(X,60,0),460,320,ground_); b=B(); [b.box(X+x,70,.02,5.2,170,.04,roads) for x in(-60,-36,-12,12,36,60)]; [b.box(X,y,.025,190,5.2,.04,roads) for y in(-2.5,24.5,51.5,78.5)]; b.obj("strs",bev=0)
+    if lake: box("lake",(X+110,60,.03),(90,300,.06),"pud",0)
+    return [(X+cx+(i-1)*6.2,y,rz,r_) for r_,(y,rz) in enumerate(CROWS) for cx in(-72,-48,-24,0,24,48) for i in range(3)]
+CKIND=(("fresh",2,0),("old",2,1),("wht",1,0),("butter",2,0),("blu",2,1),("fresh",1,0))
+def cmeshes(lit=0): return [chouse(5,7.5,fl,i,m,shop=bool(sh),lit=lit).mesh("c%d"%i) for i,(m,fl,sh) in enumerate(CKIND)]
+def pop(o,t,d=.3,sz=1.0,axis=False):
+    """grows out of the ground at t with a small bounce"""
+    f=(lambda v:(sz,sz,sz*v)) if axis else (lambda v:(sz*v,)*3); keys(o,"scale",[(t,f(.001)),(t+d*.6,f(1.12)),(t+d,f(1))])
+def cut_holds(cuts):
+    """like lib3d, but a movement that began before the thing is first seen runs on through that cut (smoke, growing flames, houses that are just rising)"""
+    F0={}
+    def first(o):
+        r=[]
+        for x in kids(o):
+            if x.animation_data and x.animation_data.action:
+                r+=[k.co.x for fc in fcurves(x) if fc.data_path=="hide_render" for k in fc.keyframe_points if k.co.y<.5]
+        return min(r) if r else -1
+    for o in S.objects:
+        if o==co or o==tg or o.name.startswith(("sm","SUN")) or not(o.animation_data and o.animation_data.action): continue
+        f0=first(o); own=[c for c in cuts if fr(c)>f0+.5]
+        for fc in fcurves(o):
+            if len(fc.modifiers) or fc.data_path=="hide_render": continue
+            for k in fc.keyframe_points:
+                for c in cuts:
+                    if -.6<k.co.x-fr(c)<.95: k.co.x=fr(c)
+            fc.update(); K=sorted(fc.keyframe_points,key=lambda k:k.co.x)
+            for a,b in zip(K,K[1:]):
+                if any(a.co.x<fr(c)-.4<=b.co.x for c in own): a.interpolation="CONSTANT"
