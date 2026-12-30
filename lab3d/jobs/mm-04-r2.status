@@ -1,0 +1,6 @@
+job=mm-04-r2 ep=mm_04_hanuman_pearls result=PASS rc=0 frames=995/995
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/mm-04-r2/final.mp4
+SOUND: 66 sounds, 3 places, no music; quietest second without the voice -34 dB; seconds with only the background: 22.8-24.6, 38.3-41.5
+QA3D: PASS video 41.5s voice 40.7s last word 40.7s size 56 MB captions 45 words matched 1.00
+MOTION: 21 planned cuts, voice shift +0 ms (match 0.98)
+LOOK AT: nothing unusual
