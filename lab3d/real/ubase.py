@@ -48,6 +48,9 @@ def skin_tone(b,tint,rough=None):
         if not m or not m.use_nodes: continue
         trees=[m.node_tree]+[n.node_tree for n in m.node_tree.nodes if n.type=="GROUP" and n.node_tree]
         for n in trees:
+            for p in n.nodes:
+                if p.type=="BSDF_PRINCIPLED" and not p.inputs["Subsurface Weight"].is_linked: p.inputs["Subsurface Weight"].default_value=min(.06,p.inputs["Subsurface Weight"].default_value)
+                if p.type=="BSDF_PRINCIPLED": print("PR",p.name,p.inputs["Subsurface Weight"].is_linked,round(p.inputs["Subsurface Weight"].default_value,2),p.inputs["Roughness"].is_linked,round(p.inputs["Roughness"].default_value,2),[i.name for i in p.inputs if i.is_linked])
             for t in [t for t in n.nodes if t.type=="TEX_IMAGE" and t.image and t.outputs[0].is_linked]:
                 nm_=(t.image.name+t.name+t.label).lower()
                 if "normal" in nm_ or "bump" in nm_ or "rough" in nm_ or "spec" in nm_ or "sss" in nm_: continue
@@ -115,7 +118,7 @@ def ground(name,size,cx,cy,n=520,amp=.045,scale=1.6,wet=None,tint=(.95,.80,.62))
         src=b.inputs["Base Color"].links[0].from_socket; x=nt.nodes.new("ShaderNodeMix"); x.data_type="RGBA"; x.blend_type="MULTIPLY"; x.inputs[7].default_value=(.30,.27,.25,1); nt.links.new(mr.outputs[0],x.inputs[0]); nt.links.new(src,x.inputs[6]); nt.links.new(x.outputs[2],b.inputs["Base Color"])
         rs=b.inputs["Roughness"].links[0].from_socket; y=nt.nodes.new("ShaderNodeMix"); nt.links.new(mr.outputs[0],y.inputs[0]); nt.links.new(rs,y.inputs[2]); y.inputs[3].default_value=.16; nt.links.new(y.outputs[0],b.inputs["Roughness"])
     return o,m
-hairm=pm("jata",(.020,.012,.008),.42); hairm.use_fake_user=True
+hairm=pm("jata",(.020,.012,.008),.55,Specular_IOR_Level=.35); hairm.use_fake_user=True
 _n=hairm.node_tree; _t=_n.nodes.new("ShaderNodeTexCoord"); _w=_n.nodes.new("ShaderNodeTexNoise"); _w.inputs["Scale"].default_value=220; _w.inputs["Detail"].default_value=6; _bp=_n.nodes.new("ShaderNodeBump"); _bp.inputs["Distance"].default_value=.0012; _n.links.new(_t.outputs["Object"],_w.inputs[0]); _n.links.new(_w.outputs[0],_bp.inputs["Height"]); _n.links.new(_bp.outputs[0],_n.nodes["Principled BSDF"].inputs["Normal"])
-_r=_n.nodes.new("ShaderNodeValToRGB"); _r.color_ramp.elements[0].color=(.0035,.0022,.0016,1); _r.color_ramp.elements[1].color=(.030,.016,.009,1); _r.color_ramp.elements[1].position=.75; _n.links.new(_w.outputs[0],_r.inputs[0]); _n.links.new(_r.outputs[0],_n.nodes["Principled BSDF"].inputs["Base Color"])
-cot=ph.tex(["rough_linen","cotton_jersey","fabric_pattern_05","hessian_230","denim_fabric"],.35,tint=(1.0,.80,.54),name="cotton"); cot.use_fake_user=True
+_r=_n.nodes.new("ShaderNodeValToRGB"); _r.color_ramp.elements[0].color=(.0035,.0022,.0016,1); _r.color_ramp.elements[1].color=(.034,.017,.008,1); _r.color_ramp.elements[1].position=.75; _n.links.new(_w.outputs[0],_r.inputs[0]); _n.links.new(_r.outputs[0],_n.nodes["Principled BSDF"].inputs["Base Color"])
+cot=ph.tex(["rough_linen","cotton_jersey","fabric_pattern_05","hessian_230","denim_fabric"],.35,tint=(.80,.52,.28),name="cotton"); cot.use_fake_user=True

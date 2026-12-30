@@ -2,15 +2,15 @@
 exec(open("/home/user/real/ubase.py").read())
 cuts([0])
 br=brass(); br.use_fake_user=True; keep()
-u,ur=man("UGNA",age=.5,weight=.42,muscle=.78,height=.6,tone=(.60,.46,.36))
+u,ur=man("UGNA",age=.5,weight=.42,muscle=.78,height=.6,tone=(.62,.53,.45))
 dh=wrap(u,ur,"dhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.034,cot,folds=.016,zmin=.27,zmax=1.12)
 U=Actor(ur,ground=.0); U.curl("l",74); U.curl("r",74)
 # hands hold the rope of hair in front of him; he faces -Y, the camera looks at him from there
-HX,HY=.0,-.60; tl=bpy.data.objects.new("TL",None); C.objects.link(tl); trr=bpy.data.objects.new("TR",None); C.objects.link(trr); U.grip("l",tl); U.grip("r",trr)
+HX,HY,HZ=.0,-.56,-.10; tl=bpy.data.objects.new("TL",None); C.objects.link(tl); trr=bpy.data.objects.new("TR",None); C.objects.link(trr); U.grip("l",tl); U.grip("r",trr)
 for f in range(1,N+1):
     t=(f-1)/FPS; w=math.sin(t*2.6-.6); s=.5+.5*w
-    U.pose(f,0,0,0,drop=.40,hip=-.06,feet=((.16,0,0),(-.02,0,0)),bend=(26,24,18),neck=24,head=(28,4,0),armL=(30,48,-70,20),armR=(30,40,-60,20),spread=16)
-    tl.location=(HX+.030+.012*s,HY,.93-.012*s); trr.location=(HX-.030-.012*s,HY-.005,.785+.02*s)
+    U.pose(f,0,0,0,drop=.42,hip=.10,feet=((-.24,.02,62),(-.27,.02,62)),bend=(16,16,14),neck=22,head=(24,4,0),armL=(36,46,-74,22),armR=(36,34,-66,22),spread=14)
+    tl.location=(HX+.030+.012*s,HY,.93+HZ-.012*s); trr.location=(HX-.030-.012*s,HY-.005,.785+HZ+.02*s)
     for o in(tl,trr): o.keyframe_insert("location",frame=f)
 S.frame_set(1); hd=bonepos(ur,"head"); ht=bonepos(ur,"head",True); print("HEAD",tuple(round(q,3) for q in hd),tuple(round(q,3) for q in ht),"HANDS",[tuple(round(q,3) for q in bonepos(ur,n)) for n in("hand_l","hand_r","middle_01_l","middle_01_r","index_03_l","index_03_r")],"FEET",[tuple(round(q,3) for q in bonepos(ur,n)) for n in("foot_l","foot_r")],"SCALE",ur.scale[0])
 # ---------- jata: rope locks from the skull over the front, through both fists, open end below ----------
@@ -18,11 +18,11 @@ ax=(ht-hd).normalized(); sc=hd+(ht-hd)*.62; back=(Vector((0,1,0))-ax*ax.y).norma
 q=random.Random(7); keys_=[]; mesh=None
 def lock(i,tw):
     r=random.Random(100+i); a=r.uniform(0,2*math.pi); el=r.uniform(-.15,1.0); R=.102
-    n=(ax*el+(back*math.cos(a)+side_*math.sin(a))*math.sqrt(max(0,1-min(1,el*el)))).normalized(); p0=sc+n*R*Vector((1,1,1)).x; g=Vector((HX,HY,.99)); P=[p0,p0+n*.03]
+    n=(ax*el+(back*math.cos(a)+side_*math.sin(a))*math.sqrt(max(0,1-min(1,el*el)))).normalized(); p0=sc+n*R*Vector((1,1,1)).x; g=Vector((HX,HY,.99+HZ)); P=[p0,p0+n*.03]
     d=(g-sc).normalized(); m=(n+d*.9).normalized(); P.append(sc+m*(R+.035)); P.append(sc.lerp(g,.55)+side_*r.uniform(-.045,.045)+Vector((0,-.02,r.uniform(.0,.05))))
     ph0=r.uniform(0,6.28); rr=.030*math.sqrt(r.random())
     for k in range(13):
-        z=1.0-.045*k; u_=k/12; body=.5+.5*abs(math.cos((z-.86)/.075*math.pi/2)) if .77<z<.95 else 1; ang=ph0+k*(.35+tw*.55); rad=rr*(1 if z>.74 else 1+ (.74-z)*4.2)*(1.15-.25*tw*math.exp(-((z-.86)/.05)**2)); P.append(Vector((HX+rad*math.cos(ang)+.006*math.sin(k+ph0),HY+rad*math.sin(ang),z-(r.uniform(0,.09) if k==12 else 0))))
+        z=1.0-.045*k; u_=k/12; body=.5+.5*abs(math.cos((z-.86)/.075*math.pi/2)) if .77<z<.95 else 1; ang=ph0+k*(.35+tw*.55); rad=rr*(1 if z>.74 else 1+ (.74-z)*4.2)*(1.15-.25*tw*math.exp(-((z-.86)/.05)**2)); P.append(Vector((HX+rad*math.cos(ang)+.006*math.sin(k+ph0),HY+rad*math.sin(ang),z+HZ-(r.uniform(0,.09) if k==12 else 0))))
     return smooth_line(P,5)
 NL=88
 def build(tw):
@@ -35,7 +35,7 @@ for f in range(1,N+1): t=(f-1)/FPS; k1.value=.5+.5*math.sin(t*2.6-.6); k1.keyfra
 sk_=obj("scalp",(lambda m:m)(bpy.data.meshes.new("sc")),hairm); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=4,radius=.101); bm.to_mesh(sk_.data); bm.free(); sk_.location=sc+back*.012
 # ---------- lota and water ----------
 LX,LY=HX-.01,HY-.01; lo=lota("LOTA",br,(LX,LY,.005)); lo.rotation_euler=(.03,-.02,.5)
-top=.44
+top=.44+HZ
 def stream(name,x,y,r,z0,z1,seed,amp):
     n=60; L=[Vector((x+.004*math.sin(i*.21+seed),y+.004*math.cos(i*.17+seed),z0+(z1-z0)*i/n)) for i in range(n+1)]; v,f=tube(L,lambda s:r*(1.5-.75*s**.5),14); me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); o=obj(name,me,wat); su=o.modifiers.new("s","SUBSURF"); su.levels=1; su.render_levels=1; t=bpy.data.textures.new(name,"CLOUDS"); t.noise_scale=.028; e=bpy.data.objects.new(name+"E",None); C.objects.link(e); e.scale=(1,1,2.6)
     for f_ in(1,N): e.location=(seed,0,-2.3*(f_-1)/FPS); e.keyframe_insert("location",frame=f_)
@@ -45,8 +45,8 @@ su=bpy.data.meshes.new("surf"); bm=bmesh.new(); bmesh.ops.create_grid(bm,x_segme
 for t,z,s in((0,.11,1.2),(1.6,.170,.74),(2.2,.190,.78),(2.7,.206,1.10)): so.location=(LX,LY,z); so.scale=(s,s,1); so.keyframe_insert("location",frame=F(t)); so.keyframe_insert("scale",frame=F(t))
 D1=drop(.0042); D2=drop(.0026)
 drops(70,lambda t:(LX,LY,.20),lambda q:(q.gauss(0,.42),q.gauss(0,.42),q.uniform(.5,1.35)),0,N/FPS,.0,seed=3,me=D2)
-drops(60,lambda t:(HX,HY,.50),lambda q:(q.gauss(0,.09),q.gauss(0,.09),-.3),0,N/FPS,.0,seed=5,me=D1,spread=.045)
-drops(26,lambda t:(HX,HY,.80),lambda q:(q.gauss(0,.25),q.gauss(-.1,.25),q.uniform(-.2,.6)),0,N/FPS,.0,seed=6,me=D2,spread=.04)
+drops(60,lambda t:(HX,HY,.50+HZ),lambda q:(q.gauss(0,.09),q.gauss(0,.09),-.3),0,N/FPS,.0,seed=5,me=D1,spread=.045)
+drops(26,lambda t:(HX,HY,.80+HZ),lambda q:(q.gauss(0,.25),q.gauss(-.1,.25),q.uniform(-.2,.6)),0,N/FPS,.0,seed=6,me=D2,spread=.04)
 drops(90,lambda t:(LX+.085*math.cos(t*37),LY+.085*math.sin(t*37),.205),lambda q:(q.gauss(0,.10),q.gauss(0,.10),-.1),2.6,N/FPS,.0,seed=8,me=D1,spread=.004)
 wet=bpy.data.objects.new("wet",None); C.objects.link(wet); wet.location=(LX,LY,0)
 for t,s in((0,.07),(2.5,.14),(4.0,.34)): wet.scale=(s,s,s); wet.keyframe_insert("scale",frame=F(t))
@@ -58,9 +58,9 @@ for i in range(70):   # small stones and clods
     me=bpy.data.meshes.new("st"); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=3,radius=r.uniform(.008,.035)); 
     for v in bm.verts: v.co*=1+.5*noise.noise(v.co*40+Vector((i,0,0))); v.co.z*=.6
     bm.to_mesh(me); bm.free(); o=obj("st",me,bpy.data.materials["farM"]); o.location=(a,b,.004)
-sunny(62,26,e=5.5,col=(1,.78,.50),sky=.55); haze((16,34,80),(.06,.14,.30),col=(1,.74,.44),e=.85)
+sunny(62,26,e=5.5,col=(1,.78,.50),sky=1.0); haze((16,34,80),(.04,.08,.16),col=(1,.78,.50),e=1.0)
 for o in S.objects:
     if o.name.startswith("Plane"): o.scale=(900,300,1)
 fill((1.6,-2.0,1.2),(0,-.5,.6),26,1.3,(1,.90,.78))
-camera([(35,3.2,(.55,-2.55,.40),(.02,-.55,.54),(.34,-2.12,.34),(.0,-.56,.50))],shake=.004)
+camera([(42,3.2,(.75,-2.45,.42),(.02,-.50,.50),(.50,-2.05,.34),(.0,-.54,.46))],shake=.004)
 save([ur,tl,trr],exposure=.0)
