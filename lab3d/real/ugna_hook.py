@@ -8,11 +8,17 @@ U=Actor(ur,ground=.0); U.curl("l",74); U.curl("r",74)
 # hands hold the rope of hair in front of him; he faces -Y, the camera looks at him from there
 HX,HY,HZ=.0,-.56,-.04; tl=bpy.data.objects.new("TL",None); C.objects.link(tl); trr=bpy.data.objects.new("TR",None); C.objects.link(trr); U.grip("l",tl); U.grip("r",trr)
 for f in range(1,N+1):
-    t=(f-1)/FPS; w=math.sin(t*2.6-.6); s=.5+.5*w
-    U.pose(f,0,0,0,drop=.42,hip=.10,feet=((-.24,.02,62),(-.27,.02,62)),bend=(16,16,14),neck=22,head=(24,4,0),armL=(36,46,-74,22),armR=(36,34,-66,22),spread=14)
-    tl.location=(HX+.030+.012*s,HY,.93+HZ-.012*s); trr.location=(HX-.030-.012*s,HY-.005,.785+HZ+.02*s)
+    t=(f-1)/FPS; w=math.sin(t*3.6-1.1); s=.5+.5*w
+    U.pose(f,0,0,0,drop=.42,hip=.10,feet=((-.24,.02,62),(-.27,.02,62)),bend=(16+2*s,16+3*s,14+2*s),twist=7*w,side=2*w,neck=22,head=(24,4,0),armL=(36,46,-74,22),armR=(36,34,-66,22),spread=14)
+    tl.location=(HX+.030+.030*s,HY-.012*w,.93+HZ-.022*s); trr.location=(HX-.030-.030*s,HY-.005+.014*w,.785+HZ+.03*s)
     for o in(tl,trr): o.keyframe_insert("location",frame=f)
 S.frame_set(1); hd=bonepos(ur,"head"); ht=bonepos(ur,"head",True); print("HEAD",tuple(round(q,3) for q in hd),tuple(round(q,3) for q in ht),"HANDS",[tuple(round(q,3) for q in bonepos(ur,n)) for n in("hand_l","hand_r","middle_01_l","middle_01_r","index_03_l","index_03_r")],"FEET",[tuple(round(q,3) for q in bonepos(ur,n)) for n in("foot_l","foot_r")],"SCALE",ur.scale[0])
+# dhoti: a pleated end hangs from the waist between the knees, a rolled edge closes the waist
+pv=bonepos(ur,"pelvis"); kl,kr=bonepos(ur,"calf_l"),bonepos(ur,"calf_r"); print("PELVIS",tuple(pv),"KNEES",tuple(kl),tuple(kr))
+px,py,pz=pv; pl=pleats("pleat",[((px-.075,py-.165,pz+.06),(px+.105,py-.165,pz+.06)),((px-.095,py-.215,pz-.10),(px+.125,py-.215,pz-.10)),((px-.12,py-.235,pz-.26),(px+.15,py-.235,pz-.26)),((px-.14,py-.225,max(.03,pz-.42)),(px+.175,py-.225,max(.03,pz-.42)))],cot)
+sw=pl.shape_key_add(name="b"); sw=pl.shape_key_add(name="sway")
+for v in sw.data: v.co.y+=-.03*max(0,(pz-v.co.z)/.4); v.co.x+=.025*max(0,(pz-v.co.z)/.4)
+for f in range(1,N+1): t=(f-1)/FPS; sw.value=.5+.5*math.sin(t*3.6-1.9); sw.keyframe_insert("value",frame=f)
 # ---------- jata: rope locks from the skull over the front, through both fists, open end below ----------
 ax=(ht-hd).normalized(); sc=hd+(ht-hd)*.62; back=(Vector((0,1,0))-ax*ax.y).normalized(); side_=ax.cross(back)
 q=random.Random(7); keys_=[]; mesh=None
@@ -31,7 +37,7 @@ def build(tw):
         L=lock(i,tw); r0=random.Random(i).uniform(.0055,.0105); v,f=tube(L,lambda s,r0=r0,i=i:r0*(1+.22*math.sin(s*70+i)+.12*math.sin(s*173+i*3))*(1 if s<.86 else max(.18,1-(s-.86)*5.6)),7); k=len(V_); V_+=v; F_+=[tuple(k+x for x in g) for g in f]
     return V_,F_
 V0,F0=build(0); V1,_=build(1); me=bpy.data.meshes.new("jata"); me.from_pydata(V0,[],F0); jo=obj("jata",me,hairm); jo.shape_key_add(name="b"); k1=jo.shape_key_add(name="tw"); k1.data.foreach_set("co",[c for v in V1 for c in v])
-for f in range(1,N+1): t=(f-1)/FPS; k1.value=.5+.5*math.sin(t*2.6-.6); k1.keyframe_insert("value",frame=f)
+for f in range(1,N+1): t=(f-1)/FPS; k1.value=.5+.5*math.sin(t*3.6-1.1); k1.keyframe_insert("value",frame=f)
 sk_=obj("scalp",(lambda m:m)(bpy.data.meshes.new("sc")),hairm); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=4,radius=.101); bm.to_mesh(sk_.data); bm.free(); sk_.location=sc+back*.012
 # ---------- lota and water ----------
 LX,LY=HX-.01,HY-.01; lo=lota("LOTA",br,(LX,LY,.005)); lo.rotation_euler=(.03,-.02,.5)
@@ -42,7 +48,7 @@ def stream(name,x,y,r,z0,z1,seed,amp):
     d=o.modifiers.new("d","DISPLACE"); d.texture=t; d.texture_coords="OBJECT"; d.texture_coords_object=e; d.strength=amp; d.mid_level=.5; return o
 W_=[stream("w%d"%i,LX+dx,LY+dy,r,top+dz,.13,i*3.1,a) for i,(dx,dy,r,dz,a) in enumerate(((0,0,.0190,.10,.026),(.024,.008,.0085,.09,.014),(-.022,-.010,.0075,.10,.012),(.006,-.026,.0050,.09,.009)))]
 su=bpy.data.meshes.new("surf"); bm=bmesh.new(); bmesh.ops.create_grid(bm,x_segments=60,y_segments=60,size=.075); [bm.verts.remove(v) for v in [v for v in bm.verts if v.co.length>.074]]; bm.to_mesh(su); bm.free(); so=obj("surf",su,wat); wv=so.modifiers.new("w","WAVE"); wv.height=.007; wv.width=.018; wv.narrowness=90; wv.speed=.012; wv.time_offset=-200
-for t,z,s in((0,.11,1.2),(1.6,.170,.74),(2.2,.190,.78),(2.7,.206,1.10)): so.location=(LX,LY,z); so.scale=(s,s,1); so.keyframe_insert("location",frame=F(t)); so.keyframe_insert("scale",frame=F(t))
+for t,z,s in((0,.13,1.15),(1.2,.170,.74),(1.9,.190,.78),(2.5,.207,1.13)): so.location=(LX,LY,z); so.scale=(s,s,1); so.keyframe_insert("location",frame=F(t)); so.keyframe_insert("scale",frame=F(t))
 D1=drop(.0042); D2=drop(.0026)
 drops(70,lambda t:(LX,LY,.20),lambda q:(q.gauss(0,.42),q.gauss(0,.42),q.uniform(.5,1.35)),0,N/FPS,.0,seed=3,me=D2)
 drops(60,lambda t:(HX,HY,.50+HZ),lambda q:(q.gauss(0,.09),q.gauss(0,.09),-.3),0,N/FPS,.0,seed=5,me=D1,spread=.045)
@@ -66,4 +72,8 @@ for o in S.objects:
     if o.name.startswith("Plane"): o.scale=(900,300,1)
 fill((1.6,-2.0,1.2),(0,-.5,.6),26,1.3,(1,.90,.78))
 camera([(50,2.8,(.80,-2.85,.46),(.05,-.55,.52),(.60,-2.45,.38),(.04,-.55,.455))],shake=.004)
+# water runs over the rim and down the belly of the lota
+OUTP=[(r,z) for r,z in LP[3:16]][::-1]
+for i,(a,t0) in enumerate(((-1.9,2.55),(-1.2,2.7),(-.5,2.85),(-2.7,2.8),(.4,3.0),(-1.55,3.05))):
+    L=[Vector((LX+(r+.0015)*math.cos(a+.06*math.sin(z*40+i)),LY+(r+.0015)*math.sin(a+.06*math.sin(z*40+i)),z+.005)) for r,z in OUTP]; L=smooth_line(L,4); v,fc=tube(L,lambda s_:.0052+.0016*math.sin(s_*19+i),8); me=bpy.data.meshes.new("rill"); me.from_pydata(v,[],fc); o=obj("rill",me,wat); m_=o.modifiers.new("b","BUILD"); m_.frame_start=F(t0); m_.frame_duration=9
 save([ur,tl,trr],exposure=-.25)

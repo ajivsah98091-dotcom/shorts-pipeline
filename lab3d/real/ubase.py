@@ -141,3 +141,12 @@ hairm=pm("jata",(.020,.012,.008),.55,Specular_IOR_Level=.35); hairm.use_fake_use
 _n=hairm.node_tree; _t=_n.nodes.new("ShaderNodeTexCoord"); _w=_n.nodes.new("ShaderNodeTexNoise"); _w.inputs["Scale"].default_value=220; _w.inputs["Detail"].default_value=6; _bp=_n.nodes.new("ShaderNodeBump"); _bp.inputs["Distance"].default_value=.0012; _n.links.new(_t.outputs["Object"],_w.inputs[0]); _n.links.new(_w.outputs[0],_bp.inputs["Height"]); _n.links.new(_bp.outputs[0],_n.nodes["Principled BSDF"].inputs["Normal"])
 [setattr(_n.nodes["Principled BSDF"].inputs["Specular IOR Level"],"default_value",.18)]; _r=_n.nodes.new("ShaderNodeValToRGB"); _r.color_ramp.elements[0].color=(.0035,.0022,.0016,1); _r.color_ramp.elements[1].color=(.034,.017,.008,1); _r.color_ramp.elements[1].position=.75; _n.links.new(_w.outputs[0],_r.inputs[0]); _n.links.new(_r.outputs[0],_n.nodes["Principled BSDF"].inputs["Base Color"])
 cot=ph.tex(["rough_linen","cotton_jersey","fabric_pattern_05","hessian_230","denim_fabric"],.35,tint=(.80,.52,.28),name="cotton"); cot.use_fake_user=True
+
+def pleats(name,rows,m,n=46,k=9,depth=.018):
+    """hanging pleated cloth: rows = [(left point, right point), ...] from the waist down; folds get deeper towards the hem"""
+    v=[]; R_=smooth_line([(*a,) for a,b in rows],5),smooth_line([(*b,) for a,b in rows],5); M_=len(R_[0])
+    for j,(a,b) in enumerate(zip(*R_)):
+        u=j/(M_-1); d=(b-a); nrm=d.cross(Vector((0,0,1))).normalized()
+        for i in range(n+1): w=i/n; v.append(a+d*w+nrm*depth*(.45+.8*u)*math.sin(w*k*2*math.pi+.6*math.sin(u*4+w*3))+Vector((0,0,-.02*u*math.sin(w*math.pi*3))))
+    f=[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(M_-1) for i in range(n)]
+    me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); o=obj(name,me,m); so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.003; s_=o.modifiers.new("s","SUBSURF"); s_.levels=1; s_.render_levels=1; return o
