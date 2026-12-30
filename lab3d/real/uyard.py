@@ -1,0 +1,97 @@
+"""Shared set for the Ugna video: the poet's mud house with its courtyard. exec after ubase.py and cuts().
+House front at y=0 (door x -.55..+.55, 1.98 high), dark room behind it (y>0), courtyard in front (y<0). People face -Y; Ugna in front of the door = face 180."""
+MUD=ph.tex(["clay_plaster","mud_wall","rough_plaster_brick","plaster_brick","beige_wall_001","worn_plaster_wall","plaster"],2.2,tint=(.80,.56,.38),name="mudwall"); MUD.use_fake_user=True
+FLO_=ph.tex(["brown_mud_dry","brown_mud_03","dry_ground_01","brown_mud","clay_floor_001"],2.6,tint=(.95,.78,.60),name="yard"); FLO_.use_fake_user=True
+WOOD=ph.tex(["old_planks_02","weathered_planks","weathered_brown_planks","brown_planks_03","planks"],1.3,tint=(.62,.50,.40),name="oldwood"); WOOD.use_fake_user=True
+STRAW=ph.tex(["thatch_roof_angled","reed_roof_04","thatch"],2.4,tint=(.85,.72,.52),name="thatch"); STRAW.use_fake_user=True
+strawm=pm("strawm",(.42,.30,.15),.85); claym=ph.tex(["clay_floor_001","clay_plaster","brown_mud_dry","plaster"],.6,tint=(.62,.33,.20),name="claypot"); leafm=pm("leafm",(.10,.17,.045),.45); breadm=pm("bread",(.62,.43,.24),.75)
+def at(o,f,loc=None,rot=None):
+    if loc is not None: o.location=loc; o.keyframe_insert("location",frame=f)
+    if rot is not None: o.rotation_euler=[math.radians(q) for q in rot]; o.keyframe_insert("rotation_euler",frame=f)
+def empty(name,loc=(0,0,0),parent=None): e=bpy.data.objects.new(name,None); C.objects.link(e); e.location=loc; e.parent=parent; return e
+def slab(name,m,x0,x1,y0,y1,z0,z1,cell=.10,amp=.022,bev=.05,parent=None,seed=0):
+    """hand-made block: soft edges and an uneven face, like mud"""
+    bm=bmesh.new(); bmesh.ops.create_cube(bm,size=1); 
+    for v in bm.verts: v.co=Vector((x0+(x1-x0)*(v.co.x+.5),y0+(y1-y0)*(v.co.y+.5),z0+(z1-z0)*(v.co.z+.5)))
+    if bev: bmesh.ops.bevel(bm,geom=bm.edges[:],offset=min(bev,.45*min(x1-x0,y1-y0,z1-z0)),segments=3,affect="EDGES")
+    for ax,a,b in((0,x0,x1),(1,y0,y1),(2,z0,z1)):
+        k=int((b-a)/cell)
+        for i in range(1,k): p=[0,0,0]; p[ax]=a+(b-a)*i/k; n=[0,0,0]; n[ax]=1; bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=p,plane_no=n)
+    bm.normal_update()
+    for v in bm.verts: v.co+=v.normal*amp*(noise.noise(v.co*1.3+Vector((seed,0,0)))+.45*noise.noise(v.co*4.1))
+    me=bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); return obj(name,me,m,parent)
+def strands(name,m,L,r=.0035):
+    V_=[];F_=[]
+    for p in L: v,f=tube([Vector(q) for q in p],lambda s:r*(1-.5*s),4); k=len(V_); V_+=v; F_+=[tuple(k+x for x in g) for g in f]
+    me=bpy.data.meshes.new(name); me.from_pydata(V_,[],F_); return obj(name,me,m)
+def roof(x0,x1,y0,y1,z0,h,over=.55,seed=1,n=1500):
+    """thatch: ridge along x, front eave with loose straw"""
+    q=random.Random(seed); ym=(y0+y1)/2
+    for s,ya in((-1,y0-over),(1,y1+over)):
+        nx,ny=70,26; v=[];f=[]
+        for j in range(ny+1):
+            for i in range(nx+1): u=j/ny; x=x0-over+(x1-x0+2*over)*i/nx; y=ym+(ya-ym)*u; z=z0+h*(1-u)-.18*u+.05*math.sin(math.pi*u)+.035*noise.noise(Vector((x*1.7,y*2.2,seed))); v.append((x,y,z))
+        f=[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i) for j in range(ny) for i in range(nx)]; me=bpy.data.meshes.new("roof"); me.from_pydata(v,[],f); o=obj("roof",me,STRAW); so=o.modifiers.new("s","SOLIDIFY"); so.thickness=.20; so.offset=0
+    sl=Vector((0,(y0-over)-ym,-h-.18)).normalized(); L=[]
+    for i in range(n):
+        x=q.uniform(x0-over,x1+over); a=Vector((x,y0-over+.10,z0-.15+q.uniform(-.10,.10)))-sl*q.uniform(0,.3); d=(sl+Vector((q.gauss(0,.12),0,q.gauss(-.25,.16)))).normalized(); l=q.uniform(.22,.5); L.append((a,a+d*l*.5,a+d*l+Vector((0,0,-.05*l))))
+    strands("eave",strawm,L)
+def house(X0=-3.4,X1=3.4,H=2.35,D=3.8):
+    slab("wl",MUD,X0,-.62,0,.30,-.1,H,seed=1); slab("wr",MUD,.62,X1,0,.30,-.1,H,seed=2); slab("wt",MUD,-.66,.66,0,.30,2.02,H,seed=3,bev=.02)
+    slab("sl",MUD,X0,X0+.28,.2,D,-.1,H,cell=.3,seed=4); slab("sr",MUD,X1-.28,X1,.2,D,-.1,H,cell=.3,seed=5); slab("bk",MUD,X0,X1,D-.28,D,-.1,H,cell=.3,seed=6); slab("ce",WOOD,X0,X1,.05,D,H,H+.08,cell=.6,amp=.004,bev=.01); slab("fl",FLO_,X0,X1,.15,D,-.2,.03,cell=.25,amp=.012,bev=.02)
+    slab("plinth",MUD,X0-.15,X1+.15,-.75,.05,-.2,.16,cell=.14,amp=.018,bev=.06,seed=8)       # low mud platform in front of the wall
+    slab("step",MUD,-.62,.62,-1.08,-.70,-.2,.09,cell=.12,amp=.012,bev=.05,seed=9)
+    for a in((-.68,-.55,-.03,.20,.10,2.05),(.55,.68,-.03,.20,.10,2.05),(-.74,.74,-.04,.21,1.98,2.12),(-.62,.62,-.02,.20,.10,.17)): slab("frame",WOOD,*a,cell=.3,amp=.006,bev=.012)
+    roof(X0,X1,0,D,H+.12,1.25)
+def door():
+    """two plank leaves; turn .rotation_euler z: L negative opens inwards, R positive"""
+    R_=[]
+    for s in(-1,1):
+        e=empty("leaf%d"%s,(s*.55,.10,.17)); R_.append(e); e.rotation_mode="XYZ"
+        for i in range(3): a=-s*(.183*i+.006); b=-s*(.183*(i+1)-.004); slab("plank",WOOD,min(a,b),max(a,b),-.02,.02,0,1.80,cell=.4,amp=.003,bev=.006,parent=e,seed=i+s)
+        for z in(.30,1.42): a,b=sorted((-s*.02,-s*.54)); slab("bar",WOOD,a,b,.018,.055,z,z+.11,cell=.4,amp=.003,bev=.008,parent=e)
+    return R_
+def pot(x,y,s=1,z=0):
+    o=lathe("pot",[(.001,0),(.07,0),(.14,.05),(.185,.13),(.18,.21),(.12,.285),(.085,.31),(.09,.335),(.115,.35),(.105,.35),(.078,.33),(.075,.31),(.10,.28),(.10,.2),(.001,.19)],claym,(x,y,z),dent=.03); o.scale=(s,)*3; return o
+def tulsi(x,y):
+    """clay stand with a small tulsi bush"""
+    slab("tb",MUD,x-.30,x+.30,y-.30,y+.30,-.1,.22,cell=.1,seed=11); slab("tb",MUD,x-.20,x+.20,y-.20,y+.20,.2,.74,cell=.1,seed=12); slab("tb",MUD,x-.27,x+.27,y-.27,y+.27,.72,.84,cell=.1,seed=13)
+    q=random.Random(5); L=[]; V_=[];F_=[]
+    for i in range(46):
+        a=q.uniform(0,6.28); e=q.uniform(.15,1); l=q.uniform(.22,.50); p=Vector((x+q.gauss(0,.04),y+q.gauss(0,.04),.82)); d=Vector((math.cos(a)*(1-e*.7),math.sin(a)*(1-e*.7),e)).normalized(); tip=p+d*l; L.append((p,p+d*l*.5+Vector((0,0,.02)),tip))
+        for k in range(15):
+            c=p+d*l*(.3+.7*k/14); u=Vector((q.gauss(0,1),q.gauss(0,1),q.gauss(.2,.6))).normalized(); w=u.cross(d).normalized(); s=q.uniform(.013,.024); n=len(V_); V_+=[c,c+u*s+w*s*.55,c+u*s*2.1,c+u*s-w*s*.55]; F_.append((n,n+1,n+2,n+3))
+    strands("tst",pm("tstem",(.12,.08,.035),.8),L,.003); me=bpy.data.meshes.new("tl"); me.from_pydata(V_,[],F_); obj("tl",me,leafm,smooth=False)
+def yard(R_=7.5):
+    n=260; g=np.linspace(-1,1,n+1); v=[];f=[]
+    for j in g:
+        for i in g: x,y=i*R_*2,j*R_-R_+.4; v.append((x,y,.020*noise.noise(Vector((x*.8,y*.8,0)))+.008*noise.noise(Vector((x*4,y*4,3)))+.003*noise.noise(Vector((x*17,y*17,1)))))
+    f=[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(n) for i in range(n)]; me=bpy.data.meshes.new("yard"); me.from_pydata(v,[],f); obj("yard",me,FLO_)
+    q=random.Random(3); strands("loose",strawm,[((x,y,.012),(x+math.cos(a)*l/2,y+math.sin(a)*l/2,.016),(x+math.cos(a)*l,y+math.sin(a)*l,.010)) for x,y,a,l in [(q.uniform(-4,4),q.uniform(-6,-.9),q.uniform(0,6.28),q.uniform(.04,.16)) for _ in range(420)]],.0014)
+def walls(h=1.25):
+    """low mud wall round the courtyard"""
+    slab("yw",MUD,-6.3,-6.0,-7.5,.3,-.1,h,cell=.16,amp=.05,seed=21); slab("yw",MUD,6.0,6.3,-7.5,.3,-.1,h,cell=.16,amp=.05,seed=22); slab("yw",MUD,-6.3,-1.2,-7.7,-7.4,-.1,h,cell=.16,amp=.05,seed=23); slab("yw",MUD,1.2,6.3,-7.7,-7.4,-.1,h,cell=.16,amp=.05,seed=24)
+def rotis(x,y,z=.012):
+    """leaf plate with two rotis"""
+    q=random.Random(2); n=40; r=.155; V_=[(x,y,z)]; 
+    for k,rr in((1,.55),(2,1)): V_+=[(x+r*rr*(1+.05*math.sin(i*3.1))*math.cos(2*math.pi*i/n),y+r*rr*(1+.05*math.sin(i*3.1))*math.sin(2*math.pi*i/n),z+(.004 if k==1 else .022+.006*math.sin(i*1.7))) for i in range(n)]
+    F_=[(0,1+i,1+(i+1)%n) for i in range(n)]+[(1+i,1+n+i,1+n+(i+1)%n,1+(i+1)%n) for i in range(n)]; me=bpy.data.meshes.new("lp"); me.from_pydata(V_,[],F_); o=obj("leafplate",me,leafm); so=o.modifiers.new("s","SOLIDIFY"); so.thickness=.0015
+    n_=breadm.node_tree; t=n_.nodes.new("ShaderNodeTexNoise"); t.inputs["Scale"].default_value=38; t.inputs["Detail"].default_value=3; tc=n_.nodes.new("ShaderNodeTexCoord"); r_=n_.nodes.new("ShaderNodeValToRGB"); r_.color_ramp.elements[0].position=.36; r_.color_ramp.elements[0].color=(.17,.075,.028,1); r_.color_ramp.elements[1].position=.52; r_.color_ramp.elements[1].color=(.66,.47,.27,1); n_.links.new(tc.outputs["Object"],t.inputs[0]); n_.links.new(t.outputs[0],r_.inputs[0]); n_.links.new(r_.outputs[0],n_.nodes["Principled BSDF"].inputs["Base Color"])
+    for i,(dx,dy,dz) in enumerate(((0,0,.016),(.022,-.014,.026))):
+        m_=36; V_=[]; 
+        for k in range(9): rr=.108*k/8; V_+=[(rr*(1+.03*math.sin(a*3+i))*math.cos(a),rr*(1+.03*math.sin(a*2+i))*math.sin(a),.006*noise.noise(Vector((rr*22*math.cos(a),rr*22*math.sin(a),i*5)))+.004*(1-k/8)) for a in [2*math.pi*j/m_ for j in range(m_)]]
+        F_=[(k*m_+j,(k+1)*m_+j,(k+1)*m_+(j+1)%m_,k*m_+(j+1)%m_) for k in range(8) for j in range(m_)]; me=bpy.data.meshes.new("roti"); me.from_pydata(V_,[],F_); o=obj("roti",me,breadm); o.location=(x+dx,y+dy,z+dz); so=o.modifiers.new("s","SOLIDIFY"); so.thickness=.006
+def ugna(name="UGNA"):
+    b,r=man(name,age=.5,weight=.42,muscle=.78,height=.6,tone=(.62,.56,.50)); dh=wrap(b,r,"dhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.034,cot,folds=.016,zmin=.27,zmax=1.12); return b,r
+def jata_down(b,r,f=1,n=150,front=.0,length=.52,seed=70):
+    """matted wet hair hanging down his back and shoulders, fixed to the head (pose at picture f). front 0..1 = part of the locks in front of the face"""
+    S.frame_set(f); h0=bonepos(r,"head"); h1=bonepos(r,"head",True); ax_=(h1-h0).normalized(); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=-(fw-ax_*fw.dot(ax_)).normalized(); sd=ax_.cross(bk); c=h0+(h1-h0)*.60+bk*.012; q=random.Random(seed); V_=[];F_=[]
+    for i in range(n):
+        fr=q.random()<front; a=q.uniform(-1.35,1.35)*(1 if not fr else .8)+(math.pi if fr else 0); el=q.uniform(.05,1.1) if not fr else q.uniform(.45,1.0); d=(ax_*el+(bk*math.cos(a)+sd*math.sin(a))*math.sqrt(max(0,1-min(1,el*el)))).normalized(); hz=(bk*math.cos(a)+sd*math.sin(a)); L_=length*q.uniform(.75,1.1)*(1 if not fr else .72)
+        P=[c+d*.100,c+d*.120+hz*.012]; w=.118 if not fr else .125; P.append(c+hz*w+ax_*(.01)); 
+        for k in range(1,7): u=k/6; P.append(c+hz*(w+.018*u-.02*u*u)+sd*(.05*math.sin(a)*u)+Vector((.010*math.sin(k*1.9+i),.010*math.cos(k*1.3+i),-L_*u)))
+        r0=q.uniform(.0060,.0115); v,fc=tube(smooth_line(P,5),lambda s,r0=r0,i=i:r0*(1+.22*math.sin(s*60+i)+.12*math.sin(s*150+i*3))*(1 if s<.82 else max(.2,1-(s-.82)*4.4)),7); k=len(V_); V_+=v; F_+=[tuple(k+x for x in g) for g in fc]
+    me=bpy.data.meshes.new("jata"); me.from_pydata(V_,[],F_); o=obj("jata",me,hairm); sc=bpy.data.meshes.new("sc"); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=4,radius=.103); bm.to_mesh(sc); bm.free(); s_=obj("scalp",sc,hairm); s_.location=c+ax_*.012
+    bpy.context.view_layer.update(); W=(r.matrix_world@r.pose.bones["head"].matrix)
+    for x in(o,s_): M=x.matrix_world.copy(); k_=x.constraints.new("CHILD_OF"); k_.target=r; k_.subtarget="head"; k_.inverse_matrix=W.inverted()
+    print("JATA",tuple(round(z,2) for z in c)); return o
