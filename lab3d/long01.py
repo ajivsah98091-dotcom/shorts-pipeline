@@ -534,22 +534,40 @@ def pop(o,t,d=.3,sz=1.0,axis=False):
     """grows out of the ground at t with a small bounce"""
     f=(lambda v:(sz,sz,sz*v)) if axis else (lambda v:(sz*v,)*3); keys(o,"scale",[(t,f(.001)),(t+d*.6,f(1.12)),(t+d,f(1))])
 def cut_holds(cuts):
-    """like lib3d, but a movement that began before the thing is first seen runs on through that cut (smoke, growing flames, houses that are just rising)"""
-    F0={}
-    def first(o):
-        r=[]
-        for x in kids(o):
-            if x.animation_data and x.animation_data.action:
-                r+=[k.co.x for fc in fcurves(x) if fc.data_path=="hide_render" for k in fc.keyframe_points if k.co.y<.5]
-        return min(r) if r else -1
-    for o in S.objects:
-        if o==co or o==tg or o.name.startswith(("sm","SUN")) or not(o.animation_data and o.animation_data.action): continue
-        f0=first(o); own=[c for c in cuts if fr(c)>f0+.5]
-        for fc in fcurves(o):
-            if len(fc.modifiers) or fc.data_path=="hide_render": continue
-            for k in fc.keyframe_points:
-                for c in cuts:
-                    if -.6<k.co.x-fr(c)<.95: k.co.x=fr(c)
-            fc.update(); K=sorted(fc.keyframe_points,key=lambda k:k.co.x)
-            for a,b in zip(K,K[1:]):
-                if any(a.co.x<fr(c)-.4<=b.co.x for c in own): a.interpolation="CONSTANT"
+    """not needed in the long parts: every shot has its own things, so all movements run on through the cuts"""
+# ================= from part 5 on =================
+def stave(name,loc,s=1.0):
+    """old Norwegian wooden church: dark, tarred, roof above roof, small turret, dragon heads"""
+    b=B(); T="tarred"
+    def tier(w,d,z,h,g,y=0,over=.35):
+        n=int(w/.22); b.box(0,y,z+h/2,w-.06,d-.06,h,"oakbz"); [b.box(-w/2+(i+.5)*w/n,y+s_*d/2,z+h/2,w/n-.02,.06,h,T+"z") for i in range(n) for s_ in(-1,1)]; n=int(d/.22); [b.box(s_*w/2,y-d/2+(i+.5)*d/n,z+h/2,.06,d/n-.02,h,T+"z") for i in range(n) for s_ in(-1,1)]
+    def gab(w,d,z,g,y=0,over=.3,rows=7):
+        q=B(); roof(q,d,w,0,g,T,over,"x",rows,.06,"oakbx"); b.add(q,(0,y,z),PI/2); b.prism([(-w/2,z),(w/2,z),(0,z+g-.05)],y-d/2+.02,y+d/2-.02,"oakbz"); n=int(w/.24)
+        for i in range(n): x=-w/2+(i+.5)*w/n; h=(1-abs(x)/(w/2))*g; b.box(x,y-d/2-.01,z+h/2,w/n-.02,.05,max(.05,h),T+"z")
+    def skirt(w,d,z,o,h,y=0):   # leaning roof around a tier
+        for s_ in(-1,1):
+            for k in range(4): u=(k+.5)/4; b.box(0,y+s_*(d/2+o*(1-u)),z+h*u,w+2*o*(1-u)+.12,o/4*1.5,.07,T+"x",(s_*math.atan2(h,o),0,0)) ; b.box(s_*(w/2+o*(1-u)),y,z+h*u,o/4*1.5,d+2*o*(1-u)+.12,.07,T+"y",(0,-s_*math.atan2(h,o),0))
+    b.box(0,1.2,.2,8.6,12.2,.4,"bstone"); tier(7.4,10.8,.4,2.1,0,1.2); skirt(5.6,9.0,2.45,1.35,1.5,1.2); tier(5.6,9.0,2.5,3.2,0,1.2); skirt(4.0,7.4,5.6,1.15,1.6,1.2); tier(4.0,7.4,5.7,2.6,0,1.2); gab(4.0,7.4,8.2,3.3,1.2)
+    tier(1.7,1.7,10.4,1.5,0,1.2); skirt(1.2,1.2,11.8,.45,.7,1.2); b.box(0,1.2,12.6,1.1,1.1,1.0,"oakbz"); b.cyl(0,1.2,14.4,.95,2.8,"tarredz",4,.04,rot=(0,0,PI/4))
+    # the porch with its own steep gable, the door, dragon heads
+    q=B(); b.box(0,-4.75,1.6,2.3,1.7,2.4,"oakbz"); [b.box(-1.15+(i+.5)*.23,-5.62,1.5,.20,.06,2.2,T+"z") for i in range(10) if not 2<i<7]; gab(2.5,2.2,2.7,2.3,-4.7,.25,5); door(b,0,-5.60,.4,.95,2.0,m="oakbz",frame="oakbz")
+    def dragon(y,z,k,dy=-1):
+        P=crom([(0,y,z),(0,y+dy*.35*k,z+.30*k),(0,y+dy*.55*k,z+.75*k),(0,y+dy*.95*k,z+1.0*k),(0,y+dy*1.25*k,z+.82*k)],4); [b.bar(a,c,.13*k,.16*k,"oakbx") for a,c in zip(P,P[1:])]
+    dragon(-2.7,11.4,1.0); dragon(5.1,11.4,1.0,1); dragon(-5.95,4.95,.7); b.box(0,1.2,16.1,.06,.06,.8,"goldp"); b.box(0,1.2,16.2,.42,.06,.06,"goldp")
+    o=b.obj(name,loc,0,.012); o.scale=(s,)*3; return o
+def falu_house(w=6.4,d=4.8,h=2.9,g=2.2): return whouse(w,d,h,g,"falu","rtile","whtz","sagez","pane",True,(-2.05,2.05),True,porch=False,bars=(1,2))
+def loco(name):
+    """old steam train engine, 7 m, front to +x"""
+    e=empty(name); b=B(); b.cyl(1.0,0,1.75,.72,3.9,"cBkm",26,rot=(0,PI/2,0)); [b.cyl(-.7+1.1*i,0,1.75,.745,.08,"goldp",26,rot=(0,PI/2,0)) for i in range(4)]; b.cyl(3.0,0,1.75,.70,.18,"nail",26,rot=(0,PI/2,0)); b.cyl(3.12,0,1.75,.16,.10,"goldp",16,rot=(0,PI/2,0)); b.cyl(2.35,0,2.85,.20,.95,"cBkm",18,.20); b.cyl(2.35,0,3.42,.24,.34,"cBkm",18,.42); b.cyl(1.0,0,2.62,.30,.5,"goldp",18,.22); b.cyl(-.1,0,2.58,.22,.36,"cBkm",18,.16)
+    b.box(-1.95,0,2.05,1.9,1.75,2.0,"cRdm"); b.box(-1.95,0,3.12,2.3,2.0,.12,"cBkm"); [b.box(-1.8,s*.89,2.45,.85,.03,.75,"lit2") for s in(-1,1)]; b.box(.6,0,.92,5.8,1.2,.22,"nail"); b.box(3.55,0,.70,.16,1.7,.26,"cRdm"); [b.bar((3.6,k*.18,.72),(4.15,k*.07,.18),.05,.05,"nail") for k in range(-4,5)]; b.cyl(3.25,0,2.62,.17,.26,"goldp",16,rot=(0,PI/2,0)); b.cyl(3.40,0,2.62,.14,.03,"lit",16,rot=(0,PI/2,0))
+    o=b.obj(name+"o",bev=.012); o.parent=e; W=[]
+    for x,r in((-1.7,.58),(-.35,.58),(1.0,.58),(2.3,.32),(3.05,.32)):
+        for s in(-1,1):
+            q=B(); ring(q,r-.10,r,.12,"nail",26,ax="y"); [q.box(0,0,0,2*r-.14,.05,.05,"cRdm",(0,PI*k/4,0)) for k in range(4)]; q.cyl(0,0,0,.09,.16,"goldp",12,rot=(PI/2,0,0)); w=q.obj(name+"w",bev=0); w.location=(x,s*.72,r); w.parent=e; W.append((w,r))
+    return e,W
+def boxcar(name,m="falu",L=6.0):
+    e=empty(name); b=B(); n=int(L/.24); [b.box(-L/2+(i+.5)*L/n,s*1.05,1.95,L/n-.015,.06,2.1,m+"z") for i in range(n) for s in(-1,1)]; [b.box(s*L/2,0,1.95,.08,2.1,2.1,m+"y") for s in(-1,1)]; b.box(0,0,1.95,L-.1,2.0,2.0,"hole"); b.box(0,0,3.06,L+.3,2.35,.12,"oldx"); b.box(0,0,.80,L,1.9,.20,"nail"); [b.box(0,s*1.11,1.95,1.7,.05,2.0,"oldz") for s in(-1,1)]; [b.bar((k*.8,s*1.15,1.0),(-k*.8,s*1.15,2.9),.09,.04,"whtx") for s in(-1,1) for k in(1,)]; o=b.obj(name+"o",bev=.01); o.parent=e; W=[]
+    for x in(-L*.36,-L*.22,L*.22,L*.36):
+        for s in(-1,1): q=B(); q.cyl(0,0,0,.36,.12,"nail",24,rot=(PI/2,0,0)); q.box(0,-s*0-.0,0,.5,.14,.05,"cRdm"); w=q.obj(name+"w",bev=0); w.location=(x,s*.72,.36); w.parent=e; W.append((w,.36))
+    return e,W
+m_("cBkm",(.03,.032,.037),.32,Metallic=.5,Coat_Weight=.5); m_("cRdm",(.45,.045,.03),.35,Coat_Weight=.6)
