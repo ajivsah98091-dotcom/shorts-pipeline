@@ -1,0 +1,4 @@
+{"title":"Dieses Teil wärmt ohne Strom: es rostet","front":1,"hot":["Strom","Akku","rostet","Eisenpulver","Luft","warm","vierzig","Grad","Nacken","Schultern","T-Shirt","Klett","dreißig","Minuten","Nein","verbrennen","nie","Stunde","ärztlich","zwölf","Stunden","Eisen","eingerostet"],
+"head":["WÄRME OHNE STROM","ES ROSTET"],"head_end":3.4,"head_y":225,"where":[],
+"labels":[["PULV","Eisenpulver",7.9,9.0,0],["T40","ca. 40 °C",15.05,16.25,1],["TEE","Über dem T-Shirt",24.6,25.85,1],["MIN","bis zu 30 Min.",31.2,33.05,1],["STD","jede Stunde",42.1,43.95,1],["MUL","Restmüll",49.1,50.7,0]],
+"beds":[[0,"room",1],[20.93,"car_inside",0.6],[22.3,"room",1],[33.15,"night",0.6],[35.5,"room",1],[39.15,"night",0.6],[40.6,"room",1]]}
