@@ -1,0 +1,97 @@
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+3203 ../all.txt
+AVATARS
+Adults/Female_Adult_01 Adults/Female_Adult_02 Adults/Female_Adult_03 Adults/Female_Adult_04 Adults/Female_Adult_05 Adults/Female_Adult_06 Adults/Female_Adult_07 Adults/Female_Adult_08 Adults/Female_Adult_09 Adults/Female_Adult_10 Adults/Female_Adult_11 Adults/Female_Adult_12 Adults/Female_Adult_13 Adults/Female_Adult_14 Adults/Female_Adult_15 Adults/Female_Adult_16 Adults/Female_Adult_17 Adults/Female_Party_01 Adults/Female_Party_02 Adults/Male_Adult_01 Adults/Male_Adult_02 Adults/Male_Adult_03 Adults/Male_Adult_04 Adults/Male_Adult_05 Adults/Male_Adult_06 Adults/Male_Adult_07 Adults/Male_Adult_08 Adults/Male_Adult_09 Adults/Male_Adult_10 Adults/Male_Adult_11 Adults/Male_Adult_12 Adults/Male_Adult_13 Adults/Male_Adult_14 Adults/Male_Adult_15 Adults/Male_Adult_16 Adults/Male_Adult_17 Adults/Male_Adult_18 Adults/Male_Adult_19 Adults/Male_Adult_20 Adults/Male_Adult_21 Children/Female_Child_01 Children/Female_Child_02 Children/Male_Child_01 Children/Male_Child_02 Professions/Business_Female_01 Professions/Business_Female_02 Professions/Business_Female_03 Professions/Business_Female_04 Professions/Business_Male_01 Professions/Business_Male_02 Professions/Business_Male_03 Professions/Business_Male_04 Professions/Business_Male_05 Professions/Business_Male_06 Professions/Business_Male_07 Professions/Chef_Female_01 Professions/Construction_Female_01 Professions/Construction_Male_01 Professions/Construction_Male_02 Professions/Construction_Male_03 Professions/Construction_Male_04 Professions/Construction_Male_05 Professions/Construction_Male_06 Professions/Construction_Male_07 Professions/Construction_Male_08 Professions/Delivery_Male_01 Professions/Female_Party_01 Professions/Female_Party_02 Professions/Fire_Female_01 Professions/Fire_Female_02 Professions/Fire_Female_03 Professions/Fire_Male_01 Professions/Fire_Male_02 Professions/Fire_Male_03 Professions/Fire_Male_04 Professions/Fire_Male_05 Professions/Fire_Male_06 Professions/Fire_Male_07 Professions/Gardener_Male_01 Professions/Medical_Female_01 Professions/Medical_Female_02 Professions/Medical_Female_03 Professions/Medical_Male_01 Professions/Medical_Male_02 Professions/Medical_Male_03 Professions/Medical_Male_04 Professions/Medical_Male_05 Professions/Military_Female_01 Professions/Military_Female_02 Professions/Military_Male_01 Professions/Military_Male_02 Professions/Military_Male_03 Professions/Military_Male_04 Professions/Military_Male_05 Professions/Military_Male_06 Professions/Pilot_Female_01 Professions/Pilot_Female_02 Professions/Pilot_Male_01 Professions/Pilot_Male_02 Professions/Pilot_Male_03 Professions/Police_Female_01 Professions/Police_Male_01 Professions/Police_Male_02 Professions/Police_Male_03 Professions/Police_Male_04 Professions/Police_Male_05 Professions/Police_Male_06 Professions/Police_Male_07 Professions/Security_Female_01 Professions/Security_Male_01 Professions/Sports_Female_01 Professions/Sports_Female_02 Professions/Sports_Male_01 Professions/Sports_Male_02 Professions/Sports_Male_03 Professions/Sports_Male_04 Professions/Wood_Male_01 
+
+Assets/Avatars/Adults/Female_Adult_01/Export/Female_Adult_01_facial.fbx
+Assets/Avatars/Adults/Female_Adult_02/Export/Female_Adult_02_facial.fbx
+Assets/Avatars/Adults/Female_Adult_03/Export/Female_Adult_03_facial.fbx
+Assets/Avatars/Adults/Female_Adult_04/Export/Female_Adult_04_facial.fbx
+grep: write error: Broken pipe
+sed: couldn't write 30 items to stdout: Broken pipe
+Bird_Chicken_Brown_01.fbx Bird_Chicken_White_01.fbx Bird_Duck_Female_01.fbx Bird_Duck_Male_01.fbx Bird_Goose_Grey_01.fbx Bird_Goose_White_01.fbx Bird_Rooster_Brown_01.fbx Bird_Sparrow_01.fbx Bull_Brown_01.fbx Camel_OneHump_01.fbx Camel_TwoHump_01.fbx Cow_Black_01.fbx Cow_Brown_01.fbx Deer_Roe_Tabby_01.fbx Dog_Beagle_01.fbx Dog_GermanShepard_01.fbx Donkey_Grey_01.fbx Goat_Brown_01.fbx Goat_White_01.fbx Horse_Brown_01.fbx Horse_Brown_Saddle_01.fbx Horse_LightBrown_01.fbx Horse_LightBrown_Saddle_01.fbx Pig_Pink_01.fbx Sheep_White_01.fbx f_cell_phone_textmessage.max.fbx f_cheer_01.max.fbx f_cheer_02.max.fbx f_cheer_03.max.fbx f_cheer_04.max.fbx f_cheer_05.max.fbx f_claphands_01.max.fbx f_claphands_02.max.fbx f_crouch_gestic.max.fbx f_crouch_idle.max.fbx f_crouch_in.max.fbx f_crouch_out.max.fbx f_dancing_affective.max.fbx f_dancing_aggressive.max.fbx f_dancing_cool.max.fbx f_dancing_neutral.max.fbx f_dancing_silly.max.fbx f_documentfile_idle.max.fbx f_documents_check.max.fbx f_documents_idle.max.fbx f_documents_in.max.fbx f_documents_note.max.fbx f_documents_out.max.fbx f_documents_take.max.fbx f_drink_drinking.max.fbx f_drink_idle.max.fbx f_gestic_laugh_extreme.max.fbx f_gestic_laugh_loud.max.fbx f_gestic_laugh_low.max.fbx f_gestic_listen_accept_01.max.fbx f_gestic_listen_accept_02.max.fbx f_gestic_listen_accept_03.max.fbx f_gestic_listen_accept_04.max.fbx f_gestic_listen_accept_05.max.fbx f_gestic_listen_angry_01.max.fbx 496
+A=Assets/Avatars/Adults/Male_Adult_01/Export/Male_Adult_01_facial.fbx B=Assets/Avatars/Adults/Female_Adult_01/Export/Female_Adult_01_facial.fbx
+267M	.
+./Assets/Avatars/Adults/Male_Adult_01/Export/Male_Adult_01_facial.fbx
+./Assets/Avatars/Adults/Male_Adult_01/Textures/m002_body_specular.tga
+./Assets/Avatars/Adults/Male_Adult_01/Textures/m002_body_color.tga
+./Assets/Avatars/Adults/Male_Adult_01/Textures/m002_head_specular.tga
+./Assets/Avatars/Adults/Male_Adult_01/Textures/m002_body_normal.tga
+./Assets/Avatars/Adults/Male_Adult_01/Textures/m002_head_normal.tga
+./Assets/Avatars/Adults/Male_Adult_01/Textures/m002_head_color.tga
+./Assets/Avatars/Adults/Male_Adult_01/Textures/m002_opacity_color.tga
+./Assets/Avatars/Adults/Female_Adult_01/Export/Female_Adult_01_facial.fbx
+./Assets/Avatars/Adults/Female_Adult_01/Textures/f001_head_normal_wrinkle.tga
+./Assets/Avatars/Adults/Female_Adult_01/Textures/f001_head_color.tga
+./Assets/Avatars/Adults/Female_Adult_01/Textures/f001_body_normal.tga
+./Assets/Avatars/Adults/Female_Adult_01/Textures/f001_body_specular.tga
+./Assets/Avatars/Adults/Female_Adult_01/Textures/f001_head_specular.tga
+./Assets/Avatars/Adults/Female_Adult_01/Textures/f001_body_color.tga
+./Assets/Avatars/Adults/Female_Adult_01/Textures/f001_head_normal.tga
+./Assets/Avatars/Adults/Female_Adult_01/Textures/f001_opacity_color.tga
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+IMPORT Assets/Avatars/Adults/Female_Adult_01/Export/Female_Adult_01_facial.fbx [('Bip01.001', 'ARMATURE', ''), ('f001_hipoly_81_bones_opacity', 'MESH', 4734)]
+SHAPES f001_hipoly_81_bones_opacity 176 ['Basis', 'AA_VI_00_Sil', 'AA_VI_01_PP', 'AA_VI_02_FF', 'AA_VI_03_TH', 'AA_VI_04_DD', 'AA_VI_05_KK', 'AA_VI_06_CH', 'AA_VI_07_SS', 'AA_VI_08_nn', 'AA_VI_09_RR', 'AA_VI_10_aa', 'AA_VI_11_E', 'AA_VI_12_I', 'AA_VI_13_O', 'AA_VI_14_U', 'AK_01_BrowDownLeft', 'AK_02_BrowDownRight', 'AK_03_BrowInnerUp', 'AK_04_BrowOuterUpLeft', 'AK_05_BrowOuterUpRight', 'AK_06_CheekPuff', 'AK_07_CheekSquintLeft', 'AK_08_CheekSquintRight', 'AK_09_EyeBlinkLeft', 'AK_10_EyeBlinkRight', 'AK_11_EyeLookDownLeft', 'AK_12_EyeLookDownRight', 'AK_13_EyeLookInLeft', 'AK_14_EyeLookInRight', 'AK_15_EyeLookOutLeft', 'AK_16_EyeLookOutRight', 'AK_17_EyeLookUpLeft', 'AK_18_EyeLookUpRight', 'AK_19_EyeSquintLeft', 'AK_20_EyeSquintRight', 'AK_21_EyeWideLeft', 'AK_22_EyeWideRight', 'AK_23_JawForward', 'AK_24_JawLeft', 'AK_25_JawOpen', 'AK_26_JawRight', 'AK_27_MouthClose', 'AK_28_MouthDimpleLeft', 'AK_29_MouthDimpleRight', 'AK_30_MouthFrownLeft', 'AK_31_MouthFrownRight', 'AK_32_MouthFunnel', 'AK_33_MouthLeft', 'AK_34_MouthLowerDownLeft', 'AK_35_MouthLowerDownRight', 'AK_36_MouthPressLeft', 'AK_37_MouthPressRight', 'AK_38_MouthPucker', 'AK_39_MouthRight', 'AK_40_MouthRollLower', 'AK_41_MouthRollUpper', 'AK_42_MouthShrugLower', 'AK_43_MouthShrugUpper', 'AK_44_MouthSmileLeft', 'AK_45_MouthSmileRight', 'AK_46_MouthStretchLeft', 'AK_47_MouthStretchRight', 'AK_48_MouthUpperUpLeft', 'AK_49_MouthUpperUpRight', 'AK_50_NoseSneerLeft', 'AK_51_NoseSneerRight', 'AK_52_TongueOut', 'AU_01_InnerBrowRaiser', 'AU_02_L_OuterBrowRaiser', 'AU_02_OuterBrowRaiser', 'AU_02_R_OuterBrowRaiser', 'AU_04_BrowLowerer', 'AU_05_L_UpperLidRaiser', 'AU_05_R_UpperLidRaiser', 'AU_05_UpperLidRaiser', 'AU_06_CheekRaiser', 'AU_06_L_CheekRaiser', 'AU_06_R_CheekRaiser', 'AU_07_LidTightener', 'AU_09_NoseWrinkler', 'AU_10_UpperLipRaiser', 'AU_11_NasolabialDeepener', 'AU_12_LipCornerPuller', 'AU_12_L_LipCornerPuller', 'AU_12_R_LipCornerPuller', 'AU_13_CheekPuffer', 'AU_13_L_CheekPuffer', 'AU_13_R_CheekPuffer', 'AU_14_Dimpler', 'AU_15_LipCornerDepressor', 'AU_16_LowerLipDepressor', 'AU_17_ChinRaiser', 'AU_18_LipPuckerer', 'AU_20_LipStretcher', 'AU_22_LipFunneler', 'AU_23_LipTightener', 'AU_24_LipPressor', 'AU_25_LipsPart', 'AU_26_JawDrop', 'AU_27_MouthStretch', 'AU_28_LipSuck', 'AU_41_LidDroop', 'AU_42_L_Slit', 'AU_42_R_Slit', 'AU_42_Slit', 'AU_43_L_EyeClosed', 'AU_43_R_EyeClosed', 'AU_44_L_Squint', 'AU_44_R_Squint']
+MATS ['f001_body', 'f001_head', 'f001_opacity']
+SET AK_44_MouthSmileLeft
+SET AK_45_MouthSmileRight
+SET HB_07_MouthSmile
+SET SR_34_Mouth_Smile_Left
+SET SR_35_Mouth_Smile_Right
+HEIGHT 1.8227519989013672
+total 132
+drwxr-xr-x  2 runner runner  4096 Dec 30 20:41 .
+drwxr-xr-x 28 runner runner  4096 Dec 30 20:40 ..
+-rw-r--r--  1 runner runner 76294 Dec 30 20:41 faces.jpg
+-rw-r--r--  1 runner runner 46326 Dec 30 20:41 full.jpg
