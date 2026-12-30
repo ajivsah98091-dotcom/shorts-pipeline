@@ -1,0 +1,22 @@
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "nb_frames": "6169"
+        },
+        {
+            "codec_type": "audio",
+            "nb_frames": "11071"
+        }
+    ],
+    "format": {
+        "duration": "257.041667",
+        "size": "330131362"
+    }
+}
+
