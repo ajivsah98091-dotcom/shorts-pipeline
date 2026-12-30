@@ -20,7 +20,7 @@ GUIDE.md stays valid for look, sound, truth and saving; this file says what is d
 
 ## Only one run at a time: a run writes run=<its start> seen=<Berlin time> into STATUS at its start and after every step. If another run was seen less than 75 minutes ago, stop at once and change nothing.
 ## Stages: the line below is the memory. Change it right after every step and save.
-STATUS long_01 | slot=2027-01-02T15:00 | run=none seen=none | voice=done | p1=rendered:long-01-p1-r2 | p2=rendered:long-01-p2-r1 | p3=rendered:long-01-p3-r1 | p4=rendered:long-01-p4-r1 | p5=rendered:long-01-p5-r1 | p6=rendered:long-01-p6-r1 | join=long-01-join-r2 | thumb=done | upload=done:da3c1a3c-ce51-46ed-b5bf-dba19bfebde6:zrEq33ZSZiQ | notes=version with music (long-01-withmusic-r3) waits for his yes, then replace the scheduled one
+STATUS long_01 | slot=2027-01-02T21:00 | run=none seen=none | voice=done | p1=rendered:long-01-p1-r2 | p2=rendered:long-01-p2-r1 | p3=rendered:long-01-p3-r1 | p4=rendered:long-01-p4-r1 | p5=rendered:long-01-p5-r1 | p6=rendered:long-01-p6-r1 | join=long-01-withmusic-r3 | thumb=done | upload=publishing:40af5c65-5138-48b9-b971-b7e599d9228b | notes=Ajiv 2026-12-30: "Reschedule the video with music on Saturday at 9" (21:00 Berlin). OLD video zrEq33ZSZiQ (no music, 15:00) must be taken off the schedule
 Values: open > built (scene ready, stills looked at) > rendering:<job> > rendered:<job> ; join and upload > the url or post id.
 
 ## Checks before the upload (all must be true)
