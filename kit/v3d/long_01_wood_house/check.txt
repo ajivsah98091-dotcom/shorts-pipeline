@@ -1,0 +1,15 @@
+LONG 01, checked 2026-12-30 on the joined file (release long-01-join-r1, 4:17.04, 1920x1080, 330 MB)
+OK every part PASS: p1-r2, p2-r1, p3-r1, p4-r1, p5-r1, p6-r1
+OK whole video looked at, one picture per second (257 pictures)
+OK five joints (0:30.5, 1:14.6, 2:04.1, 2:46.0, 3:39.3), 4 pictures before and after: clean hard cuts
+OK captions come word for word from script.txt (756 words equal)
+OK hook clear without sound: burning empty house, then a hand lifts one nail out of the ashes within 3 s
+OK a new picture every 1.3 to 4 s
+OK no part looks weaker than the others
+OK labels against facts.md: 94 of 100 (2), September 1666 and 13,200 houses (3), 1605 (5), Britain around 1900: 5% (6), 1/10 of the price (8), balloon frame (9), Chicago 1830s (script), 1871, 17,500 buildings, 90,000 people (10), 1908, 750 lb, 30,000+ pieces (11), Sweden 9 of 10 (12), trees cut around 1180 (13), brick 29% wood 28% (14), 1 inch of air (1)
+OK Germany label says "permits 2024"
+OK map only Sweden, Norway, Germany
+OK fires show houses, light and smoke; nobody is hurt
+OK voice in sync at 0:10, 2:10 and 4:10 (shift 0 ms)
+OK no click at the joints; loudness -15.7 LUFS, peak -0.7 dBFS
+Small flaws: flames are stylised drops; the captions of the last word sometimes stay a moment into the next picture.
