@@ -52,15 +52,20 @@ class rbox:
     def play(s,part,t0=0,start=0,length=9):
         """copies the movement of a library file (30 pictures per second) to this person, turned bone by bone"""
         f=next(x for x in RL if "/Animations/" in x and part.lower() in x.lower() and x.lower().endswith(".fbx")); new,acts=_fbx(rbget(f)); src=next(o for o in new if o.type=="ARMATURE"); S_=bpy.context.scene; a=src.animation_data.action; f0,f1=a.frame_range; print("ANIM",f,f0,f1); D={}
+        # both skeletons have the same bones and bone axes, but another rest pose: take the turn of every bone against its parent, not against its rest pose
+        W=s.arm.matrix_basis.inverted()@src.matrix_basis; same=[b for b in s.arm.pose.bones if b.name in src.pose.bones]; print("BONES in common",len(same))
         for i in range(int(length*s.fps)+1):
-            q=f0+start*S_.render.fps+i*(1)      # the importer already fits the file to our picture rate
-            q=min(q,f1); S_.frame_set(int(q),subframe=q-int(q)); D[i]={b.name:(b.rotation_quaternion.copy() if b.rotation_mode=="QUATERNION" else b.rotation_euler.to_quaternion(),b.location.copy()) for b in src.pose.bones}
-            if q>=f1: break
-        same=[b for b in s.arm.pose.bones if b.name in D[0]]; print("BONES in common",len(same))
-        for i,P in D.items():
+            q=min(f0+start*s.fps+i,f1); S_.frame_set(int(q),subframe=q-int(q)); k=1+t0*s.fps+i
             for b in same:
-                b.rotation_mode="QUATERNION"; r_,l_=P[b.name]; b.rotation_quaternion=r_; b.keyframe_insert("rotation_quaternion",frame=1+t0*s.fps+i)
-                if b.parent is None or "pelvis" in b.name.lower(): b.location=l_; b.keyframe_insert("location",frame=1+t0*s.fps+i)
+                x=src.pose.bones[b.name]; R=b.bone.matrix_local
+                if b.parent is not None: M=(b.parent.bone.matrix_local.inverted()@R).inverted()@(x.parent.matrix.inverted()@x.matrix) if x.parent else None
+                else: M=R.inverted()@(W@x.matrix)
+                if M is None: continue
+                l_,r_,_z=M.decompose(); b.rotation_mode="QUATERNION"
+                if b.rotation_quaternion.dot(r_)<0: r_=-r_
+                b.rotation_quaternion=r_; b.keyframe_insert("rotation_quaternion",frame=k)
+                if b.parent is None or "pelvis" in b.name.lower(): b.location=l_; b.keyframe_insert("location",frame=k)
+            if q>=f1: break
         for o in new: bpy.data.objects.remove(o)
         [bpy.data.images.remove(i) for i in list(bpy.data.images) if i.source=='FILE' and not i.packed_file and not os.path.exists(bpy.path.abspath(i.filepath))]
         S_.frame_set(1); return s
