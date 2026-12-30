@@ -39,6 +39,8 @@ for p in("did you know","in this video","imagine","here's why","wusstest du","st
     if p in low: T.append(f'"{p}" is not allowed')
 for p in("follow for","subscribe","like and","abonnier","folge uns"):
     if p in low: T.append(f'spoken request "{p}"')
+if not re.search(r"\?|\b(but|so|why|because|on purpose|until|except|aber|doch|also|warum|weil|mit absicht|absichtlich|nur)\b|(^|\s)(पर|लेकिन|मगर|तो|क्यों|फिर|क्योंकि|जानबूझकर)(\s|[।,.?!]|$)"," ".join(S[:4]).lower()): T.append('no turn in the first 4 sentences ("On purpose.", "But", "So", "Why?"): see kit/hook_examples.md')
+if str(c.get("engine","")).upper() not in("CONSEQUENCE","DUEL","BUILD","ESCALATION","RIDDLE"): T.append('"engine" must be CONSEQUENCE, DUEL, BUILD, ESCALATION or RIDDLE (kit/hook_examples.md)')
 q=[i for i,x in enumerate(S) if x.endswith("?")]
 if not q or q[0]>7: T.append("no question in the first 8 sentences: say what the viewer is asking right now")
 if len(S)>1 and re.search(r"\b(1[5-9]|20)\d\d\b|\b(sixteen|seventeen|eighteen|nineteen|twenty) (hundred|eleven|twelve|[a-z]+ty)|दो हज़ार",S[1].lower()): T.append("place or year directly after the hook: put the question there, the year on a label")

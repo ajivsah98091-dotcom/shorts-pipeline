@@ -33,16 +33,17 @@ First sentence: the object, then the impossible claim, at most 12 words, present
 YouTube shows no skip rate; the same opening is used there.
 
 ## The story: every answer opens the next question
-1. HOOK (0 to 3 s). 2. The question the viewer has right now, early (new scripts by about 8 s; the hydrant asks at 12 s, never later). Place and year only as a small label.
+1. HOOK (0 to 3 s). 2. FIRST TURN BY 5 s: "On purpose.", "But ...", "So ..." or the viewer's "Why?" directly after the hook (five watched winners with 5M to 23M views: 3 to 7 s). Our hydrant came later, at 12 s; do not copy that part. Place and year only as a small label.
 3. A chain of 4 to 6 links: question, surprising answer, that answer makes a new question. One link every 6 to 10 s. The object of the hook is in the first picture of every new place, and it moves.
 4. Somebody wants something and something stands in the way. "But" and "so", never "and then".
 5. One turn that nobody guessed. 6. LAST LINE goes back to the first picture and turns it round. Stop on the last word.
+ENGINE, one per story, chosen before writing: CONSEQUENCE, DUEL, BUILD, ESCALATION or RIDDLE. Meaning, five watched winners and before/after of our own hooks: `kit/hook_examples.md` (read it before every new script).
 Every sentence is one visible action. Cut each fact that neither answers nor opens a question; it can go into the caption. 40 to 55 s (long videos: the same chain for every part). Spoken, short, simple; read it aloud once.
 SHARE LINE before writing: "<who> sends this to <whom> because <why>". No answer = no video.
 Method behind it (facts first, story card, open loops): `.claude/skills/shorts-storytelling/SKILL.md`.
 
 ## The card: `hook.json` in the episode folder (copy lab3d/ep/07_invisible_hydrant/hook.json)
-voiced (true = the recording existed before, so only picture and headline can change), object, claim, belief, first_picture, by_1s, until_3s, headline, scores {known, impossible, seen, one, pull: [points, reason]}, hooks (5 with total; for voiced stories the spoken one is enough), loops ([question, answer] x 4 to 6), turn, last_line, share.
+voiced (true = the recording existed before, so only picture and headline can change), object, claim, belief, first_picture, by_1s, until_3s, headline, scores {known, impossible, seen, one, pull: [points, reason]}, hooks (5 with total; for voiced stories the spoken one is enough), engine, loops ([question, answer] x 4 to 6), turn, last_line, share.
 Order of work: research, facts, card, script, gate, voice, scene, gate, render. In a chat Ajiv sees the 5 hooks and the script before the voice is recorded.
 After the render look at the pictures of 0, 1, 2 and 3 s: do they show what the card promises? If not, repair before posting.
 

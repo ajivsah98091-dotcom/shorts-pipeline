@@ -4,7 +4,7 @@ This repo is Ajiv's Shorts kit for three channels: 10,000 Futures (10KF), US vs 
 
 ## FIRST RULE FOR EVERY VIDEO: hook and story (Ajiv, 2026-12-30)
 "whichever video, whenever we make a new video, either in chat or scheduled, it should use that skills or the rule ... This is the most important part, because some videos got almost 500,000 views, but some are 1,000 only."
-Before any script, voice, scene or opening picture, on every channel (US vs Europe, 10,000 Futures, mythical_Minds, Dingkunde, any new one) and also for long videos: read `kit/HOOK_STORY.md`, fill `hook.json`, run `python3 kit/hook_gate.py <episode folder>`. In a chat: show Ajiv the 5 hooks with points and the script before a voice is recorded. Waiting stories: `kit/hook_openings.md`. Results: `kit/hook_log.csv` (`kit/hook_learn.py`).
+Before any script, voice, scene or opening picture, on every channel (US vs Europe, 10,000 Futures, mythical_Minds, Dingkunde, any new one) and also for long videos: read `kit/HOOK_STORY.md`, fill `hook.json`, run `python3 kit/hook_gate.py <episode folder>`. In a chat: show Ajiv the 5 hooks with points and the script before a voice is recorded. Examples of winners and before/after: `kit/hook_examples.md`. Waiting stories: `kit/hook_openings.md`. Results: `kit/hook_log.csv` (`kit/hook_learn.py`).
 
 ## Where things run
 
