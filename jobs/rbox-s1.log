@@ -1,0 +1,47 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+TEX cobblestone_floor_04
+TEX concrete_pavement
+TEX plastered_wall_02
+TEX grey_plaster
+TEX red_brick_03
+TEX worn_plaster_wall
+TEX concrete
+TEX brown_planks_03
+TEX wood_table_worn
+TEX poly_wool_herringbone
+TEX wool_boucle
+TEX dark_wood
+TEX herringbone_parquet
+TEX beige_wall_001
+FBX version: 7700
+RBOX Adults/Male_Adult_12 176 shapes 80 bones
+FBX version: 7700
+ANIM Assets/Animations/all_animations_max_motextr_static/m_gestic_talk_neutral_01.max.fbx 1.0 1068.0
+BONES in common 80
+MOUTH 41 shapes, missing: set()
+HEAD (0.00012243642413523048, -0.013169830664992332, 1.5872306823730469)
+Error: Unable to pack file, source path '/tmp/real/rb/Assets/Avatars/Adults/Male_Adult_12/Export/D:/temp/Humans/without_opacity_version/m007/textures/m007_body_specular.tga' not found
+Error: Unable to pack file, source path '/tmp/real/rb/Assets/Avatars/Adults/Male_Adult_12/Export/D:/temp/Humans/without_opacity_version/m007/textures/m007_head_specular.tga' not found
+Error: Unable to pack file, source path '/tmp/real/rb/Assets/Avatars/Adults/Male_Adult_12/Export/D:/temp/Humans/without_opacity_version/m007/textures/m007_body_color.tga' not found
+Error: Unable to pack file, source path '/tmp/real/rb/Assets/Avatars/Adults/Male_Adult_12/Export/D:/temp/Humans/without_opacity_version/m007/textures/m007_body_normal.tga' not found
+Error: Unable to pack file, source path '/tmp/real/rb/Assets/Avatars/Adults/Male_Adult_12/Export/D:/temp/Humans/without_opacity_version/m007/textures/m007_head_color.tga' not found
+Error: Unable to pack file, source path '/tmp/real/rb/Assets/Avatars/Adults/Male_Adult_12/Export/D:/temp/Humans/without_opacity_version/m007/textures/m007_head_normal.tga' not found
+Traceback (most recent call last):
+  File "/home/user/real/rbox_talk.py", line 10, in <module>
+    camera([(50,3.2,(.18,-2.15,h.z-.02),(h.x,h.y,h.z-.18),(.08,-1.70,h.z+.02),(h.x,h.y,h.z-.10))],shake=.003); save([p.arm],exposure=.05)
+                                                                                                               ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 207, in save
+RuntimeError: Error: Unable to pack file, source path '/tmp/real/rb/Assets/Avatars/Adults/Male_Adult_12/Export/D:/temp/Humans/without_opacity_version/m007/textures/m007_body_specular.tga' not found
+Error: Unable to pack file, source path '/tmp/real/rb/Assets/Avatars/Adults/Male_Adult_12/Export/D:/temp/Humans/without_opacity_version/m007/textures/m007_head_specular.tga' not found
+Error: Unable to pack file, source path '/tmp/real/rb/Assets/Avatars/Adults/Male_Adult_12/Export/D:/temp/Humans/without_opacity_version/m007/textures/m007_body_color.tga' not found
+Error: Unable to pack file, source path '/tmp/real/rb/Assets/Avatars/Adults/Male_Adult_12/Export/D:/temp/Humans/without_opacity_version/m007/textures/m007_body_normal.tga' not found
+Error: Unable to pack file, source path '/tmp/real/rb/Assets/Avatars/Adults/Male_Adult_12/Export/D:/temp/Humans/without_opacity_version/m007/textures/m007_head_color.tga' not found
+Error: Unable to pack file, source path '/tmp/real/rb/Assets/Avatars/Adults/Male_Adult_12/Export/D:/temp/Humans/without_opacity_version/m007/textures/m007_head_normal.tga' not found
+Traceback (most recent call last):
+  File "/home/user/real/still.py", line 2, in <module>
+    bpy.ops.wm.open_mainfile(filepath=sys.argv[1]); S=bpy.context.scene; S.render.resolution_percentage=int(sys.argv[4]); S.cycles.samples=int(sys.argv[5]); os.makedirs(sys.argv[2],exist_ok=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: Cannot read file "/tmp/real/scene.blend": No such file or directory
+
+Error: Cannot read file "/tmp/real/scene.blend": No such file or directory
