@@ -179,6 +179,12 @@ _gl={}
 def glyph(ch,h,m,depth):
     k=(ch,h,m,depth)
     if k in _gl: return _gl[k]
+    if ch=="’":   # a round apostrophe like a small 9: the straight one of the font looks like the letter I when it stands alone
+        P=[(.5*math.cos(a),.5*math.sin(a)) for a in[PI*1.42-i*PI*1.42/26 for i in range(27)]]; bz=lambda A,B_,D,n:[((1-t)**2*A[0]+2*t*(1-t)*B_[0]+t*t*D[0],(1-t)**2*A[1]+2*t*(1-t)*B_[1]+t*t*D[1]) for t in[i/n for i in range(1,n+1)]]
+        P+=bz((.5,0),(.46,-.86),(-.36,-1.22),12)+bz((-.36,-1.22),(-.02,-.86),P[0],6)[:-1]; q=h*.45/1.72
+        o=plate("ap",[[(x*q,y*q) for x,y in P]],depth*1.15,m,(0,0,0),.02*h); bpy.context.view_layer.update(); me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o)
+        for v in me.vertices: x,y,z=v.co; v.co=(x,-z,y+h*1.03-.5*q)
+        _gl[k]=(me,q*.98); return _gl[k]
     def raw(c):
         o=text3d("g",c,(0,0,0),1,m,depth/h/1.4,rot=(0,0,0)); bpy.context.view_layer.update(); me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); return me
     H=raw("H"); y0=min(v.co.y for v in H.vertices); s=h/(max(v.co.y for v in H.vertices)-y0); me=raw(ch); xs=[v.co.x for v in me.vertices]; c=(min(xs)+max(xs))/2
@@ -399,7 +405,7 @@ o=box("bd",(X,0,Z9+.012),(WW_+.004,.60,.004),"creaml",0); lk(o,[(18.9,(X,-1.3,Z9
 for i,y in enumerate((-.275,.275)): o=box("bl",(0,y,.003),(WW_+.004,.035,.003),"dered",0); o.parent=[x for x in S.objects if x.name.startswith("bd")][-1]; visible(o,[(18.94,B[10])])
 def flat(name,txt,h,m,x,y,z,t,gap=.10):
     for o in word(name,txt,h,m,.004,0,gap): p=o.location.x; o.location=(X+x+p,y,z); o.rotation_euler=(-PI/2,0,0); visible(o,[(t,B[10])])
-flat("n1","GERMAN'S",.178,"dered",0,-.005,Z9+.018,19.56); flat("n2","SWEET CHOCOLATE",.080,"choc",0,-.185,Z9+.018,20.26,.12)
+flat("n1","GERMAN'S",.168,"dered",0,-.005,Z9+.018,19.56); flat("n2","SWEET CHOCOLATE",.080,"choc",0,-.185,Z9+.018,20.26,.12)
 def stamp(name,w,d,y,t,t_in,t_out):
     e=empty(name); parent([box("s1",(0,0,.05),(w,d,.10),"dkw",.012),box("s2",(0,0,.008),(w-.03,d-.03,.016),"dered",.004),lathe("s3",[(.07,.10),(.05,.16),(.04,.26),(.075,.33),(.06,.40),(.01,.42)],"tabw",n=24)],e); hd=hand(name+"h","brwn"); hd.parent=e; hd.location=(.0,0,.36); hd.rotation_euler=(0,-.25,.5)
     z=Z9+.02; L=[(t_in,(X+1.6,y-.5,1.3)),(t-.16,(X,y-.02,.62)),(t,(X,y,z)),(t+.10,(X,y,z)),(t+.30,(X+.08,y-.02,.68)),(t_out,(X+1.7,y-.6,1.4))]; lk(e,L); visible(e,[(t_in,t_out)]); snd("wood_heavy",t,1.5,pitch=.9); snd("cloth",t_in+.08,.4)
@@ -536,8 +542,8 @@ closeset(sp(14,15))
 X=950; box("rd",(X,30,-.05),(4.8,84,.10),"roadc",0); [box("gg",(X+s*32.4,30,-.06),(60,84,.09),"meadow",0) for s in(-1,1)]; boxes("yl",[(X+.95,-6+i*3.0,.004,.12,1.7,.012,0) for i in range(24)],["yline"],0); boxes("we",[(X+s*2.2,30,.004,.10,84,.012,0) for s in(-1,1)],["wht"],0)
 def lowz(me,n): m2=me.copy(); m2.name=n; z0=min(v.co.z for v in m2.vertices); [setattr(v.co,"z",v.co.z-z0) for v in m2.vertices]; return m2
 SL=lowz(glyph("S",.62,"dered",.15)[0],"SL"); AL=lowz(glyph("’",1.0,"dered",.15)[0],"AL"); TA,TS_=32.62,33.80
-AP=inst("AP",AL,(X-.36,.05,0)); lk(AP,[(32.42,(X-.36+.75,.05,1.55)),(TA,(X-.36,.05,0))],"QUAD"); 
-kz=[(TA,0),(TA+.13,.20),(TA+.26,0),(TA+.33,.06),(TA+.40,0)]; [ (setattr(AP,"location",(X-.36,.05,z)),AP.keyframe_insert("location",frame=1+t*FPS)) for t,z in kz]; rk(AP,[(32.42,(1.2,-2.4,.4)),(TA,(0,-.35,0)),(TA+.13,(0,.25,.2)),(TA+.26,(0,-.12,.3)),(TA+.40,(0,.06,.3)),(TA+.52,(0,0,.3))])
+AP=inst("AP",AL,(X-.27,.05,0)); lk(AP,[(32.42,(X-.27+.75,.05,1.55)),(TA,(X-.27,.05,0))],"QUAD"); 
+kz=[(TA,0),(TA+.13,.20),(TA+.26,0),(TA+.33,.06),(TA+.40,0)]; [ (setattr(AP,"location",(X-.27,.05,z)),AP.keyframe_insert("location",frame=1+t*FPS)) for t,z in kz]; rk(AP,[(32.42,(1.2,-2.4,.4)),(TA,(0,-.35,0)),(TA+.13,(0,.25,.2)),(TA+.26,(0,-.12,.3)),(TA+.40,(0,.06,.3)),(TA+.52,(0,0,.3))])
 SR=inst("SR",SL,(X+.28,.0,0)); [(setattr(SR,"location",p),SR.keyframe_insert("location",frame=1+t*FPS)) for t,p in((33.42,(X-.45,.35,2.6)),(33.6,(X-.12,.18,1.85)),(TS_,(X+.18,0,0)),(TS_+.12,(X+.22,0,.16)),(TS_+.24,(X+.24,0,0)),(34.6,(X+.24,0,0)))]; rk(SR,[(33.42,(0,-3.6,0)),(TS_,(0,.30,0)),(TS_+.14,(0,-.22,0)),(TS_+.27,(0,.17,0)),(TS_+.40,(0,-.10,0)),(TS_+.54,(0,.05,0)),(TS_+.66,(0,0,0))]); lin(SR,"location"); visible(SR,[(33.42,B[17])])
 T16,W16=truck("T16",X); [setattr(w,"parent",T16) for w in W16]
 for o in word("t16","GERMAN",.70,"lwhite",.17,.7,.08): o.location.y=-.45; o.location.z=.79; o.parent=T16
@@ -547,7 +553,8 @@ for y in range(4,60,4):
 q=random.Random(3)
 for i in range(120): s=q.choice((-1,1)); mesh_("gr",[(a*.05,0,0) for a in(-1,1)]+[(.06,.02,.32),(-.10,0,0),(-.02,.03,.02),(-.16,0,.26)],[(0,1,2),(3,4,5)],"blade").location=(X+s*q.uniform(2.45,4),q.uniform(-.5,16),0)
 lathe("hl",[(26,0),(20,3),(11,6.5),(.1,8.5)],"hillf",(X-4,96,-.1),n=40)
-snd("wood",TA,1.2,pitch=1.5); snd("wood_light",TA+.26,.7,pitch=1.5); snd("truck",32.42,.45,dur=1.8); snd("wood_heavy",TS_,1.5,pitch=1.2); snd("wood",TS_+.24,.7); snd("wood_light",TS_+.42,.4); snd("bird",33.2,.5)
+for t,z in((TS_,0),(TS_+.17,.36),(TS_+.34,0),(TS_+.42,.10),(TS_+.50,0)): AP.location=(X-.27,.05,z); AP.keyframe_insert("location",frame=1+t*FPS)
+rk(AP,[(TS_,(0,0,.3)),(TS_+.17,(0,-.12,0)),(TS_+.34,(0,.10,.0)),(TS_+.50,(0,0,0))]); snd("wood_light",TS_+.34,.6,pitch=1.5); snd("wood",TA,1.2,pitch=1.5); snd("wood_light",TA+.26,.7,pitch=1.5); snd("truck",32.42,.45,dur=1.8); snd("wood_heavy",TS_,1.5,pitch=1.2); snd("wood",TS_+.24,.7); snd("wood_light",TS_+.42,.4); snd("bird",33.2,.5)
 closeset(sp(16))
 # ========== 17 the sign ==========
 X=1000; kitchen(X,"tealw"); stand("st17",(X,0,0)); C17,Q17,_=cake("C17",(X,0,.278),.92); TD,TE,TF=35.92,36.06,36.46
@@ -651,7 +658,7 @@ sh=[
  (B[2],(39.7,-2.65,1.20),(40,0,.68),(40.05,-2.35,1.10),(40,0,.62)),
  (B[3],(100.12,-1.62,1.62),(99.97,.4,1.27),(100.0,-1.38,1.58),(100,.4,1.27)),
  (B[4],(200.35,-5.0,1.35),(200,0,.98),(199.95,-4.75,1.45),(200,0,.98)),
- (B[5],(200.45,-4.65,1.75),(200,.2,1.42),(200.05,-4.3,1.72),(200,.2,1.42)),
+ (B[5],(200.45,-4.65,1.75),(200,.2,1.0),(200.05,-4.4,1.72),(200,.2,1.0)),
  (B[6],(300.30,-2.55,1.95),(300.02,.4,1.17),(300.0,-2.2,1.88),(300.02,.4,1.17)),
  (B[7],(350.25,-1.95,1.75),(350,.0,.34),(349.95,-1.95,1.55),(350,0,.52)),
  (B[8],(400.4,-4.3,1.8),(400,1.5,1.72),(400.1,-3.9,1.7),(400,1.2,1.42)),
