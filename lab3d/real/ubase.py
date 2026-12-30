@@ -142,11 +142,13 @@ _n=hairm.node_tree; _t=_n.nodes.new("ShaderNodeTexCoord"); _w=_n.nodes.new("Shad
 [setattr(_n.nodes["Principled BSDF"].inputs["Specular IOR Level"],"default_value",.18)]; _r=_n.nodes.new("ShaderNodeValToRGB"); _r.color_ramp.elements[0].color=(.0035,.0022,.0016,1); _r.color_ramp.elements[1].color=(.034,.017,.008,1); _r.color_ramp.elements[1].position=.75; _n.links.new(_w.outputs[0],_r.inputs[0]); _n.links.new(_r.outputs[0],_n.nodes["Principled BSDF"].inputs["Base Color"])
 cot=ph.tex(["rough_linen","cotton_jersey","fabric_pattern_05","hessian_230","denim_fabric"],.35,tint=(.80,.52,.28),name="cotton"); cot.use_fake_user=True
 
-def pleats(name,rows,m,n=46,k=9,depth=.018):
-    """hanging pleated cloth: rows = [(left point, right point), ...] from the waist down; folds get deeper towards the hem"""
-    v=[]; R_=smooth_line([(*a,) for a,b in rows],5),smooth_line([(*b,) for a,b in rows],5); M_=len(R_[0])
+def pleats(name,rows,m,n=60,k=7,depth=.013,seed=2):
+    """soft hanging cloth with uneven folds: rows = [(left point, right point), ...] from the waist down; flat at the waist, deeper towards the hem"""
+    v=[]; R_=smooth_line([(*a,) for a,b in rows],7),smooth_line([(*b,) for a,b in rows],7); M_=len(R_[0]); nz=lambda *p:noise.noise(Vector(p))
     for j,(a,b) in enumerate(zip(*R_)):
         u=j/(M_-1); d=(b-a); nrm=d.cross(Vector((0,0,1))).normalized()
-        for i in range(n+1): w=i/n; v.append(a+d*w+nrm*depth*(.45+.8*u)*math.sin(w*k*2*math.pi+.6*math.sin(u*4+w*3))+Vector((0,0,-.02*u*math.sin(w*math.pi*3))))
+        for i in range(n+1):
+            w=i/n; ph_=w*k*2*math.pi+2.6*nz(w*2.3,u*1.1,seed)+.9*math.sin(u*3); fold=math.sin(ph_)*(.55+.9*nz(w*3.1,seed,1)); big=1.3*nz(w*1.7,u*1.6,seed+5)
+            v.append(a+d*(w+.010*math.sin(ph_*1.0+1.3))+nrm*depth*((.25+1.15*u)*fold+(.4+u)*big)+Vector((0,0,-.045*u*u*(.5+nz(w*2.7,seed,9))-.012*math.sin(w*math.pi)*(1-u))))
     f=[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(M_-1) for i in range(n)]
-    me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); o=obj(name,me,m); so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.003; s_=o.modifiers.new("s","SUBSURF"); s_.levels=1; s_.render_levels=1; return o
+    me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); o=obj(name,me,m); so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.0022; s_=o.modifiers.new("s","SUBSURF"); s_.levels=1; s_.render_levels=1; return o

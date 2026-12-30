@@ -15,10 +15,12 @@ for f in range(1,N+1):
 S.frame_set(1); hd=bonepos(ur,"head"); ht=bonepos(ur,"head",True); print("HEAD",tuple(round(q,3) for q in hd),tuple(round(q,3) for q in ht),"HANDS",[tuple(round(q,3) for q in bonepos(ur,n)) for n in("hand_l","hand_r","middle_01_l","middle_01_r","index_03_l","index_03_r")],"FEET",[tuple(round(q,3) for q in bonepos(ur,n)) for n in("foot_l","foot_r")],"SCALE",ur.scale[0])
 # dhoti: a pleated end hangs from the waist between the knees, a rolled edge closes the waist
 pv=bonepos(ur,"pelvis"); kl,kr=bonepos(ur,"calf_l"),bonepos(ur,"calf_r"); print("PELVIS",tuple(pv),"KNEES",tuple(kl),tuple(kr))
-px,py,pz=pv; pl=pleats("pleat",[((px-.075,py-.165,pz+.06),(px+.105,py-.165,pz+.06)),((px-.095,py-.215,pz-.10),(px+.125,py-.215,pz-.10)),((px-.12,py-.235,pz-.26),(px+.15,py-.235,pz-.26)),((px-.14,py-.225,max(.03,pz-.42)),(px+.175,py-.225,max(.03,pz-.42)))],cot)
+px,py,pz=pv; pl=pleats("pleat",[((px-.045,py-.128,pz+.105),(px+.060,py-.128,pz+.105)),((px-.060,py-.172,pz+.02),(px+.080,py-.172,pz+.02)),((px-.090,py-.205,pz-.14),(px+.115,py-.205,pz-.14)),((px-.115,py-.215,pz-.30),(px+.145,py-.215,pz-.30)),((px-.13,py-.21,.075),(px+.165,py-.21,.075))],cot)
 sw=pl.shape_key_add(name="b"); sw=pl.shape_key_add(name="sway")
 for v in sw.data: v.co.y+=-.03*max(0,(pz-v.co.z)/.4); v.co.x+=.025*max(0,(pz-v.co.z)/.4)
 for f in range(1,N+1): t=(f-1)/FPS; sw.value=.5+.5*math.sin(t*3.6-1.9); sw.keyframe_insert("value",frame=f)
+# waist roll
+wr=smooth_line([(px+.150*math.cos(a)*1.12,py-.012+.118*math.sin(a),pz+.105+.014*math.sin(a*2+1)-.012*math.sin(a)) for a in [i*math.pi/8 for i in range(17)]],4); v_,f_=tube(wr,lambda s_:.017+.004*math.sin(s_*31)+.003*math.sin(s_*77),10); me=bpy.data.meshes.new("roll"); me.from_pydata(v_,[],f_); obj("roll",me,cot)
 # ---------- jata: rope locks from the skull over the front, through both fists, open end below ----------
 ax=(ht-hd).normalized(); sc=hd+(ht-hd)*.62; back=(Vector((0,1,0))-ax*ax.y).normalized(); side_=ax.cross(back)
 q=random.Random(7); keys_=[]; mesh=None
