@@ -23,7 +23,7 @@ snd("wood_heavy",.62,.7,pitch=.6)
 with Set((c2,c3)):
     g=person("LI","cBr","cBk","brim"); stand(g,c2,-4.35,-3.15,-PI*.27); T=torch("TO"); T.parent=g["elR"]; T.location=(0,.47,-.42); T.rotation_euler=(-1.0,0,0); arms(g,c2,(.15,0,.2),(.75,.0,.62)); arms(g,c2+.32,(.15,0,.2),(1.02,.0,.50)); arms(g,c3,(.15,0,.2),(1.02,0,.50)); head_=g["head"]
     fire([(0,0,-.02,1)],.42,[(c2,c3)],par=T,k=2,seed=5); b=B(); [b.bar((-3.35+q.uniform(-.45,.45),-2.72+q.uniform(-.25,.2),.02),(-3.25+q.uniform(-.25,.35),-2.55+q.uniform(-.05,.1),q.uniform(.5,.95)),.03,.03,"oldx") for _ in range(26)]; b.obj("brush",bev=0)
-    fire([(-3.3+.17*i,-2.72,.15+.05*i,.9) for i in range(-2,4)],.95,[(c2,c3)],grow=(c2+.18,c3-.12),k=2,seed=6); fire([(-3.0+.2*i,-2.55,.9+.28*i,.7) for i in range(4)],.9,[(c2,c3)],grow=(c2+.40,c3+.1),k=2,seed=16); firelight(-3.6,-3.5,1.3,120,[(c2,c3)],.25,5,grow=(c2-.2,c3)); firelight(-3.6,-3.2,1.7,25,[(c2,c3)],.15,7)
+    fire([(-3.3+.17*i,-2.72,.15+.05*i,.9) for i in range(-2,4)],.95,[(c2,c3)],grow=(c2-.30,c3-.25),k=2,seed=6); fire([(-3.0+.2*i,-2.55,.9+.28*i,.7) for i in range(4)],.9,[(c2,c3)],grow=(c2+.05,c3-.05),k=2,seed=16); firelight(-3.6,-3.5,1.3,120,[(c2,c3)],.25,5,grow=(c2-.2,c3)); firelight(-3.6,-3.2,1.7,25,[(c2,c3)],.15,7)
     snd("match",c2+.10,1); snd("fire_near",c2+.35,.9,dur=.9)
 # they wait: three people from behind
 with Set((c3,c4)):
@@ -186,7 +186,7 @@ with Set(*LL):
     fire([(X-1.75+.2*i,.42,1.95,.55) for i in range(5)]+[(X+.45+.28*i,.50,1.05,.8) for i in range(5)],1.25,LL,grow=(c16-.25,c16+.75),k=2,seed=15); fire([(X-1.8+.4*i,.25,2.3,1) for i in range(10)],1.2,LL,grow=(c16+.45,c16+1.6),k=1.5,seed=18); firelight(X,-1.4,1.8,330,LL,.5,11,grow=(c16-.7,c16+.8)); sparks(X,.2,1.8,LL,n=120,r0=1.5,seed=9,up=2.2); smoke(X,.3,2.8,LL,n=14,h=7,s=1.4,col="black",w=1.8)
     snd("glass_heavy",c16+.30,1); snd("fire_near",c16+.3,1,dur=1.1); snd("creak",c16+.75,.5)
 # ================= light, camera =================
-mood([(0,"dusk"),(c1,"morning"),(c2,"dusk"),(c4,"morning"),(c5,"dusk"),(c6,"inside"),(c7,"day"),(c9,"studiob"),(c11,"grey"),(c12,"studio"),(c13,"day"),(c14,"street"),(c15,"inside"),(c16,"night")])
+mood([(0,"dusk"),(c1,"morning"),(c2,"dusk"),(c4,"morning"),(c5,"dusk"),(c6,"inside"),(c7,"day"),(c9,"studiob"),(c11,"grey"),(c12,"studio"),(c13,"day"),(c14,((.72,.80,.98),1.35,(.80,.88,.95),(.30,.55,.90),1.1,(1,.88,.70),4.6,(-3.5,-3.5,10))),(c15,"inside"),(c16,"night")])
 fstop([(0,8),(c1,9),(c2,8),(c6,9),(c7,8),(c9,8),(c12,9),(c13,8),(c15,8)])
 X=1400
 shots([(0,(1.4,-13.2,1.9),(.2,0,3.35),(.7,-11.0,1.9),(.1,0,3.3)),

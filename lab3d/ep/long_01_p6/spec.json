@@ -1,0 +1,4 @@
+{"title":"Why American Houses Are Made of Wood","wide":true,"where":[],"look":{"bloom":0.45,"warm":0.5,"vig":0.18},
+ "hot":["better","Depends","earthquake","wooden","well","fire","brick","tornado","metal","straps","roof","America","gap","Wood","nothing","themselves","London","Chicago","Two","burned","one","wall"],
+ "labels":[["STR","metal strap",15.75,17.95,1],["GAP","1 inch of air (2.5 cm)",23.95,25.05,1],["LDN","London",30.4,31.95,1],["CHI","Chicago",33.1,34.25,1]],
+ "beds":[[0,"room",0.8],[3.0,"warehouse",0.8],[6.55,"fire_near",0.9],[9.0,"wind",1],[12.5,"wind",1],[18.0,"birds",0.9],[21.9,"birds",0.7],[25.1,"room",0.6],[26.6,"birds",0.7],[29.85,"wind_soft",0.7],[34.3,"night",0.8]],"sfx":[]}
