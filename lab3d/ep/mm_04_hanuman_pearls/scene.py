@@ -67,7 +67,7 @@ def rays(name,m,n=22,seed=2,a0=.05,L0=2.6,L1=4.4):
     me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); a_=me.attributes.new("al","FLOAT","POINT"); a_.data.foreach_set("value",al); o=link(bpy.data.objects.new(name,me),m); o.visible_shadow=False; return o
 def rimglow(n,core,rim,st):
     """a figure of light: calm warm inside, bright edges, no details"""
-    m=M[n]=bpy.data.materials.new(n); m.use_nodes=True; N,LL=nodes(m); N.clear(); out=N.new("ShaderNodeOutputMaterial"); em=N.new("ShaderNodeEmission"); lw=N.new("ShaderNodeLayerWeight"); lw.inputs[0].default_value=.42; rp=N.new("ShaderNodeValToRGB"); e=rp.color_ramp.elements; e[0].position=.12; e[0].color=(*core,1); e[1].position=.80; e[1].color=(*rim,1); LL(lw.outputs["Facing"],rp.inputs[0]); LL(rp.outputs[0],em.inputs[0]); em.inputs[1].default_value=st; LL(em.outputs[0],out.inputs[0]); return m
+    m=M[n]=bpy.data.materials.new(n); m.use_nodes=True; N,LL=nodes(m); N.clear(); out=N.new("ShaderNodeOutputMaterial"); em=N.new("ShaderNodeEmission"); lw=N.new("ShaderNodeLayerWeight"); lw.inputs[0].default_value=.42; rp=N.new("ShaderNodeValToRGB"); e=rp.color_ramp.elements; e[0].position=.40; e[0].color=(*core,1); e[1].position=.93; e[1].color=(*rim,1); LL(lw.outputs["Facing"],rp.inputs[0]); LL(rp.outputs[0],em.inputs[0]); em.inputs[1].default_value=st; LL(em.outputs[0],out.inputs[0]); return m
 # ================================================ H: the hall ================================================
 HY=4.6
 if on("H"):
@@ -139,7 +139,7 @@ if on("H"):
     for t0,x,s in((14.52,-.10,1),(15.03,.17,-1)):
         for k in(0,1): o=half(.040,seed=6+k); H=fly(o,t0-.32+.05*k,(x,HY-.10,1.05),(.10*s*(1 if k else -1),-.95-.25*k,.2),8.0,0,.033,((.45,.2,1) if k else (PI-.4,.2,2)),spin_=(7,4,2),n2=2); visible(o,[(DT,VA),(PU,DH),(TA,AN)]); [snd("china" if k else "glass_light",h,.85-.25*j,pitch=1.35-.1*k) for j,h in enumerate(H[:2]) if h<KH]
     # KH: three men whisper, seen from behind
-    for i,(x,y,rz,kx,kd) in enumerate(((-.50,2.15,-.42,1,"side"),(.44,2.15,.42,3,"chin"),(1.02,2.6,.62,0,"stand"))):
+    for i,(x,y,rz,kx,kd) in enumerate(((-.44,2.15,-.42,1,"side"),(.44,2.15,.42,3,"chin"),(1.02,2.6,.62,0,"stand"))):
         b,h=putman("wh%d"%i,man(kx,kd),(x,y,0),rz); s=1 if i==0 else -1
         for k in range(0,42,2): t=KH+k/24; u=ss((t-KH-.05-.15*i)/.5); kf(b,t,rotation_euler=(.03*u,.10*u*s,rz)); kf(h,t,rotation_euler=(.10*u+.05*u*math.sin(9*t+i),.10*s*u,(-.75 if i==0 else .80)*u+.05*math.sin(7*t+2*i)))
         [visible(o,[(KH,VA)]) for o in(b,h)]
@@ -155,10 +155,11 @@ if on("H"):
     for k in range(0,32,2): t=TA+k/24; kf(e,t,location=(1.02-.06*ss((t-TA)/.9),3.35+.08*ss((t-TA)/.9),0),rotation_euler=(-.05-.05*ss((t-TA)/.6)-.018*math.sin(11*t),0,.62)); kf(TM["head"],t,rotation_euler=(.06+.05*math.sin(11*t),.12*math.sin(3*t),.12))
     snd("crowd",TA+.05,.7,dur=2.9,pitch=1.05); snd("cloth",TA+.4,.35)
     # TU: his finger points at Hanuman
-    PH=bighand("PNT",True,1.05,"skC0",furry=False,bangle=False); e=PH["root"]; hkeys(e,[(TU,(.30,2.70,1.02),(-.25,.95,.18),(-.75,-.15,-.65)),(TU+.40,(.17,2.98,1.24),(-.12,.98,.10),(-.75,-.15,-.65)),(TU+.65,(.18,2.94,1.23),(-.12,.98,.06),(-.75,-.15,-.65)),(TU+.95,(.165,3.02,1.26),(-.12,.98,.12),(-.75,-.15,-.65)),(CH-.06,(.17,3.0,1.25),(-.12,.98,.10),(-.75,-.15,-.65))]); grip(PH,[(TU,.92)],.9,(.02,1,1,1)); sl=lathe("slv",[(.044,-.20),(.060,-.205),(.075,-.36),(.10,-.8),(.12,-1.5)],"cGr",n=36,rot=(-PI/2,0,0)); sl.parent=e; sg=lathe("sg",[(.050,-.195),(.066,-.20),(.068,-.235),(.055,-.24)],"goldm",n=36,rot=(-PI/2,0,0)); sg.parent=e; hvis(PH,[(TU,CH)]); snd("cloth",TU+.12,.45); ar("Pn",(-.7,1.9,2.3),(.15,3.0,1.2),1.5,(1,.90,.78),[(TU,CH)],.6,.6)
+    m_("skP",(.17,.085,.045),.5); m_("slP",(.012,.095,.055),.8)
+    PH=bighand("PNT",True,1.05,"skP",furry=False,bangle=False); e=PH["root"]; hkeys(e,[(TU,(.30,2.70,1.02),(-.25,.95,.18),(-.75,-.15,-.65)),(TU+.40,(.17,2.98,1.24),(-.12,.98,.10),(-.75,-.15,-.65)),(TU+.65,(.18,2.94,1.23),(-.12,.98,.06),(-.75,-.15,-.65)),(TU+.95,(.165,3.02,1.26),(-.12,.98,.12),(-.75,-.15,-.65)),(CH-.06,(.17,3.0,1.25),(-.12,.98,.10),(-.75,-.15,-.65))]); grip(PH,[(TU,.92)],.9,(.02,1,1,1)); sl=lathe("slv",[(.044,-.20),(.060,-.205),(.075,-.36),(.10,-.8),(.12,-1.5)],"slP",n=36,rot=(-PI/2,0,0)); sl.parent=e; sg=lathe("sg",[(.050,-.195),(.066,-.20),(.068,-.235),(.055,-.24)],"goldm",n=36,rot=(-PI/2,0,0)); sg.parent=e; hvis(PH,[(TU,CH)]); snd("cloth",TU+.12,.45); ar("Pn",(-.7,1.9,2.3),(.15,3.0,1.2),1.5,(1,.90,.78),[(TU,CH)],.6,.6)
     # CH: silence, one pearl rolls and stops
     RP=pearl(.040); 
-    for k in range(0,34): t=CH+k/24; u=min(1,(t-CH)/1.0); w=1-(1-u)**2; kf(RP,t,location=(.52-.50*w,3.35-1.25*w,.040))
+    for k in range(0,34): t=CH+k/24; u=min(1,(t-CH)/1.0); w=1-(1-u)**2; kf(RP,t,location=(.52-.44*w,3.45-.95*w,.040))
     lin(RP); visible(RP,[(CH,SM)]); snd("coins",CH+.03,.30,pitch=1.5); snd("dice",CH+.30,.4,pitch=1.4); snd("dice",CH+.62,.3,pitch=1.3)
     # ---- HA: the chest. hands lie on it, then a seam of light opens
     for o in list(HN["head"].children): 
@@ -188,7 +189,7 @@ if on("H"):
     for i,(x,y,s_,a,b) in enumerate(((.0,2.60,1.5,.95,.25),(-.20,2.86,1.15,.8,-.5),(.21,2.80,1.1,1.0,.9),(-.10,3.12,1.0,.7,.2),(.13,3.24,1.05,.9,-.4),(.36,3.10,.95,.8,1.2),(-.38,3.20,1.0,.8,-1.0))): o=half(.036,seed=1+i%5); o.scale=(s_,)*3; o.location=(x,y,.031*s_); o.rotation_euler=(a,0,b); LP.append(o)
     for i in range(12): o=pearl(.020); o.location=(q.uniform(-.55,.55),q.uniform(2.75,3.9),.020); LP.append(o)
     [visible(o,[(LA,END+1)]) for o in LP]; ar("Lp",(-.8,1.7,1.0),(0,2.7,0),7,(.70,.85,1),[(LA,END+1)],.6,.6)
-    snd("cloth",UD+.45,.5); snd("fire_near",UD,.6,dur=1.7,pitch=.7); snd("bell",UD+.10,.55,pitch=.8); snd("bell",40.42,.5,pitch=.7)
+    snd("cloth",UD+.45,.5); snd("fire_near",UD,.6,dur=1.7,pitch=.7)
 # ================================================ K: the hook ================================================
 if on("K"):
     X=30; SP=[(HK,TE)]; backdrop(X,SP); GR=.62; TS=.52
@@ -198,16 +199,16 @@ if on("K"):
         for k in range(0,73): t=k/24; z=.60+(.03*ss((t-TS)/.12) if t>TS else 0); L_.append((t,(X+s*(hx(t)+.012+.30*ss((t-TS-.10)/.75)*(t>TS)),0,z),(-s*(.34+.25*ss((t-TS)/.5)*(t>TS)),.42,.86),(-s*.25,.86,-.42)))
         hkeys(h["root"],L_); grip(h,[(0,.80),(TS,.86),(TS+.16,.80),(1.3,.6),(2.2,.35)],1.15); hvis(h,SP)
     gp=lambda s,t:Vector((X+s*hx(t),.055,.60+.052))
-    NU,NLW=11,23; R=[.0150]*NU+[.0135+.0085*math.sin(PI*(i+.5)/NLW) for i in range(NLW)]; R[NU+NLW//2]=.040; OB=[pearl(r) for r in R]
+    NU,NLW=9,17; R=[.0155]*NU+[.0145+.0085*math.sin(PI*(i+.5)/NLW) for i in range(NLW)]; R[NU+NLW//2]=.040; OB=[pearl(r) for r in R]
     def path(i,t):
         a,b=gp(-1,t),gp(1,t); w=abs(b.x-a.x)
-        if i<NU: u=(i+.5)/NU; return a.lerp(b,u)+Vector((0,-.006,-4*u*(1-u)*(.045-.030*ss(t/TS))+.0015*math.sin(80*t+i)*ss(t/TS)))
-        k=i-NU; u=(k+.5)/NLW; d=.225-.012*ss(t/TS); g=abs(2*u-1); x=(2*u-1)*(1-.0*g); xx=math.copysign(abs(x)**1.35,x); return Vector(((a.x+b.x)/2+xx*w/2*.96,-.012,a.z-d*(1-abs(xx)**2.0)+.0-.010*(k==NLW//2)))
+        if i<NU: u=.13+.74*i/(NU-1); return a.lerp(b,u)+Vector((0,-.006,-4*u*(1-u)*(.045-.030*ss(t/TS))+.0015*math.sin(80*t+i)*ss(t/TS)))
+        k=i-NU; th=PI*(.12+.76*k/(NLW-1)); d=.215-.012*ss(t/TS); return Vector(((a.x+b.x)/2-math.cos(th)*w/2*.93,-.012,a.z-.012-d*math.sin(th)**.95-.012*(k==NLW//2)))
     V0=[]; r1=random.Random(12)
     for i in range(len(R)):
         if i<NU: u=(i+.5)/NU*2-1; V0.append((u*1.25+r1.uniform(-.15,.15),r1.uniform(-.55,.35),r1.uniform(.5,1.35)))
         else: u=(i-NU+.5)/NLW*2-1; V0.append((u*.95+r1.uniform(-.25,.25),r1.uniform(-.35,.45),r1.uniform(-.15,.85)*(1 if i-NU!=NLW//2 else 0)))
-    big=NU+NLW//2; V0[big]=(.0,-.10,.15); rel=[TS+.004*abs(i-5)*1.5 if i<NU else TS+.02+.004*abs(i-big) for i in range(len(R))]; P0=[path(i,rel[i]) for i in range(len(R))]
+    big=NU+NLW//2; V0[big]=(.0,-.10,.15); rel=[TS+.004*abs(i-NU//2)*1.5 if i<NU else TS+.02+.004*abs(i-big) for i in range(len(R))]; P0=[path(i,rel[i]) for i in range(len(R))]
     HT=psim(OB,R,P0,V0,rel,TE+.05,0,7.0,.58,.9,(X-.62,X+.62,-.36,1.5),path=path,seed=5,fixed=[((X-.072,-.085,.04),.052,1.25),((X+.072,-.085,.04),.052,1.25)]); [visible(o,SP) for o in OB]
     tbig=next(t for t,i,v in HT if i==big); print("big pearl lands",tbig); [visible(OB[big],[(0,tbig)])]; pb=Vector(path(big,rel[big])); bx,by=X+.0,-.075
     for s in(-1,1): o=half(.040,seed=3+s,m="pearl"); o.rotation_mode="QUATERNION"; L_=[(tbig,.0,.040,0),(tbig+.10,.022,.062,.25),(tbig+.24,.052,.040,.75),(tbig+.38,.060,.047,1.05),(tbig+.52,.066,.040,.92),(tbig+.75,.068,.040,1.0),(TE,.070,.040,.97)]; [kf(o,t,location=(bx+s*x,by-.02*min(1,a),z),rotation_quaternion=(Euler((.62*min(1,a),0,s*-.25*min(1,a))).to_quaternion()@Euler((0,-s*(PI/2)*(1-.72*min(1.1,a)),0)).to_quaternion())) for t,x,z,a in L_]; visible(o,[(tbig,TE)])
@@ -244,7 +245,7 @@ if on("M"):
     [visible(o,SP) for o in(S1,S2)]; HR=half(.040,seed=4); HR.rotation_mode="QUATERNION"
     for k in range(0,53):
         t=VA+k/24; u=min(1,(t-VA)/.80); w=1-(1-u)**2; x=-.44+.365*w; y=-.27+.25*w; a=9.5*w
-        if t>TK: u2=min(1,(t-TK)/.6); w2=1-(1-u2)**2; x=-.075-.20*w2; y=-.02-.15*w2; a=9.5-5.5*w2
+        if t>TK: u2=min(1,(t-TK)/.6); w2=1-(1-u2)**2; x=-.075-.115*w2; y=-.02-.10*w2; a=9.5-5.5*w2
         lie=ss((t-VA-.55)/.35) if t<TK else 1-ss((t-TK)/.10)*.0; kf(HR,t,location=(X+x,y,.040-.002*lie),rotation_quaternion=Euler((0,0,.70)).to_quaternion()@Euler((0,a*(1-lie)*1.0+(t>TK)*-2.0*math.sin(PI*min(1,(t-TK)/.6))*.5,0)).to_quaternion()@Euler((.85*lie+(1-lie)*PI/2,0,0)).to_quaternion())
     lin(HR); visible(HR,SP); snd("coins",VA+.03,.35,pitch=1.5); snd("dice",VA+.60,.7,pitch=1.3); snd("leather",TK,.8,pitch=1.1); snd("dice",TK+.10,.7,pitch=1.4); snd("dice",TK+.38,.4,pitch=1.3)
     ar("M2",(X-.8,-.9,1.1),(X,0,.1),9,(1,.92,.82),SP,.5,.5)
@@ -302,7 +303,7 @@ if on("C"):
     for i in range(30):
         a=2*PI*i/30; bk=max(0,-math.sin(a)); o=pearl(.0165); o.parent=SI["root"]; kf(o,AY,location=(.112*math.cos(a)*(1+.10*bk),-.008+.100*math.sin(a)*(1+.22*bk),1.462-.055*bk-.05*max(0,math.sin(a)))); C_.append(o)
     CW=empty("CW"); parent([lathe("cr",[(.114,0),(.133,.005),(.138,.025),(.131,.050),(.133,.080),(.139,.120),(.136,.160),(.118,.205),(.088,.240),(.094,.252),(.074,.275),(.046,.300),(.050,.312),(.026,.338),(.032,.354),(.010,.385),(.003,.400)],"goldm",sy=1.03,n=56)]+[ball("gm",(.139*math.cos(a),.143*math.sin(a),.025),.012,"dred" if i%2 else "tG",seg=10) for i,a in enumerate([k*PI/10 for k in range(20)])]+[ball("gp",(.140*math.cos(a),.144*math.sin(a),.105),.009,"pearl",seg=10) for a in[k*PI/12 for k in range(24)]]+[plate("lf",[[(-.030,0),(-.036,.040),(0,.115),(.036,.040),(.030,0)]],.009,"goldm",(.136*math.cos(a),.140*math.sin(a),.05),.002,rot=(PI/2-.06,0,a+PI/2)) for a in[k*PI/5+.1 for k in range(10)]],CW)
-    TC=AY+1.15; keys(CW,"location",[(AY,(X-.36,.02,1.86)),(TC,(X-.36,.0,1.425)),(ST,(X-.36,.0,1.425))]); rk(CW,[(AY,(.0,0,-.3)),(TC,(-.06,0,0)),(AY+1.5,(-.02,0,0)),(ST,(.0,0,-.1))]); C_.append(CW); snd("metal_light",TC,.6,pitch=.8); snd("cloth",AY+.3,.3); snd("trumpet",AY+.05,.35,pitch=.8)
+    TC=AY+1.15; keys(CW,"location",[(AY,(X-.36,.02,1.86)),(TC,(X-.36,.0,1.425)),(ST,(X-.36,.0,1.425))]); rk(CW,[(AY,(.0,0,-.3)),(TC,(-.06,0,0)),(AY+1.5,(-.02,0,0)),(ST,(.0,0,-.1))]); C_.append(CW); snd("metal_light",TC,.6,pitch=.8); snd("cloth",AY+.3,.3);
     for s in(-1,1):
         h=bighand("CH%d"%s,s>0,1.05,"skinN",furry=False,bangle=False); e=h["root"]; hkeys(e,[(AY,(X-.36+s*.205,-.02,1.87),(-s*.42,-.28,-.35),(-s*.9,.2,.10)),(TC,(X-.36+s*.205,-.04,1.45),(-s*.42,-.28,-.35),(-s*.9,.2,.10)),(TC+.18,(X-.36+s*.215,-.04,1.46),(-s*.42,-.28,-.35),(-s*.9,.2,.10)),(TC+.75,(X-.36+s*.50,-.02,2.00),(-s*.25,-.28,-.55),(-s*.9,.2,.10)),(ST,(X-.36+s*.60,.0,2.3),(-s*.25,-.28,-.55),(-s*.9,.2,.10))]); grip(h,[(AY,.22),(TC,.22),(TC+.2,.08)],.6); sl=lathe("slv",[(.044,-.20),(.056,-.205),(.066,-.36),(.080,-.8),(.090,-1.5)],"saffron",n=36,rot=(-PI/2,0,0)); sl.parent=e; C_.append(e)
     PT=[]
@@ -349,10 +350,15 @@ if on("N"):
     for o in list(e.children):
         if o.name.startswith(("RMNq","sp")): [bpy.data.objects.remove(k) for k in reversed(kids(o))]
     parent([sculpt("hdx",[el((0,.0,.055),.106,(.92,1.0,1.16)),el((0,.0,-.03),.075)],"glR",.007,4),lathe("crx",[(.112,.110),(.133,.115),(.138,.135),(.131,.160),(.133,.19),(.139,.23),(.136,.27),(.118,.315),(.088,.350),(.094,.362),(.074,.385),(.046,.410),(.050,.422),(.026,.448),(.032,.464),(.010,.495),(.003,.51)],"glR",n=48)]+[plate("lf",[[(-.030,0),(-.036,.040),(0,.115),(.036,.040),(.030,0)]],.009,"glR",(.136*math.cos(a),.140*math.sin(a),.155),.002,rot=(PI/2-.06,0,a+PI/2)) for a in[k*PI/5+.1 for k in range(10)]]+[rope("lk",[(x_*.10,-.04,.04),(x_*.135,-.05,-.08),(x_*.15,-.03,-.20)],.030,.012,"glR") for x_ in(-1,1)],RM["head"])
-    arms(RM,[(0,(-.36,.16,.98),(.23,.34,1.36))],b=.90); bow=curve("bow",crom([(0,-.05,-.92),(0,-.13,-.80),(0,-.02,-.45),(0,.07,-.14),(0,.03,0),(0,.07,.14),(0,-.02,.45),(0,-.13,.80),(0,-.05,.92)]),.017,"glR"); bow.location=(-.39,.20,1.02); bow.rotation_euler=(0,.05,-1.2); bow.parent=e; stg=curve("stg",[(0,-.08,-.90),(0,-.08,.90)],.004,"glR"); stg.parent=bow
+    RM["head"].location=(0,.0,1.590); RM["head"].scale=(1.04,)*3
+    parent([strip_mesh("shr",[[(-.20+.40*w+.075*(u-.5)*1.4,.150+.030*math.sin(w*PI)+.010*math.sin(u*9),1.43-.44*w+.11*(u-.5)) for u in[k/8 for k in range(9)]] for w in[k/12 for k in range(13)]],"saffron",.008)]+[ball("gl",(.17*math.sin(a),.165-.03*abs(math.sin(a)),1.44-.33*math.cos(a)),.030,"marig",seg=12) for a in[-1.5+3.0*k/18 for k in range(19)]]+[strip_mesh("sf",[[(.05*(u-.5)*(1.6+w),.185+.05*w+.008*math.sin(u*9),.96-.62*w) for u in[k/6 for k in range(7)]] for w in[k/10 for k in range(11)]],"goldm",.007)],e)
+    arms(RM,[(0,(-.36,.16,.98),(.40,.24,1.50))],b=.90); bow=curve("bow",crom([(0,-.05,-.92),(0,-.13,-.80),(0,-.02,-.45),(0,.07,-.14),(0,.03,0),(0,.07,.14),(0,-.02,.45),(0,-.13,.80),(0,-.05,.92)]),.017,"glR"); bow.location=(-.39,.20,1.02); bow.rotation_euler=(0,.05,-1.2); bow.parent=e; stg=curve("stg",[(0,-.08,-.90),(0,-.08,.90)],.004,"glR"); stg.parent=bow
     SN=lady("SN","sariR","goldp","blouseG"); e2=SN["root"]; [limb(SN,k,[(0,v)]) for k,v in(("shL",ik("L",(-.05,.26,1.22))[0]),("elL",(ik("L",(-.05,.26,1.22))[1],0,0)),("shR",ik("R",(.05,.26,1.22))[0]),("elR",(ik("R",(.05,.26,1.22))[1],0,0)))]
     crn=lathe("cs",[(.108,.155),(.124,.162),(.126,.185),(.112,.215),(.080,.255),(.050,.285),(.052,.296),(.018,.330),(.003,.35)],"glS",n=40); crn.parent=SN["head"]; veil=sculpt("vl",[tb([(0,-.02,1.70),(0,-.07,1.50),(0,-.11,1.15),(0,-.12,.75)],[.118,.150,.205,.225])],"glS",.012,4); veil.parent=e2
     paintall(e,"glR"); paintall(e2,"glS"); e.rotation_euler=e2.rotation_euler=(0,0,PI); e.location=(X-.30,0,.16); e2.location=(X+.33,.02,.16); e.scale=(.90,)*3; e2.scale=(.90,)*3; N_+=[e,e2]
+    m_("haloH",(1,.8,.4),1,Emission_Color=(1,.60,.20,1),Emission_Strength=1.25)
+    for x_,z_,r_ in((-.30,1.66,.23),(.33,1.62,.20)):
+        d=cyl("hd",(X+x_,.30,z_),r_,.01,"haloH",rot=(PI/2,0,0),n=64,bev=0); d.visible_shadow=False; N_.append(d); d=curve("hr",[(X+x_+(r_+.012)*math.cos(a_),.29,z_+(r_+.012)*math.sin(a_)) for a_ in[2*PI*k/64 for k in range(64)]],.007,"haloN" if "haloN" in M else "haloH",True); d.visible_shadow=False; N_.append(d)
     N_.append(lathe("lt",[(.50,-.02),(.74,.03),(.78,.10),(.70,.15),(.004,.16)],"glL",(X,0,0),n=60,sy=.7))
     for r_,z_,n_,tl in((.82,.06,15,.75),(.70,.10,13,1.05)):
         for j in range(n_): a_=2*PI*(j+(.5 if n_==13 else 0))/n_; o=ball("pt",(X+r_*math.sin(a_),-.7*r_*math.cos(a_),z_),.17,"glL",(.62,.20,1.0),18); o.rotation_euler=(tl,0,a_); N_.append(o)
@@ -362,7 +368,7 @@ if on("N"):
     for i in range(5):
         o=curve("rg",[((.62+.02*i)*math.cos(a_),0,(1.02+.03*i)*math.sin(a_)) for a_ in[2*PI*k/80 for k in range(80)]],.010+.004*i,"haloN",True) if i<3 else empty("rgx"); y=-1.2-.62*i; o.visible_shadow=False; keys(o,"location",[(AN,(X,y,1.12)),(UD,(X,y-1.3,1.12))],"LINEAR"); N_.append(o)
     jet("mo",(X,.2,1.0),(0,-.5,.35),.75,420,.0050,AN-2,UD,SP,life=2.4,r0=1.0,floor=-2,stretch=1.0,g=-.05,m="haloN")
-    [visible(o,SP) for o in N_]; ar("N1",(X-1.2,-2.0,2.4),(X,0,1.1),46,(1,.84,.58),SP,1,1); ar("N2",(X+1.3,.9,2.2),(X,0,1.2),70,(1,.72,.38),SP,.8,1.2); snd("bell",35.31,.8,pitch=.9); snd("bell",36.07,.55,pitch=1.05); snd("fire_near",AN,.5,dur=1.7,pitch=.7)
+    [visible(o,SP) for o in N_]; ar("N1",(X-1.2,-2.0,2.4),(X,0,1.1),46,(1,.84,.58),SP,1,1); ar("N2",(X+1.3,.9,2.2),(X,0,1.2),70,(1,.72,.38),SP,.8,1.2); snd("fire_near",AN,.5,dur=1.7,pitch=.7)
 world((.66,.80,.76),.25)
 A=lambda x,*p:[(x+a,b,z) for a,b,z in p]
 SH_=[(HK,*A(30,(.03,-.86,.70),(0,0,.44),(.0,-.62,.40),(.0,-.02,.13))),
@@ -373,7 +379,7 @@ SH_=[(HK,*A(30,(.03,-.86,.70),(0,0,.44),(.0,-.62,.40),(.0,-.02,.13))),
  (P1,*A(45,(.03,-.60,.70),(0,0,.585),(.0,-.47,.70),(0,0,.60))),
  (JH,*A(0,(-.42,2.85,1.52),(.12,HY,1.72),(-.34,3.10,1.50),(.12,HY,1.74))),
  (DT,*A(0,(.42,HY-2.05,.30),(.02,HY-.40,.20),(.30,HY-1.75,.24),(.02,HY-.45,.15))),
- (KH,*A(0,(.12,.55,1.72),(.05,2.3,1.50),(.08,.95,1.68),(.05,2.3,1.50))),
+ (KH,*A(0,(.12,.55,1.72),(.05,2.3,1.50),(.08,.70,1.70),(.05,2.3,1.50))),
  (VA,*A(90,(-.16,-.72,.30),(-.01,.05,.11),(-.10,-.58,.24),(-.01,.05,.10))),
  (PU,*A(0,(.95,5.35,1.48),(.62,2.9,1.30),(.85,5.10,1.50),(.42,3.1,1.34))),
  (DH,*A(105,(.02,-.62,.48),(.01,.02,.18),(.0,-.50,.46),(.01,.0,.23))),
@@ -384,7 +390,7 @@ SH_=[(HK,*A(30,(.03,-.86,.70),(0,0,.44),(.0,-.62,.40),(.0,-.02,.13))),
  (CH,*A(0,(-.10,1.42,.34),(.02,3.6,.62),(-.06,1.58,.26),(.02,3.6,.58))),
  (SM,*A(0,(-.30,2.35,1.62),(0,HY,1.44),(-.18,2.75,1.60),(0,HY,1.46))),
  (HA,*A(0,(.05,HY+.90,1.10),(0,HY,1.08),(.0,HY+.84,1.13),(0,HY,1.115))),
- (AN,*A(140,(0,-3.7,1.18),(0,0,1.02),(0,-2.35,1.20),(0,0,1.02))),
+ (AN,*A(140,(0,-3.7,1.18),(0,0,1.02),(0,-2.75,1.20),(0,0,1.04))),
  (UD,*A(0,(.10,.65,1.05),(0,HY,1.50),(.0,1.35,1.10),(0,HY,1.46))),
  (LA,*A(0,(.02,2.02,.30),(0,2.66,.05),(.0,1.55,.36),(0,HY,.66)))]
 shots(SH_,END)
