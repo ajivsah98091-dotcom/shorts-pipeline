@@ -398,8 +398,8 @@ o=box("sd",(X,0,.062),(WW_-.02,WD-.02,.115),"parch",.012); visible(o,[(18.86,B[1
 o=box("bd",(X,0,Z9+.012),(WW_+.004,.60,.004),"creaml",0); lk(o,[(18.9,(X,-1.3,Z9+.012)),(18.96,(X,-1.3,Z9+.012)),(19.18,(X,0,Z9+.012))]); visible(o,[(18.94,B[10])]); snd("paper",19.05,.8)
 for i,y in enumerate((-.275,.275)): o=box("bl",(0,y,.003),(WW_+.004,.035,.003),"dered",0); o.parent=[x for x in S.objects if x.name.startswith("bd")][-1]; visible(o,[(18.94,B[10])])
 def flat(name,txt,h,m,x,y,z,t,gap=.10):
-    for o in word(name,txt,h,m,.012,0,gap): p=o.location.x; o.location=(X+x+p,y,z); o.rotation_euler=(-PI/2,0,0); visible(o,[(t,B[10])])
-flat("n1","GERMAN'S",.20,"dered",0,-.02,Z9+.018,19.56); flat("n2","SWEET CHOCOLATE",.092,"choc",0,-.185,Z9+.018,20.26,.12)
+    for o in word(name,txt,h,m,.004,0,gap): p=o.location.x; o.location=(X+x+p,y,z); o.rotation_euler=(-PI/2,0,0); visible(o,[(t,B[10])])
+flat("n1","GERMAN'S",.178,"dered",0,-.005,Z9+.018,19.56); flat("n2","SWEET CHOCOLATE",.080,"choc",0,-.185,Z9+.018,20.26,.12)
 def stamp(name,w,d,y,t,t_in,t_out):
     e=empty(name); parent([box("s1",(0,0,.05),(w,d,.10),"dkw",.012),box("s2",(0,0,.008),(w-.03,d-.03,.016),"dered",.004),lathe("s3",[(.07,.10),(.05,.16),(.04,.26),(.075,.33),(.06,.40),(.01,.42)],"tabw",n=24)],e); hd=hand(name+"h","brwn"); hd.parent=e; hd.location=(.0,0,.36); hd.rotation_euler=(0,-.25,.5)
     z=Z9+.02; L=[(t_in,(X+1.6,y-.5,1.3)),(t-.16,(X,y-.02,.62)),(t,(X,y,z)),(t+.10,(X,y,z)),(t+.30,(X+.08,y-.02,.68)),(t_out,(X+1.7,y-.6,1.4))]; lk(e,L); visible(e,[(t_in,t_out)]); snd("wood_heavy",t,1.5,pitch=.9); snd("cloth",t_in+.08,.4)
@@ -492,8 +492,8 @@ def truck(name,x0,letters=True):
             w=empty("w",(x,y,.40)); parent([cyl("ty",(0,0,0),.40,.24,"tyre",rot=(PI/2,0,0),bev=.04),cyl("ri",(0,(-.121 if y<0 else .121),0),.22,.03,"rim",rot=(PI/2,0,0),n=32)]+[box("lu",(.12*math.cos(a),(-.14 if y<0 else .14),.12*math.sin(a)),(.05,.02,.05),"deblack",.005) for a in[k*2*PI/5 for k in range(5)]],w); W.append(w)
         P.append(plate("ar",[[(.52*math.cos(a),.52*math.sin(a)) for a in[PI*i/16 for i in range(17)]]],1.54,"deblack",(x,0,.42),.01,rot=(PI/2,0,0)))
     parent(P,e); return e,W
-TK,TW=truck("TK",X); LW=word("tl","GERMAN'S",.70,"lwhite",.17,1.0,.08)
-S_me,_=glyph("S",.70,"dered",.17); A_me,_=glyph("’",.70,"dered",.17); LW[6].data=A_me; LW[7].data=S_me
+TK,TW=truck("TK",X); LW=word("tl","GERMAN'S",.58,"lwhite",.17,1.10,.08)
+S_me,_=glyph("S",.58,"dered",.17); A_me,_=glyph("’",.58,"dered",.17); LW[6].data=A_me; LW[7].data=S_me
 for i,o in enumerate(LW): o.location.y=-.45; o.location.z=.79
 wd=[(o.location.x,o.location.z) for o in LW]
 for o in LW[:6]: o.parent=TK
@@ -634,7 +634,7 @@ for fc in fcurves(C20):
     for k in fc.keyframe_points: k.easing="EASE_IN" if fc.array_index==2 else "EASE_IN_OUT"
 rk(C20,[(40.3,(0,-.45,0)),(TG,(0,0,0))]); TZ=41.16; squash(Q20,[(40.3,1.1),(TG,1.04),(TG+.06,.74),(TG+.17,1.10),(TG+.28,.96),(TG+.38,1),(TZ,1),(TZ+.05,.90),(TZ+.15,1.04),(TZ+.24,1),(41.8,1)])
 F20=pick("F20","de",40.8,42); z=.618+.63; lk(F20,[(40.92,(X+.02,-.05,z+1.6)),(TZ,(X+.02,-.05,z-.07)),(TZ+.07,(X+.02,-.05,z-.11)),(TZ+.17,(X+.02,-.05,z-.06)),(TZ+.26,(X+.02,-.05,z-.07))],"LINEAR"); F20.rotation_euler=(0,0,-.12); visible(F20,[(40.92,42)])
-for i,(x,y,j,h_,hr) in enumerate(((-1.45,1.6,"leaft",("wide","con1"),"hair2"),(1.72,1.7,"dered",None,"hair"),(-.95,2.6,"blue",("cap","ochr"),"hair"),(1.12,2.8,"ochr",None,"hair2"))):
+for i,(x,y,j,h_,hr) in enumerate(((-1.28,1.6,"leaft",("wide","con1"),"hair2"),(3.4,1.9,"dered",None,"hair"),(-.95,2.6,"blue",("cap","ochr"),"hair"),(1.12,2.8,"ochr",None,"hair2"))):
     g=guy("G%d"%i,j,"jean" if i%2 else "brwn",hr,h_,s="blue" if i in(1,3) else None); put(g,0,X+x,y,PI+(.35 if x<0 else -.35)*-1); t=TG+.05*i
     arms(g,[(40.3,(.30,.18,1.0)),(t+.05,(.30,.18,1.0)),(t+.26,(.34,.10,1.88)),(41.4+.03*i,(.30,.10,1.86)),(41.75,(.36,.10,1.90))]); r=g["root"]; p=tuple(r.location); lk(r,[(40.3,p),(t+.12,p),(t+.28,(p[0],p[1],.16)),(t+.44,p),(41.22+.04*i,p),(41.38+.04*i,(p[0],p[1],.13)),(41.54+.04*i,p)])
 burst(TG+.03,(X,-.1,.618+.6),22,1.4,.004,sp(20),9,up=1.8)
@@ -663,11 +663,11 @@ sh=[
  (B[14],(901.5,-9.9,1.95),(900.85,0,1.62),(901.4,-9.0,1.85),(901.05,0,1.52)),
  (B[15],(902.6,-5.7,1.45),(902.25,0,1.10),(903.7,-5.4,1.35),(903.5,0,.98)),
  (B[16],(950.25,-2.65,.68),(949.97,0,.50),(950.0,-2.35,.56),(949.97,0,.46)),
- (B[17],(1000.2,-3.30,1.50),(1000,0,1.12),(999.95,-3.0,1.42),(1000,0,1.12)),
- (B[18],(1100.3,-4.7,1.35),(1099.95,0,1.25),(1100.1,-4.9,1.4),(1100,0,1.55)),
+ (B[17],(1000.2,-3.30,1.50),(1000,0,1.0),(999.95,-3.05,1.42),(1000,0,1.0)),
+ (B[18],(1100.3,-4.7,1.35),(1099.95,0,.98),(1100.1,-4.9,1.4),(1100,0,1.22)),
  (B[19],(1200.0,-3.4,2.2),(1200,0,1.80),(1200.1,-3.2,2.1),(1200,0,1.85)),
  (B[20],(1300.30,-3.2,1.75),(1300,0,1.02),(1300.15,-2.75,1.78),(1300,0,.95)),
 ]
 shots(sh,END); cut_holds(CUT)
 LP=lambda n,p,par=None:(lambda e:(setattr(e,"parent",par) if par else None,e)[1])(empty(n,p))
-finish(END,{"BX":(LP("L1",(100.0,.1,1.86)),(0,0,0)),"SG":(LP("L2",(200.62,.3,2.25)),(0,0,0)),"YR":(LP("L3",(299.45,1.4,2.72)),(0,0,0)),"DA":(LP("L4",(599.45,1.4,2.35)),(0,0,0)),"TX":(LP("L5",(799.85,-1.0,.5)),(0,0,0)),"T2":(LP("L6",(1099.3,2,2.7)),(0,0,0))},exposure=.05)
+finish(END,{"BX":(LP("L1",(100.0,.1,1.86)),(0,0,0)),"SG":(LP("L2",(200.95,.3,2.62)),(0,0,0)),"YR":(LP("L3",(299.62,1.4,2.28)),(0,0,0)),"DA":(LP("L4",(599.55,1.4,2.02)),(0,0,0)),"TX":(LP("L5",(799.85,-1.0,.5)),(0,0,0)),"T2":(LP("L6",(1099.3,2,2.7)),(0,0,0))},exposure=.05)
