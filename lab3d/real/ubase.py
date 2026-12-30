@@ -12,6 +12,8 @@ nm=pm("note_",(.5,.5,.4))
 exec(_b[_b.index("def expr("):_b.index("src=open(")])
 exec(_b[_b.index("def twin("):_b.index("def text(")])
 exec(_b[_b.index("def save("):].replace("1080,1920","1920,1080").replace("max_bounces=5","max_bounces=9").replace("glossy_bounces=3","glossy_bounces=4;c.transmission_bounces=8"))
+SKYS=["qwantani_puresky","kloofendal_43d_clear_puresky","kloofendal_28d_misty_puresky"]
+_i=_b.index("def sunny("); exec(_b[_i:_b.index("def haze(")].replace('["kloofendal_28d_misty_puresky"]',"SKYS"))
 cam.sensor_fit="HORIZONTAL"; cam.sensor_width=36
 def keep():
     for q in list(bpy.data.materials)+list(bpy.data.images)+list(bpy.data.meshes): q.use_fake_user=True
@@ -49,8 +51,8 @@ def skin_tone(b,tint,rough=None):
         trees=[m.node_tree]+[n.node_tree for n in m.node_tree.nodes if n.type=="GROUP" and n.node_tree]
         for n in trees:
             for p in n.nodes:
-                if p.type=="BSDF_PRINCIPLED" and not p.inputs["Subsurface Weight"].is_linked: p.inputs["Subsurface Weight"].default_value=min(.06,p.inputs["Subsurface Weight"].default_value)
-                if p.type=="BSDF_PRINCIPLED": print("PR",p.name,p.inputs["Subsurface Weight"].is_linked,round(p.inputs["Subsurface Weight"].default_value,2),p.inputs["Roughness"].is_linked,round(p.inputs["Roughness"].default_value,2),[i.name for i in p.inputs if i.is_linked])
+                if p.type=="BSDF_PRINCIPLED":
+                    [n.links.remove(l) for l in list(p.inputs["Subsurface Weight"].links)+list(p.inputs["Coat Weight"].links)]; p.inputs["Subsurface Weight"].default_value=.035; p.inputs["Coat Weight"].default_value=0
             for t in [t for t in n.nodes if t.type=="TEX_IMAGE" and t.image and t.outputs[0].is_linked]:
                 nm_=(t.image.name+t.name+t.label).lower()
                 if "normal" in nm_ or "bump" in nm_ or "rough" in nm_ or "spec" in nm_ or "sss" in nm_: continue
@@ -80,7 +82,24 @@ def wrap(b,rig,name,bones,off,m,zmin=None,zmax=None,folds=.012,freq=38,extra=Non
     s=o.modifiers.new("s","SUBSURF"); s.levels=1; s.render_levels=2
     t=bpy.data.textures.new(name,"MARBLE"); t.noise_scale=.055; t.turbulence=6; e=bpy.data.objects.new(name+"T",None); C.objects.link(e); e.scale=(.5,.5,2.6); e.rotation_euler=(.12,.2,0)
     d=o.modifiers.new("f","DISPLACE"); d.texture=t; d.strength=folds; d.mid_level=.35; d.texture_coords="LOCAL"
-    a=o.modifiers.new("a","ARMATURE"); a.object=rig; so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.004; print("WRAP",name,len(use)); return o
+    a=o.modifiers.new("a","ARMATURE"); a.object=rig; so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.004; 
+    hid=[i for i in use if (zmin is None or co_[i].z>zmin+.05) and (zmax is None or co_[i].z<zmax-.05)]; g=b.vertex_groups.new(name="hid_"+name); g.add(hid,1,"REPLACE"); mk=b.modifiers.new("hid_"+name,"MASK"); mk.vertex_group=g.name; mk.invert_vertex_group=True; print("WRAP",name,len(use)); return o
+def hills(y,h,col,seed=1,w=500):
+    """soft far hills"""
+    n=160; v=[];f=[]
+    for i in range(n+1):
+        x=-w+2*w*i/n; z=h*(.35+.65*abs(noise.noise(Vector((x*.012+seed,seed,0)))*1.6+.4*noise.noise(Vector((x*.05,seed,3))))); v+=[(x,y,-2),(x,y+30,max(.5,z))]
+    f=[(2*i,2*i+2,2*i+3,2*i+1) for i in range(n)]; me=bpy.data.meshes.new("hills"); me.from_pydata(v,[],f); return obj("hills",me,pm("hill",col,1))
+def baretree(x,y,s=1,seed=3):
+    """dead tree"""
+    q=random.Random(seed); V_=[];F_=[]
+    def br_(p,d,l,r,dep):
+        P=[p]; 
+        for k in range(6): d=(d+Vector((q.gauss(0,.13),q.gauss(0,.13),q.gauss(.02,.10)))).normalized(); P.append(P[-1]+d*l/6)
+        v,f=tube(smooth_line(P,3),lambda s_:r*(1-.42*s_),8); k=len(V_); V_.extend(v); F_.extend([tuple(k+i for i in g) for g in f])
+        if dep:
+            for _ in range(3 if dep>1 else 4): a=q.randint(3,6); e=(d+Vector((q.gauss(0,.75),q.gauss(0,.75),q.uniform(-.1,.5)))).normalized(); br_(P[a],e,l*q.uniform(.5,.78),r*(1-.42*a/6)*.62,dep-1)
+    br_(Vector((0,0,-.1)),Vector((.1,0,1)),1.9*s,.17*s,4); me=bpy.data.meshes.new("tree"); me.from_pydata(V_,[],F_); m=ph.tex(["bark_brown_02","bark_brown_01","bark_willow"],.8,tint=(.75,.68,.62),name="bark"); o=obj("tree",me,m); o.location=(x,y,0); return o
 def bonepos(rig,n,tail=False):
     bpy.context.view_layer.update(); p=rig.pose.bones[n]; return rig.matrix_world@(p.tail if tail else p.head)
 # ---------- things ----------
@@ -120,5 +139,5 @@ def ground(name,size,cx,cy,n=520,amp=.045,scale=1.6,wet=None,tint=(.95,.80,.62))
     return o,m
 hairm=pm("jata",(.020,.012,.008),.55,Specular_IOR_Level=.35); hairm.use_fake_user=True
 _n=hairm.node_tree; _t=_n.nodes.new("ShaderNodeTexCoord"); _w=_n.nodes.new("ShaderNodeTexNoise"); _w.inputs["Scale"].default_value=220; _w.inputs["Detail"].default_value=6; _bp=_n.nodes.new("ShaderNodeBump"); _bp.inputs["Distance"].default_value=.0012; _n.links.new(_t.outputs["Object"],_w.inputs[0]); _n.links.new(_w.outputs[0],_bp.inputs["Height"]); _n.links.new(_bp.outputs[0],_n.nodes["Principled BSDF"].inputs["Normal"])
-_r=_n.nodes.new("ShaderNodeValToRGB"); _r.color_ramp.elements[0].color=(.0035,.0022,.0016,1); _r.color_ramp.elements[1].color=(.034,.017,.008,1); _r.color_ramp.elements[1].position=.75; _n.links.new(_w.outputs[0],_r.inputs[0]); _n.links.new(_r.outputs[0],_n.nodes["Principled BSDF"].inputs["Base Color"])
+[setattr(_n.nodes["Principled BSDF"].inputs["Specular IOR Level"],"default_value",.18)]; _r=_n.nodes.new("ShaderNodeValToRGB"); _r.color_ramp.elements[0].color=(.0035,.0022,.0016,1); _r.color_ramp.elements[1].color=(.034,.017,.008,1); _r.color_ramp.elements[1].position=.75; _n.links.new(_w.outputs[0],_r.inputs[0]); _n.links.new(_r.outputs[0],_n.nodes["Principled BSDF"].inputs["Base Color"])
 cot=ph.tex(["rough_linen","cotton_jersey","fabric_pattern_05","hessian_230","denim_fabric"],.35,tint=(.80,.52,.28),name="cotton"); cot.use_fake_user=True
