@@ -6,6 +6,7 @@
   m.label("SPAIN",lon,lat,t0,t1,size=.9)   size 1 = 110 px; lies tilted on the map      m.line([(lon,lat),..],t0,t1,d=1,color=YELLOW,w=6)     m.area([(lon,lat),..],t0,t1,color,hatch)
   m.flag("fr",lon,lat,t0,t1)   m.arrow((lon,lat),(lon,lat),t0,t1)      m.pin(lon,lat,t0,t1)
   m.close("nl")    sharp aerial photos for zoom 14 and more: nl (PDOK, CC BY 4.0), us (USGS, public domain)
+  IN A DAILY EPISODE: file lab3d/ep/<folder>/sat.py = the lines above, times in seconds of the VIDEO, last line  m.shot(t0,t1) : these pictures replace the ones of scene.py (satshots.py does it by itself in the render)
   m.render("out.mp4",seconds)  -> also prints m.credit(): this line must stand in the caption
 Pictures: NASA Blue Marble (sea and far view), Sentinel-2 cloudless 2016 by EOX (CC BY 4.0). NEVER use Google Earth, Bing, Esri or the 2018+ years of Sentinel-2 cloudless: not free for channels that earn money. Runner only (needs the internet)."""
 import cv2,gzip,json,math,os,subprocess,urllib.request,numpy as np
@@ -23,20 +24,21 @@ def _font(sz):
     return ImageFont.load_default(sz)
 def ease(k): k=max(0,min(1,k)); return k*k*(3-2*k)
 class Map:
-    def __init__(s,w=1080,h=1920,fps=24): s.w,s.h,s.fps=w,h,fps; s.K=[]; s.L=[]; s.near=None; s.used=set(); s.mem={}; s.C=json.load(gzip.open(HERE+"/maps/countries10m.json.gz","rt")); s.bm=None
+    def __init__(s,w=1080,h=1920,fps=24): s.w,s.h,s.fps=w,h,fps; s.K=[]; s.L=[]; s.near=None; s.used=set(); s.asked=s.lost=0; s.mem={}; s.C=json.load(gzip.open(HERE+"/maps/countries10m.json.gz","rt")); s.bm=None
     # ---------- pictures ----------
     def _tile(s,src,z,x,y):
         n=2**z; x%=n
         if not 0<=y<n: return None
         k=(src,z,x,y)
         if k in s.mem: return s.mem[k]
-        p=f"{CACHE}/{src}_{z}_{x}_{y}.jpg"; im=None
+        p=f"{CACHE}/{src}_{z}_{x}_{y}.jpg"; im=None; s.asked+=1
         if not os.path.exists(p):
             for i in range(3):
                 try: b=urllib.request.urlopen(urllib.request.Request(SRC[src][0].format(z=z,x=x,y=y),headers={"User-Agent":"shorts-pipeline map (github.com/ajivsah98091-dotcom/shorts-pipeline)"}),timeout=30).read(); open(p,"wb").write(b); break
                 except Exception as e: err=e
             else: print("no tile",k,repr(err)[:90])
         if os.path.exists(p): im=cv2.imread(p)
+        if im is None: s.lost+=1
         if im is not None and im.shape[0]!=256: im=cv2.resize(im,(256,256),interpolation=cv2.INTER_AREA)
         if im is not None: s.used.add(src)
         s.mem[k]=im; return im
@@ -191,6 +193,15 @@ class Map:
         if len(s.mem)>5000: s.mem={k:v for k,v in s.mem.items() if k[0]=="bm"}
         return np.clip(im*s.vg,0,255).astype(np.uint8)
     def credit(s): return " | ".join((["Earth pictures: NASA Earth Observatory"] if "bm" in s.used else [])+[SRC[k][2] for k in SRC if k in s.used])
+    def shot(s,t0,t1):
+        """daily episode: writes the pictures f_XXXX.jpg of these seconds into the folder of the render"""
+        D=os.environ.get("SAT_FRAMES"); st=[float(x) for x in os.environ.get("SAT_STILLS","").split(",") if x]
+        if not D: raise SystemExit("start with satshots.py")
+        if not 1<=t1-t0<=8: raise SystemExit(f"satellite shot of {t1-t0:.1f} s: 1 to 8 s are allowed")
+        N=int(os.environ.get("SAT_N","99999")); F=[int(round(t*s.fps))+1 for t in st] if st else range(int(round(t0*s.fps))+1,min(N,int(round(t1*s.fps)))+1)
+        for f in F: cv2.imwrite(f"{D}/f_{f:04d}.jpg",s.frame((f-1)/s.fps),[1,95])
+        if s.lost>max(4,.03*s.asked): print(f"SAT: {s.lost} of {s.asked} map pictures did not load"); raise SystemExit(3)
+        print(f"SAT ok {t0}-{t1} s, {len(F)} pictures"); open(D+"/../sat_credit.txt","a").write(s.credit()+"\n")
     def render(s,out,sec,only=None):
         if only: [cv2.imwrite(f"{out}_{t:05.2f}.jpg",s.frame(t),[1,90]) for t in only]; print("CREDIT",s.credit()); return
         p=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","bgr24","-s",f"{s.w}x{s.h}","-r",str(s.fps),"-i","-","-c:v","libx264","-crf","17","-pix_fmt","yuv420p","-movflags","+faststart",out],stdin=subprocess.PIPE)

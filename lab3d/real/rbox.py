@@ -4,7 +4,7 @@ p.play("name part of a file in Assets/Animations",t0)   body movement from the l
 p.bone("head") -> world position"""
 import bpy,os,re,random,math,subprocess,urllib.parse
 from mathutils import Vector,Quaternion,Matrix
-RB="/tmp/real/rb"; RL=[x.strip() for x in open(os.path.realpath("/home/user/real")+"/rocketbox_files.txt")]
+RB="/tmp/real/rb"; RL=[x.strip() for x in open((os.environ.get("RBOX_HOME") or os.path.realpath("/home/user/real"))+"/rocketbox_files.txt")]
 def rbget(f):
     p=RB+"/"+f
     if not os.path.exists(p): os.makedirs(os.path.dirname(p),exist_ok=True); subprocess.run(["curl","-sfL","-m","180","--retry","3","https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/"+urllib.parse.quote(f),"-o",p],check=True)

@@ -312,4 +312,5 @@ def finish(end,labels,exposure=-.28,look="AgX - High Contrast"):
         q=old(f); S.frame_set(int(q),subframe=q-int(q))
         for k,(o,p) in labels.items(): q=w2c(S,co,o.matrix_world@Vector(p)); out[k].append([round(q.x,4),round(1-q.y,4),round(q.z,2)])
     json.dump(dict(frames=N,fps=FPS,cuts=cuts,anchors=out,sounds=sorted(snds,key=lambda e:e[1])),open("anchors.json","w")); S.frame_set(1)
+    if any(i.source=="FILE" and i.filepath.startswith("/tmp/") for i in bpy.data.images): bpy.ops.file.pack_all()   # downloaded pictures (speak3d) travel inside the scene file
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("scene.blend"),compress=True); print("SCENE ok, frames:",N,"objects:",len(S.objects))

@@ -63,7 +63,7 @@ jobs:
     needs: [scene, render]
     if: always() && needs.scene.outputs.id != ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     env: { GH_TOKEN: '${{ github.token }}', ID: '${{ needs.scene.outputs.id }}', EP: '${{ needs.scene.outputs.ep }}', WHY: '${{ needs.scene.outputs.why }}', SCENE: '${{ needs.scene.result }}' }
     steps:
       - uses: actions/checkout@v4
@@ -83,7 +83,9 @@ jobs:
           else
             sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null; pip install -q pillow numpy
             if command -v ffmpeg >/dev/null; then
-              python3 lab3d/comp3d.py "lab3d/ep/$EP" f final.mp4 > log.txt 2>&1; RC=$?; [ $RC -eq 0 ] && RES=PASS || RES=FAIL
+              SAT=0; if [ -f "lab3d/ep/$EP/sat.py" ] || [ -f "lab3d/ep/$EP/mapcast.json" ]; then python3 lab3d/satshots.py "lab3d/ep/$EP" f "$WANT" > sat.txt 2>&1; SAT=$?; tail -4 sat.txt; fi
+              if [ $SAT -ne 0 ]; then tail -4 sat.txt > log.txt; RC=$SAT; [ $SAT -eq 3 ] && RES=UNKNOWN || RES=FAIL
+              else python3 lab3d/comp3d.py "lab3d/ep/$EP" f final.mp4 > log.txt 2>&1; RC=$?; [ $RC -eq 0 ] && RES=PASS || RES=FAIL; fi
             else echo "ffmpeg could not be installed" > log.txt; fi
           fi
           cat log.txt
@@ -96,7 +98,7 @@ jobs:
             [ "$URL" = none ] && [ $RES = PASS ] && RES=UNKNOWN && echo "the video is fine but could not be uploaded to the release" >> log.txt
             ffmpeg -y -v error -i final.mp4 -vf "fps=1,scale=216:-1,tile=10x5" -frames:v 1 -q:v 3 "lab3d/jobs/$ID.jpg"
           fi
-          { echo "job=$ID ep=$EP result=$RES rc=$RC frames=$GOT/$WANT"; echo "$URL"; tail -5 log.txt; cat motion.txt 2>/dev/null; } > "lab3d/jobs/$ID.status"
+          { echo "job=$ID ep=$EP result=$RES rc=$RC frames=$GOT/$WANT"; echo "$URL"; tail -5 log.txt; [ -f sat_credit.txt ] && sort -u sat_credit.txt | sed 's/^/CAPTION CREDIT: /'; cat motion.txt 2>/dev/null; } > "lab3d/jobs/$ID.status"
           git config user.name shorts-pipeline-bot; git config user.email shorts-pipeline-bot@users.noreply.github.com
           git add lab3d/jobs/$ID.status; [ -f sound.jpg ] && mv sound.jpg "lab3d/jobs/$ID-sound.jpg"; for x in "$ID.jpg" "$ID-motion.jpg" "$ID-sound.jpg"; do [ -f "lab3d/jobs/$x" ] && git add "lab3d/jobs/$x"; done; git commit -qm "3D result: $ID $RES"
           for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*4)); done
