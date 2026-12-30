@@ -1,0 +1,27 @@
+{
+ "voiced": true,
+ "object": "a string of big white pearls",
+ "claim": "Hanuman was given the most precious pearl necklace and broke it with his teeth",
+ "belief": "a holy and priceless gift is kept with care, nobody breaks it",
+ "first_picture": "the pearl necklace, stretched between two furry hands, fills the middle of the picture",
+ "by_1s": "the string snaps, all pearls burst apart",
+ "until_3s": "same shot: the pearls bounce on the dark marble and the biggest one cracks open, it is empty",
+ "headline": "हनुमान ने मोती क्यों तोड़े?",
+ "scores": {
+  "known": [2, "everybody knows pearl necklaces and Hanuman"],
+  "impossible": [2, "a devoted Hanuman destroys a holy gift"],
+  "seen": [2, "the string snaps by one second, clear without sound"],
+  "one": [2, "one necklace in two hands, one shot until 3 s"],
+  "pull": [2, "a bhakt sends it to the family, because the reason is love"]
+ },
+ "hooks": [["सबसे क़ीमती मोतियों की माला मिली। और हनुमान ने उसे... दाँतों से तोड़ डाला।", 10]],
+ "loops": [
+  ["Why does he break it?", "it was a gift of Sita, and he looks into every pearl"],
+  ["What does he look for?", "Ram"],
+  ["Is Ram inside you then?", "silence, then he opens his chest"],
+  ["What is inside?", "Ram and Sita"]
+ ],
+ "turn": "the mocked one carries inside what no pearl has",
+ "last_line": "सबसे क़ीमती मोती... माला में था ही नहीं।",
+ "share": "A believer sends this to parents or friends because it shows what devotion means"
+}
