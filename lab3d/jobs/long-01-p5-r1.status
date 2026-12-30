@@ -1,0 +1,6 @@
+job=long-01-p5-r1 ep=long_01_p5 result=PASS rc=0 frames=1279/1279
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/long-01-p5-r1/final.mp4
+SOUND: 135 sounds, 18 places, no music; quietest second without the voice -34 dB; something can be heard happening in every moment
+QA3D: PASS video 53.3s voice 53.3s last word 52.6s size 69 MB captions 34 words matched 0.91
+MOTION: 23 planned cuts, voice shift +0 ms (match 0.94)
+LOOK AT: 16.00 s jump
