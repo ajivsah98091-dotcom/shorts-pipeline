@@ -46,6 +46,8 @@ for t,z,s in((0,.11,1.2),(1.6,.170,.74),(2.2,.190,.78),(2.7,.206,1.10)): so.loca
 D1=drop(.0042); D2=drop(.0026)
 drops(70,lambda t:(LX,LY,.20),lambda q:(q.gauss(0,.42),q.gauss(0,.42),q.uniform(.5,1.35)),0,N/FPS,.0,seed=3,me=D2)
 drops(60,lambda t:(HX,HY,.50+HZ),lambda q:(q.gauss(0,.09),q.gauss(0,.09),-.3),0,N/FPS,.0,seed=5,me=D1,spread=.045)
+
+
 drops(26,lambda t:(HX,HY,.80+HZ),lambda q:(q.gauss(0,.25),q.gauss(-.1,.25),q.uniform(-.2,.6)),0,N/FPS,.0,seed=6,me=D2,spread=.04)
 drops(90,lambda t:(LX+.085*math.cos(t*37),LY+.085*math.sin(t*37),.205),lambda q:(q.gauss(0,.10),q.gauss(0,.10),-.1),2.6,N/FPS,.0,seed=8,me=D1,spread=.004)
 wet=bpy.data.objects.new("wet",None); C.objects.link(wet); wet.location=(LX,LY,0)
@@ -63,5 +65,5 @@ sunny(58,24,e=6.0,col=(1,.76,.48),sky=.75); haze((16,34,80),(.02,.05,.13),col=(1
 for o in S.objects:
     if o.name.startswith("Plane"): o.scale=(900,300,1)
 fill((1.6,-2.0,1.2),(0,-.5,.6),26,1.3,(1,.90,.78))
-camera([(55,2.8,(.80,-2.72,.36),(.05,-.55,.45),(.62,-2.38,.30),(.04,-.55,.43))],shake=.004)
+camera([(50,2.8,(.80,-2.85,.46),(.05,-.55,.52),(.60,-2.45,.40),(.04,-.55,.50))],shake=.004)
 save([ur,tl,trr],exposure=-.25)
