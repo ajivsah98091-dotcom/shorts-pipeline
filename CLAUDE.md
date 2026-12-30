@@ -60,3 +60,6 @@ Ajiv, 2026-12-29 (evening): "Schedule long video too": one long Hindi video for 
 
 ## Research before every new story, vidIQ credits (Ajiv, 2026-12-29)
 "Use it very wisely. Only for content research creation. Each content should be searched first like we did for hanuman video. And should try to match the quality more better with best retention". 2,000 vidIQ credits until 2027-01-29. Before a new script: two or three outlier searches on the topic (5 credits each; Hindi Shorts: leave language out, write the keyword in English or Hinglish), watch the one to four best winners (10 each), then an own angle, never a copy; about 60 credits per story. No vidIQ credits for generating pictures, video, voice or titles. The small calls the daily tasks need to check a post stay allowed. Newest findings: `kit/mm_next_ideas.md`.
+
+## Ugna Mahadev video, realistic (Ajiv, 2026-12-30)
+Ajiv about the first realistic shot: "Looks great to me", and "Yes use higgsfield for face": only for long_mm_02 (Ugna Mahadev) face pictures may be made with Higgsfield, only with the free image generations (0 credits), never paid ones, never the Higgsfield sandbox or uploads. Everything else stays 3D. All other videos: rules as before.
