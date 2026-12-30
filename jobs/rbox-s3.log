@@ -1,0 +1,30 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+TEX cobblestone_floor_04
+TEX concrete_pavement
+TEX plastered_wall_02
+TEX grey_plaster
+TEX red_brick_03
+TEX worn_plaster_wall
+TEX concrete
+TEX brown_planks_03
+TEX wood_table_worn
+TEX poly_wool_herringbone
+TEX wool_boucle
+TEX dark_wood
+TEX herringbone_parquet
+TEX beige_wall_001
+FBX version: 7700
+RBOX Adults/Male_Adult_12 176 shapes 80 bones
+FBX version: 7700
+ANIM Assets/Animations/all_animations_max_motextr_static/m_gestic_talk_neutral_01.max.fbx 1.0 1068.0
+BONES in common 80
+MOUTH 41 shapes, missing: set()
+HEAD (-0.0054948702454566956, -0.012959602288901806, 1.5871021747589111)
+SAVED objects 50 MB 138
+FRAME 6 35.5
+FRAME 20 35.3
+FRAME 34 35.0
+FRAME 50 35.0
+FRAME 74 34.9
+FRAME 100 34.8
