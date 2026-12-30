@@ -1,0 +1,50 @@
+[notice] To update, run: pip install --upgrade pip
+-rw-r--r-- 1 runner runner 27216225 Dec 30 21:55 /tmp/satmap/bm21600.jpg
+RINGS 32 [30, 234, 957, 35, 5, 18, 42, 13, 15, 26, 47, 39, 23, 23, 6, 24, 120, 52, 83, 34, 68, 5, 22, 9, 6, 202, 15, 22, 10, 22, 5, 570]
+Traceback (most recent call last):
+  File "/home/runner/work/shorts-pipeline/shorts-pipeline/lab3d/maps/example_satmap.py", line 11, in <module>
+    if len(sys.argv)>3: m.render(o,T,only=[float(x) for x in sys.argv[3].split(",")])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/shorts-pipeline/shorts-pipeline/lab3d/maps/../satmap.py", line 183, in render
+    if only: [cv2.imwrite(f"{out}_{t:05.2f}.jpg",s.frame(t),[1,90]) for t in only]; print("CREDIT",s.credit()); return
+                                                 ^^^^^^^^^^
+  File "/home/runner/work/shorts-pipeline/shorts-pipeline/lab3d/maps/../satmap.py", line 176, in frame
+    c=s.at(t); H=s.H(c); im=s._ground(H,c)
+                            ^^^^^^^^^^^^^^
+  File "/home/runner/work/shorts-pipeline/shorts-pipeline/lab3d/maps/../satmap.py", line 86, in _ground
+    o,_=pyr("s2"); o=np.clip(((o/255)**.80)*255*1.03,0,255)
+        ^^^^^^^^^
+  File "/home/runner/work/shorts-pipeline/shorts-pipeline/lab3d/maps/../satmap.py", line 77, in pyr
+    top=SRC[src][1]; Z=min(z,top); a=int(math.floor(Z)); k=Z-a; o,m=layer(src,a)
+                                                                ^^^
+TypeError: cannot unpack non-iterable NoneType object
+
+real	0m6.850s
+user	0m11.851s
+sys	0m1.232s
+Traceback (most recent call last):
+  File "/home/runner/work/shorts-pipeline/shorts-pipeline/lab3d/maps/example_satmap.py", line 12, in <module>
+    else: m.render(o,T)
+          ^^^^^^^^^^^^^
+  File "/home/runner/work/shorts-pipeline/shorts-pipeline/lab3d/maps/../satmap.py", line 185, in render
+    for i in range(int(round(sec*s.fps))): p.stdin.write(s.frame(i/s.fps).tobytes())
+                                                         ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/shorts-pipeline/shorts-pipeline/lab3d/maps/../satmap.py", line 176, in frame
+    c=s.at(t); H=s.H(c); im=s._ground(H,c)
+                            ^^^^^^^^^^^^^^
+  File "/home/runner/work/shorts-pipeline/shorts-pipeline/lab3d/maps/../satmap.py", line 86, in _ground
+    o,_=pyr("s2"); o=np.clip(((o/255)**.80)*255*1.03,0,255)
+        ^^^^^^^^^
+  File "/home/runner/work/shorts-pipeline/shorts-pipeline/lab3d/maps/../satmap.py", line 77, in pyr
+    top=SRC[src][1]; Z=min(z,top); a=int(math.floor(Z)); k=Z-a; o,m=layer(src,a)
+                                                                ^^^
+TypeError: cannot unpack non-iterable NoneType object
+
+real	0m11.431s
+user	0m17.223s
+sys	0m1.787s
+86
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x55bdb1c50f80] moov atom not found
+[in#0 @ 0x55bdb1c50e80] Error opening input: Invalid data found when processing input
+Error opening input file /tmp/map.mp4.
+Error opening input files: Invalid data found when processing input
