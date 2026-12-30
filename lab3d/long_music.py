@@ -8,7 +8,7 @@ def rd(f,ch=2): return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",
 def rms(x): return float(np.sqrt(np.mean(x*x)+1e-14))
 def env(m,h=441): n=len(m)//h; e=np.abs(m[:n*h]).reshape(n,h).mean(1); return np.maximum(0,np.diff(np.log(e+1e-3),prepend=np.log(e[0]+1e-3)))   # beats, 100 per second
 def track(f,t0,need,keep=False):
-    x=rd(f); m=x.mean(1); h=int(.25*SR); e=np.array([rms(m[i:i+h]) for i in range(0,len(m)-h,h)]); med=np.median(e); a=next(i for i,v in enumerate(e) if v>.25*med); b=len(e)-next(i for i,v in enumerate(e[::-1]) if v>.45*med); x=x[(a*h if t0==0 else int(t0*SR)):b*h] if need*SR>len(x)-int(t0*SR) else x[int(t0*SR) or a*h:]; n=int(need*SR); note=""
+    x=rd(f); m=x.mean(1); h=int(.25*SR); e=np.array([rms(m[i:i+h]) for i in range(0,len(m)-h,h)]); med=np.median(e); a=next(i for i,v in enumerate(e) if v>.25*med); b=len(e)-next(i for i,v in enumerate(e[::-1]) if v>.45*med); x=x[(a*h if t0==0 else int(t0*SR)):b*h] if need*SR>b*h-int(t0*SR) else x[int(t0*SR) or a*h:]; n=int(need*SR); note=""
     while len(x)<n:
         en=env(x.mean(1)); L=len(en); w=120; best=(-9,0,0)
         for q in range(L-450,L-w//2-20,2):

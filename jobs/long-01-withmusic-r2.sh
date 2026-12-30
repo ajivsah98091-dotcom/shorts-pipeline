@@ -1,0 +1,1 @@
+set -e; pip install -q numpy; W=$(mktemp -d); gh release download long-01-join-r2 -R "$GITHUB_REPOSITORY" -p final.mp4 -O "$W/in.mp4"; python3 "$REPO/lab3d/long_music.py" long_01_wood_house "$W/in.mp4" "$W/final.mp4"; ls -la "$W"; ffprobe -v error -show_entries format=duration:stream=codec_name,nb_frames -of csv=p=0 "$W/final.mp4"; echo "$W/final.mp4" >> "$PUBLISH"
