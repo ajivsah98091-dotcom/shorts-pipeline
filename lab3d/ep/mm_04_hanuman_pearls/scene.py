@@ -103,7 +103,7 @@ if on("H"):
         visible(b,sp_+[(CH,SM),(BO,BO+.01)][:1]); visible(h,sp_+[(CH,SM)])
         x,y=s*(.98+.17*k),4.95+.55*k; fb,fh=putman("fd%d"%i,man(i,"fold"),(x,y,0),0,1.0); fb.rotation_euler=(0,0,math.atan2(HY+.9-y,-x)-PI/2); rk(fh,[(UD,(-.05,0,0)),(UD+.3+.06*i%4,(-.05,0,0)),(UD+1.1,(-.42,0,0)),(END,(-.46,0,0))]); [visible(o,U_) for o in(fb,fh)]
     # ---- Hanuman
-    HN=hanu("HN",[(0,-.13,.98),(-.03,-.32,.84),(-.12,-.50,.74),(-.26,-.58,.84),(-.33,-.54,1.06),(-.30,-.48,1.26),(-.20,-.46,1.34),(-.13,-.46,1.26)]); r=HN["root"]; r.location=(0,HY,0); visible(r,HALL); HN["hR"]["proxy"].animation_data_clear(); HN["hL"]["proxy"].animation_data_clear(); HN["hR"]["proxy"].hide_render=HN["hL"]["proxy"].hide_render=True
+    HN=hanu("HN",[(0,-.13,.98),(-.03,-.32,.84),(-.12,-.50,.74),(-.26,-.58,.84),(-.33,-.54,1.06),(-.30,-.48,1.26),(-.20,-.46,1.34),(-.13,-.46,1.26)]); r=HN["root"]; bpy.context.view_layer.update(); FT=min((HN[k].matrix_world@o.matrix_local@v.co).z for k in("legL","legR") for o in HN[k].children if o.type=="MESH" for v in o.data.vertices); print("feet were",round(FT,3),"above the floor"); r.location=(0,HY,-FT-.003); visible(r,HALL); HN["hR"]["proxy"].animation_data_clear(); HN["hL"]["proxy"].animation_data_clear(); HN["hR"]["proxy"].hide_render=HN["hL"]["proxy"].hide_render=True
     LD=(-.36,.10,.86); RD=(.36,.10,.86); MO=(.10,.24,1.66)
     ARMS=[(TE,(-.16,.36,1.28),(.30,.36,1.36)),(TE+.30,(-.12,.34,1.46),(.13,.27,1.58)),(TE+.62,(-.11,.27,1.62),(.11,.26,1.64)),(TE+.80,(-.24,.30,1.60),(.27,.30,1.62)),(AY-.06,(-.36,.30,1.42),(.40,.30,1.42)),
       (PD,(-.34,.12,.90),(.44,.26,1.36)),(PD+.9,(-.34,.12,.90),(.50,.26,1.52)),(P1-.06,(-.34,.12,.90),(.50,.26,1.52)),
@@ -118,7 +118,7 @@ if on("H"):
     for i,(s,v) in enumerate(((-1,(-.75,-.75,1.0)),(1,(.80,-.70,1.1)))):
         o=half(.040,seed=3+i); fly(o,tb_,(s*.10,HY+.10,1.66),v,7.5,0,.03,(PI/2,0,s),spin_=(8,5*s,3)); visible(o,[(tb_,AY)])
     o=pearl(.040); o.parent=HN["hR"]["root"]; o.location=(.045,.085,.050); visible(o,[(TE,tb_)])
-    snd("ice",tb_,1.3,pitch=1.15); snd("breath",TE+.35,.35,pitch=.7); snd("glass_light",4.28,.5,pitch=1.3)
+    snd("cloth",BO+.12,.45); snd("cloth",JS+.70,.35); snd("breath",SM+.45,.45,pitch=.7); snd("ice",tb_,1.3,pitch=1.15); snd("breath",TE+.35,.35,pitch=.7); snd("glass_light",4.28,.5,pitch=1.3)
     for i in range(7): o=pearl(.017); a=q.uniform(-1,1); fly(o,tb_+.02*i,(a*.12,HY+.05,1.60),(a*1.3,-.5-q.random()*.6,.5+q.random()),7.5,0,.017,(0,0,0)); visible(o,[(tb_+.02*i,AY)])
     # PD: the necklace hangs from his hand
     NL=empty("NL"); NL.scale=(1.7,)*3; NN=30
