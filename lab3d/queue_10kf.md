@@ -9,7 +9,7 @@
 17 SCHEDULED slot=2026-12-28 job=10k-17-r1 ep=39 post=488565349 title="He Traded a Paperclip for a House" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=5995479787876929427"
 14 SCHEDULED slot=2026-12-29 job=10k-14-r1 ep=40 post=490273796 title="This One Coin Weighs 43 Pounds" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=-5215619331688152726"
 25 SCHEDULED slot=2026-12-30 job=10k-25-r2 ep=41 post=492485967 title="This Money Is Made of Wood" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=1728150730161341206"
-18 RENDERED run=2026-12-30T1541 slot=2026-12-31 start=2026-12-30T15:41 seen=2026-12-30T16:51 job=10k-18-r1
+18 PUBLISHING run=2026-12-30T1541 slot=2026-12-31 start=2026-12-30T15:41 seen=2026-12-30T16:56 job=10k-18-c1 ep=42
 13 open
 20 open
 22 open
