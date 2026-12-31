@@ -72,3 +72,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-31T13:09Z MM: #6 (12 Bhishma, pillow of arrows, picture story with music, mm12-final-r2) scheduled for 2027-01-12 15:00, YouTube and Instagram mythical__minds77, Metricool 496106455, on Ajiv's word in the chat
 2026-12-31T14:42 10K 3D: started
 2026-12-31T16:20Z 10K 3D: scheduled #43 for 2027-01-01 18:30 (slot=2027-01-01 18:30; job=10k-19-r1; post=496423949; minutes=98; attempts=10k-19-r1; fails=0; unknown=0; stills=6; issue=the headline covered the visitor's face in the first shot and blue sky showed through the floor gaps, both seen only in the stills with the paper look; fixed with head_y 285 and a plate under the floors)
+2026-12-31T19:42Z daily check: long video KzntUFFajH4 (wood houses) is already public on YouTube, plan was Saturday 2027-01-02 21:00; Ajiv must decide; all daily posts OK, tomorrow ready
