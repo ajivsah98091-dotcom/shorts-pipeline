@@ -52,7 +52,7 @@ for f in range(1,N+1): t=(f-1)/FPS; w=math.sin(t*2); A4.pose(f,JX+.62,JY+.16,-78
 jata_down(u,U4,f=mid(4),front=.25); dhotiback(u,U4,f=mid(4)); mark([4])
 # ---- 5: fire wood on his shoulder
 U5=twin(u,ur,"U5"); walk.walk(U5,N,speed=.95,x0=-.35,y0=-2.9+.95*13.94,face=0,step=.55,lean=6,amp=.6); W5=Actor(U5)
-for f in range(1,N+1): W5.rot("upperarm_r",f,(Y,30),(X,-128)); W5.rot("lowerarm_r",f,(X,-50)); W5.rot("neck_01",f,(X,10),(Y,-10))
+for f in range(1,N+1): W5.rot("upperarm_r",f,(walk.Y,30),(walk.X,-128)); W5.rot("lowerarm_r",f,(walk.X,-50)); W5.rot("neck_01",f,(walk.X,10),(walk.Y,-10))
 W5.curl("r",50); jata_down(u,U5,f=mid(5),front=.2); dhotiback(u,U5,f=mid(5)); S.frame_set(mid(5)); s5=bonepos(U5,"upperarm_r"); bn=bundle(); bn.location=s5+Vector((.05,.03,.20)); bn.rotation_euler=(0,math.radians(-6),math.radians(68)); fixto(bn,U5,"spine_03"); mark([5])
 # ---- 6: green fodder for the cow
 KX,KY=-3.9,-4.1; cow(KX,KY,rot=-62,eat=[(14.3,1),(15.1,.55),(15.8,.95)]); hx,hy=KX-1.12*math.sin(math.radians(62)),KY-1.12*math.cos(math.radians(62)); q=random.Random(4); G=[]
