@@ -1,14 +1,14 @@
 """mm_12, the pillow of arrows: film of 18 pictures. Times come from words.json (w(i) = start of word i), so the same film fits another voice."""
 import json,sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"..",".."))
 from pics3d import *
-J=json.load(open("words.json")); T=[x["s"] for x in J["words"]]; T[0]=0; END=J["dur"]+.35; w=lambda i:T[i]
+J=json.load(open("words.json")); T=[x["s"] for x in J["words"]]; T[0]=0; END=J["dur"]+.1; w=lambda i:T[i]
 F=Film(os.environ["PICS"],END); P1=F.pic("pillow_1"); m1=F.mask("pillow_1"); q=np.zeros((2048,1152),np.uint8)
 cv2.fillPoly(q,[np.array([(360,318),(430,318),(1070,755),(1040,900),(965,1150),(1152,1110),(1152,1650),(850,1650),(728,1142),(614,1032),(614,1004),(600,990),(528,957),(470,908),(170,762),(155,738)])],255); arm=np.zeros((2048,1152),np.uint8); cv2.fillPoly(arm,[np.array([(1000,1400),(1038,1350),(1060,1285),(1078,1210),(1103,1162),(1152,1132),(1152,1505),(1100,1552),(1040,1500)])],255); m1=np.maximum(m1,cv2.GaussianBlur(arm.astype(np.float32)/255,(0,0),2.2)); mp=m1*cv2.GaussianBlur(q.astype(np.float32)/255,(0,0),1.5); ml=np.clip(m1-mp*1.2,0,1); ml[:,760:]=0; B1=fill(P1,np.clip(mp+ml,0,1),41); _u=cv2.GaussianBlur(cv2.dilate((np.clip(mp+ml,0,1)>.05).astype(np.float32),np.ones((31,31))),(0,0),16)[...,None]; B1=B1*(1-_u)+(cv2.GaussianBlur(B1,(0,0),60)+np.random.default_rng(5).normal(0,.014,(2048,1152,1)).astype(np.float32))*_u
 yy,xx=np.mgrid[0:2048,0:1152]
 ml=np.where((yy>1125)|((yy>955)&(xx<330)&(yy>955+.30*xx)),0,ml).astype(np.float32); B1=np.where((ml+mp>.02)[...,None],B1,P1) if 0 else B1
 H=F.pic("headrest_2"); hm=F.mask("headrest_2"); ln=np.zeros((2048,1152),np.uint8); cv2.fillPoly(ln,[np.array([(0,520),(40,520),(140,700),(330,1010),(720,1700),(720,1790),(680,1790),(300,1130),(60,760),(0,680)])],255)
 def third(H,hm,ln):
-    a=hm*(ln>0); M=np.float32([[-1,0,790],[0,1,40]]); f=cv2.warpAffine(H,M,(1152,2048)); a=cv2.warpAffine(a.astype(np.float32),M,(1152,2048))*np.clip((yy-640)/60,0,1); F.C["headrest_2"]=H*(1-a[...,None])+f*.85*a[...,None]; F.C["hm2"]=np.maximum(hm,a)
+    a=hm*(ln>0); ys,xs=np.where((a>.9)&(yy>900)&((yy<1000)|(yy>1450))); k=np.polyfit(ys,xs,1); a=a*((np.abs(xx-(k[0]*yy+k[1]))<17)|(yy<830)); print('third arrow line',k); M=np.float32([[-1,0,790],[0,1,40]]); f=cv2.warpAffine(H,M,(1152,2048)); a=cv2.warpAffine(a.astype(np.float32),M,(1152,2048))*np.clip((yy-640)/60,0,1); F.C["headrest_2"]=H*(1-a[...,None])+f*.85*a[...,None]; F.C["hm2"]=np.maximum(hm,a)
 third(H,hm,ln); _m=F.mask; F.mask=lambda n:F.C["hm2"] if n=="headrest_2" else _m(n)
 def push(F,t,u,c):
     a=ease(t/.75); g=max(0,t-(w(5)-.22)); k=g*g*2600+g*420; dx=(1-a)*170+k; rot=-(1-a)*4-min(28,g*34); dy=-min(90,g*120)+g*g*160
@@ -46,13 +46,13 @@ F.shot(w(114),w(117),"night",(420,1440,640),(440,1370,720),flick=.08,dust=20,gai
 F.shot(w(117),w(119),"sunrise_3",(576,900,900),(576,880,1000),dust=50,flash=.8)
 F.shot(w(119),w(125),"night",(576,560,900),(576,1010,1140),fx=nights,dust=30,dustcol=(1,.8,.6))
 F.shot(w(125),w(133),"sunrise_3",(576,1150,900),(576,850,1140),dust=70,fx=lambda im,t,u:im*(.55+.65*ease(u)))
-F.shot(w(133),w(138),"headrest_2",(576,980,940),(576,920,1060),mask=1,dust=60,fx=lambda im,t,u:im*(1+.25*u)+np.array([.10,.22,.34],np.float32)*ease(max(0,u-.45)/.55)*.8)
+F.shot(w(133),w(138),"headrest_2",(576,980,900),(576,990,980),mask=1,dust=60,fx=lambda im,t,u:im*(1+.25*u)+np.array([.10,.22,.34],np.float32)*ease(max(0,u-.45)/.55)*.8)
 F.shot(w(138),w(147),"ganga",(576,1100,1000),(576,1000,1140),dust=50,flash=.3)
 F.shot(w(147),w(153),"pillow_2",(576,1380,900),(576,1300,820),dust=60)
 F.shot(w(153),END+1,"pillow_2",(576,1180,860),(560,620,860),dust=70)
 def spec():
-    r=lambda x:round(x,2); steps=[["step_gravel",r(w(28)+x),1.1] for x in (.1,.45,.8,1.15,1.5)]; heal=[["step_gravel",r(w(91)+x),.7] for x in (.1,.6,1.1)]
-    S={"title":"The pillow of arrows (Bhishma)","lang":"hi","head":["रेशम का तकिया ठुकराया","तीरों पर सिर रखा"],"head_end":r(w(12)-.1),"head_y":258,"where":[],"labels":[],
+    r=lambda x:round(x,2); steps=[["step_gravel",r(w(28)+x),1.1] for x in (.1,.45,.8,1.15,1.5)]; heal=[["step_gravel",r(w(91)+x),.7] for x in (.1,.6)]
+    S={"fit":{"map":"no: mythical_Minds, a story without a place on a map","speaker":"no: mythical_Minds uses no talking 3D people"},"title":"The pillow of arrows (Bhishma)","lang":"hi","head":["रेशम का तकिया ठुकराया","तीरों पर सिर रखा"],"head_end":r(w(12)-.1),"head_y":258,"where":[],"labels":[],
      "hot":["रेशम","तकिया","ठुकराया,","तीरों","सिर","लटक","मुलायम","अर्जुन!","तीर","तीन","उतार","मेरा","तकिया!","मौत","रुक","वरदान","सूरज","का!","अट्ठावन","उत्तर","उत्तरायण,","मकर","संक्रांति","आराम","सम्मान"],
      "beds":[[0,"wind",.8],[r(w(28)),"wind",.6],[r(w(119)),"night",.9],[r(w(125)),"wind_soft",.9],[r(w(138)),"river",1.0],[r(w(147)),"wind",.7]],
      "sfx":[["cloth",.35,1.3],["cloth",r(w(5)-.15),2.0],["thud_soft",r(w(5)+.42),1.2]]+[["plank",r(x),1.5] for x in h]+steps+[["cloth",r(w(31)),1.0],["thud_soft",r(w(39)+.05),1.0],["bag_drop",r(w(52)+.05),.8],["leather",r(w(70)),1.5],["creak",r(w(71)),.8]]+[["wood_heavy",r(x),1.8] for x in h2]+[["wood_light",r(w(84)),.8]]+heal+[["ground",r(w(95)),1.6],["ground",r(w(97)),1.4],["temple_bell",r(w(101)),.7],["match",r(w(114)),.8],["water_pour",r(w(140)),.7,{"dur":2.0}],["conch",r(w(142)),.6],["cloth",r(w(153)),.8]],
