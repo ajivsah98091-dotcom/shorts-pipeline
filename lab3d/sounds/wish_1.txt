@@ -1,0 +1,24 @@
+train_pass | hit | train passing by | a train passing by on rails
+train_horn | hit | train horn | a train horn blowing
+ship_horn | hit | ship horn | a deep ship horn
+train_inside | run | inside train ride | inside a moving train, rails clattering
+train_station | run | train station ambience | a busy train station hall with people
+cash_drawer | hit | cash register open | an old cash register opening with a bell
+keys | hit | keys jingle | a bunch of keys jingling
+switch | hit | light switch | a light switch clicking
+stamp | hit | rubber stamp | a rubber stamp hitting paper on a desk
+bottle_open | hit | bottle cap open | a bottle being opened with a fizz
+glasses_clink | hit | glasses clink toast | two drinking glasses clinking together
+cart | hit | shopping cart | a metal shopping cart rattling
+paper_tear | hit | paper tear | paper being torn
+suitcase_drop | hit | suitcase drop | a heavy bag dropped on the floor
+wood_crack | hit | wood crack break | a piece of wood cracking and breaking
+temple_bell | hit | temple bell | a temple bell ringing
+conch | hit | conch shell | a conch shell horn being blown
+office | run | office ambience | an office with people typing and talking quietly
+restaurant | run | restaurant ambience | a busy restaurant with voices and cutlery
+supermarket | run | supermarket ambience | inside a supermarket with checkout beeps
+market | run | market crowd | a crowded outdoor market with voices
+cheer | hit | crowd cheer | a crowd cheering
+printing_press | run | printing press machine | a printing press running
+washing_machine | run | washing machine | a washing machine running

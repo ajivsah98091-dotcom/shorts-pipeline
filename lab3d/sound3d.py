@@ -23,6 +23,7 @@ HIT=dict(step_stone="footstep_concrete_*",step_wood="footstep_wood_*",step_grass
 # long sounds: loop as long as "dur" says (sfx) or as long as the place lasts (beds)
 RUN=dict(street="traffic-1,traffic-3",street_quiet="traffic-4",traffic_near="traffic-5",crowd="crowd-1",forest="forest-3",forest_birds="forest-2",birds="bird-2",night="crickets-2",wind="wind-4",rain="rain-1",rain_heavy="rain-2",river="water_flow-2",stream="water_flow-3",water_pour="water_flow-1",pour="pour-2",fire="campfire-1",fire_near="campfire-2",fridge="fridge-1",machine="generator-2",motor="fridge-2",airplane="airplane-1",helicopter="helicopter-3",sizzle="frying_sizzle-2",boil="cooking-1",cooking="cooking-3",typing="typing-1",siren="siren-1",electric="electric-1",sawing="sawing-2",bees="bee-4",bubbles_run="bubbles-1",drips="drip-1",steam_run="spray-2",
  room="@room",warehouse="@warehouse",cave="@cave",underwater="@underwater",sea="@sea",sea_far="@sea_far",shore="@shore",wind_soft="@wind_soft",snow_wind="@snow_wind",engine="@engine",truck="@truck",car_inside="@car_inside",boat_wood="@boat_wood")
+for _n,_e in (json.load(open(D+"extra.json")) if os.path.exists(D+"extra.json") else {}).items(): (HIT if _e["kind"]=="hit" else RUN)[_n]=_e["files"]      # new real sounds from sfx_find.py (Openverse CC0, earshot)
 PASS=("car_pass","truck_pass"); rng=np.random.default_rng(5); _f={}
 def load(f):
     if f not in _f: _f[f]=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",D+f+".mp3","-af","highpass=f=45","-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32).astype(np.float64)
@@ -109,13 +110,13 @@ def mix(E,dur,out,extra=()):
     bed=np.zeros(n); B=sp["beds"]; c=int(.06*SR)
     for i,(t,name,*vol) in enumerate(B):
         a=int(t*SR); b=int((B[i+1][0] if i+1<len(B) else dur)*SR); b=min(n,b+c); x=run(name,b-a); bed[a:b]+=edge(x,.06 if a else .02,.06 if b<n else .4)*.030*(vol[0] if vol else 1)
-    fx=np.zeros(n+20*SR); on=np.zeros(int(dur*10)+1,bool)
+    CL=[]; fx=np.zeros(n+20*SR); on=np.zeros(int(dur*10)+1,bool)
     for e in ev:
         o=e[3] if len(e)>3 else {}; vol=e[2] if len(e)>2 else 1
         if e[0] in RUN: x=edge(run(e[0],int(o["dur"]*SR),o.get("pitch",1)),o.get("in",.12),o.get("out",.25))*.062*vol; a=int(e[1]*SR); L=o["dur"]
         else: x,s=hit(e[0],o); x=x*.12*vol; a=int(e[1]*SR)-s; L=max(.3,min(1.0,len(x)/SR))
         if a<0: x=x[-a:]; a=0
-        fx[a:a+len(x)]+=x; on[int(e[1]*10):int((e[1]+L)*10)+1]=True
+        fx[a:a+len(x)]+=x; CL.append((e[0],a,x)); on[int(e[1]*10):int((e[1]+L)*10)+1]=True
     mu=np.zeros(n)
     if sp.get("own_music"):   # TEST since 2026-12-26: a track made for this one story, "own_music":["music.mp3",1]; volume 1 = quiet, under the real sounds; softer while somebody speaks
         a=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",E+"/"+sp["own_music"][0],"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32)[:n].astype(np.float64); mu[:len(a)]=a/max(rms(a),1e-9)*.050*sp["own_music"][1]; mu=edge(mu,0,.15)*(1-.45*d)
@@ -128,8 +129,16 @@ def mix(E,dur,out,extra=()):
         if q and a is not None:
             if i-a>=18: gaps.append((a/10,i/10))
             a=None
+    hear(CL,v+bed*(1-(.70 if front else .35)*d)+mu,d,q*(1-(.60 if front else .30)),q,n)
     lv=lambda x:20*np.log10(max(rms(x),1e-6)); st=np.array([lv((bed+fx)[i*SR:(i+1)*SR]) for i in range(int(dur))])
     print(f"SOUND: {len(ev)} sounds, {len(B)} places, {"own music" if sp.get("own_music") else "no music"}; quietest second without the voice {st.min():.0f} dB; "+("seconds with only the background: "+", ".join(f"{a:.1f}-{b:.1f}" for a,b in gaps) if gaps else "something can be heard happening in every moment")); return ev,gaps
+def hear(CL,rest,d,g1,g0,n):
+    """which sounds are drowned by the voice and the place? (hearing model of Clipwing real-sfx, MIT) Only a hint, never an error"""
+    try:
+        sys.path.insert(0,ROOT+"/vendor"); import maskmodel as K; K.SR=SR; two=lambda x:np.repeat(np.asarray(x,np.float32)[:,None],2,1)
+        C=[dict(id=i,label=k,start=a/SR,wav=two(x[:SR]*(g1 if d[min(a,n-1)]>.5 else g0))) for i,(k,a,x) in enumerate(CL) if a<n]; R=K.analyse(C,n/SR,original=two(rest)); bad=[r for r in R if r["margin_db"]<0]
+        print(f"AUDIBLE: {len(R)-len(bad)} of {len(R)} sounds can be heard"+("; HARD TO HEAR: "+", ".join(f"{r['label']} {r['start']:.1f} s ({r['margin_db']:+.0f} dB)" for r in bad[:14])+" -> louder, 0.1 to 0.3 s into a pause of the voice if the picture allows it, or leave it out" if bad else ""))
+    except Exception as x: print("AUDIBLE: not checked,",repr(x)[:120])
 def sheet(E,ev,vid,dur,out,cuts=()):
     """one picture per second with the sounds of that second: does every sound match what you see?"""
     from PIL import Image,ImageDraw,ImageFont
