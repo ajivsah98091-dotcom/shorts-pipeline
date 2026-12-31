@@ -2,7 +2,7 @@
 exec(open("/home/user/real/ubase.py").read())
 A0=9.25; B0=14.75-81/24   # second of the part = own second + A0 (shot 0) or + B0 (later shots)
 cuts([0,81/24,18.25-B0,21.5-B0]); exec(open("/home/user/real/uyard.py").read()); exec(open("/home/user/real/uplain.py").read())
-br=brass(); br.use_fake_user=True; keep(); plain(12.0,-.5,3.0,n=640,az=-25,el=52); stones(140,x=6,y0=-3,y1=9); bt=bigtree(); haze((-42,-85),(.10,.30),col=(1,.88,.70),e=1.0); hills(-150,9,(.80,.66,.52),5)
+br=brass(); br.use_fake_user=True; keep(); plain(12.0,-.5,3.0,n=640,az=-25,el=52); stones(140,x=6,y0=-3,y1=9); bt=bigtree(); only(bt,[2,3]); haze((-42,-85),(.10,.30),col=(1,.88,.70),e=1.0); hills(-150,9,(.80,.66,.52),5)
 for o in S.objects:
     if o.name.startswith("Plane"): o.scale=(900,300,1)
 for k_,(x_,y_,s_) in enumerate(((-14,-46,1.6),(17,-70,1.7))): baretree(x_,y_,s_,seed=11+k_)
@@ -41,7 +41,7 @@ for f in range(1,N+1): t=(f-1)/FPS-t0(2); w=math.sin(t*1.7); n_=tr(t,(2.05,0),(2
 jata_down(u,US[2],f=mid(2)+10,front=.46,length=.44); dhotiback(u,US[2],f=mid(2)+10,front=True); dhotiback(u,US[2],f=mid(2)+10); HB=bonepos(US[2],"head"); drops(4,lambda t:(HB.x-.06,HB.y+.15,HB.z-.38),lambda q:(0,.02,0),t0(2)+.3,t0(3)-.3,.0,seed=8,me=drop(.0065)); mark([2])
 fill((PX+2.2,PY+1.0,1.7),(PX,PY,.8),30,1.4,(1,.92,.80),spans=[0,2])
 camera([(52,2.8,(PX+.52,PY+1.00,1.20),(PX+.03,PY-.32,.95),(PX+.42,PY+.84,1.16),(PX+.03,PY-.32,.93)),
-        (58,2.6,(PX-.50,PY-1.24,1.42),(PX,PY-.60,.80),(PX-.30,PY-1.04,1.36),(PX,PY-.61,.82)),
+        (58,2.6,(PX-.50,PY-1.24,1.46),(PX+.02,PY-.655,.755),(PX-.30,PY-1.04,1.40),(PX+.02,PY-.655,.775)),
         (40,3.0,(PX+1.25,PY+1.30,1.10),(PX+.24,PY-1.0,1.06),(PX+1.08,PY+1.08,1.04),(PX+.24,PY-1.0,1.02)),
         (26,8,(7.5,-2.5,3.2),(-6,16,1.0),(10.0,-7.0,6.5),(14,22,0))],shake=.004)
 save(VS+US+[l0,l1,l2,hl,hr0,h1,h2,h3],exposure=-.12)
