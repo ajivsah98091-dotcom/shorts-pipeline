@@ -1,0 +1,43 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+TEX rough_linen
+TEX clay_plaster
+TEX clay_plaster
+TEX old_planks_02
+TEX thatch_roof_angled
+TEX clay_floor_001
+TEX rusty_metal_04
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+WRAP pdhoti 1440
+WRAP pshawl 1595
+TEX cotton_jersey
+PURSE HAND (-2.583019971847534, -3.492858409881592, 1.4078091382980347) L (-2.5020751953125, -3.531299591064453, 1.018185019493103)
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+WRAP dhoti 1331
+JATA (-0.0, -0.41, 1.95)
+JATA (-0.03, -4.22, 1.78)
+JATA (2.4, -1.93, 1.53)
+Traceback (most recent call last):
+  File "/home/user/real/ugna_p2a.py", line 55, in <module>
+    for f in range(1,N+1): W5.rot("upperarm_r",f,(Y,30),(X,-128)); W5.rot("lowerarm_r",f,(X,-50)); W5.rot("neck_01",f,(X,10),(Y,-10))
+                                                  ^
+NameError: name 'Y' is not defined. Did you mean: 'Y0'?
+Traceback (most recent call last):
+  File "/home/user/real/still.py", line 2, in <module>
+    bpy.ops.wm.open_mainfile(filepath=sys.argv[1]); S=bpy.context.scene; S.render.resolution_percentage=int(sys.argv[4]); S.cycles.samples=int(sys.argv[5]); os.makedirs(sys.argv[2],exist_ok=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: Cannot read file "/tmp/real/scene.blend": No such file or directory
+
+Error: Cannot read file "/tmp/real/scene.blend": No such file or directory
