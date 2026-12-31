@@ -13,11 +13,11 @@ def mark(s):
 # 0 the poet sits against the trunk and holds out the lota; the servant bends down to him
 P=Actor(vr,ground=.0); PX,PY=TX+.05,TY-.46; hv=empty("HV"); P.grip("r",hv); P.curl("r",60); P.curl("l",30); lo=lota("LOTA",br); GX,GY=PX-.05,PY-.72
 for f in range(1,N+1):
-    t=(f-1)/FPS; k=tr(t,(.2,0),(1.0,1)); w=math.sin(t*2.6); z=.42+.24*k+.012*math.sin(t*9)*k; at(hv,f,(GX,GY+.18-.0*k,z)); at(lo,f,(GX+.0,GY+.02,z-.225),(4*math.sin(t*3),3*w,140))
+    t=(f-1)/FPS; k=tr(t,(.2,0),(1.0,1)); w=math.sin(t*2.6); z=.42+.33*k+.012*math.sin(t*9)*k; at(hv,f,(GX,GY+.18-.0*k,z)); at(lo,f,(GX+.0,GY+.02,z-.225),(4*math.sin(t*3),3*w,140))
     P.pose(f,PX,PY,0,spread=9,drop=.78,feet=((.50,0,0),(.42,0,0)),bend=(4+2*k,4+1.6*w,3+3*k),neck=2-4*k,head=(6-16*k+1.5*w,-4,5*(1-k)),armL=(40,30,-70,30),armR=(36,56,-26,8))
 bunhair(v,vr,f=30); drape(v,vr,f=30)
 A=Actor(US[0],ground=.0); A.curl("l",24); A.curl("r",24); UX,UY=PX+.42,PY-1.62
-for f in range(1,N+1): t=(f-1)/FPS; k=tr(t,(.6,0),(1.6,1)); w=math.sin(t*1.7); A.pose(f,UX,UY,186,spread=-2,drop=.03+.02*k,hip=-.03*k,feet=((.10,0,4),(-.12,0,4)),bend=(4+12*k,4+12*k+.8*w,3+9*k),neck=6+4*k,head=(10+4*k,0,0),armL=(46,2+30*k,-14-16*k,8),armR=(46,2+26*k,-14-14*k,8))
+for f in range(1,N+1): t=(f-1)/FPS; k=tr(t,(.6,.45),(1.6,1)); w=math.sin(t*1.7); A.pose(f,UX,UY,186,spread=-2,drop=.03+.02*k,hip=-.03*k,feet=((.10,0,4),(-.12,0,4)),bend=(4+12*k,4+12*k+.8*w,3+9*k),neck=6+4*k,head=(10+4*k,0,0),armL=(46,2+30*k,-14-16*k,8),armR=(46,2+26*k,-14-14*k,8))
 jata_down(u,US[0],f=60,front=.42,length=.46); dhotiback(u,US[0],f=60,front=True); dhotiback(u,US[0],f=60); mark([0])
 # 1 he looks round: nothing in any direction
 A=Actor(US[1],ground=.0); A.curl("l",24); A.curl("r",24); BX,BY=TX+.8,TY-2.6
@@ -38,7 +38,7 @@ for o,i in Bu:
     for f in range(1,N+1): t=(f-1)/FPS-t0(3); sg=-1 if i in(0,3,6) else 1; o.rotation_euler=(.0,sg*(.16*tr(t,(.35+.35*(i>1),0),(.8+.35*(i>1),1),(1.7+.2*(i>1),.0))+.012*math.sin(t*6+i)),.02*math.sin(t*5+i)); o.keyframe_insert("rotation_euler",frame=f)
 du=puffmat("dust",(.92,.76,.55),.4); puffs("d3",du,8,lambda t:(KX,KY-1.4+.95*(t-t0(3)),.04),(.03,.1,.10),1.0,.04,.30,t0=t0(3),t1=t0(3)+1.6,seed=5,spread=.08); mark([3])
 fill((PX+2.2,PY+1.0,1.7),(PX,PY,.8),30,1.4,(1,.92,.80),spans=[0])
-camera([(40,3.0,(PX+1.25,PY+1.30,1.10),(PX+.24,PY-1.0,1.13),(PX+1.05,PY+1.05,1.02),(PX+.24,PY-1.0,1.08)),
+camera([(40,3.0,(PX+1.25,PY+1.30,1.10),(PX+.24,PY-1.0,1.04),(PX+1.05,PY+1.05,1.02),(PX+.24,PY-1.0,.99)),
         (40,4.0,(BX+.42,BY+1.55,1.78),(BX,BY-.4,1.64),(BX+.20,BY+1.80,1.80),(BX,BY-.4,1.62)),
         (52,2.6,(QX-.95,QY-1.15,.46),(QX-.03,QY+.02,.20),(QX-.86,QY-1.05,.56),(QX-.03,QY+.02,.42)),
         (36,3.6,(KX+.55,KY-4.2,1.25),(KX,KY-.3,1.0),(KX+.35,KY-3.5,1.20),(KX,KY+.2,1.02))],shake=.004)
