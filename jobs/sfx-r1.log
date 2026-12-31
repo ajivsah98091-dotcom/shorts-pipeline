@@ -1,0 +1,84 @@
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: python3 -m pip install --upgrade pip
+== train_pass - a train passing by on rails
+(earshot: downloading the listening model laion/larger_clap_general@16c8cc3 (about 776 MB, once) into /home/runner/.cache/earshot/hf; `earshot doctor --fetch` downloads the models ahead of time)
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00, 16.49it/s]Fetching 8 files: 100%|██████████| 8/8 [00:03<00:00,  1.99it/s]Fetching 8 files: 100%|██████████| 8/8 [00:03<00:00,  2.13it/s]
+   z +4.0 real 0.87  4.0 s  Long-haul train passing by very fast.wav
+   z +4.0 real 0.92  4.0 s  Train Pass By.wav
+   z +4.8 real 0.94  4.0 s  Train passing at high speed
+   z +0.7 real 0.79  4.0 s  Interdimensional Train Pass 2.wav
+   z +1.9 real 0.96  4.0 s  Inside tunnel trains passing overhead, Helsinki -4.wav
+== train_horn - a train horn blowing
+   z +5.4 real 0.97  4.0 s  Train horn
+   z +4.2 real 0.92  4.0 s  Train Horn
+   z +4.1 real 0.92  4.0 s  Train horn
+   z +3.9 real 0.83  1.1 s  Train Horn passenger - 2 Toots (Electric Multiple Unit).wav
+   z +1.6 real 0.66  4.0 s  Train Horn (synthesized)
+   z +5.1 real 0.97  1.9 s  Train Horn passenger - long blast (Electric Multiple Unit).m
+== ship_horn - a deep ship horn
+   z +4.1 real 0.45  4.0 s  Ship Horn - Fog Horn - Cruise Ship Grand Princess
+   z +3.4 real 0.10  4.0 s  Ship Horn Distant.wav
+   z +4.6 real 0.92  2.5 s  powerfull horn
+   z +4.3 real 0.94  3.3 s  Staten Island Ferry Horn (Close).mp3
+   z +3.4 real 0.83  4.0 s  Fog Horn 1.wav
+   z +3.1 real 0.98  2.4 s  Loud boat horn
+== train_inside - inside a moving train, rails clattering
+   z +5.1 real 0.93 14.0 s  India Train Ride (Train passing by, Voices, Whistle, sounds 
+   z +3.0 real 0.94 14.0 s  India Train Ride 2 (Diesel Engine, sounds inside while ridin
+   z +3.1 real 0.98 14.0 s  Train ride (inside the car)
+   z +5.8 real 0.95 14.0 s  Steam Train In Motion 2 (from inside).wav
+   z +3.3 real 0.89 14.0 s  Train riding (inside)
+   z +3.5 real 0.88 14.0 s  10_Atmosphere_inside_the_train.wav
+== train_station - a busy train station hall with people
+   z +4.4 real 0.68 14.0 s  Train Station ambience
+   z +4.0 real 0.89 14.0 s  Underground Train Station Ambience
+   z +4.8 real 0.75 14.0 s  Paddington train station ambience
+   z +4.6 real 0.72 14.0 s  Train station, ambience, annoucements, VIA rail, TORONTO, 20
+   z +3.5 real 0.95 14.0 s  Nationaltheatret Train Station Ambience
+   z +5.3 real 0.78 14.0 s  Victoria Train Station Announcement and Ambience
+== cash_drawer - an old cash register opening with a bell
+   z +4.1 real 0.99  3.1 s  old cash register open and close with a bing
+   z +4.1 real 0.96  4.0 s  cash register.wav
+   z +2.3 real 0.99  0.5 s  Vintage cash register.m4a
+   z +4.8 real 0.95  4.0 s  Cash Register.wav
+   z +1.9 real 0.97  0.5 s  cash drawer and receipt.wav
+   z +1.1 real 0.99  0.3 s  12_drawer2, open, close, plastic bag.wav
+== keys - a bunch of keys jingling
+   z +5.0 real 0.94  0.3 s  Keys jingle light.wav
+   z +4.4 real 0.93  2.2 s  Keys jingling
+   z +4.9 real 0.95  4.0 s  Keys Jingling
+   z +4.8 real 0.96  4.0 s  Keys Jingling Car House
+   z +4.7 real 0.95  2.6 s  Keys Jingling 2_1
+   z +5.2 real 0.95  4.0 s  Keys Jingling 2_3
+== switch - a light switch clicking
+   z +2.5 real 0.96  0.3 s  Light Switch Click On and Off
+   z +2.3 real 0.98  3.4 s  Light Switch Chain.aif
+   z +3.1 real 0.94  2.0 s  Light switch
+   z +2.6 real 0.88  0.3 s  Light Switch Turn Off Sound
+   z +1.6 real 0.98  1.7 s  Light switch turn on.wav
+   z +2.7 real 0.95  0.3 s  Light Switch 2.wav
+== stamp - a rubber stamp hitting paper on a desk
+   no answer: HTTP Error 429: Too Many Requests https://api.openverse.org/v1/audio/?q=rubber+stamp&license=cc0&page_size=20&mature=false
+== bottle_open - a bottle being opened with a fizz
+   no answer: HTTP Error 429: Too Many Requests https://api.openverse.org/v1/audio/?q=bottle+cap+open&license=cc0&page_size=20&mature=fals
+== glasses_clink - two drinking glasses clinking together
+   no answer: HTTP Error 429: Too Many Requests https://api.openverse.org/v1/audio/?q=glasses+clink+toast&license=cc0&page_size=20&mature=
+== cart - a metal shopping cart rattling
+   no answer: HTTP Error 429: Too Many Requests https://api.openverse.org/v1/audio/?q=shopping+cart&license=cc0&page_size=20&mature=false
+== paper_tear - paper being torn
+   no answer: HTTP Error 429: Too Many Requests https://api.openverse.org/v1/audio/?q=paper+tear&license=cc0&page_size=20&mature=false
+== suitcase_drop - a heavy bag dropped on the floor
+   no answer: HTTP Error 429: Too Many Requests https://api.openverse.org/v1/audio/?q=suitcase+drop&license=cc0&page_size=20&mature=false
+== wood_crack - a piece of wood cracking and breaking
+   no answer: HTTP Error 429: Too Many Requests https://api.openverse.org/v1/audio/?q=wood+crack+break&license=cc0&page_size=20&mature=fal
+== temple_bell - a temple bell ringing
+   no answer: HTTP Error 429: Too Many Requests https://api.openverse.org/v1/audio/?q=temple+bell&license=cc0&page_size=20&mature=false
+== conch - a conch shell horn being blown
+   no answer: HTTP Error 429: Too Many Requests https://api.openverse.org/v1/audio/?q=conch+shell&license=cc0&page_size=20&mature=false
+== office - an office with people typing and talking quietly
+   no answer: HTTP Error 429: Too Many Requests https://api.openverse.org/v1/audio/?q=office+ambience&license=cc0&page_size=20&mature=fals
+== restaurant - a busy restaurant with voices and cutlery
+   no answer: HTTP Error 429: Too Many Requests https://api.openverse.org/v1/audio/?q=restaurant+ambience&license=cc0&page_size=20&mature=
+== supermarket - inside a supermarket with checkout beeps
