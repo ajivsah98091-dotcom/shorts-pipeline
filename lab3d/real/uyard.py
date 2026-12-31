@@ -105,7 +105,7 @@ def rotis(x,y,z=.012):
         for k in range(9): rr=.108*k/8; V_+=[(rr*(1+.03*math.sin(a*3+i))*math.cos(a),rr*(1+.03*math.sin(a*2+i))*math.sin(a),.006*noise.noise(Vector((rr*22*math.cos(a),rr*22*math.sin(a),i*5)))+.004*(1-k/8)) for a in [2*math.pi*j/m_ for j in range(m_)]]
         F_=[(k*m_+j,(k+1)*m_+j,(k+1)*m_+(j+1)%m_,k*m_+(j+1)%m_) for k in range(8) for j in range(m_)]; me=bpy.data.meshes.new("roti"); me.from_pydata(V_,[],F_); o=obj("roti",me,breadm); o.location=(x+dx,y+dy,z+dz); so=o.modifiers.new("s","SOLIDIFY"); so.thickness=.006
 def ugna(name="UGNA"):
-    b,r=man(name,age=.5,weight=.42,muscle=.78,height=.6,tone=(.100,.093,.079),rough=.62,once=True); dh=wrap(b,r,"dhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.034,cot,folds=.016,zmin=.27,zmax=1.18,low=.17); return b,r
+    b,r=man(name,age=.5,weight=.42,muscle=.78,height=.6,tone=(.100,.093,.079),rough=.62,once=True); dh=wrap(b,r,"dhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.034,cot,folds=.010,zmin=.27,zmax=1.18,low=.17); return b,r
 def jata_down(b,r,f=1,n=260,front=.0,length=.50,seed=70):
     """matted wet hair hanging down his back and shoulders, fixed to the head (pose at picture f). front 0..1 = part of the locks in front of the face"""
     S.frame_set(f); h0=bonepos(r,"head"); h1=bonepos(r,"head",True); ax_=(h1-h0).normalized(); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=-(fw-ax_*fw.dot(ax_)).normalized(); sd=ax_.cross(bk); c=h0+(h1-h0)*.60+bk*.012; q=random.Random(seed); V_=[];F_=[]
