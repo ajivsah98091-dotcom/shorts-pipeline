@@ -1,0 +1,35 @@
+{
+ "voiced": false,
+ "object": "a red silk pillow with gold embroidery",
+ "claim": "Bhishma pushes the silk pillow away and lays his head on arrows",
+ "belief": "a man in pain wants the softest pillow",
+ "first_picture": "the red silk pillow, half of the picture, an old hand on it, arrows in the ground behind",
+ "by_1s": "the hand pushes the pillow away, it falls out of the picture",
+ "until_3s": "three arrows strike the ground where the pillow was",
+ "headline": "रेशम का तकिया ठुकराया तीरों पर सिर रखा",
+ "scores": {
+  "known": [2, "everybody sleeps on a pillow, everybody in India knows Bhishma on the arrows"],
+  "impossible": [2, "in pain he refuses the soft pillow and takes the hard one"],
+  "seen": [2, "pillow pushed away, arrows in its place, clear without sound"],
+  "one": [2, "one red pillow fills half of the picture until the arrows come"],
+  "pull": [1, "people send it to somebody who bears pain silently; not something to check at home"]
+ },
+ "hooks": [
+  ["भीष्म ने रेशम का तकिया ठुकराया, और तीरों पर सिर रख लिया!", 9],
+  ["जिसने उन्हें तीर मारे, भीष्म ने उसी से तकिया माँगा।", 8],
+  ["58 रातें वो तीरों पर लेटे रहे, और मौत को रोके रखा।", 7],
+  ["एक तीर ज़मीन में लगा, और पानी फूट पड़ा।", 7],
+  ["मकर संक्रांति के लिए, एक योद्धा ने अपनी मौत रोक रखी थी।", 6]
+ ],
+ "loops": [
+  ["पर क्यों?", "silk does not suit a hero's bed"],
+  ["Whom does he ask then?", "Arjuna, whose arrows lie under him"],
+  ["What kind of pillow does Arjuna bring?", "three arrows into the ground: he understood"],
+  ["इतना दर्द क्यों सहा, किसका इंतज़ार था?", "the sun, 58 nights"],
+  ["What has this to do with us?", "the same turn of the sun is kept on Makar Sankranti"]
+ ],
+ "turn": "the one who shot him is the only one who understands him",
+ "last_line": "राजा उनके लिए आराम लाए थे। अर्जुन, सम्मान लाया था!",
+ "share": "A grandchild sends this to the grandfather because he never says that something hurts",
+ "engine": "RIDDLE"
+}
