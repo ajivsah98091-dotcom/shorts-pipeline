@@ -49,11 +49,21 @@ class Film:
     def render(s,o,only=None):
         os.makedirs(o,exist_ok=True)
         for i in (only or range(s.n)): cv2.imwrite(f"{o}/f_{i+1:04d}.jpg",s.frame(i),[1,95])
-def strikes(im,segs,times,fly=.13,dist=1500):
+def strikes(im,segs,times,fly=.13,dist=1500,sun=None):
     """arrows that hit the ground: segs = [((x,y) feather end,(x,y) tip)] in the picture; before their time they are gone, then they fly in along their own line"""
     M=[]; yy,xx=np.mgrid[0:2048,0:1152].astype(np.float32)
     for (ax,ay),(bx,by) in segs: L=math.hypot(bx-ax,by-ay); dx,dy=(bx-ax)/L,(by-ay)/L; p=(xx-ax)*dx+(yy-ay)*dy; d=np.abs((xx-ax)*dy-(yy-ay)*dx); m=np.where((p>-14)&(p<L+6)&((d<15)|((p>20)&(p<L*.30)&(d<78))),1,0).astype(np.float32); M.append((m,dx,dy))
-    U=np.clip(sum(m for m,_,_ in M),0,1); bg=patch(im,U); diff=np.abs(im-bg).max(2); key=np.clip((diff-.05)/.10,0,1); S=[(cv2.GaussianBlur(m*np.where(m>0,key,0),(0,0),.8),dx,dy) for m,dx,dy in M]
+    U=np.clip(sum(m for m,_,_ in M),0,1); bg=patch(im,cv2.dilate(U,np.ones((13,13))))
+    if sun:      # (cx,cy,rx,ry): colours of the round sun and of the sky, row by row, where the arrows were
+        W0=np.zeros((2048,1152),np.float32)
+        for (ax,ay),(bx,by) in segs: L=math.hypot(bx-ax,by-ay); dx,dy=(bx-ax)/L,(by-ay)/L; p=(xx-ax)*dx+(yy-ay)*dy; d=np.abs((xx-ax)*dy-(yy-ay)*dx); W0[(p>-30)&(p<L+16)&((d<26)|((p>10)&(p<L*.36)&(d<92)))]=1
+        cx,cy,rx,ry=sun; e=np.hypot((xx-cx)/rx,(yy-cy)/ry); hor=int(cy+ry*.72); rows=[]
+        for ins in (e<.95,e>1.06):
+            c=np.full((2048,3),np.nan,np.float32)
+            for y in range(hor+60): v=im[y][ins[y]&(W0[y]<.5)]; c[y]=np.median(v,0) if len(v)>25 else np.nan
+            for ch in range(3): g=np.where(~np.isnan(c[:,ch]))[0]; c[:,ch]=np.interp(np.arange(2048),g,c[g,ch])
+            rows.append(cv2.GaussianBlur(c,(1,41),0,sigmaY=12)[:,None])
+        near=np.clip((1.16-e)/.06,0,1)*np.clip((yy-cy+ry*1.12)/20,0,1); k=np.clip((1.0-e)*rx/14+.5,0,1)[...,None]; syn=rows[1]*(1-k)+rows[0]*k+np.random.default_rng(2).normal(0,.012,(2048,1152,1)).astype(np.float32); a=cv2.GaussianBlur(cv2.dilate(W0,np.ones((9,9))),(0,0),7)*np.clip((hor-yy)/60+.5,0,1)*near; bg=bg*(1-a[...,None])+syn*a[...,None]; diff=np.abs(im-bg).max(2); key=np.clip((diff-.05)/.10,0,1); S=[(cv2.GaussianBlur(m*np.where(m>0,key,0),(0,0),.8),dx,dy) for m,dx,dy in M]
     def draw(F,t,u,c):
         o=bg.copy()
         for (a,dx,dy),ts in zip(S,times):
