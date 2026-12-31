@@ -1,0 +1,45 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+TEX rough_linen
+TEX clay_plaster
+TEX clay_plaster
+TEX old_planks_02
+TEX thatch_roof_angled
+TEX clay_floor_001
+TEX rusty_metal_04
+TEX mud_cracked_dry_03
+TEX mud_cracked_dry_03
+SKY qwantani_puresky
+TEX bark_brown_02
+TEX bark_brown_02
+TEX bark_brown_02
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+WRAP dhoti 1331
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+WRAP pdhoti 1440
+WRAP pshawl 890
+JATA (0.42, 4.38, 1.52)
+JATA (0.8, 3.29, 1.79)
+JATA (1.36, 4.3, 0.96)
+JATA (-5.27, 1.65, 1.79)
+SAVED objects 259 MB 105
+FRAME 10 22.2
+FRAME 60 21.4
+FRAME 103 15.9
+FRAME 125 15.6
+FRAME 140 24.3
+FRAME 152 26.5
+FRAME 175 42.8
+FRAME 200 48.8
