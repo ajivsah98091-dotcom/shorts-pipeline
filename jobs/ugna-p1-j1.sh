@@ -1,0 +1,1 @@
+export JOB=ugna-p1-j1; bash "$REPO/lab3d/real/part.sh" long_mm_02_p1 clip:ugna-hook-c3:97 clip:ugna-p1b-c1:101 clip:ugna-p1c-c1:227 clip:ugna-p1e-c1:52 "face:poet_1:86:1120,560,1900:1090,520,1640:dust=60:gain=1.12" clip:ugna-p1d-c1:265
