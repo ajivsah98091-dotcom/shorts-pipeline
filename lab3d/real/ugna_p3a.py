@@ -12,18 +12,17 @@ for o in S.objects:
 stones(110,x=5,y0=-3,y1=7,keep=lambda a,b:math.hypot(a,b)>.35)
 BU=[thorn(a,b,h_,seed=40+i) for i,(a,b,h_) in enumerate(((-1.5,2.4,1.9),(-.3,2.9,2.0),(.9,2.6,1.8),(2.1,2.9,2.0),(-2.8,3.0,1.9),(3.3,2.5,1.8)))]
 u,ur=ugna(); v,vr=poet(); US=[twin(u,ur,"U%d"%i) for i in range(4)]; VS=twin(v,vr,"V3")
-for i in range(4): only(US[i],[i])
+for i in range(4): only(US[i],[i] if i!=1 else [99])
 only(ur,[99]); only(vr,[99]); only(VS,[3]); seen={o.name for o in S.objects}
 def mark(s):
     global seen; [only(o,s) for o in S.objects if o.name not in seen and (o.parent is None or o.parent.name in seen)]; seen={o.name for o in S.objects}
 # 0 his back: both hands leave the knot, the hair falls
-A=Actor(US[0],ground=.0); UX,UY=.0,1.1; hl,hr0=empty("HL0"),empty("HR0"); A.grip("l",hl); A.grip("r",hr0); A.curl("l",34); A.curl("r",34); FT=.42
+A=Actor(US[0],ground=.0); UX,UY=.0,1.1; FT=.42
 for f in range(1,N+1):
     t=(f-1)/FPS; k=tr(t,(.30,0),(1.0,1)); sh=math.sin((t-FT)*9)*math.exp(-2.2*max(0,t-FT))*(t>FT)
-    A.pose(f,UX,UY,180,spread=-2,feet=((.06,0,4),(-.06,0,4)),drop=.02,bend=(2,2,2),neck=-2-5*tr(t,(.2,0),(.6,1),(1.2,.3)),head=(-6*tr(t,(.2,0),(.6,1),(1.3,.2)),9*sh,3*sh),armL=(20,-60,-95,30),armR=(20,-60,-95,30))
-    for h,sg in((hl,-1),(hr0,1)): at(h,f,(UX+sg*(.10+.30*k),UY-.13-.02*k,2.0-.42*k*k-.05*k))
+    A.pose(f,UX,UY,180,spread=-2,feet=((.06,0,4),(-.06,0,4)),drop=.02,bend=(2,2,2),neck=-2-5*tr(t,(.2,0),(.6,1),(1.2,.3)),head=(-6*tr(t,(.2,0),(.6,1),(1.3,.2)),9*sh,3*sh),armL=(46,-2,-14,8),armR=(46,-2,-14,8))
 jo=jata_down(u,US[0],f=F(FT),front=.10,length=.62); hb=jo.data; n_=len(hb.vertices); co_=np.empty(n_*3,np.float32); hb.vertices.foreach_get("co",co_); co_=co_.reshape(-1,3); S.frame_set(F(FT)); h1=bonepos(US[0],"head",True); h0=bonepos(US[0],"head"); kn=np.array(h1+(h1-h0)*.10+Vector((0,-.02,0))); d_=co_-kn; r_=np.linalg.norm(d_,axis=1,keepdims=True)
-a_=r_*9; up_=kn+np.concatenate([np.cos(a_+d_[:,:1]*20)*.055,np.sin(a_+d_[:,:1]*20)*.055,(np.sin(a_*1.7)*.045)+.02],1)+d_*.10; low=np.clip((kn[2]-.10-co_[:,2:3])/.10,0,1); up_=np.where(low>0,up_*low+co_*(1-low),co_)
+z_=co_[:,2:3]; low=np.clip((kn[2]-.13-z_)/.20,0,1); low=low*low*(3-2*low); xc,yc=kn[0],np.array(h0)[1]-.125; an=(kn[2]-z_)*16; X_=(co_[:,:1]-xc)*.24; Y9=(co_[:,1:2]-yc)*.26; up_=np.concatenate([co_[:,:1]*(1-low)+(xc+X_*np.cos(an)-Y9*np.sin(an))*low,co_[:,1:2]*(1-low)+(yc+X_*np.sin(an)+Y9*np.cos(an))*low,z_+.03*low],1)   # before: one twisted rope of hair
 jo.shape_key_add(name="b"); K=jo.shape_key_add(name="up"); K.data.foreach_set("co",up_.astype(np.float32).ravel())
 for f in range(1,N+1): t=(f-1)/FPS; q_=max(0,(t-FT)/.42); K.value=1-min(1,q_*q_) if q_<1 else .07*math.sin((q_-1)*7)*math.exp(-2.4*(q_-1)); K.slider_min=-1; K.keyframe_insert("value",frame=f)
 dhotiback(u,US[0],f=10); drops(30,lambda t:(UX+.12*math.sin(t*37),UY-.15,1.55+.1*math.sin(t*11)),lambda q:(q.gauss(0,.5),-.3,q.uniform(.0,.7)),FT+.3,1.8,.0,seed=5,me=drop(.006)); mark([0])
@@ -51,14 +50,14 @@ fl=lathe("body",[(.001,.150),(.05,.152),(.056,.176),(.066,.196),(.0785,.2030),(.
 A3=Actor(US[3],ground=.0); h3l,h3r=empty("H3L"),empty("H3R"); A3.grip("l",h3l); A3.grip("r",h3r); A3.curl("l",30); A3.curl("r",30)
 for f in range(1,N+1):
     t=(f-1)/FPS-t0(3); k=tr(t,(-.1,0),(.7,1)); z=LZ+.10*(1-k)+.003*math.sin(t*5); c_=(MX,MY+.10*(1-k),z); at(l3,f,c_,(1.5*math.sin(t*4),1.5*math.cos(t*3.3),200)); at(h3l,f,(c_[0]+.155,c_[1]+.075,z+.045)); at(h3r,f,(c_[0]-.155,c_[1]+.075,z+.045)); w=math.sin(t*1.8)
-    A3.pose(f,MX,MY+.52,0,drop=.42,hip=.10,feet=((-.24,.02,62),(-.27,.02,62)),bend=(12,12+w,8),neck=8,head=(14,0,0),armL=(40,34,-60,20),armR=(40,34,-60,20),spread=10)
-jata_down(u,US[3],f=mid(3),front=.42,length=.44); dhotiback(u,US[3],f=mid(3),front=True)
+    A3.pose(f,MX,MY+.60,0,drop=.42,hip=.10,feet=((-.24,.02,62),(-.27,.02,62)),bend=(7,7+w,4),neck=3,head=(5,0,0),armL=(40,34,-60,20),armR=(40,34,-60,20),spread=10)
+jata_down(u,US[3],f=mid(3),front=.30,length=.34); dhotiback(u,US[3],f=mid(3),front=True)
 B=Actor(VS,ground=.0); hv,hw=empty("HV"),empty("HW"); B.grip("r",hv); B.grip("l",hw); B.curl("r",24); B.curl("l",24)
 for f in range(1,N+1): t=(f-1)/FPS-t0(3); k=tr(t,(.75,0),(1.7,1)); q9=.010*math.sin(t*13); at(hv,f,(MX+.24-.07*k,MY-.36+.20*k,LZ-.02+.05*k+q9)); at(hw,f,(MX-.24+.07*k,MY-.36+.20*k,LZ-.02+.05*k-q9)); B.pose(f,MX,MY-.80,180,spread=9,drop=.74,feet=((.46,0,0),(.42,0,0)),bend=(8+4*k,8+4*k,6),neck=2,head=(4,0,0),armL=(38,48,-40,14),armR=(38,48,-40,14))
 drops(26,lambda t:(MX+.086*math.cos(t*41),MY+.086*math.sin(t*41),LZ+.205),lambda q:(q.gauss(0,.08),q.gauss(0,.08),0),7.3,9.2,.0,seed=12,me=drop(.0042),spread=.003); drape(v,VS,f=mid(3)); mark([3])
 fill((MX-1.6,MY-1.6,1.9),(MX,MY,.8),22,1.2,(1,.93,.82),spans=[3]); fill((-1.4,-1.0,2.0),(0,1.1,1.6),20,1.2,(1,.92,.80),spans=[0])
 camera([(46,2.8,(UX+.55,UY-1.95,1.72),(UX,UY,1.74),(UX+.38,UY-1.75,1.70),(UX,UY,1.66)),
-        (55,3.5,(.62,-.92,.34),(.03,-.03,.13),(.50,-.70,.20),(.06,-.05,.075)),
+        (42,3.8,(.60,-1.02,.40),(.02,-.02,.27),(.46,-.78,.24),(.05,-.04,.15)),
         (38,3.6,(-.55,-2.6,.55),(.30,.6,.92),(-.45,-2.75,.60),(.30,-.6,.90)),
         (52,2.8,(MX-.95,MY-.55,1.42),(MX,MY+.02,.90),(MX-.72,MY-.46,1.26),(MX,MY,.885))],shake=.003)
 save(US+[VS,l3,hv,hw,h3l,h3r],exposure=-.08)
