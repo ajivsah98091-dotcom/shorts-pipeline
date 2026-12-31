@@ -11,3 +11,4 @@
 03 open
 09 open
 10 POSTED slot=2026-12-28 title="मूर्ति के अंदर से निकली असली मूर्ति!" job=mm-10-r1 post=490947581 ep=3 url=https://www.youtube.com/shorts/HC0-8N0Bjjk
+12 SCHEDULED run=chat slot=2027-01-12 job=mm12-final-r2 ep=6 post=496106455 title="भीष्म ने रेशम का तकिया क्यों ठुकराया?" insta=scheduled

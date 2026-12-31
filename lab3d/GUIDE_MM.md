@@ -60,3 +60,9 @@ Almost never here. Rules in lab3d/GUIDE.md, section MAPS. Never a map with moder
 ## New tools (2026-12-30, story 04)
 - `lab3d/hanuman3d.py`: `hanu()` = Hanuman from behind with real fur and hands that grip (his feet hang 4 cm above his root: set root z to -FT as in scene.py of story 04), `bighand()` for close pictures (furry or human), `pearl`, `half`, `psim` (falling pearls with physics and the moments of the hits), `fly`, `man`/`putman` (a whole court for little memory, heads turn).
 - `rays`, `raymat`, `rimglow` in lab3d/ep/mm_04_hanuman_pearls/scene.py: soft rays of light, holy figures as shining silhouettes without faces. The green marble hall belongs to story 04: use another place and colour next time.
+
+## Picture stories (since 2026-12-31, first: 12, the pillow of arrows; Ajiv saw it, "Use 11 labs audio", "Bg music?", "Okay go on")
+Only in a chat with Ajiv, never in a scheduled run; the daily stories stay 3D. Still pictures from Higgsfield, only free ones (soul_cinematic, 9:16, use_free_gens true, one at a time, 0 credits), set in motion by `lab3d/pics3d.py` (figure apart from the background, flying pieces, arrows that strike, dust); film list = `film.py` in the episode, all times come from words.json, so another voice needs no new work. Then comp3d.py (captions, real sounds), music with `lab3d/long_music.py` and `<kit folder>/music/cues.json`. Model for the runner: jobs/mm12-final-r2.sh.
+Look at every picture for wrong signs: Yama came with a trident (Shiva's) and got a mace; arrows in the ground have feathers up; the number of arrows must fit the text. First a free test voice (`kit/voice_kokoro_hi.py`, only for previews), he watches, then one ElevenLabs take.
+Story 12 is on Instagram mythical__minds77 too (now connected to brand 9335946). To learn: compare its first 3 s and shares on 2027-01-14 with the 3D stories.
+Makar Sankranti 2027 is on 15 January in India: story 09 must not say "today" on the 14th.
