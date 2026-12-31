@@ -72,7 +72,7 @@ def wrap(b,rig,name,bones,off,m,zmin=None,zmax=None,folds=.012,freq=38,extra=Non
         G={g.group:g.weight for g in v.groups}
         if body is not None and body not in G: continue
         w=[(x,gi[k]) for k,x in G.items() if gi[k] in bn]
-        if w and max(w)[1] in bones and (zmin is None or co_[v.index].z>zmin) and (zmax is None or co_[v.index].z<zmax): ok.add(v.index)
+        if w and max(w)[1] in bones and (zmin is None or co_[v.index].z>zmin) and (zmax is None or co_[v.index].z<zmax) and (extra is None or extra(co_[v.index])): ok.add(v.index)
     F=[tuple(p.vertices) for p in b.data.polygons if all(i in ok for i in p.vertices)]; use=sorted({i for f in F for i in f}); ix={i:k for k,i in enumerate(use)}
     me=bpy.data.meshes.new(name); me.from_pydata([co_[i] for i in use],[],[tuple(ix[i] for i in f) for f in F]); me.update(); o=obj(name,me,m); o.parent=rig; o.matrix_parent_inverse=Matrix(); o.matrix_basis=b.matrix_basis.copy(); o.matrix_parent_inverse=b.matrix_parent_inverse.copy()
     k=1/max(1e-6,rig.scale[0]); NN=[v.normal.copy() for v in me.vertices]
@@ -87,7 +87,7 @@ def wrap(b,rig,name,bones,off,m,zmin=None,zmax=None,folds=.012,freq=38,extra=Non
     t=bpy.data.textures.new(name,"MARBLE"); t.noise_scale=.055; t.turbulence=6; e=bpy.data.objects.new(name+"T",None); C.objects.link(e); e.scale=(.5,.5,2.6); e.rotation_euler=(.12,.2,0)
     d=o.modifiers.new("f","DISPLACE"); d.texture=t; d.strength=folds; d.mid_level=.35; d.texture_coords="LOCAL"
     a=o.modifiers.new("a","ARMATURE"); a.object=rig; so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.004; 
-    hid=[i for i in use if (zmin is None or co_[i].z>zmin+low) and (zmax is None or co_[i].z<zmax-.16)]; g=b.vertex_groups.new(name="hid_"+name); g.add(hid,1,"REPLACE"); mk=b.modifiers.new("hid_"+name,"MASK"); mk.vertex_group=g.name; mk.invert_vertex_group=True; print("WRAP",name,len(use)); return o
+    hid=[i for i in use if (zmin is None or co_[i].z>zmin+low) and (zmax is None or co_[i].z<zmax-.16) and (extra is None or all(extra(co_[i]+Vector(q_)) for q_ in((.05,0,0),(-.05,0,0),(0,0,.05),(0,0,-.05))))]; g=b.vertex_groups.new(name="hid_"+name); g.add(hid,1,"REPLACE"); mk=b.modifiers.new("hid_"+name,"MASK"); mk.vertex_group=g.name; mk.invert_vertex_group=True; print("WRAP",name,len(use)); return o
 def hills(y,h,col,seed=1,w=500):
     """soft far hills"""
     n=160; v=[];f=[]

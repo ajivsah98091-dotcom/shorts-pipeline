@@ -118,3 +118,39 @@ def jata_down(b,r,f=1,n=260,front=.0,length=.50,seed=70):
     bpy.context.view_layer.update(); W=(r.matrix_world@r.pose.bones["head"].matrix)
     for x in(o,s_): M=x.matrix_world.copy(); k_=x.constraints.new("CHILD_OF"); k_.target=r; k_.subtarget="head"; k_.inverse_matrix=W.inverted()
     print("JATA",tuple(round(z,2) for z in c)); return o
+
+def palm(x,y,h=8,seed=1,z=0):
+    """toddy palm: tall trunk, round crown of fans"""
+    q=random.Random(seed); L=smooth_line([Vector((.25*math.sin(i*.5+seed)*i/6,.1*i/6,h*i/6)) for i in range(7)],4); v,f=tube(L,lambda s:.16*(1-.35*s)*(1+.06*math.sin(s*160)),9); me=bpy.data.meshes.new("pt"); me.from_pydata(v,[],f); o=obj("palmtrunk",me,WOOD); o.location=(x,y,z); T=L[-1]; V_=[];F_=[]
+    for i in range(34):
+        a=q.uniform(0,6.28); e=q.uniform(-.7,1.2); d=Vector((math.cos(a)*math.cos(e),math.sin(a)*math.cos(e),math.sin(e))); c=T+d*.75; up=d.cross(Vector((0,0,1))).normalized(); w=up.cross(d)
+        for k in range(17): b=(k-8)/8*1.25; u=(d*math.cos(b)+up*math.sin(b)).normalized(); t=u.cross(w).normalized(); l=.80*(1-.22*abs(b)); n=len(V_); V_+=[c,c+u*l*.6+t*.035,c+u*l+Vector((0,0,-.10)),c+u*l*.6-t*.035]; F_.append((n,n+1,n+2,n+3))
+    me=bpy.data.meshes.new("pf"); me.from_pydata(V_,[],F_); l=obj("fans",me,pm("fan",(.07,.10,.03),.55),smooth=False); l.location=(x,y,z); return o
+def hut(x,y,w=4,d=3,h=1.9,seed=1,rh=1.3,z=0):
+    slab("hut",MUD,x-w/2,x+w/2,y-d/2,y+d/2,z-.3,z+h,cell=.35,amp=.05,seed=seed); roof(x-w/2,x+w/2,y-d/2,y+d/2,z+h+.05,rh,seed=seed,n=500)
+    for sy in(-1,1): slab("hdoor",pm("dark",(.012,.009,.007),.9),x-.42+.3*(seed%3-1),x+.42+.3*(seed%3-1),y+sy*(d/2+.035)-.03,y+sy*(d/2+.035)+.03,0,1.62,cell=2,amp=0,bev=.01)
+def front():
+    """the village in front of the courtyard (seen when the camera looks towards -Y)"""
+    slab("gnd",FLO_,-80,80,-120,-7,-.4,-.035,cell=8,bev=0)
+    for a in((-7.5,-13,5,3.4,1.9,3),(6.8,-15,4.4,3.4,2.0,4),(-1.8,-23,5,3.6,2.0,5),(-16,-22,5,3.6,2,6),(14,-26,5,3.6,2,7),(5,-33,5,4,2,8)): hut(*a[:5],seed=a[5])
+    for i,(x,y,h) in enumerate(((-11,-17,8),(3.0,-20,7),(11,-20,9),(-5,-30,10),(17,-34,11),(-20,-32,11),(-27,-24,9),(26,-27,9),(1,-42,12))): leafy(x,y,h,seed=60+i,n=6000,leaf=.14)
+    for i,(x,y,h) in enumerate(((-3.6,-19,9),(8.8,-24,10),(-13,-28,11),(20,-22,10))): palm(x,y,h,seed=i+1)
+shawlm=ph.tex(["rough_linen","cotton_jersey"],.35,tint=(1.0,.92,.78),name="shawl"); shawlm.use_fake_user=True
+def bunhair(b,r,f=1,seed=5):
+    """hair combed back into a small knot, fixed to the head"""
+    S.frame_set(f); h0=bonepos(r,"head"); h1=bonepos(r,"head",True); ax_=(h1-h0).normalized(); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=-(fw-ax_*fw.dot(ax_)).normalized(); sd=ax_.cross(bk); c=h0+(h1-h0)*.60+bk*.012; q=random.Random(seed); V_=[];F_=[]; kn=(ax_*.78+bk*.62).normalized()
+    def add(P,r0,k=4):
+        v,fc=tube(smooth_line(P,k),lambda s:r0*(1-.3*s),5); n=len(V_); V_.extend(v); F_.extend([tuple(n+x for x in g) for g in fc])
+    for i in range(420):
+        a=q.uniform(-math.pi,math.pi); el=q.uniform(-.55,.5) if abs(a)<1.7 else q.uniform(.45,.62); d=(ax_*el+(bk*math.cos(a)+sd*math.sin(a))*math.sqrt(1-el*el)).normalized(); R=q.uniform(.099,.106); add([c+(d.lerp(kn,u)).normalized()*(R+.004*u) for u in(0,.25,.5,.75,1)],q.uniform(.0022,.0040))
+    K=c+kn*.128
+    for i in range(110): e1=Vector((q.gauss(0,1),q.gauss(0,1),q.gauss(0,1))).normalized(); e2=e1.cross(kn).normalized(); r_=q.uniform(.018,.034); add([K+(e1*math.cos(w)+e2*math.sin(w))*r_ for w in(0,1,2,3,4,5)],.0030,3)
+    me=bpy.data.meshes.new("bun"); me.from_pydata(V_,[],F_); o=obj("bun",me,hairm); bpy.context.view_layer.update(); W=(r.matrix_world@r.pose.bones["head"].matrix); k_=o.constraints.new("CHILD_OF"); k_.target=r; k_.subtarget="head"; k_.inverse_matrix=W.inverted(); return o
+def poet(name="POET"):
+    """Vidyapati in 3D: only from behind, in the shade or far away (his face is the picture poet_1). White dhoti, cream shawl over the left shoulder"""
+    b,r=man(name,age=.62,weight=.56,muscle=.5,height=.5,tone=(.62,.70,.72),rough=.52,once=True)
+    wrap(b,r,"pdhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.036,shawlm,folds=.016,zmin=.20,zmax=1.10,low=.17)
+    wrap(b,r,"pshawl",{"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","upperarm_l","neck_01"},.030,shawlm,folds=.018,zmin=.98,zmax=1.52,extra=lambda c:c.z<1.40+1.25*(c.x+.10)); return b,r
+def fixto(o,r,bone):
+    """o keeps its place on a bone from the present picture on"""
+    bpy.context.view_layer.update(); W=(r.matrix_world@r.pose.bones[bone].matrix); k_=o.constraints.new("CHILD_OF"); k_.target=r; k_.subtarget=bone; k_.inverse_matrix=W.inverted()
