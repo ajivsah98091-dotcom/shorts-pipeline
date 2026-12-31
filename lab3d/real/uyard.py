@@ -105,7 +105,7 @@ def rotis(x,y,z=.012):
         for k in range(9): rr=.108*k/8; V_+=[(rr*(1+.03*math.sin(a*3+i))*math.cos(a),rr*(1+.03*math.sin(a*2+i))*math.sin(a),.006*noise.noise(Vector((rr*22*math.cos(a),rr*22*math.sin(a),i*5)))+.004*(1-k/8)) for a in [2*math.pi*j/m_ for j in range(m_)]]
         F_=[(k*m_+j,(k+1)*m_+j,(k+1)*m_+(j+1)%m_,k*m_+(j+1)%m_) for k in range(8) for j in range(m_)]; me=bpy.data.meshes.new("roti"); me.from_pydata(V_,[],F_); o=obj("roti",me,breadm); o.location=(x+dx,y+dy,z+dz); so=o.modifiers.new("s","SOLIDIFY"); so.thickness=.006
 def ugna(name="UGNA"):
-    b,r=man(name,age=.5,weight=.42,muscle=.78,height=.6,tone=(.13,.095,.066),rough=.52,once=True); dh=wrap(b,r,"dhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.034,cot,folds=.016,zmin=.27,zmax=1.12,low=.17); return b,r
+    b,r=man(name,age=.5,weight=.42,muscle=.78,height=.6,tone=(.105,.090,.072),rough=.52,once=True); dh=wrap(b,r,"dhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.034,cot,folds=.016,zmin=.27,zmax=1.12,low=.17); return b,r
 def jata_down(b,r,f=1,n=260,front=.0,length=.50,seed=70):
     """matted wet hair hanging down his back and shoulders, fixed to the head (pose at picture f). front 0..1 = part of the locks in front of the face"""
     S.frame_set(f); h0=bonepos(r,"head"); h1=bonepos(r,"head",True); ax_=(h1-h0).normalized(); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=-(fw-ax_*fw.dot(ax_)).normalized(); sd=ax_.cross(bk); c=h0+(h1-h0)*.60+bk*.012; q=random.Random(seed); V_=[];F_=[]
@@ -154,3 +154,11 @@ def poet(name="POET"):
 def fixto(o,r,bone):
     """o keeps its place on a bone from the present picture on"""
     bpy.context.view_layer.update(); W=(r.matrix_world@r.pose.bones[bone].matrix); k_=o.constraints.new("CHILD_OF"); k_.target=r; k_.subtarget=bone; k_.inverse_matrix=W.inverted()
+
+def dhotiback(b,r,f=1,m=None):
+    """makes the wrapped cloth a dhoti seen from behind: rolled waist and the pleated end tucked in at the back"""
+    m=m or cot; S.frame_set(f); p=bonepos(r,"pelvis"); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=Vector((-fw.x,-fw.y,0)).normalized(); sd=Vector((0,0,1)).cross(bk); R_=[]
+    for dz,o_,w in((.062,.150,.055),(.02,.178,.062),(-.09,.205,.075),(-.20,.200,.088),(-.34,.180,.10),(-.50,.165,.115)): c=p+bk*o_+Vector((0,0,dz)); R_.append((tuple(c-sd*w),tuple(c+sd*w)))
+    a=pleats("bpleat",R_,m,k=6,depth=.011)
+    L=smooth_line([p+sd*(.172*math.cos(q))+bk*(.012+.135*math.sin(q))+Vector((0,0,.066+.008*math.sin(q*3+1))) for q in [i*2*math.pi/16 for i in range(17)]],4); v_,f_=tube(L,lambda s_:.016+.004*math.sin(s_*31)+.003*math.sin(s_*77),10); me=bpy.data.meshes.new("roll"); me.from_pydata(v_,[],f_); o=obj("roll",me,m)
+    fixto(a,r,"pelvis"); fixto(o,r,"pelvis"); return a,o
