@@ -1,0 +1,15 @@
+Video checked: releases/download/10k-19-r1/final.mp4
+result=PASS, QA3D PASS: yes (50.0 s, words matched 0.99, voice shift 0 ms); the recorded voice is unchanged (49.6 s)
+Opening: vault door swings open, the wheel rolls out by 1 s, shows its cut side at 2 s, visitor holds her nose, mouse at 3 s; clear without sound
+Paper headline from the first picture, gone before the first cut; it covers no face (head_y 285)
+Captions and label: readable, spelled right, inside the picture, on their words
+Voice in sync: yes
+Nothing pops, vanishes, flickers or floats: checked in every 6th picture, two pictures per second and motion.jpg, LOOK AT: nothing unusual
+Cuts on the new idea: yes, 22 cuts
+No broken or unintended objects: yes
+No brands, real people, flags, weapons, copied banknotes: yes, no bank name, no seal on the rind, money is our own design
+Every sentence has its picture: yes
+Claims in facts.md: half a million wheels, at least a year, cleaned, turned, hammered, sold if not paid
+Caption: values differ by source, cheese is in the bank's warehouses: both in
+Look compared with 10k_26 and 3d-07: at least as rich, 8 places, no empty studio
+Sound: 134 real sounds, no music; a few quiet steps are hard to hear, not important
