@@ -47,28 +47,28 @@ for f in range(1,N+1):
     t=(f-1)/FPS-12.25; a=88+5*math.sin(t*2); l4.rotation_mode="XYZ"; R_=Euler((0,math.radians(-a),.0)).to_matrix(); l4.location=lip-R_@Vector((-.074,0,.200)); l4.rotation_euler=R_.to_euler(); l4.keyframe_insert("location",frame=f); l4.keyframe_insert("rotation_euler",frame=f)
 [stream("s4%d"%i,JX-.03+dx,JY+dy,r,.935,.50,i*3.1,a) for i,(dx,dy,r,a) in enumerate(((0,0,.015,.016),(-.012,.010,.007,.010),(.008,-.012,.006,.009)))]
 drops(40,lambda t:(JX-.03,JY,.60),lambda q:(q.gauss(0,.30),q.gauss(0,.30),q.uniform(.4,1.2)),12.2,N/FPS,.0,seed=3,me=drop(.0032))
-A4=Actor(U4,ground=.0); h4=empty("H4",lip+Vector((.175,.10,-.02))); h5=empty("H5",lip+Vector((.24,.02,-.13))); A4.grip("l",h4); A4.grip("r",h5); A4.curl("l",40); A4.curl("r",40)
+A4=Actor(U4,ground=.0); cc=lip+Vector((.105,0,.075)); h4=empty("H4",cc+Vector((.085,-.135,-.03))); h5=empty("H5",cc+Vector((.085,.135,-.03))); A4.grip("l",h4); A4.grip("r",h5); A4.curl("l",30); A4.curl("r",30)
 for f in range(1,N+1): t=(f-1)/FPS; w=math.sin(t*2); A4.pose(f,JX+.62,JY+.16,-78,drop=.10,bend=(10,12+w,12),neck=14,head=(16,0,0),armL=(40,36,-66,20),armR=(40,36,-60,20))
-jata_down(u,U4,f=mid(4),front=.25); dhotiback(u,U4,f=mid(4)); mark([4])
+jata_down(u,U4,f=mid(4),front=.25); dhotiback(u,U4,f=mid(4)); dhotiback(u,U4,f=mid(4),front=True); mark([4])
 # ---- 5: fire wood on his shoulder
 walk.walk(U5,N,speed=.95,x0=-.35,y0=-2.9+.95*13.94,face=0,step=.55,lean=6,amp=.6); W5=Actor(U5)
 for f in range(1,N+1): W5.rot("upperarm_r",f,(walk.Y,30),(walk.X,-128)); W5.rot("lowerarm_r",f,(walk.X,-50)); W5.rot("neck_01",f,(walk.X,10),(walk.Y,-10))
-W5.curl("r",50); jata_down(u,U5,f=mid(5),front=.2); dhotiback(u,U5,f=mid(5)); S.frame_set(mid(5)); s5=bonepos(U5,"upperarm_r"); bn=bundle(); bn.location=s5+Vector((.05,.03,.20)); bn.rotation_euler=(0,math.radians(-6),math.radians(68)); fixto(bn,U5,"spine_03"); mark([5])
+W5.curl("r",50); jata_down(u,U5,f=mid(5),front=.2); dhotiback(u,U5,f=mid(5)); dhotiback(u,U5,f=mid(5),front=True); S.frame_set(mid(5)); s5=bonepos(U5,"upperarm_r"); bn=bundle(22,1.15,.105); bn.location=s5+Vector((-.05,.02,.155)); bn.rotation_euler=(0,math.radians(-6),math.radians(68)); fixto(bn,U5,"spine_03"); h9=empty("H9",(-.27,-.10,.09),bn); W5.grip("r",h9); mark([5])
 # ---- 6: green fodder for the cow
 KX,KY=-3.9,-4.1; cow(KX,KY,rot=-62,eat=[(14.3,1),(15.1,.55),(15.8,.95)]); hx,hy=KX-1.12*math.sin(math.radians(62)),KY-1.12*math.cos(math.radians(62)); q=random.Random(4); G=[]
 for i in range(650): x,y=hx+q.gauss(-.05,.20),hy+q.gauss(0,.18); a=q.uniform(0,6.28); l=q.uniform(.12,.34); z=q.uniform(.02,.26)*max(.1,1-math.hypot(x-hx,y-hy)*2); G.append(((x,y,z),(x+l*.5*math.cos(a),y+l*.5*math.sin(a),z+q.uniform(.02,.10)),(x+l*math.cos(a),y+l*math.sin(a),z+q.uniform(-.02,.03))))
 strands("grass",leafm,[[(a,b,max(.012,c)) for a,b,c in g] for g in G],.0042)
 A6=Actor(U6,ground=.0); h6=T("H6",6,[(0,hx+.30,hy-.35,.55),(14.4,hx+.30,hy-.35,.55),(15.0,hx+.14,hy-.16,.30),(15.4,hx+.14,hy-.16,.30),(15.9,hx+.3,hy-.3,.5)]); A6.grip("l",h6); A6.curl("l",40); A6.curl("r",30)
 for f in range(1,N+1): A6.pose(f,hx+.62,hy-.62,135,drop=.42,hip=.10,feet=((-.24,.02,62),(-.27,.02,62)),bend=(20,18,16),neck=8,head=(6,0,0),armL=(34,50,-30,12),armR=(40,30,-60,20),spread=10)
-jata_down(u,U6,f=mid(6),front=.2); dhotiback(u,U6,f=mid(6)); mark([6])
+jata_down(u,U6,f=mid(6),front=.2); dhotiback(u,U6,f=mid(6)); S.frame_set(F(15.2)); hp=bonepos(U6,"middle_01_l"); q=random.Random(8); hg=strands("hg",leafm,[((q.gauss(0,.015)-.10*c_x,q.gauss(0,.015)-.10*c_y,q.gauss(0,.02)),(0+q.gauss(0,.012),q.gauss(0,.012),.0),(.17*c_x+q.gauss(0,.04),.17*c_y+q.gauss(0,.04),-.09+q.gauss(0,.05))) for c_x,c_y in [(math.cos(w),math.sin(w)) for w in [q.gauss(3.6,.35) for _ in range(70)]]],.0036); hg.location=hp+Vector((0,0,-.03)); fixto(hg,U6,"hand_l"); mark([6])
 sunny(-62,30,e=7.0,col=(1,.85,.66),sky=.75)
-fill((X0+1.4,Y0-1.6,1.7),(X0,Y0-.3,1.2),14,1.2,(1,.90,.78),spans=[0]); fill((-1.4,2.6,1.9),(-.02,1.7,1.2),12,1.2,(1,.74,.48),spans=[1])
+fill((X0+1.4,Y0-1.6,1.7),(X0,Y0-.3,1.2),14,1.2,(1,.90,.78),spans=[0]); fill((-1.4,2.6,1.9),(-.02,1.7,1.2),45,1.2,(1,.74,.48),spans=[1])
 wx=-.35
 camera([(52,2.8,(X0+.30,Y0-1.75,1.26),(X0+.03,Y0-.30,1.03),(X0+.20,Y0-1.55,1.20),(X0+.03,Y0-.32,1.01)),
         (46,2.6,(.95,-1.95,1.72),(.02,-.4,1.66),(.72,-1.75,1.76),(.02,-.3,1.68)),
         (42,3.2,(QX-.85,QY-1.05,.62),(QX-.06,QY+.02,.22),(QX-.62,QY-.86,.54),(QX-.06,QY,.20)),
-        (34,4.0,(1.25,-6.1,.62),(.1,-3.6,.95),(1.0,-4.9,.70),(.0,-1.6,1.00)),
+        (34,4.0,(1.25,-6.1,.62),(.1,-3.6,1.12),(1.0,-4.9,.70),(.0,-1.6,1.00)),
         (50,2.8,(JX-1.15,JY-1.05,1.02),(JX+.06,JY,.80),(JX-.98,JY-.95,.98),(JX+.05,JY,.78)),
         (38,3.6,(-2.55,-4.7,1.25),(wx,-2.7,1.42),(-2.25,-4.7,1.22),(wx,-3.5,1.42)),
-        (50,2.0,(hx+.35,hy-2.35,.80),(hx+.10,hy-.12,.46),(hx+.10,hy-2.15,.72),(hx+.10,hy-.12,.44))],shake=.004)
+        (50,2.0,(hx+.35,hy-2.35,.80),(hx-.06,hy-.12,.50),(hx+.10,hy-2.15,.72),(hx-.06,hy-.12,.48))],shake=.004)
 save([ur,vr,U1,V1,V2,U3,U4,U5,U6,PL,l4],exposure=.0)
