@@ -9,6 +9,11 @@ def fill(im,m,r=61):
     """the place behind a figure, filled from its edges"""
     k=6; s=cv2.resize(im,None,fx=1/k,fy=1/k,interpolation=cv2.INTER_AREA); q=cv2.dilate(cv2.resize(m,(s.shape[1],s.shape[0])),np.ones((max(3,r//k),)*2)); f=cv2.inpaint((s*255).astype(np.uint8),(q>.03).astype(np.uint8),6,cv2.INPAINT_TELEA).astype(np.float32)/255; f=cv2.GaussianBlur(f,(0,0),2.2); f=cv2.resize(f,(im.shape[1],im.shape[0]),interpolation=cv2.INTER_CUBIC)
     n=np.random.default_rng(3).normal(0,.012,im.shape[:2]).astype(np.float32); a=cv2.GaussianBlur(cv2.dilate((m>.03).astype(np.float32),np.ones((r//2,)*2)),(0,0),7)[...,None]; return im*(1-a)+(f+n[...,None])*a
+def patch(im,m,shift=210,g=15):
+    """like fill, for thin things on earth or sky: soft colours from the edges, fine grain copied from beside it"""
+    q=cv2.dilate((m>.05).astype(np.uint8),np.ones((g,g))); s=cv2.resize(im,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); f=cv2.inpaint((s*255).astype(np.uint8),cv2.resize(q,(s.shape[1],s.shape[0]),interpolation=cv2.INTER_NEAREST),5,cv2.INPAINT_TELEA).astype(np.float32)/255; f=cv2.resize(f,(im.shape[1],im.shape[0]),interpolation=cv2.INTER_CUBIC); h=im-cv2.GaussianBlur(im,(0,0),9); qq=q.astype(np.float32); d=np.zeros_like(im); left=np.ones(im.shape[:2],np.float32)
+    for k in (shift,-shift,2*shift,-2*shift,shift//2,-shift//2): v=np.roll(h,k,1); ok=left*(1-np.roll(qq,k,1)); d+=v*ok[...,None]; left-=ok
+    a=cv2.GaussianBlur(qq,(0,0),3)[...,None]; return im*(1-a)+(cv2.GaussianBlur(f,(0,0),5)+d)*a
 class Film:
     def __init__(s,D,sec): s.D=D; s.n=int(round(sec*FPS)); s.S=[]; s.C={}
     def pic(s,n):
@@ -48,7 +53,7 @@ def strikes(im,segs,times,fly=.13,dist=1500):
     """arrows that hit the ground: segs = [((x,y) feather end,(x,y) tip)] in the picture; before their time they are gone, then they fly in along their own line"""
     M=[]; yy,xx=np.mgrid[0:2048,0:1152].astype(np.float32)
     for (ax,ay),(bx,by) in segs: L=math.hypot(bx-ax,by-ay); dx,dy=(bx-ax)/L,(by-ay)/L; p=(xx-ax)*dx+(yy-ay)*dy; d=np.abs((xx-ax)*dy-(yy-ay)*dx); m=np.where((p>-14)&(p<L+6)&((d<15)|((p>20)&(p<L*.30)&(d<78))),1,0).astype(np.float32); M.append((m,dx,dy))
-    U=np.clip(sum(m for m,_,_ in M),0,1); bg=fill(im,cv2.dilate(U,np.ones((25,25))),45); diff=np.abs(im-bg).max(2); key=np.clip((diff-.05)/.10,0,1); S=[(cv2.GaussianBlur(m*np.where(m>0,key,0),(0,0),.8),dx,dy) for m,dx,dy in M]
+    U=np.clip(sum(m for m,_,_ in M),0,1); bg=patch(im,U); diff=np.abs(im-bg).max(2); key=np.clip((diff-.05)/.10,0,1); S=[(cv2.GaussianBlur(m*np.where(m>0,key,0),(0,0),.8),dx,dy) for m,dx,dy in M]
     def draw(F,t,u,c):
         o=bg.copy()
         for (a,dx,dy),ts in zip(S,times):
