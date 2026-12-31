@@ -24,3 +24,10 @@ def thorn(x,y,h=1.2,seed=1,n=520):
     o=strands("thorn",pm("thornm",(.16,.105,.062),.9),L,.0055*h); o.location=(x,y,0); V_=[];F_=[]
     for i in range(2600): P=q.choice(L); a=P[-1].lerp(P[-2],q.random()); u=Vector((q.gauss(0,1),q.gauss(0,1),q.gauss(0,1))).normalized(); w=u.cross(Vector((q.gauss(0,1),q.gauss(0,1),q.gauss(0,1)))).normalized(); s=q.uniform(.012,.026)*h; k=len(V_); V_+=[a,a+u*s*.5+w*s*.3,a+u*s*1.2,a+u*s*.5-w*s*.3]; F_.append((k,k+1,k+2,k+3))
     me=bpy.data.meshes.new("tlf"); me.from_pydata(V_,[],F_); l=obj("thornleaf",me,pm("tleaf",(.19,.17,.065),.7),smooth=False); l.parent=o; return o
+def fullota(name="LOTAF",em=0):
+    """the lota full to the brim: (lota, water material of the depth; key its Emission Strength for the Ganga glow)"""
+    l=lota(name,br); me=bpy.data.meshes.new("surf"); bm=bmesh.new(); bmesh.ops.create_grid(bm,x_segments=70,y_segments=70,size=.080); [bm.verts.remove(q_) for q_ in [q_ for q_ in bm.verts if q_.co.length>.0785]]; bm.to_mesh(me); bm.free(); sf=obj("surf",me,wat); wv=sf.modifiers.new("w","WAVE"); wv.height=.0045; wv.width=.016; wv.narrowness=80; wv.speed=.010; wv.time_offset=-200; sf.parent=l; sf.location=(0,0,.2035)
+    m=pm("deep_"+name,(.10,.16,.17),.08,Emission_Color=(.45,.78,1,1),Emission_Strength=em); fl=lathe("depth",[(.001,.150),(.040,.160),(.0515,.176),(.0545,.188),(.069,.1995),(.0755,.2030),(.001,.2030)],m,(0,0,0),n=48); fl.parent=l; return l,m
+def glow(m,keys):
+    s=m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+    for f in range(1,N+1): s.default_value=tr((f-1)/FPS,*keys); s.keyframe_insert("default_value",frame=f)
