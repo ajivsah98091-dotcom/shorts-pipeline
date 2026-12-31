@@ -46,7 +46,7 @@ walk.walk(US[2],N,speed=1.0,x0=.35,y0=1.55+1.0*5.5,face=0,step=.56,lean=4); A2=A
 drops(16,lambda t:(p.x-.10,p.y+.06-1.0*(t-(mid(2)-1)/FPS),p.z-.02),lambda q:(q.gauss(-.1,.12),-.9+q.gauss(0,.1),q.uniform(.1,.5)),5.5,7.2,.0,seed=9,me=drop(.0055)); mark([2])
 # 3 full to the brim, in front of the poet
 MX,MY=-3.2,-1.2; LZ=.70; l3=lota("LOTA3",br); me=bpy.data.meshes.new("surf"); bm=bmesh.new(); bmesh.ops.create_grid(bm,x_segments=70,y_segments=70,size=.080); [bm.verts.remove(q_) for q_ in [q_ for q_ in bm.verts if q_.co.length>.0785]]; bm.to_mesh(me); bm.free(); sf=obj("surf",me,wat); wv=sf.modifiers.new("w","WAVE"); wv.height=.0045; wv.width=.016; wv.narrowness=80; wv.speed=.010; wv.time_offset=-200; sf.parent=l3; sf.location=(0,0,.2035)
-fl=lathe("body",[(.001,.150),(.05,.152),(.056,.176),(.066,.196),(.0785,.2030),(.001,.2030)],pm("deep",(.10,.16,.17),.08),(0,0,0),n=48); fl.parent=l3; fl.scale=(1,1,.97)
+fl=lathe("body",[(.001,.150),(.040,.160),(.0515,.176),(.0545,.188),(.069,.1995),(.0755,.2030),(.001,.2030)],pm("deep",(.10,.16,.17),.08),(0,0,0),n=48); fl.parent=l3
 A3=Actor(US[3],ground=.0); h3l,h3r=empty("H3L"),empty("H3R"); A3.grip("l",h3l); A3.grip("r",h3r); A3.curl("l",30); A3.curl("r",30)
 for f in range(1,N+1):
     t=(f-1)/FPS-t0(3); k=tr(t,(-.1,0),(.7,1)); z=LZ+.10*(1-k)+.003*math.sin(t*5); c_=(MX,MY+.10*(1-k),z); at(l3,f,c_,(1.5*math.sin(t*4),1.5*math.cos(t*3.3),200)); at(h3l,f,(c_[0]+.155,c_[1]+.075,z+.045)); at(h3r,f,(c_[0]-.155,c_[1]+.075,z+.045)); w=math.sin(t*1.8)
