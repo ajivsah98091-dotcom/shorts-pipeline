@@ -23,7 +23,7 @@ gr=bpy.data.meshes.new("gr"); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subd
 seen={o.name for o in S.objects}; new=lambda:[o for o in S.objects if o.name not in seen]
 def mark(s):
     global seen; [only(o,s) for o in new() if o.parent is None or o.parent.name in seen]; seen={o.name for o in S.objects}
-u,ur=ugna(); U1,U3,U4,U5,U6=[twin(u,ur,"U%d"%i) for i in(1,3,4,5,6)]; A=Actor(U1,ground=.165); A.curl("l",24); A.curl("r",58)
+u,ur=ugna(); U1,U3,U4,U5,U6=[twin(u,ur,"U%d"%i) for i in(1,3,4,5,6)]; [only(q_,[k_]) for q_,k_ in((U1,1),(U3,3),(U4,4),(U5,5),(U6,6),(ur,99))]; seen={o.name for o in S.objects}; A=Actor(U1,ground=.165); A.curl("l",24); A.curl("r",58)
 for f in range(1,N+1):
     t=(f-1)/FPS-3.875; w=math.sin(t*1.7); la=tr(t,(.45,0),(.9,1),(1.9,.6),(2.4,0)); j=la*math.sin(t*22)
     A.pose(f,0,-.52,180,spread=-2.5,feet=((.05,0,5),(-.05,0,5)),drop=.02,bend=(2,1+.8*w,1-.5*j),side=.7*w,neck=4-3*la-.6*j,head=(6-13*la-.5*j,tr(t,(1.2,0),(1.5,13),(1.8,-11),(2.1,9),(2.5,0)),0),armL=(48-4*la,-4-32*tr(t,(1.2,0),(1.9,1)),-14-46*tr(t,(1.2,0),(1.9,1)),0),armR=(47,0,-14,8))
@@ -61,7 +61,6 @@ strands("grass",leafm,[[(a,b,max(.012,c)) for a,b,c in g] for g in G],.0042)
 A6=Actor(U6,ground=.0); h6=T("H6",6,[(0,hx+.30,hy-.35,.55),(14.4,hx+.30,hy-.35,.55),(15.0,hx+.14,hy-.16,.30),(15.4,hx+.14,hy-.16,.30),(15.9,hx+.3,hy-.3,.5)]); A6.grip("l",h6); A6.curl("l",40); A6.curl("r",30)
 for f in range(1,N+1): A6.pose(f,hx+.62,hy-.62,135,drop=.42,hip=.10,feet=((-.24,.02,62),(-.27,.02,62)),bend=(20,18,16),neck=8,head=(6,0,0),armL=(34,50,-30,12),armR=(40,30,-60,20),spread=10)
 jata_down(u,U6,f=mid(6),front=.2); dhotiback(u,U6,f=mid(6)); mark([6])
-only(ur,[])
 sunny(-62,30,e=7.0,col=(1,.85,.66),sky=.75)
 fill((X0+1.4,Y0-1.6,1.7),(X0,Y0-.3,1.2),14,1.2,(1,.90,.78),spans=[0]); fill((-1.4,2.6,1.9),(-.02,1.7,1.2),12,1.2,(1,.74,.48),spans=[1])
 wx=-.35
