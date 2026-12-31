@@ -1,0 +1,189 @@
+{
+ "cash_drawer": {
+  "about": "an old cash register opening with a bell",
+  "by": "C-V",
+  "files": "ov_cash_drawer",
+  "fit": 4.8,
+  "kind": "hit",
+  "licence": "CC0",
+  "link": "https://freesound.org/people/C-V/sounds/534066",
+  "source": "recording",
+  "title": "Cash Register.wav"
+ },
+ "cheer": {
+  "about": "a crowd cheering",
+  "by": "earshot (MIT)",
+  "files": "es_cheer",
+  "fit": 2.1,
+  "kind": "hit",
+  "licence": "own",
+  "link": "https://github.com/Leonxlnx/earshot",
+  "source": "made",
+  "title": "earshot"
+ },
+ "conch": {
+  "about": "a conch shell horn being blown",
+  "by": "earshot (MIT)",
+  "files": "es_conch",
+  "fit": 4.1,
+  "kind": "hit",
+  "licence": "own",
+  "link": "https://github.com/Leonxlnx/earshot",
+  "source": "made",
+  "title": "earshot"
+ },
+ "glasses_clink": {
+  "about": "two drinking glasses clinking together",
+  "by": "earshot (MIT)",
+  "files": "es_glasses_clink",
+  "fit": 4.2,
+  "kind": "hit",
+  "licence": "own",
+  "link": "https://github.com/Leonxlnx/earshot",
+  "source": "made",
+  "title": "earshot"
+ },
+ "keys": {
+  "about": "a bunch of keys jingling",
+  "by": "Joao_Janz",
+  "files": "ov_keys",
+  "fit": 5.2,
+  "kind": "hit",
+  "licence": "CC0",
+  "link": "https://freesound.org/people/Joao_Janz/sounds/485119",
+  "source": "recording",
+  "title": "Keys Jingling 2_3"
+ },
+ "market": {
+  "about": "a crowded outdoor market with voices",
+  "by": "earshot (MIT)",
+  "files": "es_market",
+  "fit": 4.1,
+  "kind": "run",
+  "licence": "own",
+  "link": "https://github.com/Leonxlnx/earshot",
+  "source": "made",
+  "title": "earshot"
+ },
+ "paper_tear": {
+  "about": "paper being torn",
+  "by": "earshot (MIT)",
+  "files": "es_paper_tear",
+  "fit": 4.2,
+  "kind": "hit",
+  "licence": "own",
+  "link": "https://github.com/Leonxlnx/earshot",
+  "source": "made",
+  "title": "earshot"
+ },
+ "restaurant": {
+  "about": "a busy restaurant with voices and cutlery",
+  "by": "earshot (MIT)",
+  "files": "es_restaurant",
+  "fit": 5.0,
+  "kind": "run",
+  "licence": "own",
+  "link": "https://github.com/Leonxlnx/earshot",
+  "source": "made",
+  "title": "earshot"
+ },
+ "ship_horn": {
+  "about": "a deep ship horn",
+  "by": "trezz77",
+  "files": "ov_ship_horn",
+  "fit": 4.5,
+  "kind": "hit",
+  "licence": "CC0",
+  "link": "https://freesound.org/people/trezz77/sounds/546528",
+  "source": "recording",
+  "title": "powerfull horn"
+ },
+ "stamp": {
+  "about": "a rubber stamp hitting paper on a desk",
+  "by": "earshot (MIT)",
+  "files": "es_stamp",
+  "fit": 3.0,
+  "kind": "hit",
+  "licence": "own",
+  "link": "https://github.com/Leonxlnx/earshot",
+  "source": "made",
+  "title": "earshot"
+ },
+ "switch": {
+  "about": "a light switch clicking",
+  "by": "Lightnessko",
+  "files": "ov_switch",
+  "fit": 3.1,
+  "kind": "hit",
+  "licence": "CC0",
+  "link": "https://freesound.org/people/Lightnessko/sounds/390327",
+  "source": "recording",
+  "title": "Light switch"
+ },
+ "temple_bell": {
+  "about": "a temple bell ringing",
+  "by": "earshot (MIT)",
+  "files": "es_temple_bell",
+  "fit": 2.0,
+  "kind": "hit",
+  "licence": "own",
+  "link": "https://github.com/Leonxlnx/earshot",
+  "source": "made",
+  "title": "earshot"
+ },
+ "train_horn": {
+  "about": "a train horn blowing",
+  "by": "L83",
+  "files": "ov_train_horn",
+  "fit": 5.4,
+  "kind": "hit",
+  "licence": "CC0",
+  "link": "https://freesound.org/people/L83/sounds/455157",
+  "source": "recording",
+  "title": "Train horn"
+ },
+ "train_inside": {
+  "about": "inside a moving train, rails clattering",
+  "by": "lolamadeus",
+  "files": "ov_train_inside",
+  "fit": 5.8,
+  "kind": "run",
+  "licence": "CC0",
+  "link": "https://freesound.org/people/lolamadeus/sounds/179350",
+  "source": "recording",
+  "title": "Steam Train In Motion 2 (from inside).wav"
+ },
+ "train_pass": {
+  "about": "a train passing by on rails",
+  "by": "Sandermotions",
+  "files": "ov_train_pass",
+  "fit": 4.8,
+  "kind": "hit",
+  "licence": "CC0",
+  "link": "https://freesound.org/people/Sandermotions/sounds/530296",
+  "source": "recording",
+  "title": "Train passing at high speed"
+ },
+ "train_station": {
+  "about": "a busy train station hall with people",
+  "by": "hyderpotter",
+  "files": "ov_train_station",
+  "fit": 5.3,
+  "kind": "run",
+  "licence": "CC0",
+  "link": "https://freesound.org/people/hyderpotter/sounds/245047",
+  "source": "recording",
+  "title": "Victoria Train Station Announcement and Ambience"
+ },
+ "washing_machine": {
+  "about": "a washing machine running",
+  "by": "earshot (MIT)",
+  "files": "es_washing_machine",
+  "fit": 3.8,
+  "kind": "run",
+  "licence": "own",
+  "link": "https://github.com/Leonxlnx/earshot",
+  "source": "made",
+  "title": "earshot"
+ }
+}
