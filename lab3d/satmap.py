@@ -19,7 +19,7 @@ SRC=dict(s2=("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z
  us=("https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",16,"Imagery: USGS The National Map"))
 def merc(lon,lat): s=math.sin(math.radians(max(-85.05,min(85.05,lat)))); return (lon+180)/360,.5-math.log((1+s)/(1-s))/(4*math.pi)
 def _font(sz):
-    for f in("/usr/share/fonts/opentype/inter/InterDisplay-Black.otf","/usr/share/fonts/opentype/inter/Inter-Black.otf",HERE+"/../kit/fonts/Inter-Black.otf","/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+    for f in(*__import__("glob").glob("/usr/share/fonts/**/InterDisplay-Black.otf",recursive=True),"/usr/share/fonts/opentype/inter/InterDisplay-Black.otf","/usr/share/fonts/opentype/inter/Inter-Black.otf",HERE+"/../kit/fonts/Inter-Black.otf","/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
         if os.path.exists(f): return ImageFont.truetype(f,sz)
     return ImageFont.load_default(sz)
 def ease(k): k=max(0,min(1,k)); return k*k*(3-2*k)

@@ -9,6 +9,9 @@ Before any script, voice, scene or opening picture, on every channel (US vs Euro
 ## SECOND RULE FOR EVERY VIDEO: map and speaking person where they fit (Ajiv, 2026-12-31)
 "Should be used on every videos where it fits without saying". For every new story (US vs Europe, 10,000 Futures, Dingkunde, long videos), in chat or scheduled: decide about a satellite map shot and a speaking 3D person, never ask him. When yes, when no, tools: `lab3d/GUIDE.md`, section MAP AND SPEAKING PERSON. The decision goes into spec.json `"fit"`; `kit/fit_gate.py` checks it and `lab3d/state.py` starts no render without it. mythical_Minds: neither. mapcast (github.com/21prnv/mapcast, MIT) was allowed by Ajiv on 2026-12-31 for flag, paper and number maps, only in the version fixed in `lab3d/satshots.py`.
 
+## Sounds: three free tools (Ajiv, 2026-12-31)
+"Use these 3 github repos in the pipeline for sound effects": WordPress/openverse (its public search, CC0 only), Leonxlnx/earshot (MIT, fixed version in `kit/sfx_job.sh`), Clipwing/skills real-sfx (MIT, only its hearing model, `lab3d/vendor/maskmodel.py`). When a story needs a sound that is not in `python3 lab3d/sound3d.py list`: `lab3d/GUIDE.md`, section SOUND, "NEW SINCE 2026-12-31". The rule of 2026-12-26 stays: only real sounds of the picture, no music, no whoosh.
+
 ## Where things run
 
 **In this session (local):**
