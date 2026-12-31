@@ -1,0 +1,7 @@
+job=3d-45-r2 ep=45_warm_sidewalk result=PASS rc=0 frames=1031/1031
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/3d-45-r2/final.mp4
+AUDIBLE: 77 of 101 sounds can be heard; HARD TO HEAR: wood 3.8 s (-8 dB), step_stone 7.9 s (-0 dB), stone 26.4 s (-7 dB), stone 26.4 s (-5 dB), stone 26.6 s (-1 dB), stone 26.6 s (-7 dB), wood_light 30.4 s (-16 dB), wood_light 30.5 s (-15 dB), wood_light 30.5 s (-15 dB), wood_light 30.5 s (-16 dB), wood_light 30.6 s (-12 dB), wood_light 30.6 s (-13 dB), wood_light 30.6 s (-13 dB), wood_light 30.7 s (-12 dB) -> louder, 0.1 to 0.3 s into a pause of the voice if the picture allows it, or leave it out
+SOUND: 101 sounds, 12 places, no music; quietest second without the voice -34 dB; seconds with only the background: 16.3-18.7, 40.2-43.0
+QA3D: PASS video 43.0s voice 42.7s last word 42.3s size 56 MB captions 46 words matched 1.00
+MOTION: 19 planned cuts, voice shift +0 ms (match 0.96)
+LOOK AT: nothing unusual
