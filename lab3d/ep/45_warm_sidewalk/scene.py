@@ -306,13 +306,13 @@ light("AREA","pitl",(0,-1.8,1.6),(0,0,-.2),26,(1,.80,.55),sp(13),shape="DISK",si
 puffs("pf13",[(R.uniform(-.5,.5),R.uniform(-1.0,.6),-.1) for _ in range(9)],sp(13),.07,.26,.9,1.2,9)
 snd("stream",26.3,.55,dur=1.65)
 # --- shot 18, 19: home again
-T18=39.42; walk(YOU,37.04,T18,(.0,4.75),(-.18,1.9),stop=False,step="step_stone",vol=1.0); stand(YOU,T18+.10,-.18,1.9,PI,0)
+T18=39.42; [setattr(YOU[a+k],"rotation_euler",(0,-q_*.10,0) if a=="sh" else (.35,0,0)) for k,q_ in(("L",-1),("R",1)) for a in("sh","el")]; walk(YOU,37.04,T18,(.0,4.75),(-.18,1.9),stop=False,step="step_stone",vol=1.0); stand(YOU,T18+.10,-.18,1.9,PI,0)
 for k in("L","R"): neutral(YOU,T18+.10)
 rk(YOU["hipR"],[(39.62,(0,0,0)),(39.76,(.35,0,0)),(39.90,(0,0,0))]); rk(YOU["knR"],[(39.62,(0,0,0)),(39.76,(-.6,0,0)),(39.90,(0,0,0))]); snd("step_stone",39.90,.9)
 look(YOU,[(37.04,0,0),(39.4,0,0),(40.38,0,0)]); snowfall("s18",-1.5,1.5,-.4,5.2,3.4,1700,.015,sp(18),v=2.1,wind=.6,seed=18,cam_=((.50,2.30,.42),(.32,.20,.36))); snowfall("s19",-1.8,2.2,.0,5.2,4.4,1500,.015,sp(19),v=1.6,wind=.4,seed=19,cam_=((.30,.75,.36),(.45,-1.55,1.0)))
 for i in range(26): hero(R.uniform(-.6,.6),R.uniform(.2,3.0),R.uniform(.035,.055),37.1+.12*i,sp(18),fall=.6,rest=.05,melt=.25,seed=200+i,high=1.2)
 for i in range(22): hero(R.uniform(-.6,.65),R.uniform(.3,1.7),R.uniform(.035,.055),40.45+.115*i,sp(19),fall=.6,rest=.05,melt=.25,seed=240+i,high=1.2)
-puffs("pf18",[(R.uniform(-.6,.6),R.uniform(1.5,4.4),.02) for _ in range(9)],sp(18),.05,.22,.7,1.4,10); puffs("pf19",[(R.uniform(-.6,.6),R.uniform(1.0,4),.02) for _ in range(8)],sp(19),.05,.22,.7,1.4,11)
+puffs("pf18",[(R.uniform(-.6,.6),R.uniform(2.2,4.4),.02) for _ in range(5)],sp(18),.05,.22,.7,1.4,10); puffs("pf19",[(R.uniform(-.6,.6),R.uniform(1.0,4),.02) for _ in range(8)],sp(19),.05,.22,.7,1.4,11)
 breathe(CA,40.4,42.9); limb(YOU,"shL",[(41.2,(0,.10,0)),(41.55,(.1,2.45,0)),(41.8,(.1,2.75,0)),(42.05,(.1,2.40,0)),(42.3,(.1,2.75,0)),(42.55,(.1,2.40,0)),(42.9,(.1,2.7,0))]) if 0 else None
 visible(YOU["root"],sp(3)+sp(12,13)+sp(18,19)); look(YOU,[(40.38,0,0),(42.0,0,0),(42.9,0,0)])
 closeset(SA)
@@ -365,8 +365,9 @@ for f in range(fr(B[9]),fr(21.2)+1): t=(f-1)/FPS; r.location=(X-.34+sho(t),1.42,
 arms(MB,[(19.96,(.05,.26,1.22)),(20.30,(-.10,.23,1.24)),(21.15,(-.11,.23,1.24))])
 look(MB,[(19.96,-.12,0),(20.30,-.10,0),(20.42,-.10,.42),(20.60,-.10,-.42),(20.78,-.10,.42),(20.96,-.10,-.38),(21.14,-.10,.1)]); snd("cloth",20.10,.5); snd("cloth",20.42,.4); snd("cloth",20.78,.4); snd("breath",20.5,.5)
 light("AREA","rk",(X-1.5,-2.4,2.8),(X,1.6,1.0),70,(1,.82,.60),sp(5)+sp(8,9),shape="DISK",size=1.6); light("AREA","rw",(X,BY-.05,2.3),(X,0,.8),16,(.65,.80,1),sp(5)+sp(8,9),shape="RECTANGLE",size=1.5,size_y=.6); light("POINT","rg",(X+.2,BY-.55,.55),(0,0,0),5,(1,.25,.05),sp(5)+sp(8,9),shadow_soft_size=.3)
+for o in kids(MB["root"]): visible(o,sp(5)+sp(9)) if not o.name.startswith("sm") else None
 for o in kids(MB["head"]):
-    if o.name.startswith("sm"): visible(o,sp(5)+sp(8))
+    if o.name.startswith("sm"): visible(o,sp(5))
 v=[];f=[]; tube(v,f,[(x*.032,.1125-.018*x*x,.052-.013*x*x) for x in[-1+i/5 for i in range(11)]],.0058,8); o=mesh_("sad",v,f,"mouth"); o.parent=MB["head"]; visible(o,sp(9))
 closesetB=closeset(sp(5)+sp(8,9))
 # ================= out of the ground (shot 6) =================
@@ -404,7 +405,7 @@ hf("gs",lambda x,y:-.02+(.26*ss((abs(x-X)-HW_-.12)/.2)+.05*nz(x,y,1.3,2) if abs(
 v=[(X-4+10.5*i/210,.0) for i in range(211)]; 
 fz=lambda x:-.02+(.26*ss((abs(x-X)-HW_-.12)/.2)+.05*nz(x,0,1.3,2) if abs(x-X)>HW_+.12 else -.2); mesh_("gsf",[(x,.0,(fz(x) if not X+2.55<x<X+4.6 else -.07)) for x,_ in v]+[(x,.0,-.12) for x,_ in v],[(i+211,i+212,i+1,i) for i in range(210)],"snw")
 box("ge",(X+1.2,2.5,-1.92),(11,5,3.6),"earthb",0); 
-for i in range(120): x=R.uniform(-3.4,5.4); z=R.uniform(-1.9,-.2); ball("pb",(X+x,.0,z),R.uniform(.02,.06),"peb%d"%R.randrange(3),(1.2,.5,.8),9)
+for i in range(120): x=R.uniform(-3.4,5.4); z=R.uniform(-1.9,-.2); (x<1.0 or z<-1.15) and ball("pb",(X+x,.0,z),R.uniform(.02,.06),"peb%d"%R.randrange(3),(1.2,.5,.8),9)
 box("fo",(X,.60,-.24),(2*HW_+.3,1.24,.30),"kerb",.01)
 # rooms: a sofa, a bed, a table, a bath
 def sofa(x,z,m,s=.62): P=[box("q",(0,0,.24),(1.3,.6,.26),m,.07,4),box("q",(0,.24,.52),(1.3,.18,.50),m,.07,4)]+[box("q",(a*.62,0,.40),(.16,.6,.34),m,.06,4) for a in(-1,1)]; grp("so",P,(x,.80,z)).scale=(s,)*3
