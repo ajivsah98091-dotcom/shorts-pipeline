@@ -1,0 +1,60 @@
+{
+ "voiced": true,
+ "object": "a bare stone sidewalk",
+ "claim": "This sidewalk melts the snow by itself",
+ "belief": "a sidewalk in heavy snow must be shoveled and salted",
+ "first_picture": "grey stone path, big in the middle, snow falling, snow on both sides",
+ "by_1s": "a snowball lands on the stone and starts to melt, the snow beside it rises",
+ "until_3s": "the snowball is gone, high snow left and right, the path is still bare",
+ "headline": "THE SIDEWALK THAT MELTS SNOW",
+ "scores": {
+  "known": [
+   2,
+   "everybody has shoveled or walked on a snowy sidewalk"
+  ],
+  "impossible": [
+   2,
+   "snow lands on it and is gone, no shovel, no salt"
+  ],
+  "seen": [
+   2,
+   "the snowball melts and the path stays bare, clear without sound"
+  ],
+  "one": [
+   2,
+   "one stone path, one shot until 3.5 s"
+  ],
+  "pull": [
+   1,
+   "for everybody who hates to shovel snow in the morning"
+  ]
+ },
+ "hooks": [
+  [
+   "It's snowing in Iceland. This sidewalk doesn't care.",
+   9
+  ]
+ ],
+ "loops": [
+  [
+   "Who is heating the street?",
+   "hot water from the living rooms"
+  ],
+  [
+   "Why not keep it in the house?",
+   "too cool for the house, too warm to throw away"
+  ],
+  [
+   "So where does it go?",
+   "under your shoes, through thin pipes"
+  ],
+  [
+   "Does only Iceland do that?",
+   "no, Holland, Michigan does it too"
+  ]
+ ],
+ "turn": "the street is heated with what is left over from the living rooms",
+ "last_line": "Because somebody's living room was warm.",
+ "share": "Somebody sends this to the friend who shovels snow every morning",
+ "engine": "RIDDLE"
+}

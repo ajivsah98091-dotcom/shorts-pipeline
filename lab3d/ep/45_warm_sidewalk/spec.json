@@ -1,0 +1,148 @@
+{
+"title": "The Sidewalk That Melts Snow 🇮🇸",
+"hot": [
+"snowing",
+"iceland",
+"sidewalk",
+"shovel",
+"salt",
+"gone",
+"heating",
+"warm",
+"hot",
+"water",
+"ground",
+"homes",
+"radiators",
+"lukewarm",
+"cool",
+"throw",
+"shoes",
+"pipes",
+"town",
+"holland",
+"michigan",
+"leftover",
+"heat",
+"power",
+"plant",
+"dry",
+"reykjavik"
+],
+"head": [
+"THE SIDEWALK",
+"THAT MELTS SNOW"
+],
+"head_end": 3.0,
+"where": [
+[
+0,
+""
+],
+[
+30.333,
+"us"
+],
+[
+37.041,
+""
+]
+],
+"labels": [
+[
+"RV",
+"Reykjavik, Iceland",
+3.65,
+5.2,
+1
+],
+[
+"TC",
+"35 °C = 95 °F",
+18.75,
+19.9,
+1
+],
+[
+"HM",
+"Holland, Michigan",
+33.02,
+34.15,
+1
+],
+[
+"PP",
+"Power plant",
+36.05,
+36.95,
+1
+]
+],
+"beds": [
+[
+0,
+"snow_wind",
+0.8
+],
+[
+9.7083,
+"wind_soft",
+0.8
+],
+[
+10.7083,
+"room",
+0.8
+],
+[
+12.2083,
+"cave",
+0.9
+],
+[
+14.2083,
+"room",
+0.8
+],
+[
+21.2083,
+"warehouse",
+0.7
+],
+[
+22.9167,
+"cave",
+0.8
+],
+[
+24.7083,
+"snow_wind",
+0.8
+],
+[
+30.3333,
+"room",
+0.7
+],
+[
+34.2083,
+"street_quiet",
+0.8
+],
+[
+35.7083,
+"wind_soft",
+0.8
+],
+[
+37.0417,
+"snow_wind",
+0.9
+]
+],
+"sfx": [],
+"fit": {
+"map": "yes: map3d 30.33-34.2, USA, Michigan rises, pin on Holland, Michigan = the town that does it too",
+"speaker": "no: nobody is quoted in the script, the stone and the warm water carry every sentence"
+}
+}
