@@ -44,22 +44,26 @@ def tube(L,rad,n=8,vf=None):
         for q in range(n): w=2*math.pi*q/n; v.append(p+(a*math.cos(w)+b*math.sin(w))*r)
     f=[(i*n+q,i*n+(q+1)%n,(i+1)*n+(q+1)%n,(i+1)*n+q) for i in range(m-1) for q in range(n)]; f+=[tuple(range(n))[::-1],tuple((m-1)*n+q for q in range(n))]; return v,f
 # ---------- people ----------
-def skin_tone(b,tint,rough=None):
-    """brown skin: multiplies every colour map of the skin"""
+def skin_tone(b,tint,rough=None,once=False):
+    """brown skin: multiplies every colour map of the skin (once=True: a node tree shared by several materials is changed only one time)"""
+    seen=set()
     for m in b.data.materials:
         if not m or not m.use_nodes: continue
         trees=[m.node_tree]+[n.node_tree for n in m.node_tree.nodes if n.type=="GROUP" and n.node_tree]
         for n in trees:
+            if once and n.as_pointer() in seen: print("SKIN shared",n.name); continue
+            seen.add(n.as_pointer())
             for p in n.nodes:
+                if rough and p.type=="BSDF_PRINCIPLED": [n.links.remove(l) for l in list(p.inputs["Roughness"].links)]; p.inputs["Roughness"].default_value=rough; p.inputs["Specular IOR Level"].default_value=.28
                 if p.type=="BSDF_PRINCIPLED":
                     [n.links.remove(l) for l in list(p.inputs["Subsurface Weight"].links)+list(p.inputs["Coat Weight"].links)]; p.inputs["Subsurface Weight"].default_value=.035; p.inputs["Coat Weight"].default_value=0
             for t in [t for t in n.nodes if t.type=="TEX_IMAGE" and t.image and t.outputs[0].is_linked]:
                 nm_=(t.image.name+t.name+t.label).lower()
                 if "normal" in nm_ or "bump" in nm_ or "rough" in nm_ or "spec" in nm_ or "sss" in nm_: continue
                 x=n.nodes.new("ShaderNodeMix"); x.data_type="RGBA"; x.blend_type="MULTIPLY"; x.inputs[0].default_value=1; x.inputs[7].default_value=(*tint,1); to=[l.to_socket for l in t.outputs[0].links]; n.links.new(t.outputs[0],x.inputs[6]); [n.links.new(x.outputs[2],q) for q in to]; print("SKIN",t.image.name)
-def man(name,tone=(.60,.43,.32),skin="middleage_caucasian_male",hair=None,ex=None,race=(.55,.1,.35),**kw):
-    b,r=human(name,skin=sk(skin),hair=hr(hair) if hair else None,expr=(lambda b:expr(b,**ex)) if ex else None,**kw); skin_tone(b,tone); keep(); return b,r
-def wrap(b,rig,name,bones,off,m,zmin=None,zmax=None,folds=.012,freq=38,extra=None):
+def man(name,tone=(.60,.43,.32),skin="middleage_caucasian_male",hair=None,ex=None,race=(.55,.1,.35),rough=None,once=False,**kw):
+    b,r=human(name,skin=sk(skin),hair=hr(hair) if hair else None,expr=(lambda b:expr(b,**ex)) if ex else None,**kw); skin_tone(b,tone,rough,once); keep(); return b,r
+def wrap(b,rig,name,bones,off,m,zmin=None,zmax=None,folds=.012,freq=38,extra=None,low=.05):
     """cloth cut out of the body: same bones, pushed outwards, with folds"""
     gi={g.index:g.name for g in b.vertex_groups}; bn=set(rig.data.bones.keys()); body=next((g.index for g in b.vertex_groups if g.name=="body"),None); co_=(b.data.shape_keys and [k.co.copy() for k in b.shape_key_add(name="tmp_",from_mix=True).data]) or [v.co.copy() for v in b.data.vertices]
     if b.data.shape_keys: b.shape_key_remove(b.data.shape_keys.key_blocks["tmp_"])
@@ -83,7 +87,7 @@ def wrap(b,rig,name,bones,off,m,zmin=None,zmax=None,folds=.012,freq=38,extra=Non
     t=bpy.data.textures.new(name,"MARBLE"); t.noise_scale=.055; t.turbulence=6; e=bpy.data.objects.new(name+"T",None); C.objects.link(e); e.scale=(.5,.5,2.6); e.rotation_euler=(.12,.2,0)
     d=o.modifiers.new("f","DISPLACE"); d.texture=t; d.strength=folds; d.mid_level=.35; d.texture_coords="LOCAL"
     a=o.modifiers.new("a","ARMATURE"); a.object=rig; so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.004; 
-    hid=[i for i in use if (zmin is None or co_[i].z>zmin+.05) and (zmax is None or co_[i].z<zmax-.16)]; g=b.vertex_groups.new(name="hid_"+name); g.add(hid,1,"REPLACE"); mk=b.modifiers.new("hid_"+name,"MASK"); mk.vertex_group=g.name; mk.invert_vertex_group=True; print("WRAP",name,len(use)); return o
+    hid=[i for i in use if (zmin is None or co_[i].z>zmin+low) and (zmax is None or co_[i].z<zmax-.16)]; g=b.vertex_groups.new(name="hid_"+name); g.add(hid,1,"REPLACE"); mk=b.modifiers.new("hid_"+name,"MASK"); mk.vertex_group=g.name; mk.invert_vertex_group=True; print("WRAP",name,len(use)); return o
 def hills(y,h,col,seed=1,w=500):
     """soft far hills"""
     n=160; v=[];f=[]
