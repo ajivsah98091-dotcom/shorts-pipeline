@@ -14,10 +14,10 @@ for i in range(7):
     for a in(2,3): k.data[a].co.z=.24
     for a in(4,5): k.data[a].co.z=.08
     r=random.Random(i)
-    for f in range(1,N+1): t=(f-1)/FPS; k.value=.5+.75*math.sin(t*19+i*1.7); k.keyframe_insert("value",frame=f); at(o,f,(-9+i*1.5+3.2*t+r.uniform(-.6,.6),-24-i*.9,9.6+.55*(i%3)+.15*math.sin(t*2+i)),(0,0,-90))
-sunny(-32,14,e=6.5,col=(1,.66,.36),sky=.70); haze((-18,-30,-48),(.03,.08,.16),col=(1,.74,.46),e=.95)
+    for f in range(1,N+1): t=(f-1)/FPS; k.value=.5+.75*math.sin(t*19+i*1.7); k.keyframe_insert("value",frame=f); at(o,f,(-9+i*1.5+3.2*t+r.uniform(-.6,.6),-24-i*.9,5.6+.5*(i%3)+.15*math.sin(t*2+i)),(0,0,-90))
+sunny(-32,14,e=9.0,col=(1,.66,.36),sky=.70); haze((-18,-30,-48),(.03,.10,.30),col=(1,.74,.46),e=.95)
 for o in S.objects:
     if o.name.startswith("Plane"): o.scale=(400,120,1)
 fill((-1.6,.1,1.5),(0,-.9,.2),3,1.0,(1,.80,.62))
 camera([(31,6.3,(-.34,.20,.50),(.02,-2.2,.34),(-.24,.06,.43),(.06,-2.4,.34))],shake=.003)
-save([],exposure=.15)
+save([],exposure=.35)

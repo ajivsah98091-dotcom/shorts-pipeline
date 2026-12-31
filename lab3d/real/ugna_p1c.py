@@ -4,9 +4,9 @@ cuts([0,12.90-T0,15.50-T0]); exec(open("/home/user/real/uyard.py").read())
 br=brass(); br.use_fake_user=True; keep()
 house(); yard(); walls(); back(); dl,dr=door(); dl.rotation_euler.z=math.radians(-78); dr.rotation_euler.z=math.radians(70); tulsi(2.6,-3.0); pot(-2.7,-.45,1.1,.15); pot(-2.15,-.42,.8,.15); pot(3.0,-.5,1.2,.15)
 # shot 0: he walks past the plate, puts nothing down: water drops follow him
-u,ur=ugna(); W=twin(u,ur,"W"); walk.walk(W,N,speed=.62,x0=-2.72,y0=-1.75,face=0,step=.52,lean=4,amp=.7); only(W,[0])
+u,ur=ugna(); W=twin(u,ur,"W"); walk.walk(W,N,speed=.44,x0=-2.72,y0=-1.75,face=0,step=.44,lean=4,amp=.7); only(W,[0])
 rotis(-1.75,-2.62,gz(-1.75,-2.62)+.004); lA=lota("LOTA0",br,(-2.08,-2.30,gz(-2.08,-2.30)+.001)); lA.rotation_euler=(0,0,2.2); only(lA,[0])
-D1=drop(.0045); drops(16,lambda t:(-2.70,-1.75-.62*t-.05,1.0),lambda q:(q.gauss(0,.05),-.6,-.5),.2,CUT[1]-.3,.0,seed=3,me=D1,spread=.05)
+D1=drop(.0045); drops(16,lambda t:(-2.70,-1.75-.44*t-.05,1.0),lambda q:(q.gauss(0,.05),-.6,-.5),.2,CUT[1]-.3,.0,seed=3,me=D1,spread=.05)
 # shot 1: the lota falls, 13.86 s = first contact
 h=13.86-T0; PX,PY=.35,-2.55; lB=lota("LOTA1",br); lB.rotation_mode="XYZ"; only(lB,[1])
 for f in range(1,N+1):

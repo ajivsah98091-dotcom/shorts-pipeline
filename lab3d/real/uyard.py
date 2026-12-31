@@ -114,7 +114,7 @@ def jata_down(b,r,f=1,n=260,front=.0,length=.50,seed=70):
         P=[c+d*.100]+[c+d.lerp(hz,u).normalized()*(.108+.006*u) for u in((.35,.7) if el>.35 else (.5,))]; w=.118 if not fr else .125; P.append(c+hz*w+ax_*(.01)); 
         for k in range(1,7): u=k/6; P.append(c+hz*(w+wr+.018*u-.02*u*u)+sd*(.05*math.sin(a)*u)+Vector((am*(.3+u)*math.sin(k*1.4+jx),am*(.3+u)*math.cos(k*1.1+jy),-L_*u)))
         r0=q.uniform(.0028,.0068); v,fc=tube(smooth_line(P,5),lambda s,r0=r0,i=i:r0*(1+.22*math.sin(s*60+i)+.12*math.sin(s*150+i*3))*(1 if s<.7 else max(.12,1-(s-.7)*2.9)),6); k=len(V_); V_+=v; F_+=[tuple(k+x for x in g) for g in fc]
-    me=bpy.data.meshes.new("jata"); me.from_pydata(V_,[],F_); o=obj("jata",me,hairm); sc=bpy.data.meshes.new("sc"); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=4,radius=.103); bm.to_mesh(sc); bm.free(); s_=obj("scalp",sc,hairm); s_.location=c+ax_*.012
+    me=bpy.data.meshes.new("jata"); me.from_pydata(V_,[],F_); o=obj("jata",me,hairm); sc=bpy.data.meshes.new("sc"); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=4,radius=.103); bm.to_mesh(sc); bm.free(); s_=obj("scalp",sc,pm("scalpm",(.006,.004,.003),.95,Specular_IOR_Level=.05)); s_.location=c+ax_*.012
     bpy.context.view_layer.update(); W=(r.matrix_world@r.pose.bones["head"].matrix)
     for x in(o,s_): M=x.matrix_world.copy(); k_=x.constraints.new("CHILD_OF"); k_.target=r; k_.subtarget="head"; k_.inverse_matrix=W.inverted()
     print("JATA",tuple(round(z,2) for z in c)); return o
