@@ -13,7 +13,7 @@ third(H,hm,ln); _m=F.mask; F.mask=lambda n:F.C["hm2"] if n=="headrest_2" else _m
 def push(F,t,u,c):
     a=ease(t/.75); g=max(0,t-(w(5)-.22)); k=g*g*2600+g*420; dx=(1-a)*170+k; rot=-(1-a)*4-min(28,g*34); dy=-min(90,g*120)+g*g*160
     M=cv2.getRotationMatrix2D((980,1400),rot,1); M[0,2]+=dx; M[1,2]+=dy; o=B1; f=cv2.warpAffine(P1,M,(1152,2048),borderMode=cv2.BORDER_REPLICATE); al=cv2.warpAffine(mp,M,(1152,2048))[...,None]; o=o*(1-al)+f*al
-    s=min(95,g*420)*(1 if g<.35 else max(.45,1-(g-.35)*.8)); N=np.float32([[1,0,s-18*(1-a)],[0,1,-s*.10]]); f=cv2.warpAffine(P1,N,(1152,2048),borderMode=cv2.BORDER_REPLICATE); al=cv2.warpAffine(ml,N,(1152,2048),borderMode=cv2.BORDER_REPLICATE)[...,None]; return F.view(o*(1-al)+f*al,c)
+    s=min(58,g*330)*(1 if g<.35 else max(.45,1-(g-.35)*.8)); N=np.float32([[1,0,s-18*(1-a)],[0,1,-s*.10]]); f=cv2.warpAffine(P1,N,(1152,2048),borderMode=cv2.BORDER_REPLICATE); al=cv2.warpAffine(ml,N,(1152,2048),borderMode=cv2.BORDER_REPLICATE)[...,None]; return F.view(o*(1-al)+f*al,c)
 SUN=(752,842,418,336); SEG=[((149,299),(965,1592)),((875,227),(411,1653)),((971,355),(352,1632))]
 h=[w(6)+.16,w(6)+.36,w(6)+.56]                      # hits on "और तीरों"
 def stop(im,t,u): return im+np.array([.03,.0,.05],np.float32)
@@ -39,7 +39,7 @@ F.shot(w(72),w(79),"arrows_1",(600,1180,860),(600,1240,760),draw=strikes(F.pic("
 F.shot(w(79),w(86),"headrest_2",(520,900,900),(500,880,760),mask=1,dust=40)
 F.shot(w(86),w(91),"face_1",(560,800,1000),(560,740,880),mask=1,dust=40)
 F.shot(w(91),w(95),"healers_2",(576,1000,1100),(576,980,1000),mask=1,par=-.05,sway=.8,dust=40)
-F.shot(w(95),w(101),"death_3",(576,1000,1130),(560,960,900),dust=60,dustcol=(1,.75,.5),shake=[(w(99),22)])
+F.shot(w(95),w(101),"death_3",(576,1010,1150),(576,940,1040),dust=60,dustcol=(1,.75,.5),shake=[(w(99),22)])
 F.shot(w(101),w(108),"boon_2",(576,1050,1100),(576,1000,980),dust=70,flick=.03)
 F.shot(w(108),w(114),"face_1",(600,470,640),(605,455,520),mask=1,dust=30,gain=.85)
 F.shot(w(114),w(117),"night",(420,1440,640),(440,1370,720),flick=.08,dust=20,gain=2.0)
