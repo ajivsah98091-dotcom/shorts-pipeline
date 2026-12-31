@@ -1,0 +1,13 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+PIECE clip:ugna-p2a-c1:380 -> 380
+PIECE face:poet_night:71:985,580,1930:1000,575,1800:dust=10:flick=.10:gain=1.1 -> 451
+PIECE clip:ugna-p2b-c2:137 -> 588
+PIECE clip:ugna-p2c-c1:53:1:heat -> 641
+PIECE clip:ugna-p2c-c1:263:54 -> 904
+PIECE clip:ugna-p2d-c1:211 -> 1115
+pictures 1115 = 46.458 s, voice 46.497959
+AUDIBLE: 28 of 40 sounds can be heard; HARD TO HEAR: wood_light 7.3 s (-9 dB), step_gravel 10.4 s (-0 dB), step_gravel 10.9 s (-7 dB), wood_light 13.5 s (-7 dB), step_gravel 13.8 s (-9 dB), tin 20.3 s (-3 dB), step_gravel 27.0 s (-7 dB), step_gravel 27.6 s (-10 dB), step_gravel 28.3 s (-3 dB), step_gravel 31.0 s (-1 dB), tin 38.7 s (-4 dB), step_gravel 44.8 s (-1 dB) -> louder, 0.1 to 0.3 s into a pause of the voice if the picture allows it, or leave it out
+SOUND: 40 sounds, 3 places, no music; quietest second without the voice -44 dB; seconds with only the background: 1.5-5.2, 24.5-27.0, 32.0-34.7, 39.1-43.8
+QA3D: FAIL video 46.5s voice 46.5s last word 46.5s size 71 MB captions 28 words matched 1.00
