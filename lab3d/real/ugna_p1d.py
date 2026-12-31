@@ -10,7 +10,6 @@ for f in range(1,N+1):
     for e,a in((dl,-1),(dr,1)): e.rotation_euler.z=math.radians(a*(96*o_ if a<0 else 104*o_)+(sh if o_==0 else 0)*a); e.keyframe_insert("rotation_euler",frame=f)
 du=puffmat("dust",(.9,.70,.48),.30,em=.10)
 for i,k in enumerate(K): puffs("kn%d"%i,du,7,lambda t:(0,.16,1.25),(.0,.10,-.28),1.6,.05,.30,t0=k,t1=k+.25,seed=4+i,spread=.16)
-puffs("air",puffmat("air",(1,.78,.50),.05,em=.14),12,(0,1.2,.9),(.03,.06,.05),5,.5,1.0,seed=8,spread=.40)
 # Ugna in front of the door, he looks at us from the dark side; hair over the face
 u,ur=ugna(); A=Actor(ur,ground=.165); A.curl("l",24); A.curl("r",58)
 for f in range(1,N+1):
@@ -24,7 +23,7 @@ v,vr=poet(); B=Actor(vr,ground=.03); [B.curl(s,28) for s in "lr"]
 for f in range(1,N+1): t=(f-1)/FPS; w=math.sin(t*1.3+1); B.pose(f,-.10,1.70,14,spread=-2,drop=.02,bend=(2,2+.8*w,3),side=.5*w,neck=3,head=(4+2*math.sin(t*.7),6,3),armL=(46,-14,-62,30),armR=(47,-2,-16,10))
 pf=dhotiback(v,vr,f=F(CUT[4]+.2),m=shawlm,front=True,long=.14); [only(x,[4]) for x in pf]; bn=bunhair(v,vr,f=F(CUT[4]+.2)); [only(x,[4]) for x in(vr,bn)]
 sunny(-80,27,e=7.0,col=(1,.84,.64),sky=.75)
-fill((-1.8,3.2,2.0),(0,.3,1.1),55,1.6,(1,.74,.48),spans=[0]); fill((1.8,-2.6,1.6),(0,-.5,1.4),16,1.2,(1,.88,.74),spans=[1,2,3,4]); fill((-1.4,2.6,1.9),(-.10,1.70,1.2),12,1.2,(1,.74,.48),spans=[4])
+fill((-1.8,3.2,2.0),(0,.3,1.1),150,1.6,(1,.74,.48),spans=[0]); fill((1.8,-2.6,1.6),(0,-.5,1.4),16,1.2,(1,.88,.74),spans=[1,2,3,4]); fill((-1.4,2.6,1.9),(-.10,1.70,1.2),12,1.2,(1,.74,.48),spans=[4])
 camera([(27,4.0,(.30,3.15,1.22),(0,0,1.18),(.16,2.55,1.26),(0,-.3,1.28)),
         (58,2.4,(.70,-1.55,1.98),(hd.x,hd.y,hd.z-.02),(.42,-1.68,1.94),(hd.x,hd.y,hd.z-.05)),
         (46,3.2,(.95,-1.62,.42),(0,-.56,.24),(.70,-1.55,.36),(0,-.56,.23)),

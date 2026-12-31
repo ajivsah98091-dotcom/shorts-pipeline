@@ -163,3 +163,36 @@ def dhotiback(b,r,f=1,m=None,front=False,long=0):
     a=pleats("bpleat",R_,m,k=6,depth=.011)
     L=smooth_line([p+sd*(.172*math.cos(q))+bk*(.012+.135*math.sin(q))+Vector((0,0,.122+.008*math.sin(q*3+1))) for q in [i*2*math.pi/16 for i in range(17)]],4); v_,f_=tube(L,lambda s_:.016+.004*math.sin(s_*31)+.003*math.sin(s_*77),10); me=bpy.data.meshes.new("roll"); me.from_pydata(v_,[],f_); o=obj("roll",me,m)
     fixto(a,r,"pelvis"); fixto(o,r,"pelvis"); return a,o
+def stream(name,x,y,r,z0,z1,seed=0,amp=.014,k=1.0):
+    """running water from (x,y,z0) down to z1"""
+    n=60; L=[Vector((x+.004*math.sin(i*.21+seed),y+.004*math.cos(i*.17+seed),z0+(z1-z0)*i/n)) for i in range(n+1)]; v,f=tube(L,lambda s:r*(1.5-.75*s**.5),14); me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); o=obj(name,me,wat); su=o.modifiers.new("s","SUBSURF"); su.levels=1; su.render_levels=1; t=bpy.data.textures.new(name,"CLOUDS"); t.noise_scale=.028; e=bpy.data.objects.new(name+"E",None); C.objects.link(e); e.scale=(1,1,2.6)
+    for f_ in(1,N): e.location=(seed,0,-2.3*k*(f_-1)/FPS); e.keyframe_insert("location",frame=f_)
+    d=o.modifiers.new("d","DISPLACE"); d.texture=t; d.texture_coords="OBJECT"; d.texture_coords_object=e; d.strength=amp; d.mid_level=.5; return o
+def blob(name,parts,m,vox=.018,sm=10):
+    """one smooth body out of tapered bones: parts = [((x,y,z),r,(x,y,z),r2[,flat]), ...]"""
+    bm=bmesh.new()
+    for p in parts:
+        a,ra,b,rb=Vector(p[0]),p[1],Vector(p[2]),p[3]; k=max(2,int((b-a).length/(min(ra,rb)*.35))+1)
+        for i in range(k): u=i/(k-1); bmesh.ops.create_icosphere(bm,subdivisions=3,radius=ra+(rb-ra)*u,matrix=Matrix.Translation(a.lerp(b,u))@Matrix.Diagonal((p[4] if len(p)>4 else 1,1,1,1)))
+    me=bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); o=obj(name,me,m); r=o.modifiers.new("r","REMESH"); r.mode="VOXEL"; r.voxel_size=vox; r.use_smooth_shade=True; s=o.modifiers.new("s","SMOOTH"); s.factor=.6; s.iterations=sm; return o
+def cow(x,y,rot=0,eat=None):
+    """white-grey zebu cow, 1.3 m high, looks towards -Y in its own space; head turns down to eat (eat = list of (second, 0..1))"""
+    hide=pm("hide",(.52,.47,.40),.75,Specular_IOR_Level=.2); n=hide.node_tree; tc=n.nodes.new("ShaderNodeTexCoord"); no=n.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value=3.0; no.inputs["Detail"].default_value=5; r=n.nodes.new("ShaderNodeValToRGB"); r.color_ramp.elements[0].color=(.30,.25,.20,1); r.color_ramp.elements[0].position=.32; r.color_ramp.elements[1].color=(.66,.60,.52,1); r.color_ramp.elements[1].position=.62; n.links.new(tc.outputs["Object"],no.inputs[0]); n.links.new(no.outputs[0],r.inputs[0]); n.links.new(r.outputs[0],n.nodes["Principled BSDF"].inputs["Base Color"]); fu=n.nodes.new("ShaderNodeTexNoise"); fu.inputs["Scale"].default_value=140; bp=n.nodes.new("ShaderNodeBump"); bp.inputs["Distance"].default_value=.004; bp.inputs["Strength"].default_value=.5; n.links.new(tc.outputs["Object"],fu.inputs[0]); n.links.new(fu.outputs[0],bp.inputs["Height"]); n.links.new(bp.outputs[0],n.nodes["Principled BSDF"].inputs["Normal"])
+    dark=pm("muz",(.03,.025,.022),.45); hornm=pm("horn",(.09,.07,.055),.4); E_=empty("COW",(x,y,0)); E_.rotation_euler=(0,0,math.radians(rot)); B_=[((0,-.50,.98),.23,(0,.55,1.00),.26,.86),((0,-.45,.88),.24,(0,.45,.86),.28,.86),((0,-.42,1.20),.13,(0,-.32,1.24),.09,.7),((0,.55,1.02),.24,(0,.78,1.02),.17,.8),((0,-.62,.98),.19,(0,-.82,1.06),.14,.62),((0,-.60,.78),.10,(0,-.78,.80),.05,.3)]
+    for s in(-1,1): B_+=[((s*.13,-.46,.85),.13,(s*.14,-.47,.48),.062),((s*.14,-.47,.48),.060,(s*.14,-.46,.12),.040),((s*.14,-.47,.10),.050,(s*.14,-.50,.04),.058),((s*.14,.66,.90),.18,(s*.15,.60,.55),.080),((s*.15,.60,.55),.068,(s*.15,.70,.42),.056),((s*.15,.70,.42),.052,(s*.15,.68,.12),.040),((s*.15,.68,.10),.048,(s*.15,.65,.04),.058)]
+    o=blob("cowbody",B_,hide,.022); o.parent=E_
+    H=empty("COWHEAD",(0,-.74,1.06),E_); h=blob("cowhead",[((0,0,0),.14,(0,-.20,.02),.105,.62),((0,-.20,.04),.115,(0,-.34,-.02),.105,.85),((0,-.34,-.03),.10,(0,-.56,-.16),.066,.88),((0,-.36,-.10),.07,(0,-.54,-.19),.05,.8)],hide,.012); h.parent=H
+    z=blob("muzzle",[((0,-.57,-.165),.068,(0,-.60,-.185),.060,1.05)],dark,.008); z.parent=H
+    for s in(-1,1):
+        v,f=tube(smooth_line([(s*.07,-.24,.10),(s*.12,-.23,.18),(s*.14,-.26,.27),(s*.12,-.31,.33)],5),lambda q:.024*(1-.8*q),10); me=bpy.data.meshes.new("horn"); me.from_pydata(v,[],f); obj("horn",me,hornm,H)
+        e=blob("ear",[((s*.10,-.22,.05),.022,(s*.24,-.20,.02),.040),((s*.24,-.20,.02),.040,(s*.32,-.19,-.02),.012)],hide,.008,6); e.parent=H; y_=blob("eye",[((s*.088,-.36,.035),.022,(s*.089,-.365,.035),.021)],pm("ceye",(.004,.003,.003),.06),.005,2); y_.parent=H
+    v,f=tube(smooth_line([(0,.93,1.02),(0,1.00,.85),(.01,.99,.60),(.02,.98,.42)],5),lambda q:.022*(1-.6*q),8); me=bpy.data.meshes.new("tail"); me.from_pydata(v,[],f); tl=obj("tail",me,hide,E_); t2=blob("tuft",[((.02,.98,.44),.022,(.02,.98,.26),.038)],hairm,.01); t2.parent=E_
+    for f_ in range(1,N+1): t=(f_-1)/FPS; d=tr(t,*eat) if eat else 0; H.rotation_euler=(math.radians(46*d+2*math.sin(t*7)*d+2),0,math.radians(3*math.sin(t*1.3))); H.keyframe_insert("rotation_euler",frame=f_)
+    return E_
+def bundle(n=26,l=1.15,r=.13,seed=2):
+    """bundle of fire wood along x, tied with two ropes, origin in its middle"""
+    q=random.Random(seed); bk=bpy.data.materials.get("bark") or ph.tex(["bark_brown_02","bark_brown_01","bark_willow"],.8,tint=(.75,.68,.62),name="bark"); E_=empty("BUNDLE")
+    for i in range(n):
+        a=i*2.399; d=r*math.sqrt((i+.5)/n); y,z=d*math.cos(a),d*math.sin(a); L=smooth_line([Vector((-l/2*q.uniform(.85,1.08)+l*k/4*q.uniform(.98,1.02),y+q.gauss(0,.006),z+q.gauss(0,.006))) for k in range(5)],3); rr=q.uniform(.012,.024); v,f=tube(L,lambda s,rr=rr,i=i:rr*(1+.15*math.sin(s*23+i)),7); me=bpy.data.meshes.new("stick"); me.from_pydata(v,[],f); obj("stick",me,bk,E_)
+    for x in(-.28,.30): v,f=tube([Vector((x,(r+.018)*math.cos(w),(r+.018)*math.sin(w))) for w in [k*2*math.pi/24 for k in range(25)]],lambda s:.009,7); me=bpy.data.meshes.new("rope"); me.from_pydata(v,[],f); obj("rope",me,strawm,E_)
+    return E_
