@@ -1,7 +1,8 @@
 """Ugna part 2, 37.667 to 46.458 s (211 pictures): under the bare tree: bring me water! / he looks round / the hand takes the lota / he goes behind the thorn bushes."""
 exec(open("/home/user/real/ubase.py").read()); T0=37.667
 cuts([0,41.542-T0,43.375-T0,44.583-T0]); exec(open("/home/user/real/uyard.py").read()); exec(open("/home/user/real/uplain.py").read())
-br=brass(); br.use_fake_user=True; keep(); plain(12.0,-1.5,3.0,n=640,az=-25,el=52); stones(150,x=6,y0=-3,y1=9); bigtree(); hills(-150,9,(.44,.36,.29),5)
+br=brass(); br.use_fake_user=True; keep(); plain(12.0,-1.5,3.0,n=640,az=-25,el=52); stones(150,x=6,y0=-3,y1=9); bigtree(); haze((-42,-85),(.10,.30),col=(1,.88,.70),e=1.0); hills(-150,9,(.80,.66,.52),5)
+[setattr(o,'scale',(900,300,1)) for o in S.objects if o.name.startswith('Plane')]
 for k_,(x_,y_,s_) in enumerate(((-14,-46,1.6),(17,-70,1.7))): baretree(x_,y_,s_,seed=11+k_)
 mid=lambda s:F((CUT+[N/FPS])[s])+3; t0=lambda s:CUT[s]
 u,ur=ugna(); v,vr=poet(); US=[twin(u,ur,"U%d"%i) for i in range(4)]
@@ -27,7 +28,7 @@ A=Actor(US[2],ground=.0); QX,QY=TX+1.5,TY-1.6; h=empty("H2"); A.grip("r",h); l2=
 for f in range(1,N+1):
     t=(f-1)/FPS-t0(2); k=tr(t,(-.15,0),(.36,1)); up=tr(t,(.46,0),(1.15,1)); g=tr(t,(.30,14),(.46,58))
     if f==1 or t>-.3: A.curl("r",g,f)
-    at(h,f,(QX-.09+.10*(1-k),QY+.20*(1-k)+.02,.345+.22*(1-k)+.46*up)); at(l2,f,(QX,QY,gz(0,0)*0+.004+.46*up),(5*math.sin(t*9)*up*(1-up)*4,4*up,200))
+    at(h,f,(QX-.055+.10*(1-k),QY+.20*(1-k)+.02,.280+.22*(1-k)+.46*up)); at(l2,f,(QX,QY,gz(0,0)*0+.004+.46*up),(5*math.sin(t*9)*up*(1-up)*4,4*up,200))
     A.pose(f,QX-.14,QY+.60,0,drop=.42-.10*up,hip=.10,feet=((-.24,.02,62),(-.27,.02,62)),bend=(24-6*up,22-6*up,18),neck=8,head=(10,0,0),armL=(40,30,-60,20),armR=(34,58,-24,8),spread=10)
 jata_down(u,US[2],f=mid(2)+8,front=.3); dhotiback(u,US[2],f=mid(2)+8); mark([2])
 # 3 behind the thorn bushes
@@ -37,8 +38,8 @@ for o,i in Bu:
     for f in range(1,N+1): t=(f-1)/FPS-t0(3); sg=-1 if i in(0,3,6) else 1; o.rotation_euler=(.0,sg*(.16*tr(t,(.35+.35*(i>1),0),(.8+.35*(i>1),1),(1.7+.2*(i>1),.0))+.012*math.sin(t*6+i)),.02*math.sin(t*5+i)); o.keyframe_insert("rotation_euler",frame=f)
 du=puffmat("dust",(.92,.76,.55),.4); puffs("d3",du,8,lambda t:(KX,KY-1.4+.95*(t-t0(3)),.04),(.03,.1,.10),1.0,.04,.30,t0=t0(3),t1=t0(3)+1.6,seed=5,spread=.08); mark([3])
 fill((PX+2.2,PY+1.0,1.7),(PX,PY,.8),30,1.4,(1,.92,.80),spans=[0])
-camera([(40,3.0,(PX+1.25,PY+1.30,1.10),(PX+.22,PY-1.0,.95),(PX+1.05,PY+1.05,1.02),(PX+.20,PY-1.0,.90)),
+camera([(40,3.0,(PX+1.25,PY+1.30,1.10),(PX+.24,PY-1.0,1.13),(PX+1.05,PY+1.05,1.02),(PX+.24,PY-1.0,1.08)),
         (40,4.0,(BX+.42,BY+1.55,1.78),(BX,BY-.4,1.64),(BX+.20,BY+1.80,1.80),(BX,BY-.4,1.62)),
         (52,2.6,(QX-.95,QY-1.15,.46),(QX-.03,QY+.02,.20),(QX-.86,QY-1.05,.56),(QX-.03,QY+.02,.42)),
         (36,3.6,(KX+.55,KY-4.2,1.25),(KX,KY-.3,1.0),(KX+.35,KY-3.5,1.20),(KX,KY+.2,1.02))],shake=.004)
-save([vr]+US+[lo,l2,h,hv],exposure=.05)
+save([vr]+US+[lo,l2,h,hv],exposure=-.12)

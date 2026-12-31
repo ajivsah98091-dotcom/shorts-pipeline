@@ -110,7 +110,7 @@ def jata_down(b,r,f=1,n=260,front=.0,length=.50,seed=70):
     """matted wet hair hanging down his back and shoulders, fixed to the head (pose at picture f). front 0..1 = part of the locks in front of the face"""
     S.frame_set(f); h0=bonepos(r,"head"); h1=bonepos(r,"head",True); ax_=(h1-h0).normalized(); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=-(fw-ax_*fw.dot(ax_)).normalized(); sd=ax_.cross(bk); c=h0+(h1-h0)*.60+bk*.012; q=random.Random(seed); V_=[];F_=[]
     for i in range(n):
-        fr=q.random()<front; a=q.uniform(-1.35,1.35)*(1 if not fr else .8)+(math.pi if fr else 0); el=q.uniform(.05,1.1) if not fr else q.uniform(.45,1.0); d=(ax_*el+(bk*math.cos(a)+sd*math.sin(a))*math.sqrt(max(0,1-min(1,el*el)))).normalized(); hz=(bk*math.cos(a)+sd*math.sin(a)); L_=length*q.uniform(.45,1.12)*(1 if not fr else .72); jx,jy=q.uniform(0,6.28),q.uniform(0,6.28); am=q.uniform(.010,.030); wr=q.uniform(-.020,.022)
+        fr=q.random()<front; a=q.uniform(-1.72,1.72)*(1 if not fr else .8)+(math.pi if fr else 0); el=q.uniform(.05,1.1) if not fr else q.uniform(.45,1.0); d=(ax_*el+(bk*math.cos(a)+sd*math.sin(a))*math.sqrt(max(0,1-min(1,el*el)))).normalized(); hz=(bk*math.cos(a)+sd*math.sin(a)); L_=length*q.uniform(.45,1.12)*(1 if not fr else .72); jx,jy=q.uniform(0,6.28),q.uniform(0,6.28); am=q.uniform(.010,.030); wr=q.uniform(-.020,.022)
         P=[c+d*.100]+[c+d.lerp(hz,u).normalized()*(.108+.006*u) for u in((.35,.7) if el>.35 else (.5,))]; w=.118 if not fr else .125; P.append(c+hz*w+ax_*(.01)); 
         for k in range(1,7): u=k/6; P.append(c+hz*(w+wr+.018*u-.02*u*u)+sd*(.05*math.sin(a)*u)+Vector((am*(.3+u)*math.sin(k*1.4+jx),am*(.3+u)*math.cos(k*1.1+jy),-L_*u)))
         r0=q.uniform(.0028,.0068); v,fc=tube(smooth_line(P,5),lambda s,r0=r0,i=i:r0*(1+.22*math.sin(s*60+i)+.12*math.sin(s*150+i*3))*(1 if s<.7 else max(.12,1-(s-.7)*2.9)),6); k=len(V_); V_+=v; F_+=[tuple(k+x for x in g) for g in fc]
@@ -143,7 +143,7 @@ def bunhair(b,r,f=1,seed=5):
     def add(P,r0,k=4):
         v,fc=tube(smooth_line(P,k),lambda s:r0*(1-.3*s),5); n=len(V_); V_.extend(v); F_.extend([tuple(n+x for x in g) for g in fc])
     for i in range(420):
-        a=q.uniform(-math.pi,math.pi); el=q.uniform(-.55,.5) if abs(a)<1.7 else q.uniform(.45,.62); d=(ax_*el+(bk*math.cos(a)+sd*math.sin(a))*math.sqrt(1-el*el)).normalized(); R=q.uniform(.099,.106); add([c+(d.lerp(kn,u)).normalized()*(R+.004*u) for u in(0,.25,.5,.75,1)],q.uniform(.0022,.0040))
+        a=q.uniform(-math.pi,math.pi); el=(q.uniform(-.84,.5) if abs(a)<1.15 else q.uniform(-.45,.5)) if abs(a)<1.7 else q.uniform(.45,.62); d=(ax_*el+(bk*math.cos(a)+sd*math.sin(a))*math.sqrt(1-el*el)).normalized(); R=q.uniform(.099,.106); add([c+(d.lerp(kn,u)).normalized()*(R+.004*u) for u in(0,.25,.5,.75,1)],q.uniform(.0022,.0040))
     K=c+kn*.128
     for i in range(110): e1=Vector((q.gauss(0,1),q.gauss(0,1),q.gauss(0,1))).normalized(); e2=e1.cross(kn).normalized(); r_=q.uniform(.018,.034); add([K+(e1*math.cos(w)+e2*math.sin(w))*r_ for w in(0,1,2,3,4,5)],.0030,3)
     me=bpy.data.meshes.new("bun"); me.from_pydata(V_,[],F_); o=obj("bun",me,hairm); bpy.context.view_layer.update(); W=(r.matrix_world@r.pose.bones["head"].matrix); k_=o.constraints.new("CHILD_OF"); k_.target=r; k_.subtarget="head"; k_.inverse_matrix=W.inverted(); return o

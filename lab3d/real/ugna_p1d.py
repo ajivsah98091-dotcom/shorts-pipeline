@@ -8,8 +8,6 @@ K=[24.61-T0,24.83-T0,25.06-T0]; OP=25.62-T0
 for f in range(1,N+1):
     t=(f-1)/FPS; sh=sum(2.0*math.exp(-22*(t-k))*math.sin((t-k)*95) for k in K if t>=k); o_=tr(t,(OP,0),(OP+.95,1)); o_+=.03*math.sin(max(0,t-OP-.95)*5)*math.exp(-2*max(0,t-OP-.95))
     for e,a in((dl,-1),(dr,1)): e.rotation_euler.z=math.radians(a*(96*o_ if a<0 else 104*o_)+(sh if o_==0 else 0)*a); e.keyframe_insert("rotation_euler",frame=f)
-du=puffmat("dust",(.9,.70,.48),.30,em=.10)
-for i,k in enumerate(K): puffs("kn%d"%i,du,7,lambda t:(0,.16,1.25),(.0,.10,-.28),1.6,.05,.30,t0=k,t1=k+.25,seed=4+i,spread=.16)
 # Ugna in front of the door, he looks at us from the dark side; hair over the face
 u,ur=ugna(); A=Actor(ur,ground=.165); A.curl("l",24); A.curl("r",58)
 for f in range(1,N+1):
