@@ -1,0 +1,7 @@
+job=10k-19-r1 ep=10k_19_cheese_bank result=PASS rc=0 frames=1199/1199
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/10k-19-r1/final.mp4
+AUDIBLE: 130 of 134 sounds can be heard; HARD TO HEAR: step_stone 0.5 s (-12 dB), stone 5.5 s (-1 dB), step_stone 21.7 s (-1 dB), step_stone 46.9 s (-0 dB) -> louder, 0.1 to 0.3 s into a pause of the voice if the picture allows it, or leave it out
+SOUND: 134 sounds, 13 places, no music; quietest second without the voice -42 dB; something can be heard happening in every moment
+QA3D: PASS video 50.0s voice 49.8s last word 49.3s size 67 MB captions 50 words matched 0.99
+MOTION: 22 planned cuts, voice shift +0 ms (match 0.87)
+LOOK AT: nothing unusual
