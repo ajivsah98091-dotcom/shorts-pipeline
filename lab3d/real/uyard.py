@@ -142,8 +142,8 @@ def bunhair(b,r,f=1,seed=5):
     S.frame_set(f); h0=bonepos(r,"head"); h1=bonepos(r,"head",True); ax_=(h1-h0).normalized(); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=-(fw-ax_*fw.dot(ax_)).normalized(); sd=ax_.cross(bk); c=h0+(h1-h0)*.60+bk*.012; q=random.Random(seed); V_=[];F_=[]; kn=(ax_*.78+bk*.62).normalized()
     def add(P,r0,k=4):
         v,fc=tube(smooth_line(P,k),lambda s:r0*(1-.3*s),5); n=len(V_); V_.extend(v); F_.extend([tuple(n+x for x in g) for g in fc])
-    for i in range(420):
-        a=q.uniform(-math.pi,math.pi); lb=-.84 if abs(a)<1.15 else -.45 if abs(a)<1.5 else -.05 if abs(a)<1.95 else .35; el=q.uniform(lb,.62); d=(ax_*el+(bk*math.cos(a)+sd*math.sin(a))*math.sqrt(1-el*el)).normalized(); R=q.uniform(.099,.106); add([c+(d.lerp(kn,u)).normalized()*(R+.004*u) for u in(0,.25,.5,.75,1)],q.uniform(.0022,.0040))
+    for i in range(640):
+        a=q.uniform(-math.pi,math.pi); lb=min(.40,max(-.84,-.84+(abs(a)-1.1)*1.0)); el=q.uniform(lb,.62); d=(ax_*el+(bk*math.cos(a)+sd*math.sin(a))*math.sqrt(1-el*el)).normalized(); R=q.uniform(.099,.106); add([c+(d.lerp(kn,u)).normalized()*(R+.004*u) for u in(0,.25,.5,.75,1)],q.uniform(.0022,.0040))
     K=c+kn*.128
     for i in range(110): e1=Vector((q.gauss(0,1),q.gauss(0,1),q.gauss(0,1))).normalized(); e2=e1.cross(kn).normalized(); r_=q.uniform(.018,.034); add([K+(e1*math.cos(w)+e2*math.sin(w))*r_ for w in(0,1,2,3,4,5)],.0030,3)
     me=bpy.data.meshes.new("bun"); me.from_pydata(V_,[],F_); o=obj("bun",me,hairm); bpy.context.view_layer.update(); W=(r.matrix_world@r.pose.bones["head"].matrix); k_=o.constraints.new("CHILD_OF"); k_.target=r; k_.subtarget="head"; k_.inverse_matrix=W.inverted(); return o

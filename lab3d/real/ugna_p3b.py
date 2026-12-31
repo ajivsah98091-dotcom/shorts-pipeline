@@ -17,7 +17,7 @@ def mark(s):
 PX,PY=TX+.05,TY-.46
 def sit(P,f,w=0,lean=0,nod=0,yaw=0): P.pose(f,PX,PY,0,spread=9,drop=.78,feet=((.50,0,0),(.42,0,0)),bend=(4+lean,4+lean+w,3+lean),neck=0,head=(nod,yaw,0),armL=(40,40,-60,20),armR=(40,40,-60,20))
 # 0 he drinks; suddenly the hand stops
-P=Actor(VS[0],ground=.0); hl,hr0=empty("HL0"),empty("HR0"); P.grip("l",hl); P.grip("r",hr0); P.curl("l",30); P.curl("r",30); l0,m0=fullota("LOTA0"); l0.rotation_mode="XYZ"
+P=Actor(VS[0],ground=.0); hl,hr0=empty("HL0"),empty("HR0"); P.grip("l",hl); P.grip("r",hr0); P.curl("l",30); P.curl("r",30); l0=lota("LOTA0",br); l0.rotation_mode="XYZ"
 for f in range(1,N+1): t=(f-1)/FPS; d=tr(t,(.25,0),(.85,1)); s_=tr(t,(2.7,0),(2.95,1)); sit(P,f,.6*math.sin(t*1.7),0,2-13*d+9*s_)
 S.frame_set(F(1.5)); hd=bonepos(VS[0],"head"); lips0=Vector((hd.x,hd.y-.135,hd.z+.035)); print("LIPS",tuple(lips0))
 for f in range(1,N+1):
