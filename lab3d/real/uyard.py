@@ -3,7 +3,7 @@ House front at y=0 (door x -.55..+.55, 1.98 high), dark room behind it (y>0), co
 MUD=ph.tex(["clay_plaster","mud_wall","rough_plaster_brick","plaster_brick","beige_wall_001","worn_plaster_wall","plaster"],2.2,tint=(.70,.72,.72),bump=.6,rough=.1,name="mudwall"); MUD.use_fake_user=True
 FLO_=ph.tex(["clay_plaster","mud_wall","brown_mud_dry"],3.1,tint=(.74,.74,.72),bump=.5,rough=.18,name="yard"); FLO_.use_fake_user=True
 WOOD=ph.tex(["old_planks_02","weathered_planks","weathered_brown_planks","brown_planks_03","planks"],1.3,tint=(.62,.50,.40),name="oldwood"); WOOD.use_fake_user=True
-STRAW=ph.tex(["thatch_roof_angled","reed_roof_04","thatch"],2.4,tint=(.85,.72,.52),name="thatch"); STRAW.use_fake_user=True
+STRAW=ph.tex(["thatch_roof_angled","reed_roof_04","thatch"],2.4,tint=(1.0,.84,.60),name="thatch"); STRAW.use_fake_user=True
 strawm=pm("strawm",(.42,.30,.15),.85); claym=ph.tex(["clay_floor_001","clay_plaster","brown_mud_dry","plaster"],.6,tint=(.62,.33,.20),name="claypot"); leafm=pm("leafm",(.10,.17,.045),.45); breadm=pm("bread",(.62,.43,.24),.75)
 def at(o,f,loc=None,rot=None):
     if loc is not None: o.location=loc; o.keyframe_insert("location",frame=f)
@@ -84,7 +84,7 @@ def back():
     slab("bw",MUD,-9,-3.3,.05,.32,-.1,1.55,cell=.16,amp=.05,seed=31); slab("bw",MUD,3.3,9,.05,.32,-.1,1.55,cell=.16,amp=.05,seed=32)
     slab("gnd",FLO_,-70,70,.35,70,-.3,-.04,cell=8,bev=0)
     slab("nh",MUD,-10.5,-6.6,3.2,6.5,-.1,2.1,cell=.3,amp=.05,seed=33); roof(-10.5,-6.6,3.2,6.5,2.2,1.2,seed=5,n=500); slab("nh",MUD,6.8,10.5,4,7,-.1,2.1,cell=.3,amp=.05,seed=34); roof(6.8,10.5,4,7,2.2,1.2,seed=6,n=500)
-    for i,(x,y,h) in enumerate(((-5.0,7.5,6.5),(-12,10,8),(5.4,8.5,7),(12.5,11,8),(1,12,8),(-19,14,9),(20,15,9),(-15,3,6),(15,2.5,6))): leafy(x,y,h,seed=40+i,n=7000,leaf=.13)
+    for i,(x,y,h) in enumerate(((-5.0,7.5,6.5),(-12,10,8),(5.4,8.5,7),(12.5,11,8),(1,12,8),(-19,14,9),(20,15,9),(-15,3,6),(15,2.5,6))): leafy(x,y,h,seed=40+i,n=11000,leaf=.16)
 def yard(R_=7.5):
     n=260; g=np.linspace(-1,1,n+1); v=[];f=[]
     for j in g:
@@ -133,8 +133,8 @@ def front():
     """the village in front of the courtyard (seen when the camera looks towards -Y)"""
     slab("gnd",FLO_,-80,80,-120,-7,-.4,-.035,cell=8,bev=0)
     for a in((-7.5,-13,5,3.4,1.9,3),(6.8,-15,4.4,3.4,2.0,4),(-1.8,-23,5,3.6,2.0,5),(-16,-22,5,3.6,2,6),(14,-26,5,3.6,2,7),(5,-33,5,4,2,8)): hut(*a[:5],seed=a[5])
-    for i,(x,y,h) in enumerate(((-11,-17,8),(3.0,-20,7),(11,-20,9),(-5,-30,10),(17,-34,11),(-20,-32,11),(-27,-24,9),(26,-27,9),(1,-42,12))): leafy(x,y,h,seed=60+i,n=6000,leaf=.14)
-    for i,(x,y,h) in enumerate(((-3.6,-19,9),(8.8,-24,10),(-13,-28,11),(20,-22,10))): palm(x,y,h,seed=i+1)
+    for i,(x,y,h) in enumerate(((-11,-17,8),(3.0,-20,7),(11,-20,9),(-5,-30,10),(17,-34,11),(-20,-32,11),(-27,-24,9),(26,-27,9),(1,-42,12))): leafy(x,y,h,seed=60+i,n=13000,leaf=.17)
+    for i,(x,y,h) in enumerate(((-3.4,-27,8),(9.5,-31,9),(-13,-28,9),(20,-30,9))): palm(x,y,h,seed=i+1)
 shawlm=ph.tex(["rough_linen","cotton_jersey"],.35,tint=(1.0,.92,.78),name="shawl"); shawlm.use_fake_user=True
 def bunhair(b,r,f=1,seed=5):
     """hair combed back into a small knot, fixed to the head"""
