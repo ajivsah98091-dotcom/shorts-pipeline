@@ -23,7 +23,7 @@ lo=lota("LOTA",br,(p.x+.072,p.y+.01,p.z-.200)); lo.rotation_euler=(0,math.radian
 v,vr=poet(); B=Actor(vr,ground=.03); [B.curl(s,28) for s in "lr"]
 for f in range(1,N+1): t=(f-1)/FPS; w=math.sin(t*1.3+1); B.pose(f,.42,1.75,-8,drop=.02,bend=(2,2+.8*w,3),side=.5*w,neck=3,head=(4+2*math.sin(t*.7),6,3),armL=(46,-14,-62,30),armR=(47,-2,-16,10))
 bn=bunhair(v,vr,f=F(CUT[4]+.2)); [only(x,[4]) for x in(vr,bn)]
-sunny(-80,27,e=7.0,col=(1,.80,.56),sky=.75)
+sunny(-80,27,e=7.0,col=(1,.84,.64),sky=.75)
 fill((-1.8,3.2,2.0),(0,.4,1.0),5,1.6,(1,.72,.45),spans=[0]); fill((1.8,-2.6,1.6),(0,-.5,1.4),16,1.2,(1,.88,.74),spans=[1,2,3,4]); fill((-1.4,2.6,1.9),(.42,1.75,1.2),4,1.2,(1,.74,.48),spans=[4])
 camera([(27,4.0,(.30,3.15,1.22),(0,0,1.18),(.16,2.55,1.26),(0,-.3,1.28)),
         (62,2.4,(.62,-1.62,2.02),(hd.x,hd.y,hd.z+.02),(.36,-1.70,1.98),(hd.x,hd.y,hd.z-.02)),
