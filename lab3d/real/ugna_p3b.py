@@ -25,13 +25,13 @@ for f in range(1,N+1):
     l0.location=lip-R_@Vector((0,.080,.203)); l0.rotation_euler=R_.to_euler(); l0.location.x+=jit; l0.keyframe_insert("location",frame=f); l0.keyframe_insert("rotation_euler",frame=f); c_=l0.location+R_@Vector((0,0,.095)); at(hl,f,c_+Vector((.15,.055,-.02))); at(hr0,f,c_+Vector((-.15,.055,-.02)))
 bunhair(v,VS[0],f=30); drape(v,VS[0],f=30); D=drop(.0055); drops(5,lambda t:(lips0.x+.01,lips0.y-.03,lips0.z-.05),lambda q:(q.gauss(0,.02),-.05,0),1.2,3.1,.0,seed=4,me=D); mark([0])
 # 1 the water in the lota begins to shine
-P=Actor(VS[1],ground=.0); h1,h2=empty("H1"),empty("H2"); P.grip("l",h1); P.grip("r",h2); P.curl("l",30); P.curl("r",30); l1,m1=fullota("LOTA1"); glow(m1,((0,0),(t0(1)+.4,0),(17.0-B0,1.3),(17.35-B0,7),(18.3-B0,5)))
-gl=bpy.data.lights.new("ganga","POINT"); gl.color=(.50,.80,1); gl.shadow_soft_size=.05; go=bpy.data.objects.new("ganga",gl); C.objects.link(go); go.location=(PX,PY-.50,.88)
-for f in range(1,N+1): t=(f-1)/FPS; gl.energy=tr(t,(t0(1)+.4,0),(17.0-B0,1.2),(17.35-B0,9),(18.3-B0,7)); gl.keyframe_insert("energy",frame=f); w=math.sin(t*1.8); z=.62+.004*w; at(l1,f,(PX,PY-.50,z),(1.5*math.sin(t*4),1.5*math.cos(t*3),150)); at(h1,f,(PX+.155,PY-.43,z+.05)); at(h2,f,(PX-.155,PY-.43,z+.05)); sit(P,f,.5*w,6,20)
-bunhair(v,VS[1],f=mid(1)); drape(v,VS[1],f=mid(1)); sh=pm("spark",(.7,.9,1),.3,Emission_Color=(.55,.85,1,1),Emission_Strength=14); sh.use_fake_user=True; me=bpy.data.meshes.new("sp"); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=2,radius=.0016); bm.to_mesh(me); bm.free(); me.materials.append(sh); q=random.Random(5)
+P=Actor(VS[1],ground=.0); h1,h2=empty("H1"),empty("H2"); P.grip("l",h1); P.grip("r",h2); P.curl("l",30); P.curl("r",30); l1,m1=fullota("LOTA1"); glow(m1,((0,0),(t0(1)+.4,0),(17.0-B0,1.3),(17.35-B0,4.2),(18.3-B0,3.2)))
+gl=bpy.data.lights.new("ganga","POINT"); gl.color=(.50,.80,1); gl.shadow_soft_size=.05; go=bpy.data.objects.new("ganga",gl); C.objects.link(go); go.location=(PX,PY-.62,.88)
+for f in range(1,N+1): t=(f-1)/FPS; gl.energy=tr(t,(t0(1)+.4,0),(17.0-B0,1.2),(17.35-B0,9),(18.3-B0,7)); gl.keyframe_insert("energy",frame=f); w=math.sin(t*1.8); z=.62+.004*w; at(l1,f,(PX,PY-.62,z),(1.5*math.sin(t*4),1.5*math.cos(t*3),150)); at(h1,f,(PX+.155,PY-.55,z+.05)); at(h2,f,(PX-.155,PY-.55,z+.05)); sit(P,f,.5*w,0,10)
+bunhair(v,VS[1],f=mid(1)); drape(v,VS[1],f=mid(1)); sh=pm("spark",(.7,.9,1),.3,Emission_Color=(.55,.85,1,1),Emission_Strength=14); sh.use_fake_user=True; me=bpy.data.meshes.new("sp"); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=2,radius=.0012); bm.to_mesh(me); bm.free(); me.materials.append(sh); q=random.Random(5)
 for i in range(46):
     o=bpy.data.objects.new("spk",me); C.objects.link(o); a=q.uniform(0,6.28); r=.06*math.sqrt(q.random()); b=q.uniform(16.9,18.0)-B0; vz=q.uniform(.10,.26); k0=q.uniform(.6,1.5); p6=q.uniform(0,6)
-    for f in range(1,N+1): t=(f-1)/FPS-b; at(o,f,(PX+r*math.cos(a)+.012*math.sin(t*5+p6),PY-.50+r*math.sin(a)+.012*math.cos(t*4+p6),.83+max(0,t)*vz)); s=k0*max(0,min(1,t*5))*max(0,1-max(0,t)/1.3); o.scale=(s,)*3; o.keyframe_insert("scale",frame=f)
+    for f in range(1,N+1): t=(f-1)/FPS-b; at(o,f,(PX+r*math.cos(a)+.012*math.sin(t*5+p6),PY-.62+r*math.sin(a)+.012*math.cos(t*4+p6),.83+max(0,t)*vz)); s=k0*max(0,min(1,t*5))*max(0,1-max(0,t)/1.3); o.scale=(s,)*3; o.keyframe_insert("scale",frame=f)
 mark([1])
 # 2 "where did you bring this water from?" the servant stands before him
 P=Actor(VS[2],ground=.0); h3=empty("H3"); P.grip("r",h3); P.curl("r",60); P.curl("l",30); l2,m2=fullota("LOTA2",em=.8); GX,GY=PX-.05,PY-.72
@@ -40,8 +40,8 @@ bunhair(v,VS[2],f=mid(2)); drape(v,VS[2],f=mid(2)); A=Actor(US[2],ground=.0); A.
 for f in range(1,N+1): t=(f-1)/FPS-t0(2); w=math.sin(t*1.7); n_=tr(t,(2.05,0),(2.35,1),(2.7,.2)); A.pose(f,PX+.42,PY-1.62,186,spread=-2,drop=.03,feet=((.06,0,4),(-.06,0,4)),bend=(3+3*n_,3+3*n_+.8*w,3),side=.7*w,neck=8+4*n_,head=(12+8*n_,0,0),armL=(47,-2,-14,8),armR=(47,-2,-14,8))
 jata_down(u,US[2],f=mid(2)+10,front=.46,length=.44); dhotiback(u,US[2],f=mid(2)+10,front=True); dhotiback(u,US[2],f=mid(2)+10); HB=bonepos(US[2],"head"); drops(4,lambda t:(HB.x-.06,HB.y+.15,HB.z-.38),lambda q:(0,.02,0),t0(2)+.3,t0(3)-.3,.0,seed=8,me=drop(.0065)); mark([2])
 fill((PX+2.2,PY+1.0,1.7),(PX,PY,.8),30,1.4,(1,.92,.80),spans=[0,2])
-camera([(50,2.8,(PX+1.30,PY-.02,1.02),(PX+.02,PY-.16,.93),(PX+1.12,PY-.10,1.00),(PX+.02,PY-.18,.92)),
-        (58,2.6,(PX-.50,PY-1.12,1.42),(PX,PY-.48,.80),(PX-.30,PY-.92,1.36),(PX,PY-.49,.82)),
+camera([(52,2.8,(PX+.52,PY+1.00,1.20),(PX+.03,PY-.32,.95),(PX+.42,PY+.84,1.16),(PX+.03,PY-.32,.93)),
+        (58,2.6,(PX-.50,PY-1.24,1.42),(PX,PY-.60,.80),(PX-.30,PY-1.04,1.36),(PX,PY-.61,.82)),
         (40,3.0,(PX+1.25,PY+1.30,1.10),(PX+.24,PY-1.0,1.06),(PX+1.08,PY+1.08,1.04),(PX+.24,PY-1.0,1.02)),
         (26,8,(7.5,-2.5,3.2),(-6,16,1.0),(10.0,-7.0,6.5),(14,22,0))],shake=.004)
 save(VS+US+[l0,l1,l2,hl,hr0,h1,h2,h3],exposure=-.12)
