@@ -15,7 +15,7 @@
 37 SCHEDULED slot=2026-12-29 job=3d-37-r1 post=83d2e62b-812d-4fd1-8b20-150017401ddb ep=49 title="The House That Changed Country" url="https://www.youtube.com/watch?v=NfKGK0KLNMY" meta=489769401
 03 SCHEDULED slot=2026-12-30 job=3d-03-r2 post=633cae41-2390-48f1-95eb-2be3ad14e7ef ep=50 title="The Dollar Is Named After a Valley" url="https://www.youtube.com/watch?v=Bzs9CUUgVuQ" meta=491871646
 04 SCHEDULED slot=2026-12-31 job=3d-04-r2 post=5be060a0-e33d-4a97-b472-37e45baafd67 ep=51 title="German Chocolate Cake Isn't German" url="https://www.youtube.com/watch?v=OfCE0obfgMM" meta=493910195
-45 RENDERING run=2026-12-31T0944 slot=2027-01-01 start=2026-12-31T10:45 seen=2026-12-31T12:12 job=3d-45-r2
+45 RENDERED run=2026-12-31T0944 slot=2027-01-01 start=2026-12-31T10:45 seen=2026-12-31T13:03 job=3d-45-r2
 10 open
 38 open
 02 open
