@@ -1,0 +1,16 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+third arrow line [   0.57013429 -305.79262378]
+END 48.1 frames 1154
+Output v.mp4 same as Input #0 - exiting
+Error opening output file v.mp4.
+Error opening output files: Invalid argument
+AUDIBLE: 28 of 29 sounds can be heard; HARD TO HEAR: step_gravel 26.8 s (-3 dB) -> louder, 0.1 to 0.3 s into a pause of the voice if the picture allows it, or leave it out
+SOUND: 29 sounds, 6 places, no music; quietest second without the voice -36 dB; seconds with only the background: 3.3-7.8, 9.8-11.7, 12.1-15.3, 15.8-20.6, 24.9-26.8, 30.5-33.6, 34.7-42.2
+Traceback (most recent call last):
+  File "/home/runner/work/shorts-pipeline/shorts-pipeline/lab3d/comp3d.py", line 116, in <module>
+    subprocess.check_call(["ffmpeg","-y","-v","error","-i","v.mp4","-i","sound.wav","-map","0:v","-map","1:a","-t",f"{dur:.2f}","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",OUT])
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['ffmpeg', '-y', '-v', 'error', '-i', 'v.mp4', '-i', 'sound.wav', '-map', '0:v', '-map', '1:a', '-t', '48.08', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', 'v.mp4']' returned non-zero exit status 234.
