@@ -1,4 +1,26 @@
 {
+ "bottle_open": {
+  "about": "a bottle being opened with a fizz",
+  "by": "beansqueso31",
+  "files": "ov_bottle_open",
+  "fit": 2.9,
+  "kind": "hit",
+  "licence": "CC0",
+  "link": "https://freesound.org/people/beansqueso31/sounds/235904",
+  "source": "recording",
+  "title": "Glass bottle open.wav"
+ },
+ "cart": {
+  "about": "a metal shopping cart rattling",
+  "by": "qubodup",
+  "files": "ov_cart",
+  "fit": 3.9,
+  "kind": "hit",
+  "licence": "CC0",
+  "link": "https://freesound.org/people/qubodup/sounds/183993",
+  "source": "recording",
+  "title": "Shopping Cart Return.flac"
+ },
  "cash_drawer": {
   "about": "an old cash register opening with a bell",
   "by": "C-V",
@@ -14,7 +36,7 @@
   "about": "a crowd cheering",
   "by": "earshot (MIT)",
   "files": "es_cheer",
-  "fit": 2.1,
+  "fit": 2.0,
   "kind": "hit",
   "licence": "own",
   "link": "https://github.com/Leonxlnx/earshot",
@@ -34,14 +56,14 @@
  },
  "glasses_clink": {
   "about": "two drinking glasses clinking together",
-  "by": "earshot (MIT)",
-  "files": "es_glasses_clink",
-  "fit": 4.2,
+  "by": "KenRT",
+  "files": "ov_glasses_clink",
+  "fit": 4.5,
   "kind": "hit",
-  "licence": "own",
-  "link": "https://github.com/Leonxlnx/earshot",
-  "source": "made",
-  "title": "earshot"
+  "licence": "CC0",
+  "link": "https://freesound.org/people/KenRT/sounds/319994",
+  "source": "recording",
+  "title": "Cocktail Sounds.wav"
  },
  "keys": {
   "about": "a bunch of keys jingling",
@@ -67,14 +89,14 @@
  },
  "paper_tear": {
   "about": "paper being torn",
-  "by": "earshot (MIT)",
-  "files": "es_paper_tear",
-  "fit": 4.2,
+  "by": "filo123",
+  "files": "ov_paper_tear",
+  "fit": 4.8,
   "kind": "hit",
-  "licence": "own",
-  "link": "https://github.com/Leonxlnx/earshot",
-  "source": "made",
-  "title": "earshot"
+  "licence": "CC0",
+  "link": "https://freesound.org/people/filo123/sounds/804974",
+  "source": "recording",
+  "title": "Paper Tear"
  },
  "restaurant": {
   "about": "a busy restaurant with voices and cutlery",
@@ -100,14 +122,25 @@
  },
  "stamp": {
   "about": "a rubber stamp hitting paper on a desk",
-  "by": "earshot (MIT)",
-  "files": "es_stamp",
-  "fit": 3.0,
+  "by": "mpuffenbarger",
+  "files": "ov_stamp",
+  "fit": 2.4,
   "kind": "hit",
-  "licence": "own",
-  "link": "https://github.com/Leonxlnx/earshot",
-  "source": "made",
-  "title": "earshot"
+  "licence": "CC0",
+  "link": "https://freesound.org/people/mpuffenbarger/sounds/683031",
+  "source": "recording",
+  "title": "Thump.mp3"
+ },
+ "suitcase_drop": {
+  "about": "a heavy bag dropped on the floor",
+  "by": "toefur",
+  "files": "ov_suitcase_drop",
+  "fit": 3.5,
+  "kind": "hit",
+  "licence": "CC0",
+  "link": "https://freesound.org/people/toefur/sounds/288939",
+  "source": "recording",
+  "title": "suitcase-down-2.aif"
  },
  "switch": {
   "about": "a light switch clicking",
@@ -122,14 +155,14 @@
  },
  "temple_bell": {
   "about": "a temple bell ringing",
-  "by": "earshot (MIT)",
-  "files": "es_temple_bell",
-  "fit": 2.0,
+  "by": "tec_studio",
+  "files": "ov_temple_bell",
+  "fit": 3.5,
   "kind": "hit",
-  "licence": "own",
-  "link": "https://github.com/Leonxlnx/earshot",
-  "source": "made",
-  "title": "earshot"
+  "licence": "CC0",
+  "link": "https://freesound.org/people/tec_studio/sounds/99624",
+  "source": "recording",
+  "title": "Bb003.wav"
  },
  "train_horn": {
   "about": "a train horn blowing",
@@ -186,5 +219,16 @@
   "link": "https://github.com/Leonxlnx/earshot",
   "source": "made",
   "title": "earshot"
+ },
+ "wood_crack": {
+  "about": "a piece of wood cracking and breaking",
+  "by": "EricsSoundschmiede",
+  "files": "ov_wood_crack",
+  "fit": 4.7,
+  "kind": "hit",
+  "licence": "CC0",
+  "link": "https://freesound.org/people/EricsSoundschmiede/sounds/669452",
+  "source": "recording",
+  "title": "SFX_wood_crack_small.wav"
  }
 }

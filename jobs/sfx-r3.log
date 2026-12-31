@@ -1,0 +1,97 @@
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: python3 -m pip install --upgrade pip
+== train_pass - a train passing by on rails
+== train_horn - a train horn blowing
+== ship_horn - a deep ship horn
+== train_inside - inside a moving train, rails clattering
+== train_station - a busy train station hall with people
+== cash_drawer - an old cash register opening with a bell
+== keys - a bunch of keys jingling
+== switch - a light switch clicking
+== stamp - a rubber stamp hitting paper on a desk
+(earshot: downloading the listening model laion/larger_clap_general@16c8cc3 (about 776 MB, once) into /home/runner/.cache/earshot/hf; `earshot doctor --fetch` downloads the models ahead of time)
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files: 100%|██████████| 8/8 [00:06<00:00,  1.32it/s]Fetching 8 files: 100%|██████████| 8/8 [00:06<00:00,  1.32it/s]
+   z -0.6 real 0.98  0.9 s  LL-Q1860 (eng)-Flame, not lame-rubber stamp
+   z +1.4 real 0.95  0.4 s  17_stamp, rubber, plastic.wav
+   z +1.5 real 0.97  0.6 s  es-stamp.wav
+   z +2.4 real 0.99  0.6 s  Thump.mp3
+== bottle_open - a bottle being opened with a fizz
+   z +1.4 real 0.91  0.4 s  High pitched bottle cap opening sound 001
+   z +1.4 real 0.98  1.2 s  Wine bottle cap opening sound with prelude
+   z +0.8 real 0.95  0.4 s  High pitched bottle cap opening sound 003 - With a medium cr
+   z -0.2 real 0.61  0.3 s  High pitched bottle cap opening sound 002 - With a loud crea
+   z +1.8 real 0.97  0.5 s  Low pitched bottle cap opening sound 002
+   z +2.9 real 1.00  1.2 s  Glass bottle open.wav
+== glasses_clink - two drinking glasses clinking together
+   z +4.2 real 0.99  0.5 s  Glass Ding / Toast with champagne glasses
+   z +2.8 real 0.57  0.3 s  shot glass clink toast.wav
+   z +3.4 real 0.90  0.3 s  GLASS CLINK.wav
+   z +4.3 real 0.89  4.0 s  Glass Clink.m4a
+   z +4.5 real 0.96  2.1 s  Cocktail Sounds.wav
+   z +2.6 real 0.98  1.0 s  Cheers!.wav
+== cart - a metal shopping cart rattling
+   z +3.9 real 0.94  4.0 s  Shopping Cart Return.flac
+   z +3.6 real 0.98  4.0 s  shopping_cart.wav
+   z +3.8 real 0.94  4.0 s  08 - shopping cart.wav
+== paper_tear - paper being torn
+   z +2.7 real 0.98  0.4 s  Packaging Paper Tear Short.wav
+   z +2.3 real 0.97  0.7 s  paper shredder paper tear munch mechanical.wav
+   z +4.8 real 0.99  1.2 s  Paper Tear
+   z +4.0 real 0.99  1.5 s  Paper Tear
+   z +3.7 real 0.99  0.9 s  Paper tear
+   z +4.3 real 0.98  0.5 s  rustle.paper_Tear_9.aif
+== suitcase_drop - a heavy bag dropped on the floor
+   z +3.5 real 0.97  0.4 s  suitcase-down-2.aif
+   z +3.5 real 0.97  0.5 s  suitcase-down-4.aif
+   z +3.4 real 0.97  0.4 s  suitcase-down-1.aif
+   z +1.4 real 0.95  0.9 s  One Heavy Thud
+== wood_crack - a piece of wood cracking and breaking
+   z +0.5 real 0.92  0.3 s  pencil snap break wood crack fruit stem branch twig.flac
+   z +3.7 real 0.98  0.5 s  Wood_Bones_Break_Quick_Dry - 01.wav
+   z +3.1 real 1.00  0.7 s  Wood_Bones_Break_Quick_Dry - 03.wav
+   z +3.1 real 0.99  0.8 s  Wood_Bones_Break_Slow_Juicy - 02.ogg
+   z +4.7 real 0.99  3.3 s  SFX_wood_crack_small.wav
+   z +0.6 real 0.95  0.3 s  Crack and Crunch
+== temple_bell - a temple bell ringing
+   z +2.5 real 0.95  4.0 s  BurmaBell.aif
+   z +2.4 real 0.95  2.5 s  1ring
+   z +2.6 real 0.03  2.5 s  Traditional Asian Percussion 01.wav
+   z +2.9 real 0.98  4.0 s  02_bells.aif
+   z +2.8 real 0.99  4.0 s  05_bells.aif
+   z +3.5 real 0.84  4.0 s  Bb003.wav
+== conch - a conch shell horn being blown
+== office - an office with people typing and talking quietly
+== restaurant - a busy restaurant with voices and cutlery
+== supermarket - inside a supermarket with checkout beeps
+== market - a crowded outdoor market with voices
+== cheer - a crowd cheering
+== printing_press - a printing press running
+== washing_machine - a washing machine running
+
+NEW SOUNDS
+train_pass       HAVE IT    fit +4.8 real 1.00  Train passing at high speed
+train_horn       HAVE IT    fit +5.4 real 1.00  Train horn
+ship_horn        HAVE IT    fit +4.5 real 1.00  powerfull horn
+train_inside     HAVE IT    fit +5.8 real 1.00  Steam Train In Motion 2 (from inside).wav
+train_station    HAVE IT    fit +5.3 real 1.00  Victoria Train Station Announcement and Ambience
+cash_drawer      HAVE IT    fit +4.8 real 1.00  Cash Register.wav
+keys             HAVE IT    fit +5.2 real 1.00  Keys Jingling 2_3
+switch           HAVE IT    fit +3.1 real 1.00  Light switch
+stamp            RECORDING  fit +2.4 real 0.99  Thump.mp3
+bottle_open      RECORDING  fit +2.9 real 1.00  Glass bottle open.wav
+glasses_clink    RECORDING  fit +4.5 real 0.96  Cocktail Sounds.wav
+cart             RECORDING  fit +3.9 real 0.94  Shopping Cart Return.flac
+paper_tear       RECORDING  fit +4.8 real 0.99  Paper Tear
+suitcase_drop    RECORDING  fit +3.5 real 0.97  suitcase-down-2.aif
+wood_crack       RECORDING  fit +4.7 real 0.99  SFX_wood_crack_small.wav
+temple_bell      RECORDING  fit +3.5 real 0.84  Bb003.wav
+conch            MADE       fit +4.1 real 0.94  earshot
+office           NOTHING    fit +1.8 real 0.80  best recording z -9.0
+restaurant       MADE       fit +5.0 real 0.71  earshot
+supermarket      NOTHING    fit -0.7 real 0.94  best recording z -9.0
+market           MADE       fit +4.1 real 0.71  earshot
+cheer            MADE       fit +2.0 real 0.99  earshot
+printing_press   NOTHING    fit +1.1 real 0.74  best recording z -9.0
+washing_machine  MADE       fit +3.8 real 0.83  earshot
