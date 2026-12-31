@@ -105,7 +105,7 @@ def rotis(x,y,z=.012):
         for k in range(9): rr=.108*k/8; V_+=[(rr*(1+.03*math.sin(a*3+i))*math.cos(a),rr*(1+.03*math.sin(a*2+i))*math.sin(a),.006*noise.noise(Vector((rr*22*math.cos(a),rr*22*math.sin(a),i*5)))+.004*(1-k/8)) for a in [2*math.pi*j/m_ for j in range(m_)]]
         F_=[(k*m_+j,(k+1)*m_+j,(k+1)*m_+(j+1)%m_,k*m_+(j+1)%m_) for k in range(8) for j in range(m_)]; me=bpy.data.meshes.new("roti"); me.from_pydata(V_,[],F_); o=obj("roti",me,breadm); o.location=(x+dx,y+dy,z+dz); so=o.modifiers.new("s","SOLIDIFY"); so.thickness=.006
 def ugna(name="UGNA"):
-    b,r=man(name,age=.5,weight=.42,muscle=.78,height=.6,tone=(.105,.090,.072),rough=.52,once=True); dh=wrap(b,r,"dhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.034,cot,folds=.016,zmin=.27,zmax=1.12,low=.17); return b,r
+    b,r=man(name,age=.5,weight=.42,muscle=.78,height=.6,tone=(.100,.093,.079),rough=.62,once=True); dh=wrap(b,r,"dhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.034,cot,folds=.016,zmin=.27,zmax=1.18,low=.17); return b,r
 def jata_down(b,r,f=1,n=260,front=.0,length=.50,seed=70):
     """matted wet hair hanging down his back and shoulders, fixed to the head (pose at picture f). front 0..1 = part of the locks in front of the face"""
     S.frame_set(f); h0=bonepos(r,"head"); h1=bonepos(r,"head",True); ax_=(h1-h0).normalized(); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=-(fw-ax_*fw.dot(ax_)).normalized(); sd=ax_.cross(bk); c=h0+(h1-h0)*.60+bk*.012; q=random.Random(seed); V_=[];F_=[]
@@ -135,7 +135,8 @@ def front():
     for a in((-7.5,-13,5,3.4,1.9,3),(6.8,-15,4.4,3.4,2.0,4),(-1.8,-23,5,3.6,2.0,5),(-16,-22,5,3.6,2,6),(14,-26,5,3.6,2,7),(5,-33,5,4,2,8)): hut(*a[:5],seed=a[5])
     for i,(x,y,h) in enumerate(((-11,-17,8),(3.0,-20,7),(11,-20,9),(-5,-30,10),(17,-34,11),(-20,-32,11),(-27,-24,9),(26,-27,9),(1,-42,12))): leafy(x,y,h,seed=60+i,n=13000,leaf=.17)
     for i,(x,y,h) in enumerate(((-3.4,-27,8),(9.5,-31,9),(-13,-28,9),(20,-30,9))): palm(x,y,h,seed=i+1)
-shawlm=ph.tex(["rough_linen","cotton_jersey"],.35,tint=(1.0,.92,.78),name="shawl"); shawlm.use_fake_user=True
+shawlm=pm("shawl",(.74,.63,.45),.92,Specular_IOR_Level=.15); shawlm.use_fake_user=True
+_n=shawlm.node_tree; _t=_n.nodes.new("ShaderNodeTexCoord"); _w=_n.nodes.new("ShaderNodeTexNoise"); _w.inputs["Scale"].default_value=260; _bp=_n.nodes.new("ShaderNodeBump"); _bp.inputs["Distance"].default_value=.0010; _n.links.new(_t.outputs["Object"],_w.inputs[0]); _n.links.new(_w.outputs[0],_bp.inputs["Height"]); _n.links.new(_bp.outputs[0],_n.nodes["Principled BSDF"].inputs["Normal"])
 def bunhair(b,r,f=1,seed=5):
     """hair combed back into a small knot, fixed to the head"""
     S.frame_set(f); h0=bonepos(r,"head"); h1=bonepos(r,"head",True); ax_=(h1-h0).normalized(); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=-(fw-ax_*fw.dot(ax_)).normalized(); sd=ax_.cross(bk); c=h0+(h1-h0)*.60+bk*.012; q=random.Random(seed); V_=[];F_=[]; kn=(ax_*.78+bk*.62).normalized()
@@ -148,17 +149,17 @@ def bunhair(b,r,f=1,seed=5):
     me=bpy.data.meshes.new("bun"); me.from_pydata(V_,[],F_); o=obj("bun",me,hairm); bpy.context.view_layer.update(); W=(r.matrix_world@r.pose.bones["head"].matrix); k_=o.constraints.new("CHILD_OF"); k_.target=r; k_.subtarget="head"; k_.inverse_matrix=W.inverted(); return o
 def poet(name="POET"):
     """Vidyapati in 3D: only from behind, in the shade or far away (his face is the picture poet_1). White dhoti, cream shawl over the left shoulder"""
-    b,r=man(name,age=.62,weight=.56,muscle=.5,height=.5,tone=(.24,.19,.145),rough=.52,once=True)
-    wrap(b,r,"pdhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.036,shawlm,folds=.016,zmin=.20,zmax=1.10,low=.17)
+    b,r=man(name,age=.62,weight=.56,muscle=.5,height=.5,tone=(.20,.175,.140),rough=.62,once=True)
+    wrap(b,r,"pdhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.036,shawlm,folds=.016,zmin=.13,zmax=1.14,low=.17)
     wrap(b,r,"pshawl",{"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","upperarm_l","neck_01"},.030,shawlm,folds=.018,zmin=.98,zmax=1.52,extra=lambda c:c.z<1.40+1.25*(c.x+.10)); return b,r
 def fixto(o,r,bone):
     """o keeps its place on a bone from the present picture on"""
     bpy.context.view_layer.update(); W=(r.matrix_world@r.pose.bones[bone].matrix); k_=o.constraints.new("CHILD_OF"); k_.target=r; k_.subtarget=bone; k_.inverse_matrix=W.inverted()
 
-def dhotiback(b,r,f=1,m=None):
+def dhotiback(b,r,f=1,m=None,front=False,long=0):
     """makes the wrapped cloth a dhoti seen from behind: rolled waist and the pleated end tucked in at the back"""
-    m=m or cot; S.frame_set(f); p=bonepos(r,"pelvis"); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=Vector((-fw.x,-fw.y,0)).normalized(); sd=Vector((0,0,1)).cross(bk); R_=[]
-    for dz,o_,w in((.062,.150,.055),(.02,.178,.062),(-.09,.205,.075),(-.20,.200,.088),(-.34,.180,.10),(-.50,.165,.115)): c=p+bk*o_+Vector((0,0,dz)); R_.append((tuple(c-sd*w),tuple(c+sd*w)))
+    m=m or cot; S.frame_set(f); p=bonepos(r,"pelvis"); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=Vector((-fw.x,-fw.y,0)).normalized()*(-1 if front else 1); sd=Vector((0,0,1)).cross(bk); R_=[]
+    for dz,o_,w in((.118,.140,.055),(.05,.172,.062),(-.09,.205,.075),(-.20,.200,.088),(-.34,.180,.10),(-.50-long,.165,.115+.2*long)): c=p+bk*o_+Vector((0,0,dz)); R_.append((tuple(c-sd*w),tuple(c+sd*w)))
     a=pleats("bpleat",R_,m,k=6,depth=.011)
-    L=smooth_line([p+sd*(.172*math.cos(q))+bk*(.012+.135*math.sin(q))+Vector((0,0,.066+.008*math.sin(q*3+1))) for q in [i*2*math.pi/16 for i in range(17)]],4); v_,f_=tube(L,lambda s_:.016+.004*math.sin(s_*31)+.003*math.sin(s_*77),10); me=bpy.data.meshes.new("roll"); me.from_pydata(v_,[],f_); o=obj("roll",me,m)
+    L=smooth_line([p+sd*(.172*math.cos(q))+bk*(.012+.135*math.sin(q))+Vector((0,0,.122+.008*math.sin(q*3+1))) for q in [i*2*math.pi/16 for i in range(17)]],4); v_,f_=tube(L,lambda s_:.016+.004*math.sin(s_*31)+.003*math.sin(s_*77),10); me=bpy.data.meshes.new("roll"); me.from_pydata(v_,[],f_); o=obj("roll",me,m)
     fixto(a,r,"pelvis"); fixto(o,r,"pelvis"); return a,o
