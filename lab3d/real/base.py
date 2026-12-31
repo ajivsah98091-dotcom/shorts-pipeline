@@ -136,9 +136,9 @@ def twin(b,r,name,scale=1):
     """the same person again (shares the mesh), for crowds"""
     q=r.copy(); q.animation_data_clear(); C.objects.link(q); q.name=name; q.scale=[x*scale for x in r.scale]
     for o in [o for o in r.children_recursive]:
-        n=o.copy(); C.objects.link(n); n.parent=q if o.parent is r else n.parent; n.matrix_parent_inverse=o.matrix_parent_inverse
+        n=o.copy(); C.objects.link(n); n.parent=q if o.parent==r else n.parent; n.matrix_parent_inverse=o.matrix_parent_inverse
         for m in n.modifiers:
-            if m.type=="ARMATURE" and m.object is r: m.object=q
+            if m.type=="ARMATURE" and m.object==r: m.object=q
     for pb in q.pose.bones: pb.matrix_basis=Matrix()
     return q
 # ---------- soft puffs: steam, smoke ----------

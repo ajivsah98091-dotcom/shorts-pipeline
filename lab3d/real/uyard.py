@@ -150,8 +150,8 @@ def bunhair(b,r,f=1,seed=5):
 def poet(name="POET"):
     """Vidyapati in 3D: only from behind, in the shade or far away (his face is the picture poet_1). White dhoti, cream shawl over the left shoulder"""
     b,r=man(name,age=.62,weight=.56,muscle=.5,height=.5,tone=(.20,.175,.140),rough=.62,once=True)
-    wrap(b,r,"pdhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.036,shawlm,folds=.016,zmin=.13,zmax=1.14,low=.17)
-    wrap(b,r,"pshawl",{"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","upperarm_l","neck_01"},.030,shawlm,folds=.018,zmin=.98,zmax=1.52,extra=lambda c:c.z<1.40+1.25*(c.x+.10)); return b,r
+    wrap(b,r,"pdhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.036,shawlm,folds=.009,zmin=.13,zmax=1.14,low=.17)
+    wrap(b,r,"pshawl",{"spine_01","spine_02","spine_03","clavicle_l","clavicle_r"},.026,shawlm,folds=.007,zmin=.98,zmax=1.60,extra=lambda c:c.z<1.23+1.55*(c.x+.10)); return b,r
 def fixto(o,r,bone):
     """o keeps its place on a bone from the present picture on"""
     bpy.context.view_layer.update(); W=(r.matrix_world@r.pose.bones[bone].matrix); k_=o.constraints.new("CHILD_OF"); k_.target=r; k_.subtarget=bone; k_.inverse_matrix=W.inverted()
@@ -177,17 +177,17 @@ def blob(name,parts,m,vox=.018,sm=10):
     me=bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); o=obj(name,me,m); r=o.modifiers.new("r","REMESH"); r.mode="VOXEL"; r.voxel_size=vox; r.use_smooth_shade=True; s=o.modifiers.new("s","SMOOTH"); s.factor=.6; s.iterations=sm; return o
 def cow(x,y,rot=0,eat=None):
     """white-grey zebu cow, 1.3 m high, looks towards -Y in its own space; head turns down to eat (eat = list of (second, 0..1))"""
-    hide=pm("hide",(.52,.47,.40),.75,Specular_IOR_Level=.2); n=hide.node_tree; tc=n.nodes.new("ShaderNodeTexCoord"); no=n.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value=3.0; no.inputs["Detail"].default_value=5; r=n.nodes.new("ShaderNodeValToRGB"); r.color_ramp.elements[0].color=(.30,.25,.20,1); r.color_ramp.elements[0].position=.32; r.color_ramp.elements[1].color=(.66,.60,.52,1); r.color_ramp.elements[1].position=.62; n.links.new(tc.outputs["Object"],no.inputs[0]); n.links.new(no.outputs[0],r.inputs[0]); n.links.new(r.outputs[0],n.nodes["Principled BSDF"].inputs["Base Color"]); fu=n.nodes.new("ShaderNodeTexNoise"); fu.inputs["Scale"].default_value=140; bp=n.nodes.new("ShaderNodeBump"); bp.inputs["Distance"].default_value=.004; bp.inputs["Strength"].default_value=.5; n.links.new(tc.outputs["Object"],fu.inputs[0]); n.links.new(fu.outputs[0],bp.inputs["Height"]); n.links.new(bp.outputs[0],n.nodes["Principled BSDF"].inputs["Normal"])
-    dark=pm("muz",(.03,.025,.022),.45); hornm=pm("horn",(.09,.07,.055),.4); E_=empty("COW",(x,y,0)); E_.rotation_euler=(0,0,math.radians(rot)); B_=[((0,-.50,.98),.23,(0,.55,1.00),.26,.86),((0,-.45,.88),.24,(0,.45,.86),.28,.86),((0,-.42,1.20),.13,(0,-.32,1.24),.09,.7),((0,.55,1.02),.24,(0,.78,1.02),.17,.8),((0,-.62,.98),.19,(0,-.82,1.06),.14,.62),((0,-.60,.78),.10,(0,-.78,.80),.05,.3)]
+    hide=pm("hide",(.52,.47,.40),.75,Specular_IOR_Level=.2); n=hide.node_tree; tc=n.nodes.new("ShaderNodeTexCoord"); no=n.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value=3.0; no.inputs["Detail"].default_value=5; r=n.nodes.new("ShaderNodeValToRGB"); r.color_ramp.elements[0].color=(.10,.075,.055,1); r.color_ramp.elements[0].position=.32; r.color_ramp.elements[1].color=(.27,.225,.175,1); r.color_ramp.elements[1].position=.62; n.links.new(tc.outputs["Object"],no.inputs[0]); n.links.new(no.outputs[0],r.inputs[0]); n.links.new(r.outputs[0],n.nodes["Principled BSDF"].inputs["Base Color"]); fu=n.nodes.new("ShaderNodeTexNoise"); fu.inputs["Scale"].default_value=140; bp=n.nodes.new("ShaderNodeBump"); bp.inputs["Distance"].default_value=.004; bp.inputs["Strength"].default_value=.5; n.links.new(tc.outputs["Object"],fu.inputs[0]); n.links.new(fu.outputs[0],bp.inputs["Height"]); n.links.new(bp.outputs[0],n.nodes["Principled BSDF"].inputs["Normal"])
+    dark=pm("muz",(.045,.032,.026),.5); hornm=pm("horn",(.09,.07,.055),.4); E_=empty("COW",(x,y,0)); E_.rotation_euler=(0,0,math.radians(rot)); B_=[((0,-.50,.98),.23,(0,.55,1.00),.26,.86),((0,-.45,.88),.24,(0,.45,.86),.28,.86),((0,-.42,1.20),.13,(0,-.32,1.24),.09,.7),((0,.55,1.02),.24,(0,.78,1.02),.17,.8),((0,-.62,.98),.19,(0,-.82,1.06),.14,.62),((0,-.60,.78),.10,(0,-.78,.80),.05,.3)]
     for s in(-1,1): B_+=[((s*.13,-.46,.85),.13,(s*.14,-.47,.48),.062),((s*.14,-.47,.48),.060,(s*.14,-.46,.12),.040),((s*.14,-.47,.10),.050,(s*.14,-.50,.04),.058),((s*.14,.66,.90),.18,(s*.15,.60,.55),.080),((s*.15,.60,.55),.068,(s*.15,.70,.42),.056),((s*.15,.70,.42),.052,(s*.15,.68,.12),.040),((s*.15,.68,.10),.048,(s*.15,.65,.04),.058)]
     o=blob("cowbody",B_,hide,.022); o.parent=E_
     H=empty("COWHEAD",(0,-.74,1.06),E_); h=blob("cowhead",[((0,0,0),.14,(0,-.20,.02),.105,.62),((0,-.20,.04),.115,(0,-.34,-.02),.105,.85),((0,-.34,-.03),.10,(0,-.56,-.16),.066,.88),((0,-.36,-.10),.07,(0,-.54,-.19),.05,.8)],hide,.012); h.parent=H
     z=blob("muzzle",[((0,-.57,-.165),.068,(0,-.60,-.185),.060,1.05)],dark,.008); z.parent=H
     for s in(-1,1):
         v,f=tube(smooth_line([(s*.07,-.24,.10),(s*.12,-.23,.18),(s*.14,-.26,.27),(s*.12,-.31,.33)],5),lambda q:.024*(1-.8*q),10); me=bpy.data.meshes.new("horn"); me.from_pydata(v,[],f); obj("horn",me,hornm,H)
-        e=blob("ear",[((s*.10,-.22,.05),.022,(s*.24,-.20,.02),.040),((s*.24,-.20,.02),.040,(s*.32,-.19,-.02),.012)],hide,.008,6); e.parent=H; y_=blob("eye",[((s*.088,-.36,.035),.022,(s*.089,-.365,.035),.021)],pm("ceye",(.004,.003,.003),.06),.005,2); y_.parent=H
+        e=blob("ear",[((s*.10,-.22,.05),.022,(s*.24,-.20,.02),.040),((s*.24,-.20,.02),.040,(s*.32,-.19,-.02),.012)],hide,.008,6); e.parent=H; y_=blob("eye",[((s*.077,-.355,.035),.017,(s*.078,-.365,.033),.016)],pm("ceye",(.004,.003,.003),.06),.005,2); y_.parent=H
     v,f=tube(smooth_line([(0,.93,1.02),(0,1.00,.85),(.01,.99,.60),(.02,.98,.42)],5),lambda q:.022*(1-.6*q),8); me=bpy.data.meshes.new("tail"); me.from_pydata(v,[],f); tl=obj("tail",me,hide,E_); t2=blob("tuft",[((.02,.98,.44),.022,(.02,.98,.26),.038)],hairm,.01); t2.parent=E_
-    for f_ in range(1,N+1): t=(f_-1)/FPS; d=tr(t,*eat) if eat else 0; H.rotation_euler=(math.radians(46*d+2*math.sin(t*7)*d+2),0,math.radians(3*math.sin(t*1.3))); H.keyframe_insert("rotation_euler",frame=f_)
+    for f_ in range(1,N+1): t=(f_-1)/FPS; d=tr(t,*eat) if eat else 0; H.rotation_euler=(math.radians(58*d+2*math.sin(t*7)*d+2),0,math.radians(3*math.sin(t*1.3))); H.keyframe_insert("rotation_euler",frame=f_)
     return E_
 def bundle(n=26,l=1.15,r=.13,seed=2):
     """bundle of fire wood along x, tied with two ropes, origin in its middle"""
@@ -196,3 +196,10 @@ def bundle(n=26,l=1.15,r=.13,seed=2):
         a=i*2.399; d=r*math.sqrt((i+.5)/n); y,z=d*math.cos(a),d*math.sin(a); L=smooth_line([Vector((-l/2*q.uniform(.85,1.08)+l*k/4*q.uniform(.98,1.02),y+q.gauss(0,.006),z+q.gauss(0,.006))) for k in range(5)],3); rr=q.uniform(.012,.024); v,f=tube(L,lambda s,rr=rr,i=i:rr*(1+.15*math.sin(s*23+i)),7); me=bpy.data.meshes.new("stick"); me.from_pydata(v,[],f); obj("stick",me,bk,E_)
     for x in(-.28,.30): v,f=tube([Vector((x,(r+.018)*math.cos(w),(r+.018)*math.sin(w))) for w in [k*2*math.pi/24 for k in range(25)]],lambda s:.009,7); me=bpy.data.meshes.new("rope"); me.from_pydata(v,[],f); obj("rope",me,strawm,E_)
     return E_
+
+def drape(b,r,f=1):
+    """the shawl hangs over the left shoulder, long end in front and at the back"""
+    S.frame_set(f); a=bonepos(r,"upperarm_l"); c=bonepos(r,"spine_03"); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); fw=Vector((fw.x,fw.y,0)).normalized(); sd=Vector((0,0,1)).cross(fw).normalized(); sd=sd if sd.dot(a-c)>0 else -sd; top=a-sd*.055; O=[]
+    for sg,L_ in((1,((.0,.075,.055),(.095,.050,.058),(.165,-.05,.064),(.185,-.20,.070),(.180,-.36,.080),(.175,-.50,.090))),(-1,((.0,.075,.055),(.085,.045,.058),(.135,-.06,.066),(.150,-.20,.075),(.140,-.34,.085)))):
+        R_=[(tuple(top+fw*sg*y+Vector((0,0,z))-sd*w*1.05),tuple(top+fw*sg*y+Vector((0,0,z))+sd*w*.75)) for y,z,w in L_]; o=pleats("bpleatd",R_,shawlm,k=5,depth=.009,seed=4+sg); fixto(o,r,"spine_03"); O.append(o)
+    return O

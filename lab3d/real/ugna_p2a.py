@@ -11,9 +11,9 @@ def T(name,s,keys):
     return e
 # ---- 0: the poet turns his purse upside down: nothing but dust
 v,vr=poet(); V1=twin(v,vr,"V1"); V2=twin(v,vr,"V2"); P0=Actor(vr,ground=.0); X0,Y0=-2.6,-3.0
-tr_=T("PR",0,[(0,X0-.05,Y0-.40,1.20),(.9,X0-.05,Y0-.42,1.33),(3.9,X0-.05,Y0-.42,1.34)]); tl_=T("PL",0,[(0,X0+.14,Y0-.40,1.10),(1.2,X0+.10,Y0-.43,1.06),(3.9,X0+.13,Y0-.43,1.05)]); P0.grip("r",tr_); P0.grip("l",tl_); P0.curl("r",66); P0.curl("l",16)
+tr_=T("PR",0,[(0,X0-.05,Y0-.36,1.02),(.9,X0-.05,Y0-.40,1.15),(3.9,X0-.05,Y0-.40,1.16)]); tl_=T("PL",0,[(0,X0+.14,Y0-.36,.96),(1.2,X0+.08,Y0-.41,.90),(3.9,X0+.11,Y0-.41,.89)]); P0.grip("r",tr_); P0.grip("l",tl_); P0.curl("r",66); P0.curl("l",16)
 for f in range(1,N+1): t=(f-1)/FPS; w=math.sin(t*1.5); P0.pose(f,X0,Y0,0,spread=-2,drop=.02,bend=(3,3+.8*w,4),side=.6*w,neck=8,head=(10,0,0),armL=(40,30,-70,20),armR=(40,30,-70,20)); q_=vr.pose.bones["hand_l"]; P0.rot("hand_l",f,(P0.tw("l")[0],-95))
-bunhair(v,vr,f=3); dhotiback(v,vr,f=3,m=shawlm,front=True,long=.14)
+bunhair(v,vr,f=3); dhotiback(v,vr,f=3,m=shawlm,front=True,long=.14); drape(v,vr,f=3)
 bagm=ph.tex(["cotton_jersey","fabric_pattern_05"],.3,tint=(.55,.24,.14),name="bag"); S.frame_set(F(1.5)); pr=bonepos(vr,"middle_02_r"); print("PURSE HAND",tuple(pr),"L",tuple(bonepos(vr,"middle_01_l")))
 bag=lathe("bag",[(.012,.0),(.022,-.02),(.038,-.05),(.050,-.085),(.052,-.115),(.058,-.135),(.055,-.136),(.047,-.115),(.044,-.085),(.032,-.05),(.012,-.022)],bagm,dent=.22,n=40); bag.location=pr+Vector((0,-.012,-.005)); fixto(bag,vr,"hand_r")
 dm=puffmat("dust",(.80,.62,.42),.35); puffs("dst",dm,16,lambda t:(pr.x,pr.y-.01,pr.z-.16),(0,-.01,-.16),1.3,.02,.10,t0=1.0,t1=2.6,seed=4,spread=.02)
@@ -30,7 +30,7 @@ for f in range(1,N+1):
 jata_down(u,U1,f=mid(1),front=.25,length=.46); dhotiback(u,U1,f=mid(1)); S.frame_set(mid(1)); p=bonepos(U1,"middle_02_r"); hd=bonepos(U1,"head"); l1=lota("LOTA",br,(p.x+.072,p.y+.01,p.z-.200)); l1.rotation_euler=(0,math.radians(-7),math.radians(-20)); fixto(l1,U1,"hand_r")
 only(V1,[1]); B=Actor(V1,ground=.03); [B.curl(s,28) for s in "lr"]
 for f in range(1,N+1): t=(f-1)/FPS; w=math.sin(t*1.3+1); B.pose(f,-.02,1.70,10,spread=-2,drop=.02,bend=(2,2+.8*w,3),side=.5*w,neck=3,head=(4+2*math.sin(t*.7),6,3),armL=(46,-14,-40,20),armR=(47,-2,-16,10))
-bunhair(v,V1,f=mid(1)); dhotiback(v,V1,f=mid(1),m=shawlm,front=True,long=.14); mark([1])
+bunhair(v,V1,f=mid(1)); dhotiback(v,V1,f=mid(1),m=shawlm,front=True,long=.14); drape(v,V1,f=mid(1)); mark([1])
 # ---- 2: a hand sets the leaf plate with two rotis on a low stool
 QX,QY=-1.6,-2.6; slab("stool",WOOD,QX-.30,QX+.30,QY-.20,QY+.20,.13,.17,cell=.2,amp=.003,bev=.01)
 for a in(-1,1): slab("leg",WOOD,QX+a*.22-.025,QX+a*.22+.025,QY-.17,QY+.17,-.02,.135,cell=.2,amp=.003,bev=.008)
@@ -65,7 +65,7 @@ only(ur,[])
 sunny(-62,30,e=7.0,col=(1,.85,.66),sky=.75)
 fill((X0+1.4,Y0-1.6,1.7),(X0,Y0-.3,1.2),14,1.2,(1,.90,.78),spans=[0]); fill((-1.4,2.6,1.9),(-.02,1.7,1.2),12,1.2,(1,.74,.48),spans=[1])
 wx=-.35
-camera([(52,2.8,(X0+.30,Y0-1.75,1.30),(X0+.03,Y0-.30,1.19),(X0+.20,Y0-1.55,1.24),(X0+.03,Y0-.32,1.16)),
+camera([(52,2.8,(X0+.30,Y0-1.75,1.26),(X0+.03,Y0-.30,1.03),(X0+.20,Y0-1.55,1.20),(X0+.03,Y0-.32,1.01)),
         (46,2.6,(.95,-1.95,1.72),(.02,-.4,1.66),(.72,-1.75,1.76),(.02,-.3,1.68)),
         (42,3.2,(QX-.85,QY-1.05,.62),(QX-.06,QY+.02,.22),(QX-.62,QY-.86,.54),(QX-.06,QY,.20)),
         (34,4.0,(1.25,-6.1,.62),(.1,-3.6,.95),(1.0,-4.9,.70),(.0,-1.6,1.00)),
