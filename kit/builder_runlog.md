@@ -75,3 +75,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2026-12-31T19:42Z daily check: long video KzntUFFajH4 (wood houses) is already public on YouTube, plan was Saturday 2027-01-02 21:00; Ajiv must decide; all daily posts OK, tomorrow ready
 2026-12-31T20:05Z long_01: Ajiv made KzntUFFajH4 public himself (his word in the chat), nothing to fix
 2027-01-01T09:45Z 3D daily: started
+2027-01-01T11:20Z 3D daily: scheduled #53 for 2027-01-02 18:30 (slot=2027-01-02 18:30; job=3d-10-r2; post=32a486cf-9fac-415a-b631-08b169d44fd6; minutes=95; attempts=3d-10-r1,3d-10-r2; fails=0; unknown=0; stills=7; open=one; issue=the heap of noodles hovered over the plate (the core ended above it) and one shot stood still for 0.8 s, seen only in the full render r1; let every heap touch its plate and keep something moving until the cut)
