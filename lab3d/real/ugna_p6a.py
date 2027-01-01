@@ -4,10 +4,10 @@ cuts([0,1.583,2.167,2.958,5.917]); exec(open("/home/user/real/uyard.py").read())
 br=brass(); br.use_fake_user=True; keep(); exec(open("/home/user/real/uma.py").read()); exec(open("/home/user/real/uwild.py").read()); see()
 house(); yard(); walls(); front(); back(); mark([0,1,4])
 u,ur=ugna(); v,vr=poet(); VS=figs(v,vr,"V",(0,1,2,3,4)); NS={i:twin(v,vr,"N%d"%i) for i in range(3)}; cast(VS); [only(r,[4]) for r in NS.values()]; only(ur,[99]); only(vr,[99]); see()
-sunny(-78,13,e=4.6,col=(1,.60,.32),sky=.95); softsky(); day(jump(1.5,1.5,1.4,1.1,1.5)); see()
+sunny(-78,13,e=4.6,col=(1,.60,.32),sky=.95); softsky(); day(jump(2.0,1.9,1.6,1.2,2.0)); see()
 du=puffmat("dust",(.86,.66,.46),.42)
 # 0 bare feet run out of the gate, the lota in his hand
-p0=runner(VS[0],0,.0,-4.7,0,speed=3.0); dressV(VS[0],F(.8)); hold_lota(VS[0],F(.8)); [puffs("ft%d"%i,du,6,(p0(.10+.32*i)[0]+.06*(-1)**i,p0(.10+.32*i)[1]-.10,.03),(0,.25,.22),.8,.04,.34,t0=.10+.32*i,t1=.30+.32*i,seed=i+3,spread=.07) for i in range(5)]; mark([0])
+p0=runner(VS[0],0,.0,-8.1,0,speed=3.0); dressV(VS[0],F(.8)); hold_lota(VS[0],F(.8)); [puffs("ft%d"%i,du,6,(p0(.10+.32*i)[0]+.06*(-1)**i,p0(.10+.32*i)[1]-.10,.03),(0,.25,.22),.8,.04,.34,t0=.10+.32*i,t1=.30+.32*i,seed=i+3,spread=.07) for i in range(5)]; mark([0])
 # 1 the lane between the huts
 p1=runner(VS[1],1,-1.0,-11.0,-8,speed=3.3,phase=.3); dressV(VS[1],mid(1)); hold_lota(VS[1],mid(1)); mark([1])
 # 2 through the field
