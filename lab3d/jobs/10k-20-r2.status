@@ -1,0 +1,7 @@
+job=10k-20-r2 ep=10k_20_every_ticket result=PASS rc=0 frames=1287/1287
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/10k-20-r2/final.mp4
+AUDIBLE: 222 of 246 sounds can be heard; HARD TO HEAR: book_put 10.6 s (-3 dB), book_put 10.7 s (-1 dB), step_stone 14.1 s (-4 dB), step_stone 15.0 s (-7 dB), step_stone 15.4 s (-7 dB), card_slide 22.4 s (-2 dB), card_slide 24.5 s (-2 dB), card_slide 26.9 s (-1 dB), card_slide 27.1 s (-3 dB), card_slide 27.8 s (-0 dB), card_slide 27.9 s (-0 dB), card_slide 28.0 s (-0 dB), card_slide 28.6 s (-0 dB), card_slide 29.1 s (-2 dB) -> louder, 0.1 to 0.3 s into a pause of the voice if the picture allows it, or leave it out
+SOUND: 246 sounds, 15 places, no music; quietest second without the voice -33 dB; seconds with only the background: 34.9-36.8
+QA3D: PASS video 53.6s voice 53.4s last word 53.0s size 84 MB captions 51 words matched 0.99
+MOTION: 24 planned cuts, voice shift +0 ms (match 0.88)
+LOOK AT: 33.50 s flash; 33.58 s flash
