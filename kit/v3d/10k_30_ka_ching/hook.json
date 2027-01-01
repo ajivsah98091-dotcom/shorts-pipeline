@@ -1,0 +1,76 @@
+{
+ "voiced": false,
+ "engine": "DUEL",
+ "object": "an old brass cash register",
+ "claim": "its bell was made to catch the cashier",
+ "belief": "ka-ching is the happy sound of making money",
+ "first_picture": "one big brass cash register, half of the picture, a hand sneaks a coin away from it",
+ "by_1s": "the bell on top swings, the drawer shoots out and bumps the hand",
+ "until_3s": "same shot: the hand freezes, the coin drops into the drawer, the bell still shakes",
+ "headline": "KA-CHING IS AN ALARM",
+ "scores": {
+  "known": [
+   2,
+   "everybody knows the sound, also from films and phones"
+  ],
+  "impossible": [
+   2,
+   "people think it celebrates money, it was there against stealing"
+  ],
+  "seen": [
+   2,
+   "the drawer stops a sneaking hand, clear without sound"
+  ],
+  "one": [
+   2,
+   "one register and one hand, one shot until 3 s"
+  ],
+  "pull": [
+   1,
+   "sent to a friend who works at a checkout, but nothing to check at home"
+  ]
+ },
+ "hooks": [
+  [
+   "That ka-ching was made to catch the cashier.",
+   9
+  ],
+  [
+   "This cash register was built to catch a thief.",
+   8
+  ],
+  [
+   "This bell doesn't trust the bartender.",
+   8
+  ],
+  [
+   "The cash register was not invented to count money.",
+   6
+  ],
+  [
+   "A ship's propeller caught a thieving bartender.",
+   6
+  ]
+ ],
+ "loops": [
+  [
+   "What did the cashier do?",
+   "money went into the bartenders' pockets"
+  ],
+  [
+   "How do you watch every coin?",
+   "a counter from a ship becomes a sales counter"
+  ],
+  [
+   "Does the stealing stop?",
+   "no, there is no drawer"
+  ],
+  [
+   "What changes it?",
+   "a drawer that opens only with the sale, and a bell"
+  ]
+ ],
+ "turn": "the first machine could count, but it had no drawer",
+ "last_line": "It meant, boss, I didn't take it.",
+ "share": "Somebody who works at a checkout sends this to a colleague because the sound is about them"
+}
