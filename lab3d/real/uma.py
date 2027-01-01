@@ -1,0 +1,135 @@
+"""Shared for the Ugna video from part 3c on (exec after ubase, cuts, uyard, uplain): mark/figures, light that changes, drops that shine, Mahadev as a shining silhouette."""
+mid=lambda s:F((CUT+[N/FPS])[s])+3; t0=lambda s:CUT[s]; seen=set()
+def see(): global seen; seen={o.name for o in S.objects}
+def mark(s):
+    """everything made since the last mark/see is visible only in these shots"""
+    global seen; [only(o,s) for o in S.objects if o.name not in seen and (o.parent is None or o.parent.name in seen)]; see()
+def figs(b,r,name,shots):
+    """one copy of a figure per shot, all made before the first only()"""
+    R={i:twin(b,r,"%s%d"%(name,i)) for i in shots}; return R
+def cast(*groups):
+    """visible only in their shot; the original person never"""
+    for R in groups: [only(R[i],[i]) for i in R]
+def each(fn):
+    for f in range(1,N+1): fn(f,(f-1)/FPS)
+def day(keys,sun=None,hz=None):
+    """light of the whole scene as a factor over time: keys=((second,factor),...); a jump needs two keys 1/24 s apart"""
+    bg=S.world.node_tree.nodes["Background"].inputs[1]; b0=bg.default_value; L=[o.data for o in S.objects if o.name.startswith("sun")]; e0=[l.energy for l in L]; H=[m.node_tree.nodes for m in bpy.data.materials if m.name.startswith("haze")]; H=[[n for n in q if n.type=="EMISSION"][0].inputs[1] for q in H]; h0=[h.default_value for h in H]
+    for f in range(1,N+1):
+        t=(f-1)/FPS; bg.default_value=b0*tr(t,*keys); bg.keyframe_insert("default_value",frame=f); ks=tr(t,*(sun or keys)); kh=tr(t,*(hz or keys))
+        for l,e in zip(L,e0): l.energy=e*ks; l.keyframe_insert("energy",frame=f)
+        for h,e in zip(H,h0): h.default_value=e*kh; h.keyframe_insert("default_value",frame=f)
+def jump(*K):
+    """keys for day(): one value per shot, without a soft change over the cut: jump(1,.1,(.1,1)) ; a pair = changes during the shot"""
+    o=[]
+    for i,k in enumerate(K): a=CUT[i]; b=(CUT+[N/FPS])[i+1]-1/FPS; x,y=(k if isinstance(k,tuple) else (k,k)); o+=[(a,x),(b-.01,y)]
+    return o
+shinem=pm("shine",(.6,.85,1),.1,Emission_Color=(.40,.72,1,1),Emission_Strength=5); shinem.use_fake_user=True
+gangam=pm("ganga",(.55,.82,1),.06,Emission_Color=(.35,.70,1,1),Emission_Strength=1.6,Specular_IOR_Level=.9); gangam.use_fake_user=True
+def lightat(loc,e,col=(.50,.80,1),size=.05,keys=None):
+    l=bpy.data.lights.new("pt","POINT"); l.energy=e; l.color=col; l.shadow_soft_size=size; o=bpy.data.objects.new("pt",l); C.objects.link(o); o.location=loc
+    if keys: each(lambda f,t:(setattr(l,"energy",e*tr(t,*keys)),l.keyframe_insert("energy",frame=f)))
+    return o
+def ball(name,r,m,sub=3):
+    me=bpy.data.meshes.new(name); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=sub,radius=r); bm.to_mesh(me); bm.free(); return obj(name,me,m)
+def falldrop(p,ts,ground=.012,r=.006,g=9.8,m=None,grow=.55):
+    """a drop grows at p, lets go at second ts and falls; returns the second of the hit"""
+    o=ball("drop1",r,m or shinem); th=ts+math.sqrt(2*max(.01,p[2]-ground)/g)
+    def fn(f,t):
+        u=t-ts; s=max(0,min(1,(u+grow)/grow)) if u<0 else (1 if t<th else 0); z=p[2]-.5*g*max(0,u)**2; o.location=(p[0],p[1],max(ground,z)); k=1.35 if u>0 else 1+.3*s; o.scale=(s/k**.5,s/k**.5,s*k); o.keyframe_insert("location",frame=f); o.keyframe_insert("scale",frame=f)
+    each(fn); return th
+_sp=None
+def spot(x,y,t,z=.018,r=.16,hold=1.0,e=1.2):
+    """where a drop falls, the dust shines: ring of light that stays"""
+    global _sp
+    if not _sp:
+        _sp=bpy.data.materials.new("spotm"); _sp.use_nodes=True; n=_sp.node_tree; n.nodes.clear(); L=n.links.new; o=n.nodes.new("ShaderNodeOutputMaterial"); mx=n.nodes.new("ShaderNodeAddShader"); tp=n.nodes.new("ShaderNodeBsdfTransparent"); em=n.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value=(.35,.70,1,1); tc=n.nodes.new("ShaderNodeTexCoord"); g=n.nodes.new("ShaderNodeTexGradient"); g.gradient_type="QUADRATIC_SPHERE"; L(tc.outputs["Object"],g.inputs[0]); oi=n.nodes.new("ShaderNodeObjectInfo"); sp=n.nodes.new("ShaderNodeSeparateColor"); L(oi.outputs["Color"],sp.inputs[0]); a=n.nodes.new("ShaderNodeMath"); a.operation="MULTIPLY"; L(g.outputs[1],a.inputs[0]); L(sp.outputs[0],a.inputs[1]); b=n.nodes.new("ShaderNodeMath"); b.operation="MULTIPLY"; b.inputs[1].default_value=2.6; L(a.outputs[0],b.inputs[0]); L(b.outputs[0],em.inputs[1]); L(tp.outputs[0],mx.inputs[0]); L(em.outputs[0],mx.inputs[1]); L(mx.outputs[0],o.inputs[0]); _sp.cycles.emission_sampling="NONE"; _sp.use_fake_user=True
+    me=bpy.data.meshes.new("spot"); me.from_pydata([(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[],[(0,1,2,3)]); o=obj("spot",me,_sp,smooth=False); o.location=(x,y,z); o.visible_shadow=False
+    def fn(f,T_): u=T_-t; k=0 if u<0 else min(1,u/.16); a=0 if u<0 else hold*(1+1.4*math.exp(-u*6)); s=max(1e-4,r*(.35+.65*k)*(1 if u>=0 else 0)); o.scale=(s,s,s); o.color=(a,a,a,1); o.keyframe_insert("scale",frame=f); o.keyframe_insert("color",frame=f)
+    each(fn); wm=bpy.data.materials.get("wetspot") or pm("wetspot",(.10,.065,.04),.22); wm.use_fake_user=True; w=lathe("wets",[(.001,.004),(.5,.0035),(.85,.002),(1,-.004)],wm,(x,y,z-.006),n=28,dent=.5); each(lambda f,T_:(setattr(w,"scale",(1e-4,)*3 if T_<t else (r*.28*min(1,.4+(T_-t)*5),)*2+(1,)),w.keyframe_insert("scale",frame=f)))
+    return lightat((x,y,z+.06),e,keys=((t-.02,0),(t+.05,2.2),(t+.5,hold)))
+def river(name,P,r,m=None,amp=.010,k=1.0,seed=0,t1=None,dur=1.0):
+    """water that runs along the points P (glowing); t1,dur = it grows out from the first point"""
+    L=smooth_line(P,10); v,f=tube(L,lambda s:r*(.75+.5*math.sin(s*9+seed)**2*.5),12); me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); o=obj(name,me,m or gangam)
+    if t1 is not None: b=o.modifiers.new("b","BUILD"); b.frame_start=F(t1); b.frame_duration=int(dur*FPS)
+    t=bpy.data.textures.new(name,"CLOUDS"); t.noise_scale=.05; e=empty(name+"E"); e.scale=(1,1,2.2); [at(e,f_,(seed,0,1.5*k*(f_-1)/FPS*-1)) for f_ in(1,N)]; d=o.modifiers.new("d","DISPLACE"); d.texture=t; d.texture_coords="OBJECT"; d.texture_coords_object=e; d.strength=amp; d.mid_level=.5; return o
+def sparks(n,src,t0_,t1_,life=1.6,vz=(.1,.3),r=.0014,spread=.1,seed=5,m=None,sway=.02):
+    """small lights that rise slowly"""
+    q=random.Random(seed); me=ball("spk0",r,m or shinem,2); me.hide_render=True; d_=me.data
+    for i in range(n):
+        o=bpy.data.objects.new("spk",d_); C.objects.link(o); b=q.uniform(t0_,t1_); p=Vector(src(q)); v=q.uniform(*vz); k0=q.uniform(.6,1.6); a=q.uniform(0,6); j=Vector((q.gauss(0,spread),q.gauss(0,spread),q.gauss(0,spread)))
+        for f in range(1,N+1):
+            t=(f-1)/FPS-b; s=k0*max(0,min(1,t*4))*max(0,1-max(0,t)/life); o.scale=(s,)*3; o.location=p+j+Vector((sway*math.sin(t*3+a),sway*math.cos(t*2.4+a),max(0,t)*v)); o.keyframe_insert("scale",frame=f); o.keyframe_insert("location",frame=f)
+# ---------- Mahadev: only from behind, as silhouette or as light ----------
+def head_axes(r,f):
+    S.frame_set(f); h0=bonepos(r,"head"); h1=bonepos(r,"head",True); ax_=(h1-h0).normalized(); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=-(fw-ax_*fw.dot(ax_)).normalized(); sd=ax_.cross(bk); return h0,h1,ax_,bk,sd,h0+(h1-h0)*.60+bk*.012
+def crescent(R=.085,m=None):
+    V_=[];F_=[]; n=40; m=m or pm("moon",(.95,.97,1),.3,Emission_Color=(.85,.93,1,1),Emission_Strength=7)
+    for y in(-.006,.006):
+        for i in range(n+1):
+            a=math.radians(-205+230*i/n); c=Vector((R*math.cos(a),y,R*math.sin(a))); w=.36*R*math.sin(math.pi*i/n)**.8+.0008; d=c.normalized() if 0 else Vector((math.cos(a),0,math.sin(a))); V_+=[c,c-d*w]
+    k=2*(n+1); F_=[(2*i,2*i+2,2*i+3,2*i+1) for i in range(n)]+[(k+2*i,k+2*i+1,k+2*i+3,k+2*i+2) for i in range(n)]+[(2*i,k+2*i,k+2*i+2,2*i+2) for i in range(n)]+[(2*i+1,2*i+3,k+2*i+3,k+2*i+1) for i in range(n)]; me=bpy.data.meshes.new("crescent"); me.from_pydata(V_,[],F_); return obj("crescent",me,m)
+def trident(loc,h=2.25,rot=(0,0,0),m=None):
+    E_=empty("TRI",loc); E_.rotation_euler=rot; m=m or pm("trim",(.10,.075,.05),.35,Metallic=.8)
+    def tb(P,r): v,f=tube(smooth_line(P,8),r,10); me=bpy.data.meshes.new("tri"); me.from_pydata(v,[],f); return obj("tri",me,m,E_)
+    tb([(0,0,0),(0,0,h*.4),(0,0,h*.8)],lambda s:.014); tb([(0,0,h*.8),(0,0,h*.92),(0,0,h+.06)],lambda s:.013*(1-.95*max(0,(s-.7)/.3)) if s>.7 else .013)
+    for s_ in(-1,1): tb([(0,0,h*.80),(s_*.085,0,h*.815),(s_*.125,0,h*.87),(s_*.110,0,h*.93),(s_*.135,0,h+.005)],lambda s:.012*(1-.93*max(0,(s-.72)/.28)) if s>.72 else .012)
+    lathe("triring",[(.001,-.02),(.026,-.012),(.030,0),(.026,.012),(.001,.02)],m,(0,0,h*.80),n=20,parent=E_)
+    dm=lathe("damaru",[(.001,-.075),(.052,-.075),(.055,-.068),(.018,0),(.055,.068),(.052,.075),(.001,.075)],m,(.055,.0,h*.70),n=28,parent=E_); dm.rotation_euler=(0,math.radians(78),0); return E_
+def mukut(b,r,f=1,seed=11,moon=True,side=1):
+    """matted hair wound up high on the head, with the crescent moon; fixed to the head"""
+    h0,h1,ax_,bk,sd,c=head_axes(r,f); q=random.Random(seed); V_=[];F_=[]; up=(ax_*.93+bk*.30).normalized(); e1=sd; e2=up.cross(sd)
+    def add(P,r0,k=4,n=7):
+        v,fc=tube(smooth_line(P,k),lambda s:r0*(1+.16*math.sin(s*43+r0*900))*(1-.25*s),n); i=len(V_); V_.extend(v); F_.extend([tuple(i+x for x in g) for g in fc])
+    top=c+up*.118
+    for i in range(190):   # hair pulled up from the whole rim of the head
+        a=2*math.pi*i/190+q.uniform(-.02,.02); el=q.uniform(-.30,.30); d=(ax_*el+(bk*math.cos(a)+sd*math.sin(a))*math.sqrt(1-el*el)).normalized()
+        if d.dot(-bk)>.55 and el<.12: continue
+        add([c+d.lerp(up,u).normalized()*(.103+.010*u) for u in(0,.3,.6,.85)]+[top+(e1*math.sin(a)+e2*-math.cos(a))*.030+up*.03],q.uniform(.0045,.0075))
+    for k,(R_,z,n_) in enumerate(((.072,.010,9),(.068,.042,9),(.060,.074,8),(.050,.104,7),(.036,.132,6),(.018,.154,5))):   # coils
+        for j in range(n_): a0=q.uniform(0,6.28); rr=R_*q.uniform(.80,1.08); add([top+(e1*math.cos(a0+w*1.1)+e2*math.sin(a0+w*1.1))*rr*(1+.04*math.sin(w*3+j))+up*(z+.012*math.sin(w+j)+q.gauss(0,.003)) for w in range(7)],q.uniform(.008,.013))
+    for j in range(26): a=q.uniform(0,6.28); add([top+(e1*math.cos(a)+e2*math.sin(a))*.02+up*.14,top+(e1*math.cos(a)+e2*math.sin(a))*.035+up*q.uniform(.17,.21),top+(e1*math.cos(a+.5)+e2*math.sin(a+.5))*.07+up*q.uniform(.15,.20)],.0045)
+    me=bpy.data.meshes.new("mukut"); me.from_pydata(V_,[],F_); o=obj("mukut",me,hairm); O=[o]
+    if moon:
+        m_=crescent(.070); m_.location=top+sd*side*.088+up*.085; R_=Matrix((sd*side,-bk,up)).transposed(); m_.rotation_euler=(R_@Matrix.Rotation(math.radians(-24),3,"Y")).to_euler(); O.append(m_)
+    for x in O: fixto(x,r,"head")
+    return O,top,up
+def snake(b,r,f=1,side=1):
+    """serpent round the neck, its hood above one shoulder; only an outline"""
+    S.frame_set(f); p=bonepos(r,"neck_01"); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); sd=Vector((0,0,1)).cross(fw).normalized()*side; z=Vector((0,0,1)); m=pm("snake",(.05,.045,.035),.35)
+    P=[p+(sd*math.cos(a)*.088+fw*(math.sin(a)*.085+.02))+z*(.035+.018*math.cos(a)-.03*max(0,math.sin(a))) for a in [math.radians(x) for x in range(-40,321,30)]]; P+=[p+sd*.15+fw*.03+z*.055,p+sd*.19+fw*.03+z*.10,p+sd*.185+fw*.035+z*.155,p+sd*.175+fw*.055+z*.185]
+    v,fc=tube(smooth_line(P,6),lambda s:.016*(.35+.65*min(1,s*5)) if s<.90 else .016*(1+1.0*math.sin(math.pi*min(1,(s-.90)/.10))),10); me=bpy.data.meshes.new("snake"); me.from_pydata(v,[],fc); o=obj("snake",me,m); fixto(o,r,"spine_03"); return o
+def halo(loc,size=3.2,e=7,col=(1,.86,.62),col2=(.28,.55,1),rays=.55,keys=None,tilt=0):
+    """round light with soft rays, a plane that stands across the view (normal = y)"""
+    m=bpy.data.materials.new("halom"); m.use_nodes=True; n=m.node_tree; n.nodes.clear(); L=n.links.new; N_=n.nodes.new
+    def mt(op,a,b=None,c_=None):
+        x=N_("ShaderNodeMath"); x.operation=op
+        for i,v in enumerate((a,b,c_)):
+            if v is None: continue
+            if isinstance(v,(int,float)): x.inputs[i].default_value=v
+            else: L(v,x.inputs[i])
+        return x.outputs[0]
+    o_=N_("ShaderNodeOutputMaterial"); ad=N_("ShaderNodeAddShader"); tp=N_("ShaderNodeBsdfTransparent"); em=N_("ShaderNodeEmission"); tc=N_("ShaderNodeTexCoord"); sx=N_("ShaderNodeSeparateXYZ"); L(tc.outputs["Object"],sx.inputs[0]); x,y=sx.outputs[0],sx.outputs[1]; r=mt("SQRT",mt("ADD",mt("MULTIPLY",x,x),mt("MULTIPLY",y,y))); an=mt("ARCTAN2",y,x)
+    cx=N_("ShaderNodeCombineXYZ"); L(mt("COSINE",an),cx.inputs[0]); L(mt("SINE",an),cx.inputs[1]); v_=N_("ShaderNodeValue"); L(v_.outputs[0],cx.inputs[2]); no=N_("ShaderNodeTexNoise"); no.inputs["Scale"].default_value=4.5; no.inputs["Detail"].default_value=3; L(cx.outputs[0],no.inputs[0]); [setattr(v_.outputs[0],"default_value",q_) or v_.outputs[0].keyframe_insert("default_value",frame=f_) for f_,q_ in((1,0),(N,N/FPS*.10))]
+    edge=mt("MAXIMUM",mt("SUBTRACT",1,r),0); core=mt("EXPONENT",mt("MULTIPLY",r,-7.5)); ry=mt("MULTIPLY",mt("POWER",mt("MAXIMUM",mt("MULTIPLY_ADD",no.outputs[0],2.4,-.75),0),2.2),mt("EXPONENT",mt("MULTIPLY",r,-3.0))); st=mt("MULTIPLY",mt("ADD",core,mt("MULTIPLY",ry,rays)),mt("POWER",edge,1.3)); K_=N_("ShaderNodeValue"); K_.outputs[0].default_value=e; L(mt("MULTIPLY",st,K_.outputs[0]),em.inputs[1])
+    mxc=N_("ShaderNodeMix"); mxc.data_type="RGBA"; L(mt("MINIMUM",mt("MULTIPLY",r,2.6),1),mxc.inputs[0]); mxc.inputs[6].default_value=(*col,1); mxc.inputs[7].default_value=(*col2,1); L(mxc.outputs[2],em.inputs[0]); L(tp.outputs[0],ad.inputs[0]); L(em.outputs[0],ad.inputs[1]); L(ad.outputs[0],o_.inputs[0]); m.cycles.emission_sampling="NONE"
+    if keys: each(lambda f,t:(setattr(K_.outputs[0],"default_value",e*tr(t,*keys)),K_.outputs[0].keyframe_insert("default_value",frame=f)))
+    me=bpy.data.meshes.new("halo"); me.from_pydata([(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[],[(0,1,2,3)]); o=obj("halo",me,m,smooth=False); o.location=loc; o.rotation_euler=(math.radians(90+tilt),0,0); o.scale=(size,size,size); o.visible_shadow=False; o.visible_diffuse=False; return o
+def backlight(loc,tgt,e,size=1.6,col=(1,.84,.60),keys=None):
+    o=fill(loc,tgt,e,size,col); o.visible_camera=False
+    if keys: l=o.data; each(lambda f,t:(setattr(l,"energy",e*tr(t,*keys)),l.keyframe_insert("energy",frame=f)))
+    return o
+def stars(y=45,n=420,x=60,z0=-6,z1=50,seed=3):
+    """night sky: wall of deep blue with stars"""
+    m=bpy.data.materials.new("sky9"); m.use_nodes=True; nn=m.node_tree; nn.nodes.clear(); L=nn.links.new; o_=nn.nodes.new("ShaderNodeOutputMaterial"); em=nn.nodes.new("ShaderNodeEmission"); tc=nn.nodes.new("ShaderNodeTexCoord"); no=nn.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value=.055; no.inputs["Detail"].default_value=7; L(tc.outputs["Object"],no.inputs[0]); rp=nn.nodes.new("ShaderNodeValToRGB"); e=rp.color_ramp.elements; e[0].position=.36; e[0].color=(.002,.005,.016,1); e[1].position=.72; e[1].color=(.035,.075,.20,1); k=e.new(.56); k.color=(.010,.024,.075,1); L(no.outputs[0],rp.inputs[0]); L(rp.outputs[0],em.inputs[0]); em.inputs[1].default_value=1; L(em.outputs[0],o_.inputs[0]); m.cycles.emission_sampling="NONE"
+    me=bpy.data.meshes.new("sky9"); me.from_pydata([(-x*2,y,-40),(x*2,y,-40),(x*2,y,90),(-x*2,y,90)],[],[(0,1,2,3)]); w=obj("sky9",me,m,smooth=False); w.visible_shadow=False
+    q=random.Random(seed); sm=pm("star",(1,1,1),.5,Emission_Color=(.8,.9,1,1),Emission_Strength=16); V_=[];F_=[]
+    for i in range(n): c=Vector((q.uniform(-x,x),y-1,q.uniform(z0,z1))); s=.030*q.random()**3+.012; k=len(V_); s*=y/22; V_+=[c+Vector((-s,0,0)),c+Vector((0,0,-s)),c+Vector((s,0,0)),c+Vector((0,0,s))]; F_.append((k,k+1,k+2,k+3))
+    me=bpy.data.meshes.new("stars"); me.from_pydata(V_,[],F_); return w,obj("stars",me,sm,smooth=False)
+def mahadev(b,r,x,y,face=0,f=1,ground=.0,length=.62,side=1,snk=True,arms=None,tri=True,z=None,breath=1.0):
+    """dresses one copy of ugna() as Mahadev: hair wound high with moon, long locks, serpent, trident in the right hand"""
+    A=Actor(r,ground=ground); h=empty("HTRI"); A.grip("r",h); A.curl("r",74); A.curl("l",22); a=math.radians(face); fx=lambda u,v:(x+u*math.cos(a)-v*math.sin(a),y+u*math.sin(a)+v*math.cos(a)); tx=fx(-.50,-.20); h.location=(*fx(-.455,-.175),ground+1.22)
+    def fn(f_,t): w=math.sin(t*1.5)*breath; A.pose(f_,x,y,face,spread=-2,drop=.02,feet=((.05,0,4),(-.05,0,4)),bend=(0,-1+.7*w,-1),side=.5*w,neck=-1,head=(-1,0,0),armL=arms or (47,-3,-15,8),armR=(36,20,-70,0))
+    each(fn); jata_down(b,r,f=f,front=.0,length=length,n=300); O,top,up=mukut(b,r,f,side=side); dhotiback(b,r,f=f,front=True); dhotiback(b,r,f=f); T_=trident((*tx,ground),rot=(0,0,a)) if tri else None
+    if snk: snake(b,r,f,side=side)
+    return A,top,up,T_
