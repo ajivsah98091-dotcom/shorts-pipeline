@@ -18,7 +18,7 @@
 23 open
 22 open
 27 open
-28 DRAFTED run=chat slot=2027-01-03 job=10k-28-c2 ep=45 start=2027-01-01T21:01 seen=2027-01-01T21:01 title="The Hidden Trap on Your Coin"
+28 SCHEDULED slot=2027-01-03 job=10k-28-c2 ep=45 title="The Hidden Trap on Your Coin" post=498275134 url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=-5787013702747599155"
 12 open
 15 open
 02 STOPPED why="calculation story, off since 2026-12-26"

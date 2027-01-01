@@ -81,3 +81,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2027-01-01T17:51Z 10K 3D: scheduled #44 for 2027-01-02 18:30 (slot=2027-01-02 18:30; job=10k-20-r2; post=498082020; minutes=189; attempts=10k-20-r1,10k-20-r2; fails=0; unknown=1; stills=6; issue=render too slow: thousands of glowing tickets counted as lamps, two machines hit the 60-minute limit; switched off lamp sampling and the light tree, a third faster with the same look)
 2027-01-01T19:11Z MM 3D: started
 2027-01-01T19:45Z daily check: OK
+2027-01-01T20:01Z 10K 3D: scheduled #45 for 2027-01-03 18:30 (slot=2027-01-03 18:30; job=10k-28-c2; post=498275134; minutes=0; test=sculta_props_20s)
