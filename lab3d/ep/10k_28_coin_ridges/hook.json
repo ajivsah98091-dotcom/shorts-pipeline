@@ -1,0 +1,60 @@
+{
+ "voiced": true,
+ "object": "a coin",
+ "claim": "The ridges on a coin are an old trap",
+ "belief": "the ridges are only decoration or grip",
+ "first_picture": "one big smooth coin on a shop counter, half of the picture",
+ "by_1s": "ridges snap out of its edge like teeth",
+ "until_3s": "the same coin turns and shows the ridged edge",
+ "headline": "THE TRAP ON YOUR COIN",
+ "scores": {
+  "known": [
+   2,
+   "everybody has such a coin in the pocket"
+  ],
+  "impossible": [
+   1,
+   "surprising, but a part of the viewers has heard it before"
+  ],
+  "seen": [
+   2,
+   "smooth coin grows teeth at 0.6 s, clear without sound"
+  ],
+  "one": [
+   2,
+   "one coin, one shot until 3.4 s, no labels"
+  ],
+  "pull": [
+   1,
+   "people look at their own coins, little reason to send it"
+  ]
+ },
+ "hooks": [
+  [
+   "The ridges on a coin are an old trap.",
+   8
+  ]
+ ],
+ "loops": [
+  [
+   "Why a trap?",
+   "coins were real silver"
+  ],
+  [
+   "What did thieves do?",
+   "shaved the edge and spent the coin"
+  ],
+  [
+   "Why did nobody stop them?",
+   "a smooth coin hid the cut"
+  ],
+  [
+   "What is left without silver?",
+   "nickel over copper, and the ridges"
+  ]
+ ],
+ "turn": "the silver is gone",
+ "last_line": "But the trap stayed.",
+ "share": "somebody sends this to a friend who collects coins because both never asked why",
+ "engine": "RIDDLE"
+}
