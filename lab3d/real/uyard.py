@@ -137,9 +137,9 @@ def front():
     for i,(x,y,h) in enumerate(((-3.4,-27,8),(9.5,-31,9),(-13,-28,9),(20,-30,9))): palm(x,y,h,seed=i+1)
 shawlm=pm("shawl",(.74,.63,.45),.92,Specular_IOR_Level=.15); shawlm.use_fake_user=True
 _n=shawlm.node_tree; _t=_n.nodes.new("ShaderNodeTexCoord"); _w=_n.nodes.new("ShaderNodeTexNoise"); _w.inputs["Scale"].default_value=260; _bp=_n.nodes.new("ShaderNodeBump"); _bp.inputs["Distance"].default_value=.0010; _n.links.new(_t.outputs["Object"],_w.inputs[0]); _n.links.new(_w.outputs[0],_bp.inputs["Height"]); _n.links.new(_bp.outputs[0],_n.nodes["Principled BSDF"].inputs["Normal"])
-def bunhair(b,r,f=1,seed=5):
+def bunhair(b,r,f=1,seed=5,low=False):
     """hair combed back into a small knot, fixed to the head"""
-    S.frame_set(f); h0=bonepos(r,"head"); h1=bonepos(r,"head",True); ax_=(h1-h0).normalized(); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=-(fw-ax_*fw.dot(ax_)).normalized(); sd=ax_.cross(bk); c=h0+(h1-h0)*.60+bk*.012; q=random.Random(seed); V_=[];F_=[]; kn=(ax_*.78+bk*.62).normalized()
+    S.frame_set(f); h0=bonepos(r,"head"); h1=bonepos(r,"head",True); ax_=(h1-h0).normalized(); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=-(fw-ax_*fw.dot(ax_)).normalized(); sd=ax_.cross(bk); c=h0+(h1-h0)*.60+bk*.012; q=random.Random(seed); V_=[];F_=[]; kn=(ax_*.78+bk*.62).normalized() if not low else (bk-ax_*.10).normalized()
     def add(P,r0,k=4):
         v,fc=tube(smooth_line(P,k),lambda s:r0*(1-.3*s),5); n=len(V_); V_.extend(v); F_.extend([tuple(n+x for x in g) for g in fc])
     for i in range(640):

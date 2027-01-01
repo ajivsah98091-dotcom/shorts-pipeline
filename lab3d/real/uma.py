@@ -182,7 +182,7 @@ def veil(b,r,f,m,length=.62,open_=.72):
     for j,(u,rad,_) in enumerate([tuple(p) for p in rows]):
         h=(u+.9)/6.5; z=z0-Vector((0,0,1))*(h**1.05*L_)+ax_*0
         for i in range(n+1):
-            a=-math.pi*open_+2*math.pi*open_*i/n; fq=min(1,max(0,(u-.2)/1.4)); w=1+(.050*math.sin(a*10+u*.5+2.2*noise.noise(Vector((a*1.3,u*.5,7))))+.075*noise.noise(Vector((a*2.1,u*.45,3))))*fq ; q9=max(0,min(1,(u-.45)/.6)); sx=1+.24*q9*q9*(3-2*q9); V_.append(z+bk*(math.cos(a)*rad*w+.01)+sd*(math.sin(a)*rad*w*sx)+Vector((0,0,.004*noise.noise(Vector((a*3,u*2,1))))))
+            a=-math.pi*open_+2*math.pi*open_*i/n; fq=min(1,max(0,(u-.2)/1.4)); w=1+(.050*math.sin(a*10+u*.5+2.2*noise.noise(Vector((a*1.3,u*.5,7))))+.075*noise.noise(Vector((a*2.1,u*.45,3))))*fq ; q9=max(0,min(1,(u-.45)/.6)); sx=1+.24*q9*q9*(3-2*q9); bun=.062*math.exp(-((u-.02)/.48)**2)*max(0,math.cos(a))**2; V_.append(z+bk*(math.cos(a)*(rad*w+bun)+.01)+sd*(math.sin(a)*rad*w*sx)+Vector((0,0,.004*noise.noise(Vector((a*3,u*2,1))))))
     F_=[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(len(rows)-1) for i in range(n)]; me=bpy.data.meshes.new("veil"); me.from_pydata([tuple(p) for p in V_],[],F_); o=obj("veil",me,m); so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.004; s_=o.modifiers.new("s","SUBSURF"); s_.levels=1; s_.render_levels=1; fixto(o,r,"spine_03"); return o
 def softsky(c=3.0):
     """the sky picture has its own bright sun: cut it off, so that only our sun throws hard light"""
@@ -233,7 +233,7 @@ def sari(b,r,f,veil_=True,length=.95,open_=.80):
         u=j/rows; z=zt+(gr+.03-zt)*u; a_=.172+.055*math.sin(math.pi*min(1,u*2.2))+.055*u; b_=.145+.075*math.sin(math.pi*min(1,u*2.0))+.075*u
         for i in range(n):
             w=2*math.pi*i/n; fr=max(0,math.cos(w))**3; d=.004+.020*u*(.5+.9*fr); fold=math.sin(w*(13+0)+2.0*noise.noise(Vector((math.cos(w)*2,math.sin(w)*2,u*.8))))*d+.016*u*noise.noise(Vector((math.cos(w)*1.5,math.sin(w)*1.5,u*1.5+3))); V_.append(Vector((p.x,p.y,z))+fw*(math.cos(w)*(b_+fold))+sd*(math.sin(w)*(a_+fold))+Vector((0,0,.010*noise.noise(Vector((w*2,u,5)))*u)))
-    F_=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(rows) for i in range(n)]; me=bpy.data.meshes.new("skirt"); me.from_pydata([tuple(v_) for v_ in V_],[],F_); o=obj("skirt",me,SARI); so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.003; fixto(o,r,"pelvis"); R_=[o]
+    F_=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(rows) for i in range(n)]; me=bpy.data.meshes.new("skirt"); me.from_pydata([tuple(v_) for v_ in V_],[],F_); o=obj("skirt",me,SARI); so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.003; fixto(o,r,"pelvis"); R_=[o,bunhair(b,r,f,low=True)]
     if veil_: R_.append(veil(b,r,f,SARI,length=length,open_=open_))
     for s in "lr":
         a=bonepos(r,"hand_"+s); e=bonepos(r,"lowerarm_"+s); d=(a-e).normalized(); u1=d.cross(Vector((.1,.3,1))).normalized(); u2=d.cross(u1)
