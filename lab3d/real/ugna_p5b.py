@@ -26,7 +26,7 @@ FP=[(-.05+.10*(-1)**i+.02*i,-3.3-.50*i,math.pi+.03,(-1)**i) for i in range(10)];
 ST=(t0(2)-.25,t0(3)); _,_,_,tip=holdwood(2,W_.x,W_.y,FW,lambda t:hand2(t,1.66,1),lambda t:dir2(0,1),seed=6); sari(w_,WS[2],mid(2)); fire("f2",tip,t0(2)-1,99,size=1.2,n=30,e=6,light=46,seed=12,still=ST); embers(190,lambda t:tuple(Vector(tip(t))+Vector((D_.x,D_.y,0))*(.55*((t*7.3)%1))),t0(2)-1.1,t0(2)-.1,vz=(-.2,.9),spread=.75,r=.0036,seed=6,still=ST,life=(1.2,2.2))
 A=Actor(US[2],ground=.0); [A.curl(s,20) for s in "lr"]; FU=FW+180; each(lambda f,t:A.pose(f,U_.x,U_.y,FU,spread=-2,drop=.02,feet=((.05,0,4),(-.05,0,4)),bend=(2,2,2),neck=6,head=(11,0,0),armL=(47,-2,-14,8),armR=(47,-2,-14,8))); jata_down(u,US[2],f=mid(2),front=.46,length=.48); dhotiback(u,US[2],f=mid(2),front=True); dhotiback(u,US[2],f=mid(2)); mark([2])
 # 3 stop! he throws himself forward with open arms, seen from behind
-V3=(-.45,-1.05); A=Actor(VS[3],ground=.0); hl,hr0=empty("HV1"),empty("HV2"); A.grip("l",hl); A.grip("r",hr0); flat(A,g=5)
+V3=(-.68,-1.05); A=Actor(VS[3],ground=.0); hl,hr0=empty("HV1"),empty("HV2"); A.grip("l",hl); A.grip("r",hr0); flat(A,g=5)
 def fn(f,t):
     t-=t0(3); k=tr(t,(-.1,0),(.55,1)); y=V3[1]-.75*k; w=math.sin(t*9)*.010*k; lean=k; at(hl,f,(V3[0]+.30+.18*k,y-.25-.30*k,1.05+.42*k+w)); at(hr0,f,(V3[0]-.30-.18*k,y-.25-.30*k,1.05+.42*k-w)); A.pose(f,V3[0],y,6,spread=2,drop=.05+.03*k,hip=.06*k,feet=((-.30+.66*tr(t,(.0,0),(.45,1)),.10*math.sin(math.pi*min(1,max(0,t/.45))),4),(.20-.60*k,0,16*k)),bend=(5+4*k,5+4*k,4),neck=-2,head=(-4,0,0),armL=(20,62,-22,-10),armR=(20,62,-22,-10))
 each(fn); bunhair(v,VS[3],f=mid(3)); drape(v,VS[3],f=mid(3)); dhotiback(v,VS[3],f=mid(3),m=shawlm)
@@ -45,10 +45,10 @@ def tip5(t):
 fire("f5",tip5,t0(5)-1,TH+.10,size=1.0,n=24,e=6,light=16,seed=15); each(lambda f,t:(setattr(em5,"default_value",9 if t<TH else 9*math.exp(-(t-TH)*5)),em5.keyframe_insert("default_value",frame=f))); tp=tip5(TH+.1); embers(90,tip5,t0(5)-.5,TH,burst=TH,vz=(.3,1.3),spread=.6,r=.003,seed=16,life=(.25,.6)); du=puffmat("dust",(.80,.60,.40),.35); puffs("d5",du,16,(tp[0]+.15,tp[1]+.12,.03),(0,0,.12),1.0,.05,.34,t0=TH,t1=TH+.10,seed=3,spread=.18); sm=puffmat("smoke",(.42,.42,.44),.30); puffs("s5",sm,14,(tp[0],tp[1],.05),(.03,.0,.34),1.2,.02,.14,t0=TH+.05,t1=99,seed=4,spread=.02); mark([5])
 c2=Vector((W_.x,W_.y))-D_*1.55+Vector((D_.y,-D_.x))*-.62; t2=(U_+W_)/2
 fill((c2.x-.2,c2.y+1.2,2.4),(t2.x,t2.y,1.2),34,1.4,(.70,.78,1),spans=[2]); fill((-1.6,-.4,2.4),(0,-1.6,1.2),16,1.2,(1,.80,.60),spans=[3])
-camera([(40,3.4,(W_.x+D_.x*1.05-.25,W_.y+D_.y*1.05-.35,1.10),(W_.x+RT.x*.62,W_.y+RT.y*.62,1.98),(W_.x+D_.x*1.00-.10,W_.y+D_.y*1.0-.40,1.10),(W_.x+RT.x*.60,W_.y+RT.y*.60,2.16)),
+camera([(46,3.4,(W_.x+D_.x*1.05-.25,W_.y+D_.y*1.05-.35,1.10),(W_.x+RT.x*.92,W_.y+RT.y*.92,2.02),(W_.x+D_.x*1.00-.10,W_.y+D_.y*1.0-.40,1.10),(W_.x+RT.x*.86,W_.y+RT.y*.86,2.20)),
         (30,4.0,(-.30,-2.15,.95),(.02,-5.4,.10),(-.25,-2.35,.90),(.05,-6.4,.25)),
         (27,4.0,(c2.x,c2.y,1.56),(t2.x-.10,t2.y+.05,1.56),(c2.x+.35,c2.y-.35,1.60),(t2.x-.10,t2.y+.10,1.58)),
         (28,3.6,(-.34,.85,1.60),(.42,-3.0,1.30),(-.26,.45,1.58),(.46,-3.0,1.32)),
         (44,4.0,(MX-.30,MY-2.9,.95),(MX,MY,1.55),(MX-.20,MY-2.4,1.00),(MX,MY,1.62)),
-        (36,3.2,(X5-1.10,Y5-1.20,.74),(X5-.05,Y5,1.14),(X5-1.00,Y5-1.10,.46),(X5-.22,Y5-.14,.14))],shake=.003)
+        (42,3.2,(X5-1.10,Y5-1.20,.62),(X5-.05,Y5,.66),(X5-1.00,Y5-1.10,.46),(X5-.22,Y5-.14,.14))],shake=.003)
 save(list(US.values())+list(WS.values())+list(VS.values())+WO+[hl,hr0],exposure=.10)

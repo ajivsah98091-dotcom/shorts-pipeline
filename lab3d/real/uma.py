@@ -227,7 +227,7 @@ def sari(b,r,f,veil_=True,length=.95,open_=.80):
     """skirt with folds from the waist to the ankles, cloth over head and back; bangles"""
     S.frame_set(f); p=bonepos(r,"pelvis"); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); fw=Vector((fw.x,fw.y,0)).normalized(); sd=Vector((0,0,1)).cross(fw); gr=min(bonepos(r,"foot_l").z,bonepos(r,"foot_r").z)-.075; n=120; rows=22; V_=[]; zt=p.z+.13
     for j in range(rows+1):
-        u=j/rows; z=zt+(gr+.03-zt)*u; a_=.150+.045*math.sin(math.pi*min(1,u*2.2))+.055*u; b_=.118+.050*math.sin(math.pi*min(1,u*2.0))+.075*u
+        u=j/rows; z=zt+(gr+.03-zt)*u; a_=.172+.055*math.sin(math.pi*min(1,u*2.2))+.055*u; b_=.145+.075*math.sin(math.pi*min(1,u*2.0))+.075*u
         for i in range(n):
             w=2*math.pi*i/n; fr=max(0,math.cos(w))**3; d=.004+.020*u*(.5+.9*fr); fold=math.sin(w*(13+0)+2.0*noise.noise(Vector((math.cos(w)*2,math.sin(w)*2,u*.8))))*d+.016*u*noise.noise(Vector((math.cos(w)*1.5,math.sin(w)*1.5,u*1.5+3))); V_.append(Vector((p.x,p.y,z))+fw*(math.cos(w)*(b_+fold))+sd*(math.sin(w)*(a_+fold))+Vector((0,0,.010*noise.noise(Vector((w*2,u,5)))*u)))
     F_=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(rows) for i in range(n)]; me=bpy.data.meshes.new("skirt"); me.from_pydata([tuple(v_) for v_ in V_],[],F_); o=obj("skirt",me,SARI); so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.003; fixto(o,r,"pelvis"); R_=[o]
