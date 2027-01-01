@@ -5,6 +5,8 @@ from PIL import Image,ImageDraw,ImageFont,ImageFilter
 import look3d
 E,FD,OUT=sys.argv[1:4]; ROOT=os.path.dirname(os.path.abspath(__file__)); K=os.path.join(ROOT,"..","kit"); W,H=1080,1920
 A=json.load(open(E+"/anchors.json")); sp=json.load(open(E+"/spec.json")); WIDE=bool(sp.get("wide")); W,H=(1920,1080) if WIDE else (W,H); fps,N,an=A["fps"],A["frames"],A["anchors"]
+# spec.json "end_card":{"s":3.5,"y":300,"lines":[["PIXIE KIOSK",110,1],["Alt-Nied 19",84,0]],"photos":["photo1.jpg"]}: the last picture stays s seconds (slow zoom) with paper strips and real photos from the episode folder (only photos we may use)
+EC=sp.get("end_card"); RN=N; N+=int(EC["s"]*fps) if EC else 0
 # Ajiv, 2026-12-24: "apply this new format on each and every video including the 10 futures"
 if not WIDE and not(1<=len(sp.get("head",[]))<=2): sys.exit('QA3D: FAIL spec.json has no paper headline: add "head" (one or two short lines) and "head_end", see "Paper look" in lab3d/GUIDE.md')
 if "where" not in sp and not os.path.basename(os.path.abspath(E)).startswith("10k_"): sys.exit('QA3D: FAIL spec.json has no country tags: add "where" [[0,"us"],[12.3,"de"],...], see "Paper look" in lab3d/GUIDE.md')
@@ -67,6 +69,11 @@ def paper(tx,size,bg,ang,flag=None):
 def fit(tx,size,room):
     while font("Black",size).getlength(tx)+size*.8>room: size-=2
     return size
+_ph={}
+def photo(fn,i,n):
+    if fn not in _ph:
+        a=Image.open(E+"/"+fn).convert("RGB"); w=int(W*(.80,.50,.42)[min(n,3)-1]); a=a.resize((w,int(w*a.height/a.width)),Image.LANCZOS); b=Image.new("RGBA",(w+36,a.height+36),(250,247,240,255)); b.paste(a,(18,18)); _ph[fn]=b.rotate((-2.5,2,-1.5)[i%3],Image.BICUBIC,expand=True)
+    return _ph[fn]
 def put(im,q,cx,cy,z=1.0):
     if z<.05: return
     if z<.995: q=q.resize((max(1,int(q.width*z)),max(1,int(q.height*z))),Image.BILINEAR)
@@ -90,19 +97,31 @@ def overlay(im,t):
 lf=font("Bold",42); CY=sp.get("caption_y",950 if WIDE else 1430); CYA=sp.get("caption_y_at",[])   # [[from s, to s, y],...]: captions elsewhere for a moment, e.g. when they would hide a speaking mouth
 ONLY=[int(x) for x in os.environ.get("STILLS","").split(",") if x]   # STILLS=1,40,90 python comp3d.py ep frames outfolder  -> only these pictures
 ff=None if ONLY else subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(fps),"-i","-","-vf","unsharp=5:5:0.5","-c:v","libx264","-crf","17","-preset","medium","-pix_fmt","yuv420p","v.mp4"],stdin=subprocess.PIPE)
-miss=[f for f in ONLY or range(1,N+1) if not os.path.exists(f"{FD}/f_{f:04d}.jpg")]
+miss=[f for f in ONLY or range(1,RN+1) if f<=RN and not os.path.exists(f"{FD}/f_{f:04d}.jpg")]
 assert len(miss)==0,("missing frames",miss[:20])
 for f in ONLY or range(1,N+1):
-    t=(f-1)/fps; im=Image.open(f"{FD}/f_{f:04d}.jpg").convert("RGB").resize((W,H),Image.LANCZOS); im=look3d.grade(im,sp.get("look")); d=ImageDraw.Draw(im,"RGBA"); used=[]
+    t=(f-1)/fps; im=Image.open(f"{FD}/f_{min(f,RN):04d}.jpg").convert("RGB").resize((W,H),Image.LANCZOS)
+    if f>RN:
+        u=(f-RN)/max(1,N-RN); z=1+.05*(1-(1-u)**2); bw,bh=W/z,H/z; im=im.resize((W,H),Image.BICUBIC,box=((W-bw)/2,(H-bh)*.75,(W+bw)/2,(H-bh)*.75+bh))
+    im=im; im=look3d.grade(im,sp.get("look")); d=ImageDraw.Draw(im,"RGBA"); used=[]
     for k,tx,a,b,h in sp.get("labels",[]):
         if a<=t<b:
             p=pop((t-a)/.25)*pop((b-t)/.18); x,y,z=an[k][f-1]
             if z<0: continue
-            q=paper(tx,sp.get("label_size",58 if HI else 40),PC[country(t)[0]] if h else CREAM,(1.6,-1.4)[len(tx)%2]); x=max(50+q.width/2,min(W-120-q.width/2,x*W+q.width/2-34)); y=max(70 if WIDE else 300,min(CY-(110 if WIDE else 170),y*H))
+            q=paper(tx,sp.get("label_size",58 if HI else 40),PC[country(t)[0]] if h else CREAM,(1.6,-1.4)[len(tx)%2]); x=max(50+q.width/2,min(W-120-q.width/2,x*W+q.width/2-34)); y=max(70 if WIDE else 300,min(CY-(110 if WIDE else 170),y*H+sp.get("label_dy",{}).get(k,0)))
             for u in ([] if country(t)[0]=="both" else used):   # side by side: the two labels stand next to each other
                 if abs(u-y)<92: y=u+92
             used.append(y); put(im,q,x,y,p)
     overlay(im,t)
+    if f>RN:
+        e=t-RN/fps; y=EC.get("y",300)
+        for i,ph in enumerate(EC.get("photos",[])):   # real photos as paper prints, next to each other in the lower half
+            q=photo(ph,i,len(EC["photos"])); k=pop((e-.5-.25*i)/.3)
+            if k>0: put(im,q,W*(i+1)/(len(EC["photos"])+1) if len(EC["photos"])<3 else W*(.24+.26*i),EC.get("photo_y",1250)+(-30,40)[i%2],k)
+        for i,(tx,z,h) in enumerate(EC["lines"]):
+            k=pop((e-.05-.16*i)/.25); q=paper(tx,z,GOLD if h else CREAM,(-1.2,1.0)[i%2]); y+=z*.73
+            if k>0: put(im,q,W/2,y,k)
+            y+=z*.73+14
     for a,b,tx in caps:
         if a<=t<b:
             z=[.88,.97,1.0][min(2,int((t-a)*fps))]; q=capimg(tx,z); im.paste(q,((W-q.width)//2,next((y for u,v,y in CYA if u<=a<v),CY)-115),q)

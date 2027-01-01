@@ -51,8 +51,15 @@
  "labels": [
   [
    "ADR",
-   "Alt-Nied 19, Frankfurt",
+   "Alt-Nied 19",
    41.1,
+   44.3,
+   1
+  ],
+  [
+   "ADR",
+   "65934 Frankfurt am Main",
+   41.4,
    44.3,
    1
   ],
@@ -119,7 +126,7 @@
   "map": "no: the tram sign, the river and the address already say where, a map would stop the story",
   "speaker": "no: cup and seller speak themselves as own cartoon characters with lip sync, a realistic person would break the look"
  },
- "label_size": 66,
+ "label_size": 60,
  "caption_y_at": [
   [
    15.1,
@@ -130,5 +137,29 @@
  "snd_gain": {
   "step_stone": 2.3,
   "thud_soft": 1.6
+ },
+ "label_dy": {
+  "ADR": -95
+ },
+ "end_card": {
+  "s": 3.6,
+  "y": 190,
+  "lines": [
+   [
+    "PIXIE KIOSK",
+    92,
+    1
+   ],
+   [
+    "Alt-Nied 19, 65934 Frankfurt",
+    58,
+    0
+   ],
+   [
+    "Mo–Sa 10–23 · So 10–22 Uhr",
+    54,
+    0
+   ]
+  ]
  }
 }
