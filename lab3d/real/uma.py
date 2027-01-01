@@ -178,7 +178,7 @@ def turban(b,r,f,m,seed=2):
     me=bpy.data.meshes.new("turban"); me.from_pydata(V_,[],F_); o=obj("turban",me,m); s_=ball("turbantop",.108,m); s_.location=t_+ax_*.02; [fixto(x,r,"head") for x in(o,s_)]; return o
 def veil(b,r,f,m,length=.62,open_=.72):
     """cloth of a sari over head and shoulders, open in front"""
-    h0,h1,ax_,bk,sd,c=head_axes(r,f); n=46; K=[(-.9,.02,.0),(-.55,.085,.0),(-.1,.118,.0),(.35,.126,.0),(.9,.128,.012),(1.5,.150,.02),(2.2,.215,.02),(3.0,.235,.02),(4.2,.245,.02),(5.6,.26,.0)]; V_=[]; rows=smooth_line([Vector(k) for k in K],4); z0=c+ax_*.125; L_=length+.28
+    h0,h1,ax_,bk,sd,c=head_axes(r,f); n=46; K=[(-.9,.02,.0),(-.55,.085,.0),(-.1,.118,.0),(.35,.126,.0),(.9,.128,.012),(1.5,.185,.02),(2.2,.255,.02),(3.0,.275,.02),(4.2,.285,.02),(5.6,.295,.0)]; V_=[]; rows=smooth_line([Vector(k) for k in K],4); z0=c+ax_*.125; L_=length+.28
     for j,(u,rad,_) in enumerate([tuple(p) for p in rows]):
         h=(u+.9)/6.5; z=z0-Vector((0,0,1))*(h**1.05*L_)+ax_*0
         for i in range(n+1):
@@ -194,7 +194,7 @@ def palms(P,f,ext=7):
 def fire(name,src,t0_,t1_,size=1.0,n=26,e=7,light=40,seed=1,still=None,col=(1,.40,.08),up=.55):
     """living flames at src(t): soft glowing puffs, tongues, a flickering light and sparks. still=(a,b): between these seconds everything stands still in the air"""
     q=random.Random(seed); T_=(lambda t:t) if not still else (lambda t:t if t<still[0] else still[0]+(t-still[0])*.06 if t<still[1] else still[0]+(still[1]-still[0])*.06+(t-still[1]))
-    om=bpy.data.materials.get("fireo") or puffmat("fireo",(1,.30,.05),.55,em=e); ym=bpy.data.materials.get("firey") or puffmat("firey",(1,.62,.22),.75,em=e*1.9); me=bpy.data.meshes.new(name); me.from_pydata([(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[],[(0,1,2,3)])
+    om=bpy.data.materials.get("fireo") or puffmat("fireo",(1,.20,.025),.50,em=e*.42); ym=bpy.data.materials.get("firey") or puffmat("firey",(1,.46,.10),.62,em=e*.85); me=bpy.data.meshes.new(name); me.from_pydata([(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[],[(0,1,2,3)])
     for i in range(n):
         y_=i%2; m2=me.copy(); m2.materials.append(ym if y_ else om); o=bpy.data.objects.new(name,m2); C.objects.link(o); c=o.constraints.new("COPY_ROTATION"); c.target=co; o.visible_shadow=False; L=q.uniform(.32,.55)*(1 if not y_ else .7); off=q.random()*L; j=[q.gauss(0,1) for _ in range(4)]
         def fn(f,t,o=o,L=L,off=off,j=j,y_=y_):
