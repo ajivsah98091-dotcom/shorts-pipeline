@@ -25,7 +25,7 @@ def jump(*K):
     for i,k in enumerate(K): a=CUT[i]; b=(CUT+[N/FPS])[i+1]-1/FPS; x,y=(k if isinstance(k,tuple) else (k,k)); o+=[(a,x),(b-.01,y)]
     return o
 shinem=pm("shine",(.6,.85,1),.1,Emission_Color=(.36,.70,1,1),Emission_Strength=1.9); shinem.use_fake_user=True
-gangam=pm("ganga",(.55,.82,1),.06,Emission_Color=(.20,.52,1,1),Emission_Strength=.42,Specular_IOR_Level=.9); gangam.use_fake_user=True
+gangam=pm("ganga",(.16,.40,.66),.05,Emission_Color=(.16,.50,1,1),Emission_Strength=.17,Specular_IOR_Level=.9); gangam.use_fake_user=True
 def lightat(loc,e,col=(.50,.80,1),size=.05,keys=None):
     l=bpy.data.lights.new("pt","POINT"); l.energy=e; l.color=col; l.shadow_soft_size=size; o=bpy.data.objects.new("pt",l); C.objects.link(o); o.location=loc
     if keys: each(lambda f,t:(setattr(l,"energy",e*tr(t,*keys)),l.keyframe_insert("energy",frame=f)))
@@ -60,7 +60,7 @@ def sparks(n,src,t0_,t1_,life=1.6,vz=(.1,.3),r=.0014,spread=.1,seed=5,m=None,swa
         o=bpy.data.objects.new("spk",d_); C.objects.link(o); b=q.uniform(t0_,t1_); p=Vector(src(q)); v=q.uniform(*vz); k0=q.uniform(.6,1.6); a=q.uniform(0,6); j=Vector((q.gauss(0,spread),q.gauss(0,spread),q.gauss(0,spread)))
         for f in range(1,N+1):
             t=(f-1)/FPS-b; s=k0*max(0,min(1,t*4))*max(0,1-max(0,t)/life); o.scale=(s,)*3; o.location=p+j+Vector((sway*math.sin(t*3+a),sway*math.cos(t*2.4+a),max(0,t)*v)); o.keyframe_insert("scale",frame=f); o.keyframe_insert("location",frame=f)
-def flood(name,P,n=20,w=.012,r=(.0016,.0042),seed=0,t1=None,dur=1.0):
+def flood(name,P,n=20,w=.012,r=(.0012,.0048),seed=0,t1=None,dur=1.0):
     """running water made of many thin threads that cross each other"""
     q=random.Random(seed)
     for i in range(n): a,b=q.uniform(0,6.28),q.uniform(0,6.28); river(name,[Vector(p)+Vector((math.cos(a+k*.9),math.sin(a+k*.9)*.5,0))*w*q.uniform(.3,1.1)*min(1,.35+k*.2) for k,p in enumerate(P)],q.uniform(*r),amp=.005,seed=seed+i*1.7,k=q.uniform(.8,1.3),t1=None if t1 is None else t1+q.uniform(0,.25),dur=dur)
