@@ -137,3 +137,21 @@ def mahadev(b,r,x,y,face=0,f=1,ground=.0,length=.62,side=1,snk=True,arms=None,ar
     each(fn); jata_down(b,r,f=f,front=.0,length=length,n=300); O,top,up=mukut(b,r,f,side=side); dhotiback(b,r,f=f,front=True); dhotiback(b,r,f=f); T_=trident((*tx,ground),rot=(0,0,a)) if tri else None
     if snk: snake(b,r,f,side=side)
     return A,top,up,T_
+def prints(P,fade,e=3.0,col=(.45,.75,1),keep_=0):
+    """shining footprints: P = (x,y,angle,side), each goes dark at its second in fade"""
+    m=bpy.data.materials.get("printm")
+    if not m: m=bpy.data.materials.new("printm"); m.use_nodes=True; n=m.node_tree; n.nodes.clear(); o_=n.nodes.new("ShaderNodeOutputMaterial"); em=n.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value=(*col,1); oi=n.nodes.new("ShaderNodeObjectInfo"); sp=n.nodes.new("ShaderNodeSeparateColor"); mu=n.nodes.new("ShaderNodeMath"); mu.operation="MULTIPLY"; mu.inputs[1].default_value=e; n.links.new(oi.outputs["Color"],sp.inputs[0]); n.links.new(sp.outputs[0],mu.inputs[0]); n.links.new(mu.outputs[0],em.inputs[1]); ad=n.nodes.new("ShaderNodeAddShader"); tp=n.nodes.new("ShaderNodeBsdfTransparent"); n.links.new(tp.outputs[0],ad.inputs[0]); n.links.new(em.outputs[0],ad.inputs[1]); n.links.new(ad.outputs[0],o_.inputs[0]); m.cycles.emission_sampling="NONE"
+    O=[]
+    for (x,y,a,s),t_ in zip(P,fade):
+        V_=[];F_=[]
+        def disc(cx,cy,rx,ry,n=22): k=len(V_); V_.extend([(cx*s+rx*math.cos(w),cy+ry*math.sin(w),0) for w in [2*math.pi*i/n for i in range(n)]]); F_.append(tuple(range(k,k+n)))
+        disc(0,-.085,.030,.036); disc(.012,-.035,.024,.040); disc(.0,.040,.043,.042)
+        for i,(tx,ty,r) in enumerate(((-.030,.108,.0165),(-.006,.114,.0115),(.013,.108,.0105),(.030,.098,.0095),(.044,.084,.0085))): disc(tx,ty,r,r*1.25)
+        me=bpy.data.meshes.new("print"); me.from_pydata(V_,[],F_); o=obj("print",me,m,smooth=False); o.location=(x,y,.022); o.rotation_euler=(0,0,a); o.visible_shadow=False; l=lightat((x,y,.10),.9,keys=((t_,1),(t_+.45,0)))
+        each(lambda f,t,o=o,t_=t_:(setattr(o,"color",(max(keep_,1-max(0,min(1,(t-t_)/.45))),)*3+(1,)),o.keyframe_insert("color",frame=f))); O.append(o)
+    return O
+def kneel(P,f,x,y,face=180,w=0,nod=-14,bend=3,join=None,armL=(30,50,-86,26),armR=(30,50,-86,26)):
+    """kneels upright with folded hands; join=(empty l, empty r, gap, height, forward)"""
+    P.pose(f,x,y,face,spread=7,drop=.44,hip=.06,feet=((-.24,.02,62),(-.27,.02,62)),bend=(bend,bend+w,bend),neck=-6 if nod<0 else 6,head=(nod,0,0),armL=armL,armR=armR)
+    if join:
+        h,k,g,z,fw=join; a=math.radians(face); c=(x+fw*math.sin(a),y-fw*math.cos(a)); r=(math.cos(a),math.sin(a)); at(h,f,(c[0]+r[0]*g,c[1]+r[1]*g,z)); at(k,f,(c[0]-r[0]*g,c[1]-r[1]*g,z))
