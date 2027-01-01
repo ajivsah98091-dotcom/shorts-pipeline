@@ -1,0 +1,1 @@
+bash ~/kit/voice_in.sh ~/kit/v3d/10k_28_coin_ridges "https://elevenlabsusercontent.com/database/workspace/0a95cc3c310f4b549dd4139c93261054/content_generation/QeRyHODeNQrrjGWLd0GS/YT10zOmzH6gqDdQ9Fzzr/content.mp3?Expires=1798923600&KeyName=assets-cdn-key-1&Signature=aBeKDSkxKDudMUJe6RjWe02dIWM="
