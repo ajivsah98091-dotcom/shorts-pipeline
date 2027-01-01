@@ -1,0 +1,16 @@
+sounds 99 -> 96
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+AUDIBLE: 90 of 96 sounds can be heard; HARD TO HEAR: wood_light 1.3 s (-2 dB), step_gravel 14.2 s (-0 dB), step_grass 16.5 s (-0 dB), wood_light 28.0 s (-0 dB), step_grass 43.6 s (-0 dB), wood_light 44.4 s (-9 dB) -> louder, 0.1 to 0.3 s into a pause of the voice if the picture allows it, or leave it out
+SOUND: 96 sounds, 8 places, no music; quietest second without the voice -38 dB; seconds with only the background: 45.7-48.6
+QA3D: PASS video 48.5s voice 48.0s last word 48.1s size 80 MB captions 50 words matched 1.00
+MOTION: 24 planned cuts, voice shift +0 ms (match 0.95)
+LOOK AT: nothing unusual
