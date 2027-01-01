@@ -2,7 +2,7 @@
 exec(open("/home/user/real/ubase.py").read()); T0=22.75
 cuts([0,25.583-T0,26.958-T0,30.583-T0,31.917-T0]); exec(open("/home/user/real/uyard.py").read()); exec(open("/home/user/real/uplain.py").read())
 br=brass(); br.use_fake_user=True; keep(); exec(open("/home/user/real/uma.py").read()); exec(open("/home/user/real/uwild.py").read()); see()
-MX,MY=.0,-7.2; CLR=lambda x,y:math.hypot(x,y)>2.1 and not(abs(x)<1.5 and -15<y<5.5); forest(x0=-14,x1=14,y0=-22,y1=9,n=100,free=CLR,under=330); slab("fend",pm("dkg",(.008,.013,.010),1),-60,60,-54,-52,-1,16,cell=20,bev=0)
+MX,MY=.0,-7.2; CLR=lambda x,y:math.hypot(x,y)>2.1 and not(abs(x)<1.5 and -15<y<5.5); forest(x0=-14,x1=14,y0=-22,y1=9,n=100,free=CLR,under=330)
 sunny(-50,40,e=7.5,col=(1,.86,.62),sky=1.0); softsky(2.0); day(jump(.13,.11,.010,(.05,.07),.05),sun=jump(0,0,0,0,0)); ml=bpy.data.lights.new("moon9","SUN"); ml.angle=.04; ml.color=(.50,.68,1); mo=bpy.data.objects.new("moon9",ml); C.objects.link(mo); mo.rotation_euler=(math.radians(38),math.radians(-24),0); MK=jump(1,.9,0,.25,.10); each(lambda f,t:(setattr(ml,"energy",2.8*tr(t,*MK)),ml.keyframe_insert("energy",frame=f))); fog((-11,-17,-26,-38),(.05,.08,.14,.25),(.50,.62,.75),.12)
 u,ur=ugna(); v,vr=poet(); US=figs(u,ur,"U",(2,4)); VS=figs(v,vr,"V",(0,3,4)); cast(US,VS); only(ur,[99]); only(vr,[99]); see()
 # 0 he staggers and falls on his knees and hands

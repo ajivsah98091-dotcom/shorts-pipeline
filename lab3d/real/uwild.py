@@ -38,7 +38,7 @@ def crown(name,m,n=5200,r=2.6,seed=2,leaf=.15,flat_=.55):
     q=random.Random(seed); V_=[];F_=[]; cl=[Vector((q.gauss(0,r*.5),q.gauss(0,r*.5),q.gauss(0,r*.5*flat_))) for _ in range(46)]
     for i in range(n): c=q.choice(cl)+Vector((q.gauss(0,.34),q.gauss(0,.34),q.gauss(0,.24))); u=Vector((q.gauss(0,1),q.gauss(0,1),q.gauss(-.5,.5))).normalized(); w=u.cross(Vector((q.gauss(0,1),q.gauss(0,1),q.gauss(0,1)))).normalized(); s=leaf*q.uniform(.6,1.3); k=len(V_); V_+=[c,c+u*s*.5+w*s*.24,c+u*s*1.2,c+u*s*.5-w*s*.24]; F_.append((k,k+1,k+2,k+3))
     me=bpy.data.meshes.new(name); me.from_pydata([tuple(a) for a in V_],[],F_); return obj(name,me,m,smooth=False)
-def forest(x0=-15,x1=15,y0=-12,y1=26,n=95,free=lambda x,y:abs(x)>1.0,seed=5,under=260):
+def forest(x0=-15,x1=15,y0=-12,y1=26,n=95,free=lambda x,y:abs(x)>1.0,seed=5,under=260,far=150):
     """deep forest: tall trunks, crowns, bushes, leaves on the ground"""
     gm=ph.tex(["forest_leaves_02","forest_ground_04","forrest_ground_01","brown_mud_leaves_01"],2.2,tint=(.62,.60,.50),name="fgr"); land("fland",x0-14,x1+14,y0-14,y1+14,gm,.10,.45,200); q=random.Random(seed)
     T=[trunk("trk%d"%i,q.uniform(10,13),q.uniform(.16,.34),i+1) for i in range(5)]; lm=pm("fleaf",(.045,.085,.020),.5); lm2=pm("fleaf2",(.085,.11,.025),.5); K=[crown("crn%d"%i,lm if i%2 else lm2,seed=i+2) for i in range(4)]; B=[crown("bsh%d"%i,lm2 if i%2 else lm,n=900,r=.55,seed=i+20,leaf=.085,flat_=.7) for i in range(4)]; G=[tuft("fgt%d"%i,lm2 if i else lm,70,.30,(.12,.42),.0035,i+30,.6) for i in range(3)]; P=[]
@@ -53,6 +53,10 @@ def forest(x0=-15,x1=15,y0=-12,y1=26,n=95,free=lambda x,y:abs(x)>1.0,seed=5,unde
     V_=[];F_=[]; dl_=pm("dleaf",(.16,.085,.030),.8)
     for i in range(5200): x,y=q.uniform(-5,5),q.uniform(y0,y0+22); a=q.uniform(0,6.28); s=q.uniform(.03,.07); z=.10*noise.noise(Vector((x*.45,y*.45,1)))+.035*noise.noise(Vector((x*1.8,y*1.8,2)))+.012; t=q.gauss(0,.25); c=Vector((x,y,z)); u=Vector((math.cos(a),math.sin(a),t)); w=Vector((-math.sin(a),math.cos(a),q.gauss(0,.25))); k_=len(V_); V_+=[tuple(c-u*s),tuple(c+w*s*.5),tuple(c+u*s),tuple(c-w*s*.5)]; F_.append((k_,k_+1,k_+2,k_+3))
     me=bpy.data.meshes.new("dl"); me.from_pydata(V_,[],F_); obj("dl",me,dl_,smooth=False)
+    for i in range(far):   # the forest goes on: no open horizon
+        x,y=q.uniform(x0-24,x1+24),q.uniform(y0-26,y0-1); inst(T[q.randrange(5)],(x,y,0),q.uniform(0,6.28),q.uniform(.9,1.4)); inst(K[q.randrange(4)],(x,y,q.uniform(5,10)),q.uniform(0,6.28),q.uniform(1.3,2.0)); inst(B[q.randrange(4)],(x+q.uniform(-2,2),y+1,q.uniform(.5,1.6)),q.uniform(0,6.28),q.uniform(2.2,4.2))
+    for i in range(far//2): x,y=(x0-1-q.uniform(0,14) if i%2 else x1+1+q.uniform(0,14)),q.uniform(y0,y1+8); inst(T[q.randrange(5)],(x,y,0),q.uniform(0,6.28),q.uniform(.9,1.3)); inst(K[q.randrange(4)],(x,y,q.uniform(5,10)),q.uniform(0,6.28),q.uniform(1.3,1.9)); inst(B[q.randrange(4)],(x,y,q.uniform(.5,1.4)),q.uniform(0,6.28),q.uniform(2.0,3.6))
+    land("ffar",x0-160,x1+160,y0-160,y1+120,pm("ffarm",(.030,.030,.014),.95),.3,.05,60,z=-.45)
     for o in T+K+B+G: o.location=(0,0,-60)
     return P
 def fz(x,y): return .10*noise.noise(Vector((x*.45,y*.45,1)))+.035*noise.noise(Vector((x*1.8,y*1.8,2)))      # height of the forest floor
