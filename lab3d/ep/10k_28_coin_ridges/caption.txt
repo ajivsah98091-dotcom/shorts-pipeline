@@ -10,6 +10,6 @@ Send this to someone who loves strange stories 📤
 
 Sources: U.S. Mint (history of reeded edges; dime and quarter specifications); APMEX (reeding and coin clipping). The coin in the video is invented.
 
-🤖 AI-generated video: 3D scenes made with Blender by AI. Voice AI-generated (Kokoro, open source). Sound effects: mostly real recordings.
+🤖 AI-generated video: 3D scenes made with Blender by AI. Voice AI-generated (ElevenLabs). Sound effects: mostly real recordings.
 
 #10000futures #history #money #coins #truestory
