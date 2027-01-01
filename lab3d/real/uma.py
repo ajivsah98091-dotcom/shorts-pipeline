@@ -46,7 +46,7 @@ def spot(x,y,t,z=.018,r=.16,hold=1.0,e=1.2):
         _sp=bpy.data.materials.new("spotm"); _sp.use_nodes=True; n=_sp.node_tree; n.nodes.clear(); L=n.links.new; o=n.nodes.new("ShaderNodeOutputMaterial"); mx=n.nodes.new("ShaderNodeAddShader"); tp=n.nodes.new("ShaderNodeBsdfTransparent"); em=n.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value=(.35,.70,1,1); tc=n.nodes.new("ShaderNodeTexCoord"); g=n.nodes.new("ShaderNodeTexGradient"); g.gradient_type="QUADRATIC_SPHERE"; L(tc.outputs["Object"],g.inputs[0]); oi=n.nodes.new("ShaderNodeObjectInfo"); sp=n.nodes.new("ShaderNodeSeparateColor"); L(oi.outputs["Color"],sp.inputs[0]); a=n.nodes.new("ShaderNodeMath"); a.operation="MULTIPLY"; L(g.outputs[1],a.inputs[0]); L(sp.outputs[0],a.inputs[1]); b=n.nodes.new("ShaderNodeMath"); b.operation="MULTIPLY"; b.inputs[1].default_value=2.6; L(a.outputs[0],b.inputs[0]); L(b.outputs[0],em.inputs[1]); L(tp.outputs[0],mx.inputs[0]); L(em.outputs[0],mx.inputs[1]); L(mx.outputs[0],o.inputs[0]); _sp.cycles.emission_sampling="NONE"; _sp.use_fake_user=True
     me=bpy.data.meshes.new("spot"); me.from_pydata([(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[],[(0,1,2,3)]); o=obj("spot",me,_sp,smooth=False); o.location=(x,y,z); o.visible_shadow=False
     def fn(f,T_): u=T_-t; k=0 if u<0 else min(1,u/.16); a=0 if u<0 else hold*(1+1.4*math.exp(-u*6)); s=max(1e-4,r*(.35+.65*k)*(1 if u>=0 else 0)); o.scale=(s,s,s); o.color=(a,a,a,1); o.keyframe_insert("scale",frame=f); o.keyframe_insert("color",frame=f)
-    each(fn); wm=bpy.data.materials.get("wetspot") or pm("wetspot",(.16,.10,.065),.34); wm.use_fake_user=True; w=lathe("wets",[(.001,.004),(.5,.0035),(.85,.002),(1,-.004)],wm,(x,y,z-.006),n=28,dent=.25); each(lambda f,T_:(setattr(w,"scale",(1e-4,)*3 if T_<t else (r*.22*min(1,.4+(T_-t)*5),)*2+(.35,)),w.keyframe_insert("scale",frame=f)))
+    each(fn)
     return lightat((x,y,z+.06),e,keys=((t-.02,0),(t+.05,2.2),(t+.5,hold)))
 def river(name,P,r,m=None,amp=.010,k=1.0,seed=0,t1=None,dur=1.0):
     """water that runs along the points P (glowing); t1,dur = it grows out from the first point"""
@@ -60,6 +60,10 @@ def sparks(n,src,t0_,t1_,life=1.6,vz=(.1,.3),r=.0014,spread=.1,seed=5,m=None,swa
         o=bpy.data.objects.new("spk",d_); C.objects.link(o); b=q.uniform(t0_,t1_); p=Vector(src(q)); v=q.uniform(*vz); k0=q.uniform(.6,1.6); a=q.uniform(0,6); j=Vector((q.gauss(0,spread),q.gauss(0,spread),q.gauss(0,spread)))
         for f in range(1,N+1):
             t=(f-1)/FPS-b; s=k0*max(0,min(1,t*4))*max(0,1-max(0,t)/life); o.scale=(s,)*3; o.location=p+j+Vector((sway*math.sin(t*3+a),sway*math.cos(t*2.4+a),max(0,t)*v)); o.keyframe_insert("scale",frame=f); o.keyframe_insert("location",frame=f)
+def flood(name,P,n=20,w=.012,r=(.0016,.0042),seed=0,t1=None,dur=1.0):
+    """running water made of many thin threads that cross each other"""
+    q=random.Random(seed)
+    for i in range(n): a,b=q.uniform(0,6.28),q.uniform(0,6.28); river(name,[Vector(p)+Vector((math.cos(a+k*.9),math.sin(a+k*.9)*.5,0))*w*q.uniform(.3,1.1)*min(1,.35+k*.2) for k,p in enumerate(P)],q.uniform(*r),amp=.005,seed=seed+i*1.7,k=q.uniform(.8,1.3),t1=None if t1 is None else t1+q.uniform(0,.25),dur=dur)
 # ---------- Mahadev: only from behind, as silhouette or as light ----------
 def head_axes(r,f):
     S.frame_set(f); h0=bonepos(r,"head"); h1=bonepos(r,"head",True); ax_=(h1-h0).normalized(); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); bk=-(fw-ax_*fw.dot(ax_)).normalized(); sd=ax_.cross(bk); return h0,h1,ax_,bk,sd,h0+(h1-h0)*.60+bk*.012

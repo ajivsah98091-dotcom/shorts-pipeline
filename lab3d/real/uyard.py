@@ -151,7 +151,7 @@ def poet(name="POET"):
     """Vidyapati in 3D: only from behind, in the shade or far away (his face is the picture poet_1). White dhoti, cream shawl over the left shoulder"""
     b,r=man(name,age=.62,weight=.56,muscle=.5,height=.5,tone=(.20,.175,.140),rough=.62,once=True)
     wrap(b,r,"pdhoti",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.036,shawlm,folds=.009,zmin=.13,zmax=1.14,low=.17)
-    wrap(b,r,"pshawl",{"spine_01","spine_02","spine_03","clavicle_l","clavicle_r"},.026,shawlm,folds=.007,zmin=.98,zmax=1.60,extra=lambda c:c.z<1.23+1.55*(c.x+.10)); return b,r
+    wrap(b,r,"pshawl",{"spine_01","spine_02","spine_03","clavicle_l","clavicle_r"},.026,shawlm,folds=.007,zmin=.98,zmax=1.60,extra=lambda c:c.z<1.33+1.55*(c.x+.10),cut=(Vector((0,0,1.385)),Vector((-1.55,0,1)).normalized()),hidx=lambda c:c.z<1.27 and c.z<1.10+1.55*(c.x+.10)); return b,r
 def fixto(o,r,bone):
     """o keeps its place on a bone from the present picture on"""
     bpy.context.view_layer.update(); W=(r.matrix_world@r.pose.bones[bone].matrix); k_=o.constraints.new("CHILD_OF"); k_.target=r; k_.subtarget=bone; k_.inverse_matrix=W.inverted()

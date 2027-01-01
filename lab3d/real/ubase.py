@@ -63,7 +63,7 @@ def skin_tone(b,tint,rough=None,once=False):
                 x=n.nodes.new("ShaderNodeMix"); x.data_type="RGBA"; x.blend_type="MULTIPLY"; x.inputs[0].default_value=1; x.inputs[7].default_value=(*tint,1); to=[l.to_socket for l in t.outputs[0].links]; n.links.new(t.outputs[0],x.inputs[6]); [n.links.new(x.outputs[2],q) for q in to]; print("SKIN",t.image.name)
 def man(name,tone=(.60,.43,.32),skin="middleage_caucasian_male",hair=None,ex=None,race=(.55,.1,.35),rough=None,once=False,**kw):
     b,r=human(name,skin=sk(skin),hair=hr(hair) if hair else None,expr=(lambda b:expr(b,**ex)) if ex else None,**kw); skin_tone(b,tone,rough,once); keep(); return b,r
-def wrap(b,rig,name,bones,off,m,zmin=None,zmax=None,folds=.012,freq=38,extra=None,low=.05):
+def wrap(b,rig,name,bones,off,m,zmin=None,zmax=None,folds=.012,freq=38,extra=None,low=.05,cut=None,hidx=None):
     """cloth cut out of the body: same bones, pushed outwards, with folds"""
     gi={g.index:g.name for g in b.vertex_groups}; bn=set(rig.data.bones.keys()); body=next((g.index for g in b.vertex_groups if g.name=="body"),None); co_=(b.data.shape_keys and [k.co.copy() for k in b.shape_key_add(name="tmp_",from_mix=True).data]) or [v.co.copy() for v in b.data.vertices]
     if b.data.shape_keys: b.shape_key_remove(b.data.shape_keys.key_blocks["tmp_"])
@@ -82,12 +82,14 @@ def wrap(b,rig,name,bones,off,m,zmin=None,zmax=None,folds=.012,freq=38,extra=Non
         for g in b.data.vertices[i].groups:
             if gi[g.group] in bn: o.vertex_groups[gi[g.group]].add([ix[i]],g.weight,"REPLACE")
     for v,n in zip(me.vertices,NN): v.co+=n*off
-    bm=bmesh.new(); bm.from_mesh(me); [bmesh.ops.smooth_vert(bm,verts=bm.verts,factor=.5,use_axis_x=True,use_axis_y=True,use_axis_z=True) for _ in range(14)]; bm.to_mesh(me); bm.free()
+    bm=bmesh.new(); bm.from_mesh(me)
+    if cut: bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=cut[0],plane_no=cut[1],clear_outer=True)   # clean straight edge
+    [bmesh.ops.smooth_vert(bm,verts=bm.verts,factor=.5,use_axis_x=True,use_axis_y=True,use_axis_z=True) for _ in range(14)]; bm.to_mesh(me); bm.free()
     s=o.modifiers.new("s","SUBSURF"); s.levels=1; s.render_levels=2
     t=bpy.data.textures.new(name,"MARBLE"); t.noise_scale=.055; t.turbulence=6; e=bpy.data.objects.new(name+"T",None); C.objects.link(e); e.scale=(.5,.5,2.6); e.rotation_euler=(.12,.2,0)
     d=o.modifiers.new("f","DISPLACE"); d.texture=t; d.strength=folds; d.mid_level=.35; d.texture_coords="LOCAL"
     a=o.modifiers.new("a","ARMATURE"); a.object=rig; so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.004; 
-    hid=[i for i in use if (zmin is None or co_[i].z>zmin+low) and (zmax is None or co_[i].z<zmax-.16) and (extra is None or all(extra(co_[i]+Vector(q_)) for q_ in((.05,0,0),(-.05,0,0),(0,0,.05),(0,0,-.05))))]; g=b.vertex_groups.new(name="hid_"+name); g.add(hid,1,"REPLACE"); mk=b.modifiers.new("hid_"+name,"MASK"); mk.vertex_group=g.name; mk.invert_vertex_group=True; print("WRAP",name,len(use)); return o
+    hid=[i for i in use if (zmin is None or co_[i].z>zmin+low) and (zmax is None or co_[i].z<zmax-.16) and (hidx is None or hidx(co_[i])) and (extra is None or all(extra(co_[i]+Vector(q_)) for q_ in((.05,0,0),(-.05,0,0),(0,0,.05),(0,0,-.05))))]; g=b.vertex_groups.new(name="hid_"+name); g.add(hid,1,"REPLACE"); mk=b.modifiers.new("hid_"+name,"MASK"); mk.vertex_group=g.name; mk.invert_vertex_group=True; print("WRAP",name,len(use)); return o
 def hills(y,h,col,seed=1,w=500):
     """soft far hills"""
     n=160; v=[];f=[]
