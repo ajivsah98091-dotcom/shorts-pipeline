@@ -220,7 +220,7 @@ def burnwood(l=.72,seed=4):
 # ---------- Sushila: only from behind, hands, or dark (her face is the picture wife_1) ----------
 def sari_mats():
     global SARI,BLOU,BANG
-    SARI=ph.tex(["rough_linen","cotton_jersey","fabric_pattern_05"],.30,tint=(.60,.115,.075),name="sari"); BLOU=ph.tex(["cotton_jersey","rough_linen"],.3,tint=(.50,.16,.07),name="blou"); BANG=pm("bang",(.50,.02,.03),.15); [setattr(m,"use_fake_user",True) for m in(SARI,BLOU,BANG)]
+    SARI=ph.tex(["rough_linen","cotton_jersey","fabric_pattern_05"],.30,tint=(.60,.115,.075),name="sari"); BLOU=ph.tex(["cotton_jersey","rough_linen"],.3,tint=(.60,.115,.075),name="blou"); BANG=pm("bang",(.50,.02,.03),.15); [setattr(m,"use_fake_user",True) for m in(SARI,BLOU,BANG)]
 def sushila(name="SUSH"):
     b,r=man(name,gender=0,age=.55,weight=.50,muscle=.42,height=.46,tone=(.20,.165,.130),rough=.62,once=True,skin="middleage_caucasian_female"); wrap(b,r,"blouse",{"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","upperarm_l","upperarm_r"},.016,BLOU,folds=.004,zmin=1.0,zmax=1.50,extra=lambda c:abs(c.x)<.30,hidx=lambda c:c.z<1.22 and abs(c.x)<.12); return b,r
 def sari(b,r,f,veil_=True,length=.95,open_=.80):
