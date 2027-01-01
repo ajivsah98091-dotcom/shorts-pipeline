@@ -1,0 +1,15 @@
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+AUDIBLE: 42 of 46 sounds can be heard; HARD TO HEAR: step_stone 7.2 s (-1 dB), step_stone 9.0 s (-4 dB), step_stone 11.7 s (-3 dB), step_stone 12.9 s (-2 dB) -> louder, 0.1 to 0.3 s into a pause of the voice if the picture allows it, or leave it out
+SOUND: 46 sounds, 8 places, no music; quietest second without the voice -41 dB; seconds with only the background: 1.8-6.2, 20.6-32.8, 35.9-40.2, 41.6-46.3, 46.7-51.0
+QA3D: PASS video 50.9s voice 46.6s last word 46.4s size 46 MB captions 49 words matched 1.00
+MOTION: 18 planned cuts, voice shift +0 ms (match 0.92)
+LOOK AT: 2.79 s jump beside a cut; 17.38 s flash; 17.42 s flash; 17.46 s flash; 17.50 s flash; 17.54 s flash; 17.58 s flash; 17.62 s flash; 17.67 s flash; 18.33 s flash; 18.38 s flash; 18.42 s flash; 18.46 s flash; 18.50 s flash
