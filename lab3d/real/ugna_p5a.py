@@ -20,18 +20,21 @@ def fn(f,t):
     k=tr(t,(TL_-.10,0),(TL_+.22,1)); dn=tr(t,(TL_+.05,0),(TL_+.40,1)); j=.006*math.sin(t*23); U1.curl("l",30-22*k,f); U1.curl("r",30-22*k,f); at(h3_,f,(X1+.20+.05*k+j,Y1-.27,1.02-.16*dn)); at(h4_,f,(X1-.20-.05*k+j,Y1-.27,1.02-.16*dn)); U1.pose(f,X1,Y1,0,spread=-2,drop=.02+.03*dn,feet=((.06,0,0),(-.06,0,0)),bend=(4+5*dn,4+5*dn,4),neck=8,head=(12,0,0),armL=(40,34,-66,20),armR=(40,34,-66,20))
 each(fn); jata_down(u,US[1],f=mid(1),front=.46,length=.46); dhotiback(u,US[1],f=mid(1),front=True); mark([1])
 # 2 the stove: her hand pulls out the burning wood
-ca,sa=math.cos(math.radians(-20)),math.sin(math.radians(-20)); loc=lambda a,b,c:(SX+a*ca-b*sa,SY+a*sa+b*ca,c); TG,TP=10.85-B0,11.86-B0; E2,em2=burnwood(.82,seed=4); E2.rotation_mode="XYZ"; HX,HY,HZ=loc(.17,-.60,.12)
-def wood(t):
-    k=tr(t,(TP,0),(TP+.42,1)); a=Vector(loc(.17,-.60,.12)); b=Vector(loc(.26,-.66,.44)); return a.lerp(b,k)+Vector((.004*math.sin(t*31),0,.004*math.sin(t*27)))*(1-k),k
-def wtip(t): p,k=wood(t); d=wdir(k); return p+d*.72
-def wdir(k): d0=(Vector(loc(-.02,.05,.15))-Vector(loc(.17,-.60,.12))).normalized(); return d0.lerp(Vector((-.55,-.05,.72)),k).normalized()
+ca,sa=math.cos(math.radians(-20)),math.sin(math.radians(-20)); loc=lambda a,b,c:(SX+a*ca-b*sa,SY+a*sa+b*ca,c); TG,TP=10.85-B0,11.86-B0; HX,HY,HZ=loc(.17,-.60,.12)
+def aim(t): k=tr(t,(TP,0),(TP+.42,1)); return Vector(loc(.17,-.60,.12)).lerp(Vector(loc(.26,-.66,.44)),k),k
+A=Actor(WS[2],ground=.0); h5_=empty("HW2"); A.grip("r",h5_); QX,QY,_=loc(.64,-.62,0)
+def fn(f,t): p,k=aim(t); g=tr(t,(TG-.9,0),(TG,1)); A.curl("r",18+50*tr(t,(TG-.12,0),(TG+.06,1)),f); at(h5_,f,p+Vector((.06,-.045,.04))*(1-.3*k)+Vector((.10,-.14,.20))*(1-g)); A.pose(f,QX,QY,-127,spread=6,drop=.44-.30*k,hip=.10,feet=((-.22+.2*k,.02,40-40*k),(-.25+.2*k,.02,40-40*k)),bend=(26-12*k,24-10*k,18-4*k),neck=6,head=(8,0,0),armL=(40,10,-40,20),armR=(34,58,-34,8))
+each(fn); HN=[]
+for t_ in(TG+.2,TP+.55): S.frame_set(F(t_)); HN.append(bonepos(WS[2],"middle_01_r").lerp(bonepos(WS[2],"thumb_02_r"),.45)+Vector((0,0,-.012)))
+print("WOODHAND",[tuple(round(q_,2) for q_ in h_) for h_ in HN],"want",loc(.17,-.60,.12)); FI=Vector(loc(-.03,.04,.15)); WL=(FI-HN[0]).length; E2,em2=burnwood(WL,seed=4); E2.rotation_mode="XYZ"
+def wood(t): k=tr(t,(TP,0),(TP+.42,1)); return HN[0].lerp(HN[1],k)+Vector((.003*math.sin(t*31),0,.003*math.sin(t*27)))*(1-k),k
+def wdir(k): return (FI-HN[0]).normalized().lerp(Vector((-.55,-.05,.72)),k).normalized()
+def wtip(t): p,k=wood(t); return p+wdir(k)*(WL*.88)
 def fn(f,t): p,k=wood(t); E2.location=p; E2.rotation_euler=wdir(k).to_track_quat("Z","Y").to_euler(); E2.keyframe_insert("location",frame=f); E2.keyframe_insert("rotation_euler",frame=f)
 each(fn); q=random.Random(2)
 for i in range(3): fire("fst%d"%i,lambda t,i=i:loc(-.12+.12*i,.02,.08),t0(2)-1,99,size=.8,n=14,e=4,light=1.1,seed=i+2)
 fire("fwd",wtip,t0(2)-1,99,size=.8,n=22,e=4,light=2.6,seed=9); embers(110,lambda t:tuple(Vector(wtip(t))),t0(2)-.3,t0(3),burst=TP+.06,vz=(.4,1.8),spread=.5,r=.0028,seed=3); embers(40,lambda t:loc(0,-.05,.12),t0(2)-1,t0(3),vz=(.2,.7),spread=.12,r=.0022,seed=4)
-A=Actor(WS[2],ground=.0); h5_=empty("HW2"); A.grip("r",h5_); QX,QY,_=loc(.74,-.66,0)
-def fn(f,t): p,k=wood(t); g=tr(t,(TG-.9,0),(TG,1)); A.curl("r",18+48*tr(t,(TG-.12,0),(TG+.06,1)),f); c=p+Vector((.060,-.045,.04))*(1-.3*k)+Vector((.16,-.14,.16))*(1-g); at(h5_,f,c); A.pose(f,QX,QY,-127,spread=6,drop=.44-.30*k,hip=.10,feet=((-.22+.2*k,.02,40-40*k),(-.25+.2*k,.02,40-40*k)),bend=(26-12*k,24-10*k,18-4*k),neck=6,head=(8,0,0),armL=(40,10,-40,20),armR=(34,58,-34,8))
-each(fn); sari(w_,WS[2],F(TG),veil_=False); mark([2])
+sari(w_,WS[2],F(TG),veil_=False); mark([2])
 # 3 he lifts no hand, he takes no step back: from behind him; the fire shines on him
 U3X,U3Y=.35,-3.2; A=Actor(US[3],ground=.0); [A.curl(s,20) for s in "lr"]; each(lambda f,t:A.pose(f,U3X,U3Y,180,spread=-2,drop=.02,feet=((.05,0,4),(-.05,0,4)),bend=(2,2+.9*math.sin(t*1.7),2),side=.5*math.sin(t*1.7),neck=4,head=(7,0,0),armL=(47,-2,-14,8),armR=(47,-2,-14,8))); jata_down(u,US[3],f=mid(3),front=.25,length=.48); dhotiback(u,US[3],f=mid(3))
 W3X,W3Y=U3X+2.45,U3Y+1.60; A=Actor(WS[3],ground=.0); h6_=empty("HW3"); A.grip("r",h6_); A.curl("r",66); A.curl("l",40); E3,_=burnwood(.66,seed=6); E3.rotation_mode="XYZ"
