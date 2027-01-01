@@ -21,11 +21,12 @@ def fn(f,t):
 each(fn); dressV(VS[3],mid(3)); S.frame_set(mid(3)); l3=hold_lota(VS[3],mid(3)); mark([3])
 # 4 people at the wall stare; he runs past
 red=ph.tex(["rough_linen","cotton_jersey"],.35,tint=(.62,.14,.08),name="redc"); och=ph.tex(["rough_linen","cotton_jersey"],.35,tint=(.80,.60,.30),name="ochc")
+grn=ph.tex(["rough_linen","cotton_jersey"],.35,tint=(.22,.34,.24),name="grnc"); brn=ph.tex(["rough_linen","cotton_jersey"],.35,tint=(.42,.27,.17),name="brnc"); [recolor(NS[i_],"pshawl",m_) for i_,m_ in((0,brn),(1,grn),(2,red))]
 for i,(x,y,fa) in enumerate(((-.55,-10.1,-12),(.10,-10.35,8),(.80,-10.0,30))):
     r=NS[i]; A=Actor(r,ground=-.03); [A.curl(s,26) for s in "lr"]
     def fn(f,t,r=r,A=A,x=x,y=y,fa=fa,i=i): u_=t-t0(4); w=math.sin(t*1.9+i*2); k=tr(u_,(.5+.2*i,0),(1.1+.2*i,1)); A.pose(f,x+.02*w,y,fa-22*k,spread=-2,drop=.02,bend=(2,2+w,2),neck=3,head=(3,(-26 if i<2 else -18)*k+(22 if i==1 else 0)*tr(u_,(1.3,0),(1.7,1)),0),armL=(46,-3,-20,14),armR=(44 if i!=2 else 30,6+(40 if i==2 else 0)*k,-24-(20 if i==2 else 0)*k,12))
-    each(fn); (turban(v,r,mid(4),och if i==0 else red) if i!=1 else bunhair(v,r,f=mid(4))); dhotiback(v,r,f=mid(4),m=shawlm)
-p4=runner(VS[4],4,2.9,-14.6,-102,speed=2.7); dressV(VS[4],mid(4)); hold_lota(VS[4],mid(4)); mark([4])
+    each(fn); turban(v,r,mid(4),(och,brn,red)[i],seed=i+2); dhotiback(v,r,f=mid(4),m=shawlm)
+p4=runner(VS[4],4,2.1,-14.4,-102,speed=2.3); dressV(VS[4],mid(4)); hold_lota(VS[4],mid(4)); mark([4])
 camera([(42,4,(0,0,1),(0,-1,1),(0,0,1),(0,-1,1))]*3+[(34,5.0,(RX+1.15,RY+3.6,1.62),(RX-.10,RY-2.5,1.32),(RX+.70,RY+2.7,1.58),(RX-.10,RY-2.5,1.36)),(40,3.6,(.62,-7.3,1.62),(-.30,-13.0,1.28),(.45,-7.9,1.60),(-.55,-13.0,1.28))],shake=.004)
-track(0,40,3.6,lambda t:(1.25,p0(t)[1]-1.15,.36),lambda t:(-.02,p0(t)[1]+.02,.36)); track(1,34,4.0,lambda t:(p1(t)[0]+.45,p1(t)[1]+2.5,1.55),lambda t:(p1(t)[0]-.1,p1(t)[1]-2,1.15),.012); track(2,36,3.6,lambda t:(p2(t)[0]+.75,p2(t)[1]+2.5,1.45),lambda t:(p2(t)[0]-.05,p2(t)[1]-1.5,1.05),.012)
+track(0,36,3.6,lambda t:(1.45,p0(t)[1]-1.45,.48),lambda t:(-.02,p0(t)[1]+.02,.52)); track(1,34,4.0,lambda t:(p1(t)[0]+.45,p1(t)[1]+2.5,1.55),lambda t:(p1(t)[0]-.1,p1(t)[1]-2,1.15),.012); track(2,36,3.6,lambda t:(p2(t)[0]+.75,p2(t)[1]+2.5,1.45),lambda t:(p2(t)[0]-.05,p2(t)[1]-1.5,1.05),.012)
 save(list(VS.values())+list(NS.values())+[hu,hw],exposure=.10)

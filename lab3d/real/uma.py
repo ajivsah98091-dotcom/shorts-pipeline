@@ -270,3 +270,8 @@ def flat(P,g=3,f=1,close=.9,sides="lr"):
         for fi in("index","middle","ring","pinky"):
             q_=D(f"{fi}_01_{s}").rotation_difference(dm); a=q_.axis; d=math.degrees(q_.angle)*close
             for j in(1,2,3): P.rot(f"{fi}_0{j}_{s}",f,*(((a,d),(ax,g*.8)) if j==1 else ((ax,g),)))
+def recolor(R,part,m):
+    """another material for the clothes of one copy of a person (part = first letters of the cloth name)"""
+    for o in R.children_recursive:
+        if o.type=="MESH" and o.name.startswith(part):
+            for sl in o.material_slots: sl.link="OBJECT"; sl.material=m

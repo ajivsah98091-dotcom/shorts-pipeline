@@ -23,6 +23,8 @@ def fn(f,t): k=tr(t,(J1,0),(J2,1),(J3,.96),(J3+.9,.10)); j=.004*math.sin(t*33)*k
 each(fn); drape(v,VS[3],f=mid(3)); dhotiback(v,VS[3],f=mid(3),m=shawlm,front=True,long=.14); mark([3])
 # 4 people look over the wall
 red=ph.tex(["rough_linen","cotton_jersey"],.35,tint=(.62,.14,.08),name="redc"); och=ph.tex(["rough_linen","cotton_jersey"],.35,tint=(.80,.60,.30),name="ochc"); see()
+grn=ph.tex(["rough_linen","cotton_jersey"],.35,tint=(.22,.34,.24),name="grnc"); brn=ph.tex(["rough_linen","cotton_jersey"],.35,tint=(.42,.27,.17),name="brnc"); [recolor(NS[i_],"pshawl",m_) for i_,m_ in((0,brn),(1,grn),(2,red))]
+see()
 for i,(x,fa,h_) in enumerate(((2.35,150,0),(3.0,212,.06),(4.0,232,-.06))):
     r=NS[i]; A=Actor(r,ground=h_); [A.curl(s,26) for s in "lr"]
     def fn(f,t,r=r,A=A,x=x,fa=fa,i=i): t-=t0(4); w=math.sin(t*1.9+i*2); y_=tr(t,(.2,0),(.8,1)); A.pose(f,x+.03*w,-8.05,fa,spread=-2,drop=.03-.03*(y_ if i==2 else 0),bend=(4,4+w,4),neck=2,head=(3+3*w,(18 if i==0 else -20 if i==1 else 0)*math.sin(t*1.1+i),0),armL=(44,10,-60,20),armR=(44,10,-60,20))
