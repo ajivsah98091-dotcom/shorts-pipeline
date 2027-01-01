@@ -1,0 +1,15 @@
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+AUDIBLE: 16 of 16 sounds can be heard
+SOUND: 16 sounds, 3 places, no music; quietest second without the voice -31 dB; seconds with only the background: 1.0-3.8, 9.7-12.2, 13.1-15.7, 16.1-18.6
+QA3D: PASS video 20.4s voice 19.7s last word 19.3s size 14 MB captions 19 words matched 1.00
+MOTION: 6 planned cuts, voice shift +0 ms (match 0.88)
+LOOK AT: 18.54 s jump beside a cut
