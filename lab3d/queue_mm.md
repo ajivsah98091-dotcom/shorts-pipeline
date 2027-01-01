@@ -4,7 +4,7 @@
 02 POSTED slot=2026-12-29 job=mm-02-r1 ep=2 post=491807885 title="कृष्ण को किसने तौला? सोना हारा, एक पत्ता जीता" url=https://www.youtube.com/shorts/gcpp70YutU0
 11 SCHEDULED slot=2026-12-31 job=mm-11-r4 ep=4 post=492955344 title="गिलहरी की पीठ पर तीन धारियाँ किसने बनाईं?"
 04 POSTED slot=2026-12-30 job=mm-04-r3 ep=5 post=495123687 title="हनुमान जी ने मोतियों की माला क्यों तोड़ दी?" url=https://www.youtube.com/shorts/Gikozn5a0TI insta=https://www.instagram.com/reel/DhlxTRhTZXh/
-07 RENDERED run=2027-01-01T2007 slot=2027-01-02 start=2027-01-01T20:11 seen=2027-01-02T00:10 job=mm-07-r2
+07 PUBLISHING run=2027-01-01T2007 slot=2027-01-02 start=2027-01-01T20:11 seen=2027-01-02T00:16 job=mm07-final-r3 ep=7
 06 open
 05 open
 08 open
