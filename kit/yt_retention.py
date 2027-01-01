@@ -12,7 +12,9 @@ import urllib.error, urllib.parse, urllib.request, webbrowser
 CHANNELS = {"useu": "UChxVTXK3LqhlAtsX_dwUm_g", "10kf": "UCiqwQJDjz8FD1004QviSJjA",
             "mm": "UCpZvgc6Wxc-Wk3YUygiKDvA"}
 HOME = os.path.expanduser(os.environ.get("YT_RETENTION_HOME", "~/.config/shorts-retention"))
-SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
+# reports.query needs youtube.readonly (Google docs); both scopes are read only
+SCOPE = ("https://www.googleapis.com/auth/youtube.readonly "
+         "https://www.googleapis.com/auth/yt-analytics.readonly")
 AUTH = "https://accounts.google.com/o/oauth2/v2/auth"
 TOKEN = os.environ.get("YT_TOKEN_URL", "https://oauth2.googleapis.com/token")
 API = os.environ.get("YT_API_URL", "https://youtubeanalytics.googleapis.com/v2/reports")
@@ -104,10 +106,25 @@ def login(ch):
                        "redirect_uri": redirect, "grant_type": "authorization_code"})
     if "refresh_token" not in tok:
         sys.exit("Google sent no lasting token. Run login again.")
+    missing = set(SCOPE.split()) - set(tok.get("scope", "").split())
+    if missing:
+        sys.exit("Nothing saved, permission not ticked: " + ", ".join(sorted(missing)))
     try:
         query(tok["access_token"], ch, metrics="views")
     except RuntimeError as e:
-        sys.exit(f"Nothing saved, '{ch}' could not be read. Wrong channel chosen? {e}")
+        try:
+            query(tok["access_token"], ch, metrics="views", ids="channel==MINE")
+            why = "The chosen account is not one of our three channels."
+            for other in CHANNELS:
+                try:
+                    query(tok["access_token"], other, metrics="views")
+                except RuntimeError:
+                    continue
+                save(f"token_{other}.json", {"refresh_token": tok["refresh_token"]})
+                sys.exit(f"Connected: {other} (you chose that channel, not '{ch}'). Run login {ch} again.")
+        except RuntimeError as e2:
+            why = f"The chosen account's own channel fails too: {e2}"
+        sys.exit(f"Nothing saved, '{ch}' could not be read. {why} ({e})")
     save(f"token_{ch}.json", {"refresh_token": tok["refresh_token"]})
     print(f"Connected: {ch}")
 
