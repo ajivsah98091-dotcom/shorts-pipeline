@@ -89,10 +89,11 @@ def track(s,lens,fs,cam_,tgt_,shake=.006):
 def stone_mats():
     global LING,STN,WHT,GOLD,ASHM
     LING=ph.tex(["slab_tiles","granite_tile","rock_surface","dark_rock","rock_face_03"],.5,tint=(.26,.25,.26),rough=-.12,bump=.25,name="ling"); STN=ph.tex(["rock_wall_08","stone_wall","rock_face_03","sandstone_blocks"],1.2,tint=(.62,.60,.56),name="stonem"); WHT=ph.tex(["painted_plaster_wall","plastered_wall","white_plaster_02","beige_wall_001"],2.0,tint=(.92,.84,.70),bump=.5,name="limew"); GOLD=pm("gold",(.95,.58,.16),.24,Metallic=1); ASHM=pm("ashm",(.80,.78,.72),.9); [setattr(m,"use_fake_user",True) for m in(LING,STN,WHT,GOLD,ASHM)]
-def shivling(x,y,z=0,s=1.0,base=False,parent=None):
+def shivling(x,y,z=0,s=1.0,base=False,parent=None,ash=True,m=None):
     """smooth dark stone with three lines of ash; base=True: on the round stone with the spout"""
     E_=empty("LINGAM",(x,y,z),parent); E_.scale=(s,)*3; h=.40; prof=[(.001,-.30),(.120,-.30),(.122,0),(.121,.14),(.118,.22)]+[(.118*math.cos(a),.22+.165*math.sin(a)) for a in [i*math.pi/2/9 for i in range(1,9)]]+[(.001,.385)]
-    lathe("lingam",prof,LING,n=72,parent=E_)
+    lathe("lingam",prof,m or LING,n=72,parent=E_)
+    if not ash: return E_
     for k,z_ in enumerate((.165,.190,.215)):
         v,f=tube([Vector((.1215*math.cos(a),.1215*math.sin(a),z_+.004*math.sin(a*3+k))) for a in [math.radians(-90-52+104*i/24) for i in range(25)]],lambda s_:.0052*math.sin(math.pi*(.08+.84*s_))**.4,8); me=bpy.data.meshes.new("ash3"); me.from_pydata([tuple(q) for q in v],[],f); obj("ash3",me,ASHM,E_)
     d=ball("tilak",.011,pm("tilakm",(.62,.05,.02),.6)); d.parent=E_; d.location=(0,-.1215,.190); d.scale=(1,.35,1.35)
