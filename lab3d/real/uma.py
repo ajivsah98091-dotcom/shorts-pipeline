@@ -194,11 +194,11 @@ def palms(P,f,ext=7):
 def fire(name,src,t0_,t1_,size=1.0,n=26,e=7,light=40,seed=1,still=None,col=(1,.40,.08),up=.55):
     """living flames at src(t): soft glowing puffs, tongues, a flickering light and sparks. still=(a,b): between these seconds everything stands still in the air"""
     q=random.Random(seed); T_=(lambda t:t) if not still else (lambda t:t if t<still[0] else still[0]+(t-still[0])*.06 if t<still[1] else still[0]+(still[1]-still[0])*.06+(t-still[1]))
-    om=bpy.data.materials.get("fireo") or puffmat("fireo",(1,.20,.025),.50,em=e*.42); ym=bpy.data.materials.get("firey") or puffmat("firey",(1,.46,.10),.62,em=e*.85); me=bpy.data.meshes.new(name); me.from_pydata([(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[],[(0,1,2,3)])
+    om=bpy.data.materials.get("fireo") or puffmat("fireo",(1,.25,.02),.50,em=e*.42); ym=bpy.data.materials.get("firey") or puffmat("firey",(1,.52,.08),.62,em=e*.85); me=bpy.data.meshes.new(name); me.from_pydata([(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[],[(0,1,2,3)])
     for i in range(n):
         y_=i%2; m2=me.copy(); m2.materials.append(ym if y_ else om); o=bpy.data.objects.new(name,m2); C.objects.link(o); c=o.constraints.new("COPY_ROTATION"); c.target=co; o.visible_shadow=False; L=q.uniform(.32,.55)*(1 if not y_ else .7); off=q.random()*L; j=[q.gauss(0,1) for _ in range(4)]
         def fn(f,t,o=o,L=L,off=off,j=j,y_=y_):
-            tt=T_(t); u=((tt+off)/L)%1; on=t0_<=t<=t1_; p=Vector(src(t-(u*L*.35 if not still else 0))); k=size*(.055 if y_ else .075)*(.45+1.1*math.sin(math.pi*min(1,u*.9+.12))); o.location=p+Vector((.022*j[0]+.03*math.sin(tt*9+j[2])*u,.022*j[1],u*.26*up/.55+.01*j[3]))*size; a=(min(1,u*7)*(1-u)**.8) if on else 0; o.scale=(k*.62*(a>0),k*1.35*(a>0),k); o.color=(a,a,a,1); [o.keyframe_insert(w,frame=f) for w in("location","scale","color")]
+            tt=T_(t); u=((tt+off)/L)%1; on=t0_<=t<=t1_; p=Vector(src(t-(u*L*.35 if not still else 0))); k=size*(.055 if y_ else .075)*(.45+1.1*math.sin(math.pi*min(1,u*.9+.12))); o.location=p+Vector((.022*j[0]+.03*math.sin(tt*9+j[2])*u,.022*j[1],u*.40*up/.55+.01*j[3]))*size; a=(min(1,u*7)*(1-u)**.8) if on else 0; o.scale=(k*(.62-.22*u)*(a>0),k*1.45*(a>0),k); o.color=(a,a,a,1); [o.keyframe_insert(w,frame=f) for w in("location","scale","color")]
         each(fn)
     l=bpy.data.lights.new("firel","POINT"); l.color=(1,.46,.16); l.shadow_soft_size=.06*size; lo_=bpy.data.objects.new("firel",l); C.objects.link(lo_)
     def fl(f,t): tt=T_(t); l.energy=light*(1+.22*math.sin(tt*13.1)+.16*math.sin(tt*29.3+1)+.1*math.sin(tt*6.1)) if t0_<=t<=t1_ else 0; lo_.location=Vector(src(t))+Vector((0,0,.13*size)); l.keyframe_insert("energy",frame=f); lo_.keyframe_insert("location",frame=f)
@@ -220,7 +220,7 @@ def burnwood(l=.72,seed=4):
 # ---------- Sushila: only from behind, hands, or dark (her face is the picture wife_1) ----------
 def sari_mats():
     global SARI,BLOU,BANG
-    SARI=ph.tex(["rough_linen","cotton_jersey","fabric_pattern_05"],.30,tint=(.60,.115,.075),name="sari"); BLOU=ph.tex(["cotton_jersey","rough_linen"],.3,tint=(.60,.115,.075),name="blou"); BANG=pm("bang",(.50,.02,.03),.15); [setattr(m,"use_fake_user",True) for m in(SARI,BLOU,BANG)]
+    SARI=ph.tex(["rough_linen","cotton_jersey","fabric_pattern_05"],.30,tint=(.60,.115,.075),name="sari"); BLOU=SARI; BANG=pm("bang",(.50,.02,.03),.15); [setattr(m,"use_fake_user",True) for m in(SARI,BLOU,BANG)]
 def sushila(name="SUSH"):
     b,r=man(name,gender=0,age=.55,weight=.50,muscle=.42,height=.46,tone=(.20,.165,.130),rough=.62,once=True,skin="middleage_caucasian_female"); wrap(b,r,"blouse",{"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","upperarm_l","upperarm_r"},.016,BLOU,folds=.004,zmin=1.0,zmax=1.50,extra=lambda c:abs(c.x)<.30,hidx=lambda c:c.z<1.22 and abs(c.x)<.12); return b,r
 def sari(b,r,f,veil_=True,length=.95,open_=.80):
@@ -236,12 +236,13 @@ def sari(b,r,f,veil_=True,length=.95,open_=.80):
         a=bonepos(r,"hand_"+s); e=bonepos(r,"lowerarm_"+s); d=(a-e).normalized(); u1=d.cross(Vector((.1,.3,1))).normalized(); u2=d.cross(u1)
         for k in range(4): c=a-d*(.030+.011*k); v,fc=tube([c+(u1*math.cos(w)+u2*math.sin(w))*.033 for w in [i*2*math.pi/20 for i in range(21)]],lambda s_:.0034,6); me=bpy.data.meshes.new("bangle"); me.from_pydata([tuple(x) for x in v],[],fc); bo=obj("bangle",me,BANG if k%2 else br); fixto(bo,r,"lowerarm_"+s); R_.append(bo)
     return R_
+def bark_(): return bpy.data.materials.get("bark") or ph.tex(["bark_brown_02","bark_brown_01","bark_willow"],.8,tint=(.75,.68,.62),name="bark")
 def stove(x,y,rot=0):
     """clay stove: open in front, a pot on top"""
     E_=empty("STOVE",(x,y,0)); E_.rotation_euler=(0,0,math.radians(rot))
     for a in((-.36,-.20,-.24,.26),(.20,.36,-.24,.26),(-.36,.36,.16,.32)): slab("stv",MUD,a[0],a[1],a[2],a[3],-.05,.34,cell=.07,amp=.020,bev=.05,parent=E_,seed=int(a[0]*50))
     slab("stv",MUD,-.38,.38,-.26,.02,.31,.38,cell=.07,amp=.012,bev=.03,parent=E_,seed=77); am=pm("ash",(.16,.14,.13),.95); q=random.Random(4)
-    for i in range(7): a=q.uniform(-.5,.5); L=[Vector((q.uniform(-.10,.10)+a*t*.3,.10-.42*t*q.uniform(.7,1),.06+.02*i*.4-.02*t)) for t in(0,.5,1)]; v,f=tube(smooth_line(L,4),lambda s:.016,8); me=bpy.data.meshes.new("stk"); me.from_pydata(v,[],f); obj("stk",me,bpy.data.materials.get("bark"),E_)
+    for i in range(7): a=q.uniform(-.5,.5); L=[Vector((q.uniform(-.10,.10)+a*t*.3,.10-.42*t*q.uniform(.7,1),.06+.02*i*.4-.02*t)) for t in(0,.5,1)]; v,f=tube(smooth_line(L,4),lambda s:.016,8); me=bpy.data.meshes.new("stk"); me.from_pydata(v,[],f); obj("stk",me,bark_(),E_)
     lathe("ash",[(.001,.03),(.12,.025),(.19,.0)],am,(0,0,.0),n=24,dent=.3,parent=E_); return E_
 def breakpot(x,y,z,th,m=None,seed=3,s=1.0,milk=True):
     """clay pot falls from height z (lets go so that it hits at second th) and breaks: pieces and milk"""

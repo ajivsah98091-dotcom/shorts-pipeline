@@ -20,11 +20,11 @@ def fn(f,t):
     k=tr(t,(TL_-.10,0),(TL_+.22,1)); dn=tr(t,(TL_+.05,0),(TL_+.40,1)); j=.006*math.sin(t*23); U1.curl("l",30-22*k,f); U1.curl("r",30-22*k,f); at(h3_,f,(X1+.20+.05*k+j,Y1-.27,1.02-.16*dn)); at(h4_,f,(X1-.20-.05*k+j,Y1-.27,1.02-.16*dn)); U1.pose(f,X1,Y1,0,spread=-2,drop=.02+.03*dn,feet=((.06,0,0),(-.06,0,0)),bend=(4+5*dn,4+5*dn,4),neck=8,head=(12,0,0),armL=(40,34,-66,20),armR=(40,34,-66,20))
 each(fn); jata_down(u,US[1],f=mid(1),front=.46,length=.46); dhotiback(u,US[1],f=mid(1),front=True); mark([1])
 # 2 the stove: her hand pulls out the burning wood
-ca,sa=math.cos(math.radians(-20)),math.sin(math.radians(-20)); loc=lambda a,b,c:(SX+a*ca-b*sa,SY+a*sa+b*ca,c); TG,TP=10.85-B0,11.86-B0; E2,em2=burnwood(.66,seed=4); E2.rotation_mode="XYZ"; HX,HY,HZ=loc(.03,-.52,.13)
+ca,sa=math.cos(math.radians(-20)),math.sin(math.radians(-20)); loc=lambda a,b,c:(SX+a*ca-b*sa,SY+a*sa+b*ca,c); TG,TP=10.85-B0,11.86-B0; E2,em2=burnwood(.82,seed=4); E2.rotation_mode="XYZ"; HX,HY,HZ=loc(.17,-.60,.12)
 def wood(t):
-    k=tr(t,(TP,0),(TP+.42,1)); a=Vector(loc(.03,-.52,.13)); b=Vector(loc(.24,-.62,.48)); return a.lerp(b,k)+Vector((.004*math.sin(t*31),0,.004*math.sin(t*27)))*(1-k),k
-def wtip(t): p,k=wood(t); d=wdir(k); return p+d*.56
-def wdir(k): d0=(Vector(loc(-.02,.05,.15))-Vector(loc(.03,-.52,.13))).normalized(); return d0.lerp(Vector((-.55,-.05,.72)),k).normalized()
+    k=tr(t,(TP,0),(TP+.42,1)); a=Vector(loc(.17,-.60,.12)); b=Vector(loc(.26,-.66,.44)); return a.lerp(b,k)+Vector((.004*math.sin(t*31),0,.004*math.sin(t*27)))*(1-k),k
+def wtip(t): p,k=wood(t); d=wdir(k); return p+d*.72
+def wdir(k): d0=(Vector(loc(-.02,.05,.15))-Vector(loc(.17,-.60,.12))).normalized(); return d0.lerp(Vector((-.55,-.05,.72)),k).normalized()
 def fn(f,t): p,k=wood(t); E2.location=p; E2.rotation_euler=wdir(k).to_track_quat("Z","Y").to_euler(); E2.keyframe_insert("location",frame=f); E2.keyframe_insert("rotation_euler",frame=f)
 each(fn); q=random.Random(2)
 for i in range(3): fire("fst%d"%i,lambda t,i=i:loc(-.12+.12*i,.02,.08),t0(2)-1,99,size=.8,n=14,e=4,light=1.1,seed=i+2)
@@ -44,7 +44,7 @@ U4X,U4Y=.35,-3.2; A=Actor(US[4],ground=.0); each(lambda f,t:A.pose(f,U4X,U4Y,20,
 fill((U3X-1.8,U3Y-1.7,2.0),(U3X,U3Y,1.3),26,1.2,(.62,.72,1),spans=[3]); fill((X1-1.6,Y1-2.0,1.6),(X1,Y1,.4),16,1.2,(1,.80,.60),spans=[1]); fill((-2.2,-.5,2.4),(WX,WY,1.2),18,1.2,(1,.82,.64),spans=[0])
 camera([(32,3.6,(-1.62,-.52,1.74),(.50,-2.85,.82),(-1.50,-.66,1.70),(.60,-2.95,.76)),
         (34,3.6,(X1-1.0,Y1-1.95,.62),(X1+.02,Y1-.25,.72),(X1-.80,Y1-1.70,.44),(X1+.02,Y1-.25,.26)),
-        (40,3.4,loc(-.50,-1.45,.56),loc(.0,-.30,.25),loc(-.46,-1.42,.58),loc(.0,-.38,.40)),
-        (44,3.2,(U3X-.70,U3Y-1.95,1.52),(U3X+.02,U3Y+.2,1.52),(U3X-.58,U3Y-1.75,1.52),(U3X+.05,U3Y+.2,1.54)),
+        (43,3.4,loc(-.50,-1.45,.54),loc(.02,-.32,.20),loc(-.46,-1.42,.56),loc(-.02,-.38,.36)),
+        (44,3.2,(U3X-.70,U3Y-1.95,1.52),(U3X-.10,U3Y+.2,1.52),(U3X-.58,U3Y-1.75,1.52),(U3X-.08,U3Y+.2,1.54)),
         (52,3.2,(U4X-.75,U4Y-1.25,.30),(U4X+.0,U4Y-.10,.13),(U4X-.60,U4Y-1.12,.26),(U4X+.0,U4Y-.12,.12))],shake=.003)
 save(list(US.values())+list(WS.values())+[E2,E3,h0_,h5_,h6_],exposure=.10)
