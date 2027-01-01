@@ -85,3 +85,47 @@ def track(s,lens,fs,cam_,tgt_,shake=.006):
     for f in range(1,N+1):
         if shot(f)!=s: continue
         t=(f-1)/FPS; j=Vector((shake*math.sin(f*.55)+shake*.5*math.sin(f*1.3),0,shake*math.sin(f*.7+1)+shake*.6*math.sin(f*1.7))); co.location=Vector(cam_(t))+j; tg.location=Vector(tgt_(t))+j*.6; cam.lens=lens; cam.dof.aperture_fstop=fs; co.keyframe_insert("location",frame=f); tg.keyframe_insert("location",frame=f); cam.keyframe_insert("lens",frame=f); cam.dof.keyframe_insert("aperture_fstop",frame=f)
+# ---------- Shivling, temple ----------
+def stone_mats():
+    global LING,STN,WHT,GOLD,ASHM
+    LING=ph.tex(["slab_tiles","granite_tile","rock_surface","dark_rock","rock_face_03"],.5,tint=(.16,.155,.16),rough=-.28,bump=.25,name="ling"); STN=ph.tex(["rock_wall_08","stone_wall","rock_face_03","sandstone_blocks"],1.2,tint=(.62,.60,.56),name="stonem"); WHT=ph.tex(["painted_plaster_wall","plastered_wall","white_plaster_02","beige_wall_001"],2.0,tint=(.92,.84,.70),bump=.5,name="limew"); GOLD=pm("gold",(.95,.58,.16),.24,Metallic=1); ASHM=pm("ashm",(.80,.78,.72),.9); [setattr(m,"use_fake_user",True) for m in(LING,STN,WHT,GOLD,ASHM)]
+def shivling(x,y,z=0,s=1.0,base=False,parent=None):
+    """smooth dark stone with three lines of ash; base=True: on the round stone with the spout"""
+    E_=empty("LINGAM",(x,y,z),parent); E_.scale=(s,)*3; h=.40; prof=[(.001,-.30),(.120,-.30),(.122,0),(.121,.14),(.118,.22)]+[(.118*math.cos(a),.22+.165*math.sin(a)) for a in [i*math.pi/2/9 for i in range(1,9)]]+[(.001,.385)]
+    lathe("lingam",prof,LING,n=72,parent=E_)
+    for k,z_ in enumerate((.165,.190,.215)):
+        v,f=tube([Vector((.1215*math.cos(a),.1215*math.sin(a),z_+.004*math.sin(a*3+k))) for a in [math.radians(-90-52+104*i/24) for i in range(25)]],lambda s_:.0052*math.sin(math.pi*(.08+.84*s_))**.4,8); me=bpy.data.meshes.new("ash3"); me.from_pydata([tuple(q) for q in v],[],f); obj("ash3",me,ASHM,E_)
+    d=ball("tilak",.011,pm("tilakm",(.62,.05,.02),.6)); d.parent=E_; d.location=(0,-.1215,.190); d.scale=(1,.35,1.35)
+    if base:
+        lathe("pind",[(.001,-.30),(.34,-.30),(.35,-.24),(.27,-.20),(.25,-.12),(.30,-.07),(.345,-.045),(.345,-.01),(.30,0),(.285,-.030),(.125,-.030),(.001,-.03)],LING,n=72,parent=E_); slab("spout",LING,-.07,.07,-.62,-.27,-.075,-.012,cell=.1,amp=.002,bev=.02,parent=E_)
+    return E_
+def garland(P,m=None,r=.019,sag=0,n=60,parent=None,seed=3):
+    """marigold garland along points P"""
+    m=m or bpy.data.materials.get("marim") or pm("marim",(.92,.30,.015),.65); m2=bpy.data.materials.get("marim2") or pm("marim2",(.95,.55,.03),.65); q=random.Random(seed); L=smooth_line(P,12); D=[0]
+    for a,b in zip(L,L[1:]): D.append(D[-1]+(b-a).length)
+    me=[]
+    for mm in(m,m2):
+        b=bmesh.new(); bmesh.ops.create_icosphere(b,subdivisions=3,radius=r)
+        for v in b.verts: v.co*=1+.16*noise.noise(v.co*190)+.10*math.sin(v.co.z*900)
+        e=bpy.data.meshes.new("mgf"); b.to_mesh(e); b.free(); e.materials.append(mm); me.append(e)
+    k=max(2,int(D[-1]/(r*1.55)))
+    for i in range(k+1):
+        d=D[-1]*i/k; j=max(0,min(len(L)-2,next((w for w in range(len(D)-1) if D[w+1]>=d),len(L)-2))); p=L[j].lerp(L[j+1],(d-D[j])/max(1e-6,D[j+1]-D[j])); o=bpy.data.objects.new("mgf",me[1 if i%7==3 else 0]); C.objects.link(o); o.location=p; o.parent=parent; o.rotation_euler=[q.uniform(0,6) for _ in range(3)]
+def bellobj(x,y,z,l=.35,s=1.0,m=None):
+    """temple bell on a chain; origin at the hook, swing with rotation"""
+    BE=empty("BELL",(x,y,z)); BE.scale=(s,)*3; m=m or GOLD; lathe("bell",[(.001,-l),(.03,-l),(.062,-l-.03),(.080,-l-.09),(.090,-l-.17),(.112,-l-.24),(.140,-l-.27),(.136,-l-.275),(.104,-l-.245),(.082,-l-.17),(.070,-l-.09),(.001,-l-.03)],m,parent=BE); v,f=tube([Vector((0,0,-l*i/5)) for i in range(6)],lambda s_:.008,7); me=bpy.data.meshes.new("rop"); me.from_pydata([tuple(a) for a in v],[],f); obj("rop",me,m,BE); lathe("clap",[(.001,-l-.31),(.022,-l-.30),(.026,-l-.28),(.010,-l-.26),(.008,-l-.05),(.001,-l-.05)],m,parent=BE); return BE
+def temple(x,y,s=1.0,m=None,trim=None,z=0,seed=1,lay=17,w=1.0,inner=True,flag=True):
+    """small invented temple: plinth, steps, cell with a door towards -y, stepped curved tower, golden top, flag"""
+    E_=empty("TEMPLE",(x,y,z)); E_.scale=(s,)*3; m=m or WHT; trim=trim or pm("trimr",(.55,.10,.04),.7); S_=lambda n,mm,*a,**k:slab(n,mm,*a,parent=E_,**k)
+    S_("pl",STN,-1.75,1.75,-1.9,1.6,-.4,.30,cell=.3,amp=.02,bev=.04); [S_("st",STN,-.75,.75,-1.9-.30*(3-k),-1.6-.30*(3-k)+.05,-.4,.075+.075*k-.0,cell=.2,amp=.012,bev=.03,seed=k) for k in range(3)]
+    for a in((-1.10,-.46,-1.0,1.1,.28,2.05),(.46,1.10,-1.0,1.1,.28,2.05),(-1.1,1.1,.95,1.15,.28,2.05),(-.5,.5,-1.0,-.80,1.72,2.05)): S_("cl",m,a[0],a[1],a[2],a[3],a[4],a[5],cell=.25,amp=.010,bev=.02,seed=seed)
+    for a in((-.56,-.46,-1.05,-.98,.28,1.80),(.46,.56,-1.05,-.98,.28,1.80),(-.60,.60,-1.06,-.97,1.72,1.84)): S_("fr",trim,*a,cell=.3,amp=.004,bev=.01)
+    S_("cor",trim,-1.24,1.24,-1.16,1.26,2.05,2.17,cell=.3,amp=.006,bev=.03); H=.155
+    for k in range(lay):
+        u=k/lay; r=1.06*(1-.80*u**1.75)*w; z0=2.17+H*k; S_("sh",m,-r,r,.05-r,.05+r,z0,z0+H*.80,cell=.5,amp=.006,bev=.02,seed=k); S_("sh",m if k%4 else trim,-r*.93,r*.93,.05-r*.93,.05+r*.93,z0+H*.78,z0+H*1.02,cell=.6,amp=.004,bev=.01,seed=k)
+        for sx,sy in((1,0),(-1,0),(0,-1)): S_("rib",m,*( (sx*r-.05,sx*r+.05,.05-.28*(1-u*.6),.05+.28*(1-u*.6)) if sx else (-.28*(1-u*.6),.28*(1-u*.6),.05+sy*r-.05,.05+sy*r+.05)),z0,z0+H*.86,cell=.5,amp=.004,bev=.015,seed=k)
+    zt=2.17+H*lay; rr=1.06*.20*w; am=[(.001,0),(rr*1.1,0),(rr*1.9,.06),(rr*2.05,.13),(rr*1.9,.20),(rr*1.0,.26),(.001,.26)]; lathe("amal",am,m,(0,.05,zt),n=40,parent=E_); lathe("kal",[(.001,0),(.07,.0),(.05,.05),(.12,.12),(.13,.19),(.07,.27),(.04,.31),(.06,.34),(.02,.40),(.001,.58)],GOLD,(0,.05,zt+.25),n=32,parent=E_)
+    if flag:
+        v,f=tube([Vector((.16,.05,zt+.1)),Vector((.17,.05,zt+.7)),Vector((.18,.05,zt+1.35))],lambda s_:.012,7); me=bpy.data.meshes.new("pole"); me.from_pydata([tuple(a) for a in v],[],f); obj("pole",me,GOLD,E_); n=16; me=bpy.data.meshes.new("flag"); me.from_pydata([(.18+.62*i/n,.05,zt+1.32-.02*i/n-(j/6)*.36*(1-i/n)-.18*i/n*(j/6)) for j in range(7) for i in range(n+1)],[],[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(6) for i in range(n)]); fl=obj("flag",me,pm("flagm",(.92,.22,.01),.7),E_); wv=fl.modifiers.new("w","WAVE"); wv.use_y=False; wv.use_normal=True; wv.height=.07; wv.width=.35; wv.narrowness=3; wv.speed=.055; wv.time_offset=-100
+    if inner: S_("in",pm("darkin",(.10,.065,.04),.9),-.9,.9,.85,.95,.3,2.0,cell=.6,amp=.01,bev=.01)
+    return E_
