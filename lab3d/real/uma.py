@@ -155,3 +155,32 @@ def kneel(P,f,x,y,face=180,w=0,nod=-14,bend=3,join=None,armL=(30,50,-86,26),armR
     P.pose(f,x,y,face,spread=7,drop=.44,hip=.06,feet=((-.24,.02,62),(-.27,.02,62)),bend=(bend,bend+w,bend),neck=-6 if nod<0 else 6,head=(nod,0,0),armL=armL,armR=armR)
     if join:
         h,k,g,z,fw=join; a=math.radians(face); c=(x+fw*math.sin(a),y-fw*math.cos(a)); r=(math.cos(a),math.sin(a)); at(h,f,(c[0]+r[0]*g,c[1]+r[1]*g,z)); at(k,f,(c[0]-r[0]*g,c[1]-r[1]*g,z))
+# ---------- courtyard work ----------
+def broom(l=.60,n=170,seed=3):
+    """short Indian grass broom; origin = the hand, the grass points along -z, flat fan across x"""
+    q=random.Random(seed); E_=empty("BROOM"); L=[]
+    for i in range(n): a=q.gauss(0,1); b=q.gauss(0,.35); L.append(smooth_line([(.010*a,.010*b,.12),(.011*a,.011*b,0),(.022*a,.016*b,-l*.45),(.050*a,.024*b,-l*q.uniform(.88,1.04))],3))
+    o=strands("straw",strawm,L,.0024); o.parent=E_
+    for z in(.09,.03,-.05): v,f=tube([Vector((.030*math.cos(w),.022*math.sin(w),z+.004*w)) for w in [k*2*math.pi/16 for k in range(17)]],lambda s:.006,6); me=bpy.data.meshes.new("band"); me.from_pydata(v,[],f); obj("band",me,pm("bandm",(.25,.05,.03),.8),E_)
+    return E_
+def sweep(R,s,x,y,face,l=.60,T=1.05,amp=.24,hz=.53,rate=1.0,adv=.10):
+    """a figure sweeps the ground, bent low; returns the broom. s = its shot"""
+    A=Actor(R,ground=.0); h=empty("HSW%s"%s); A.grip("r",h); A.curl("r",72); A.curl("l",26); B=broom(l); a=math.radians(face); fw=(math.sin(a),-math.cos(a)); rt=(-math.cos(a),-math.sin(a)); B.rotation_mode="XYZ"
+    def fn(f,t):
+        t-=t0(s); w=math.sin(2*math.pi*t/T*rate); px,py=x+fw[0]*adv*t,y+fw[1]*adv*t; u=amp*w; hx,hy=px+fw[0]*.50+rt[0]*(.10+u),py+fw[1]*.50+rt[1]*(.10+u); up_=.02*max(0,math.cos(2*math.pi*t/T*rate)); at(h,f,(hx,hy,hz+up_)); at(B,f,(hx,hy,hz+up_+.0),(-33,26*w,face))
+        A.pose(f,px,py,face,spread=5,drop=.10,hip=-.10,feet=((.16,0,0),(-.10,0,0)),bend=(21,20+1.5*w,17),twist=7*w,neck=6,head=(8,0,0),armL=(40,18,-50,30),armR=(34,46,-26,6))
+    each(fn); return A,B,fw,rt
+def turban(b,r,f,m,seed=2):
+    """wound cloth on the head, for people of the village"""
+    h0,h1,ax_,bk,sd,c=head_axes(r,f); q=random.Random(seed); V_=[];F_=[]; t_=c+ax_*.035
+    for k in range(15):
+        ti=(ax_+bk*q.uniform(-.25,.35)+sd*q.uniform(-.35,.35)).normalized(); e1=ti.cross(Vector((.3,1,.1))).normalized(); e2=ti.cross(e1); R_=q.uniform(.108,.126); z=q.uniform(-.005,.06); v,fc=tube(smooth_line([t_+(e1*math.cos(w)+e2*math.sin(w))*R_+ti*(z+.01*math.sin(w*2+k)) for w in [i*2*math.pi/9 for i in range(10)]],4),lambda s:.021,8); n=len(V_); V_+=v; F_+=[tuple(n+i for i in g) for g in fc]
+    me=bpy.data.meshes.new("turban"); me.from_pydata(V_,[],F_); o=obj("turban",me,m); s_=ball("turbantop",.108,m); s_.location=t_+ax_*.02; [fixto(x,r,"head") for x in(o,s_)]; return o
+def veil(b,r,f,m,length=.62,open_=.72):
+    """cloth of a sari over head and shoulders, open in front"""
+    h0,h1,ax_,bk,sd,c=head_axes(r,f); n=46; K=[(-.9,.02,.0),(-.55,.085,.0),(-.1,.118,.0),(.35,.126,.0),(.9,.128,.012),(1.5,.150,.02),(2.2,.215,.02),(3.0,.235,.02),(4.2,.245,.02),(5.6,.26,.0)]; V_=[]; rows=smooth_line([Vector(k) for k in K],4); z0=c+ax_*.125; L_=length+.28
+    for j,(u,rad,_) in enumerate([tuple(p) for p in rows]):
+        h=(u+.9)/6.5; z=z0-Vector((0,0,1))*(h**1.05*L_)+ax_*0
+        for i in range(n+1):
+            a=-math.pi*open_+2*math.pi*open_*i/n; w=1+.06*math.sin(a*9+u*1.5)*min(1,max(0,u)) ; sx=1.0 if u<1.2 else 1.35; V_.append(z+bk*(math.cos(a)*rad*w+.01)+sd*(math.sin(a)*rad*w*sx)+Vector((0,0,.004*noise.noise(Vector((a*3,u*2,1))))))
+    F_=[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(len(rows)-1) for i in range(n)]; me=bpy.data.meshes.new("veil"); me.from_pydata([tuple(p) for p in V_],[],F_); o=obj("veil",me,m); so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.004; s_=o.modifiers.new("s","SUBSURF"); s_.levels=1; s_.render_levels=1; fixto(o,r,"spine_03"); return o
