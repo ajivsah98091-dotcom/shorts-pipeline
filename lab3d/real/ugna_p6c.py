@@ -3,7 +3,7 @@ exec(open("/home/user/real/ubase.py").read()); T0=22.75
 cuts([0,25.583-T0,26.958-T0,30.583-T0,31.917-T0]); exec(open("/home/user/real/uyard.py").read()); exec(open("/home/user/real/uplain.py").read())
 br=brass(); br.use_fake_user=True; keep(); exec(open("/home/user/real/uma.py").read()); exec(open("/home/user/real/uwild.py").read()); see()
 MX,MY=.0,-7.2; CLR=lambda x,y:math.hypot(x,y)>2.1 and not(abs(x)<1.5 and -15<y<5.5); forest(x0=-14,x1=14,y0=-22,y1=9,n=100,free=CLR,under=330)
-sunny(-50,40,e=7.5,col=(1,.86,.62),sky=1.0); softsky(2.0); day(jump(.34,.26,.010,(.07,.09),.022),sun=jump(0,0,0,0,0)); ml=bpy.data.lights.new("moon9","SUN"); ml.angle=.04; ml.color=(.40,.60,1); mo=bpy.data.objects.new("moon9",ml); C.objects.link(mo); mo.rotation_euler=(math.radians(38),math.radians(-24),0); MK=jump(1,.9,0,.25,.10); each(lambda f,t:(setattr(ml,"energy",5.5*tr(t,*MK)),ml.keyframe_insert("energy",frame=f))); fog((-11,-17,-26,-38),(.05,.08,.14,.25),(.50,.62,.75),.12)
+sunny(-50,40,e=7.5,col=(1,.86,.62),sky=1.0); softsky(2.0); day(jump(1.0,.60,.010,(.07,.09),.022),sun=jump(0,0,0,0,0)); ml=bpy.data.lights.new("moon9","SUN"); ml.angle=.04; ml.color=(.40,.60,1); mo=bpy.data.objects.new("moon9",ml); C.objects.link(mo); mo.rotation_euler=(math.radians(38),math.radians(-24),0); MK=jump(2.2,1.6,0,.25,.10); each(lambda f,t:(setattr(ml,"energy",5.5*tr(t,*MK)),ml.keyframe_insert("energy",frame=f))); fog((-11,-17,-26,-38),(.05,.08,.14,.25),(.50,.62,.75),.12)
 u,ur=ugna(); v,vr=poet(); US=figs(u,ur,"U",(2,4)); VS=figs(v,vr,"V",(0,3,4)); cast(US,VS); only(ur,[99]); only(vr,[99]); see()
 # 0 he staggers and falls on his knees and hands
 A=Actor(VS[0],ground=.0); h1,h2=empty("H1"),empty("H2"); A.grip("r",h1); A.grip("l",h2); A.curl("l",16); FL=24.90-T0; KN=24.35-T0; l0=lota("LOTA0",br); l0.rotation_mode="QUATERNION"
@@ -18,7 +18,7 @@ def fl(f,t):
     if S_<0: q_=Vector(h1.matrix_world.translation) if 0 else None; x,y=px(t); k=tr(t,(KN-.25,0),(KN+.10,1)); d=tr(t,(FL-.18,0),(FL+.12,1)); c=Vector((x-.34+.04*k,y-.14-.14*k-.34*d,.90-.22*k-.60*d))+Vector((-.02,-.16,-.24)); l0.location=c; l0.rotation_quaternion=Quaternion((1,0,0),.12*math.sin(t*4))
     else: k=min(1,S_/.9); x,y=px(FL); c=Vector((x-.40-.10*k,y-.68-.75*(1-(1-k)**2),.10+fz(-.4,0))); R_=Quaternion((1,0,0),-1.2+7.2*(1-(1-k)**2))@Quaternion((0,1,0),math.radians(90)); l0.location=c-R_@Vector((0,0,.10)); l0.rotation_quaternion=R_
     l0.keyframe_insert("location",frame=f); l0.keyframe_insert("rotation_quaternion",frame=f)
-each(fl); fill((2.8,-2.6,2.6),(0,.4,.8),130,1.3,(.50,.68,1),spans=[0]); fill((-2.6,3.4,2.4),(0,1,1),90,1.3,(.50,.68,1),spans=[0]); mark([0])
+each(fl); fill((2.8,-2.6,2.6),(0,.4,.8),220,1.3,(.50,.68,1),spans=[0]); fill((-2.6,3.4,2.4),(0,1,1),170,1.3,(.50,.68,1),spans=[0]); mark([0])
 # 1 the lota rolls away into the dark
 L=lota("LOTA1",br); E=empty("ROLL"); L.parent=E; L.location=(0,0,-.100); E.rotation_mode="QUATERNION"
 def fn(f,t): u_=max(0,t-t0(1)); s=1.9*(1-math.exp(-1.25*u_))/.82; y=.9-s*.80; x=.06*math.sin(y*2.2); z=.104+fz(x,y)+.012*abs(math.sin(s*9))*math.exp(-u_*1.2); E.location=(x,y,z); E.rotation_quaternion=Quaternion((1,0,0),s*.80/.104)@Quaternion((0,1,0),math.radians(86)); E.keyframe_insert("location",frame=f); E.keyframe_insert("rotation_quaternion",frame=f)
