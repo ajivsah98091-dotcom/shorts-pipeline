@@ -66,3 +66,9 @@ Only in a chat with Ajiv, never in a scheduled run; the daily stories stay 3D. S
 Look at every picture for wrong signs: Yama came with a trident (Shiva's) and got a mace; arrows in the ground have feathers up; the number of arrows must fit the text. First a free test voice (`kit/voice_kokoro_hi.py`, only for previews), he watches, then one ElevenLabs take.
 Story 12 is on Instagram mythical__minds77 too (now connected to brand 9335946). To learn: compare its first 3 s and shares on 2027-01-14 with the 3D stories.
 Makar Sankranti 2027 is on 15 January in India: story 09 must not say "today" on the 14th.
+
+## New tools (2027-01-02, story 07)
+`lab3d/ep/mm_07_one_grain/camp.py` (put its folder on sys.path, then `from camp import *`): `people(name,child,points,spans)` = ten thousand figures in eight objects; `disciple(i,pose)`, `hermit()` with `g["bel"]`, `beard3`, `fitsash`; `krishna2(sit)`, `draupadi`, `durvasa`, `staff` from behind; `vessel` (really hollow), `heap`, `leafplate`, `grainmesh`; `tree`, `tuft`, `leafmat` for a forest; `mist([(t,colour,k)])` one air for all materials; `cosmos()` + `paintall()` = a body full of stars (use once, story 08 needs its own picture); `faster()` before finish() = about a third less render time, same look.
+- Test the WHOLE scene before the render, not only parts with ONLY=: a helper that builds two things and uses one leaves the other at (0,0,0).
+- A thing that falls into the picture must start outside the frame, also in a view from above. Hide nothing behind the caption: it covers 70 to 78 % of the height.
+- Temple bell, drum or fire only when they can be seen: changed afterwards without a render with fixsound.py + jobs/mm07-final-r3.sh.

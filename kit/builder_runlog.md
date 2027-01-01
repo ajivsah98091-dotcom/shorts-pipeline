@@ -84,3 +84,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2027-01-01T20:01Z 10K 3D: scheduled #45 for 2027-01-03 18:30 (slot=2027-01-03 18:30; job=10k-28-c2; post=498275134; minutes=0; test=sculta_props_20s)
 2027-01-01T22:06Z 10K 3D: scheduled #46 for 2027-01-04 18:30 (slot=2027-01-04 18:30; job=10k-29-r1; post=498447733; minutes=; look=realistic; made=chat)
 2027-01-01T22:53Z 10K 3D: scheduled #47 for 2027-01-06 18:30 (slot=2027-01-06 18:30; job=10k-30-r1; post=498509656; minutes=0; look=realistic; made=chat)
+2027-01-01T23:17Z MM 3D: scheduled #7 for 2027-01-02 15:00 (slot=2027-01-02 15:00; job=mm07-final-r3; post=498537902; minutes=246; attempts=mm-07-r1,mm-07-r2,mm07-final-r3; fails=0; unknown=0; stills=9; issue=a tear popped up in the middle of the air and three bare chested pupils without beards looked like women, both seen only in the full render r1; start falling things outside the frame, give men beards in near shots)
