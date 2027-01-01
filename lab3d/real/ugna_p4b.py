@@ -3,7 +3,7 @@ exec(open("/home/user/real/ubase.py").read())
 A0=16.917; B0=24.792-122/24
 cuts([0,18.167-A0,122/24,27.417-B0,30.667-B0,33.417-B0,35.083-B0]); exec(open("/home/user/real/uyard.py").read())
 br=brass(); br.use_fake_user=True; keep(); exec(open("/home/user/real/uma.py").read()); house(); yard(); walls(); front(); back(); dl,dr=door(); dl.rotation_euler.z=math.radians(-92); dr.rotation_euler.z=math.radians(98); tulsi(2.7,-3.4); pot(-1.5,-.42,.9,.15); pot(1.65,-.40,1.1,.15)
-sunny(-66,17,e=4.8,col=(1,.66,.38),sky=.95); softsky(); day(jump(1,1,1.7,1,1.9,.02,.55),sun=jump(1,1,1,1,1,0,0)); see()
+sunny(-66,17,e=4.8,col=(1,.66,.38),sky=.95); softsky(); day(jump(1,1,2.5,1,2.7,.02,.55),sun=jump(1,1,1,1,1,0,0)); see()
 u,ur=ugna(); v,vr=poet(); US=figs(u,ur,"U",(0,1,2)); VS=figs(v,vr,"V",(2,3)); NS={i:twin(v,vr,"N%d"%i) for i in range(3)}; cast(US,VS); [only(r,[4]) for r in NS.values()]; only(ur,[99]); only(vr,[99]); see()
 du=puffmat("dust",(.85,.62,.40),.35)
 def dusty(s,fx,a,b,n=14,seed=3): puffs("sw%d"%s,du,n,fx,(.02,-.10,.10),1.1,.04,.26,t0=a,t1=b,seed=seed,spread=.10)
@@ -15,11 +15,11 @@ l1=lota("LOTA1",br,(1.25,-2.3,gz(1.25,-2.3)+.001)); mark([1])
 # 2 he stretches out his hand to stop him, and draws it back
 PX,PY=-.55,-1.55; P=Actor(VS[2],ground=.0); hr2=empty("HR2"); P.grip("r",hr2); P.curl("l",28); R1,R2,R3=25.05-B0,25.95-B0,26.34-B0
 def fn(f,t):
-    k=tr(t,(R1,0),(R2,1),(R3,1),(R3+.75,.28)); j=tr(t,(R2,0),(R3,1),(R3+.3,0))*.006*math.sin(t*40); P.curl("r",12+34*(1-k),f); at(hr2,f,(PX-.34+.12*(1-k)+j,PY-.16-.44*k,1.00+.38*k+j)); P.pose(f,PX,PY,-14,spread=-1,drop=.02,feet=((.06+.10*k,0,2),(-.08,0,4)),bend=(2+3*k,2+4*k,3),neck=3,head=(4+6*(1-k),-4,0),armL=(47,-3,-15,8),armR=(36,46,-34,6))
+    k=tr(t,(R1,0),(R2,1),(R3,1),(R3+.75,.28)); j=tr(t,(R2,0),(R3,1),(R3+.3,0))*.006*math.sin(t*40); P.curl("r",12+34*(1-k),f); at(hr2,f,(PX-.46+.22*(1-k)+j,PY-.16-.44*k,1.00+.38*k+j)); P.pose(f,PX,PY,-14,spread=-1,drop=.02,feet=((.06+.10*k,0,2),(-.08,0,4)),bend=(2+3*k,2+4*k,3),neck=3,head=(4+6*(1-k),-4,0),armL=(47,-3,-15,8),armR=(36,46,-34,6))
 each(fn); bunhair(v,VS[2],f=F(R2)); drape(v,VS[2],f=F(R2)); dhotiback(v,VS[2],f=F(R2),m=shawlm); _,B2,fw,rt=sweep(US[2],2,-2.0,-4.0,20,T=1.1); dhotiback(u,US[2],f=mid(2)); jata_down(u,US[2],f=mid(2),front=.2); dusty(2,lambda t:(-1.6,-4.6,.03),t0(2)-.3,t0(3)-.2,20,5); mark([2])
 # 3 the palms want to meet and may not
 QX,QY=.0,-.50; P=Actor(VS[3],ground=.165); hl,hr0=empty("H3L"),empty("H3R"); P.grip("l",hl); P.grip("r",hr0); flat(P); J1,J2,J3=27.55-B0,28.55-B0,29.30-B0
-def fn(f,t): k=tr(t,(J1,0),(J2,1),(J3,.96),(J3+.9,.10)); j=.004*math.sin(t*33)*k; g=.078+.15*(1-k); z=1.49-.30*(1-k); at(hl,f,(QX+g+j,QY-.27,z)); at(hr0,f,(QX-g-j,QY-.27,z)); P.pose(f,QX,QY,0,spread=-2,drop=.02,bend=(2,2+.8*math.sin(t*1.6),3),neck=5,head=(10,0,0),armL=(34,46,-84,20),armR=(34,46,-84,20)); palms(P,f)
+def fn(f,t): k=tr(t,(J1,0),(J2,1),(J3,.96),(J3+.9,.10)); j=.004*math.sin(t*33)*k; g=.058+.17*(1-k); z=1.43-.26*(1-k); at(hl,f,(QX+g+j,QY-.27,z)); at(hr0,f,(QX-g-j,QY-.27,z)); P.pose(f,QX,QY,0,spread=-2,drop=.02,bend=(2,2+.8*math.sin(t*1.6),3),neck=5,head=(10,0,0),armL=(34,46,-84,20),armR=(34,46,-84,20)); palms(P,f)
 each(fn); drape(v,VS[3],f=mid(3)); dhotiback(v,VS[3],f=mid(3),m=shawlm,front=True,long=.14); mark([3])
 # 4 people look over the wall
 red=ph.tex(["rough_linen","cotton_jersey"],.35,tint=(.62,.14,.08),name="redc"); och=ph.tex(["rough_linen","cotton_jersey"],.35,tint=(.80,.60,.30),name="ochc"); see()
@@ -44,7 +44,7 @@ each(fn); mark([6])
 fill((.9,-.1,2.6),(PX,PY,1.2),20,1.2,(1,.80,.60),spans=[2]); fill((QX+1.3,QY-1.6,1.9),(QX,QY-.2,1.3),12,1.0,(1,.84,.62),spans=[3])
 camera([(50,2.8,(LX+.55,LY-1.15,.42),(LX-.14,LY+.02,.14),(LX+.42,LY-1.05,.38),(LX-.14,LY+.02,.15)),
         (36,4.0,(2.0,-6.0,1.30),(.15,-2.6,.85),(1.55,-5.3,1.35),(.10,-2.4,.92)),
-        (36,3.2,(-.02,.10,1.80),(-1.18,-3.0,1.06),(-.10,-.12,1.78),(-1.22,-3.0,1.08)),
+        (34,3.2,(.50,-.02,1.86),(-1.10,-2.7,1.06),(.38,-.22,1.84),(-1.16,-2.7,1.08)),
         (74,2.6,(.42,-2.05,1.42),(QX,QY-.28,1.45),(.30,-1.85,1.42),(QX,QY-.28,1.44)),
         (50,3.6,(1.7,-3.3,1.18),(3.0,-7.8,1.36),(1.85,-3.9,1.22),(3.05,-7.8,1.40)),
         (60,2.4,(SX-.75,SY-1.05,.52),(SX+.03,SY,.31),(SX-.66,SY-.96,.48),(SX+.03,SY,.32)),

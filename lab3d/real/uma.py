@@ -187,7 +187,7 @@ def veil(b,r,f,m,length=.62,open_=.72):
 def softsky(c=3.0):
     """the sky picture has its own bright sun: cut it off, so that only our sun throws hard light"""
     n=S.world.node_tree; e=[x for x in n.nodes if x.type=="TEX_ENVIRONMENT"][0]; v=n.nodes.new("ShaderNodeVectorMath"); v.operation="MINIMUM"; v.inputs[1].default_value=(c,c,c); n.links.new(e.outputs[0],v.inputs[0]); n.links.new(v.outputs[0],n.nodes["Background"].inputs[0])
-def palms(P,f,ext=26):
+def palms(P,f,ext=7):
     """turns both hands outwards, so that the palms can meet flat"""
     for s,sg in(("l",1),("r",-1)): P.rot("hand_"+s,f,(P.__dict__["curlax_"+s],-ext),(P.tw(s)[0],14*sg))
 # ---------- fire ----------
