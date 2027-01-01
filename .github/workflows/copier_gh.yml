@@ -1,0 +1,37 @@
+# Test: realistic scene in full quality on the free machines. jobs.json = list of frame lists, one machine each. Runs only on this branch.
+name: copier-gh
+on:
+  push:
+    branches: [test-copier]
+    paths: ['copier/jobs.json']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: { m: '${{ steps.j.outputs.m }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: j
+        run: echo "m=$(jq -c . copier/jobs.json)" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { frames: '${{ fromJSON(needs.plan.outputs.m) }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null) &
+          pip install -q bpy==5.3.1; wait
+      - env: { GH_TOKEN: '${{ github.token }}', F: '${{ matrix.frames }}' }
+        run: |
+          gh release download copier-scene -p scene.tar -R "$GITHUB_REPOSITORY" && mkdir s && tar xf scene.tar -C s
+          [[ "$F" =~ ^[0-9,]+$ ]] && timeout 3200 python copier/render_gh.py s "$F" 32 2>&1 | grep -E 'FRAME|BUILD|rror|not opened'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'p-${{ strategy.job-index }}', path: out, retention-days: 3 }
