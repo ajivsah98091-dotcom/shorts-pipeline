@@ -8,7 +8,7 @@ HILL=[(HK,FC),(CR,CU)]; CAMP=[(FC,CR),(CU,RV),(TA,R2)]; RIV=[(RV,TA),(R2,L1)]; E
 rx=lambda a:Euler((a,0,0)).to_matrix()
 def tipped(v,X,Y,t,a,s=1.0,z=0):
     """the vessel rolls forward (to -y) on its belly by the angle a"""
-    h=(.225+.075*ss(a/.7))*s; kf(v,t,location=Vector((X,Y-.28*s*a,z+h))+rx(a)@Vector((0,0,-.225*s)),rotation_euler=(a,0,0),scale=(s,)*3)
+    h=(.230+.072*ss(a/1.5))*s; kf(v,t,location=Vector((X,Y-.28*s*a,z+h))+rx(a)@Vector((0,0,-.225*s)),rotation_euler=(a,0,0),scale=(s,)*3)
 TREES=[tree(1),tree(2,10.5,.28,spread=2.9),tree(3,8,.20,spread=2.2)]; TU=[]
 for i in range(4): o=tuft(i,.20+.04*i,18); TU.append(o)
 def grass(name,P,spans,s=1.0,i0=0):
@@ -34,7 +34,7 @@ if on("H"):
     for k in range(0,110): t=k/24; tipped(VH,X,.66,t,TH(t),1.35)
     GZ=.026; G1=grainmesh(.165,"riceG",36,"G1"); grp=.012
     for k in range(0,110):
-        t=k/24; u=max(0,min(1,(t-.42)/1.10)); w=1-(1-u)**2; y=.33-.79*w; z=GZ+grp+.15*(1-ss((u-.02)/.25))+(.030*abs(math.sin((u-.27)*PI/.2))*math.exp(-6*(u-.27)) if u>.27 else 0)+.0*t
+        t=k/24; u=max(0,min(1,(t-.42)/1.10)); w=1-(1-u)**2; y=.33-.96*w; z=GZ+grp+.15*(1-ss((u-.02)/.25))+(.030*abs(math.sin((u-.27)*PI/.2))*math.exp(-6*(u-.27)) if u>.27 else 0)+.0*t
         rock=(.22*math.exp(-2.4*(t-1.52))*math.sin(8*(t-1.52)) if t>1.52 else 0); kf(G1,t,location=(X+.02+.05*w,y,z),rotation_euler=(.66*w/grp*.35+rock,0,.35*w))
     lin(G1); visible(G1,[(.40,FC)])
     snd("metal_heavy",.10,1.2,pitch=.75); snd("metal_plate_heavy",.62,1.1,pitch=.8); snd("metal",.95,.5,pitch=.8); snd("dice",.78,.7,pitch=1.3); snd("dice",1.02,.5,pitch=1.4); snd("wood_light",1.30,.35,pitch=1.7)
@@ -202,11 +202,11 @@ if on("F"):
         for k in range(int(KR*FPS),int(R2*FPS)+2,4): t=k/24; kf(fe,t,rotation_euler=(r0[0]+.05*math.sin(t*3.1),r0[1]+.07*math.sin(t*2.6+1),r0[2]))
     kf(V,SI,location=(0,0,PZ),rotation_euler=(0,0,0))
     # TE: a tear falls into the empty vessel, then she turns it: nothing
-    TR=ball("tear",(0,0,0),.019,"tearM" if "tearM" in M else "white",(1,1,1.5),16); m_("tearM",(.75,.88,1),.05,Coat_Weight=1,Emission_Color=(.55,.8,1,1),Emission_Strength=.5); TR.data.materials[0]=M["tearM"]; bz=PZ+.024
+    TR=ball("tear",(0,0,0),.016,"tearM",(1,1,1.9),16); TR.data.materials[0]=M["tearM"]; bz=PZ+.024
     for k in range(0,12): t=30.06+k/24; d=k/24; kf(TR,t,location=(.03,-.02,max(bz+.01,PZ+.95-4.9*d*d)))
     visible(TR,[(30.06,30.50)]); tb_=30.06+math.sqrt(.926/4.9); sp=jet("ts",(.03,-.02,bz),(0,0,.55),.40,70,.006,tb_,tb_+.05,[(tb_,tb_+.6)],life=.5,r0=.01,floor=bz-.01,stretch=1.2,m="tearM")
     for i in range(3): o=curve("tr",[(math.cos(a),math.sin(a),0) for a in[2*PI*k/48 for k in range(48)]],.035,"tearM",True); o.location=(.03,-.02,bz+.004); t0=tb_+.10*i; kf(o,t0,scale=(.005,)*3); kf(o,t0+.55,scale=(.15,.15,.03)); visible(o,[(t0,t0+.5)])
-    pu=ball("tp",(.03,-.02,bz),.034,"tearM",(1,1,.18),20); kf(pu,tb_,scale=(.2,.2,1)); kf(pu,tb_+.15,scale=(1,1,1)); visible(pu,[(tb_,BR)]); snd("drip",tb_,1.5,pitch=.75)
+    pu=ball("tp",(.03,-.02,bz),.055,"wetM",(1,1,.07),20); kf(pu,tb_,scale=(.2,.2,1)); kf(pu,tb_+.15,scale=(1,1,1)); visible(pu,[(tb_,BR)]); snd("drip",tb_,1.5,pitch=.75)
     TV=31.18
     for t,a in((TE,0),(TV,0),(TV+.55,.62),(BR-.06,.66)): kf(V,t,location=Vector((0,0,PZ+.225+.03*ss(a/.6)))+rx(a)@Vector((0,0,-.225)),rotation_euler=(a,0,0))
     HS=[]
@@ -216,7 +216,7 @@ if on("F"):
         sv=[lathe("bg",[(.036,-.004),(.0415,0),(.036,.004)],("goldm","dred","goldm")[i%3],(0,-.105-.0125*i,0),n=32,rot=(PI/2,0,0)) for i in range(5)]; parent(sv,h["root"]); [visible(z,[(TE,BR)]) for z in sv]
     ar("TEl",(.35,-.25,2.5),(0,0,PZ),38,(1,.92,.80),[(TE,BR)],.5,.5); snd("metal_light",TV+.05,.5,pitch=.7); snd("chain",TV-.1,.3,pitch=2)
     # BR: "bring the vessel": his open hand, her hands bring it
-    KH=bighand("KH",True,1.18,"skinB",furry=False); hkeys(KH["root"],[(BR,(.34,-.78,PZ+.10),(-.55,.80,.05),(-.10,-.15,.98)),(BR+.35,(.26,-.66,PZ+.16),(-.55,.80,.12),(-.10,-.15,.98)),(33.20,(.26,-.66,PZ+.16),(-.55,.80,.12),(-.10,-.15,.98)),(33.62,(.36,-.52,PZ+.10),(-.45,.85,.0),(-.60,.10,.72)),(RI-.06,(.37,-.46,PZ+.11),(-.45,.85,.0),(-.75,.10,.60))]); grip(KH,[(BR,.12),(BR+.55,.12),(BR+.85,.42),(BR+1.1,.12),(33.2,.12),(RI-.06,.30)],.6); hvis(KH,[(BR,RI)])
+    KH=bighand("KH",True,1.18,"skinB",furry=False); hkeys(KH["root"],[(BR,(.24,-.78,PZ+.10),(-.55,.80,.05),(-.10,-.15,.98)),(BR+.35,(.16,-.66,PZ+.16),(-.55,.80,.12),(-.10,-.15,.98)),(33.20,(.16,-.66,PZ+.16),(-.55,.80,.12),(-.10,-.15,.98)),(33.62,(.33,-.52,PZ+.10),(-.45,.85,.0),(-.60,.10,.72)),(RI-.06,(.37,-.46,PZ+.11),(-.45,.85,.0),(-.75,.10,.60))]); grip(KH,[(BR,.12),(BR+.55,.12),(BR+.85,.42),(BR+1.1,.12),(33.2,.12),(RI-.06,.30)],.6); hvis(KH,[(BR,RI)])
     for t,y,z in((BR,.95,.10),(BR+.42,.90,.10),(33.55,-.12,.045),(33.70,-.14,.0),(RI-.06,-.14,0)): kf(V,t,location=(-.05,y,PZ+z),rotation_euler=(0,0,0))
     for s in(-1,1):
         h=bighand("BH%d"%s,s>0,1.0,"skinF",furry=False,bangle=False); hkeys(h["root"],[(t,(-.05+s*.318,y+.02,PZ+z+.27),(-s*.30,-.20,-.93),(-s*.93,0,.30)) for t,y,z in((BR,.95,.10),(BR+.42,.90,.10),(33.55,-.12,.045),(33.70,-.14,0))]+[(RI,(-.05+s*.46,.10,PZ+.50),(-s*.30,-.20,-.93),(-s*.93,0,.30))]); grip(h,[(BR,.34)],.5); hvis(h,[(BR,RI)])
@@ -236,8 +236,8 @@ if on("F"):
     hkeys(HG["root"],[(P1,tuple(B0-tipo+Vector((.05,0,-.10))),tuple(fd),tuple(z_)),(P1+.30,tuple(B0-tipo),tuple(fd),tuple(z_)),(P2-.06,tuple(B0-tipo+Vector((-.01,0,.03))),tuple(fd),tuple(z_))]); grip(HG,[(P1,.85)],.9,(.10,1,1,1)); hvis(HG,[(P1,P2)])
     G3=grainmesh(.056,"riceG",36,"G3"); visible(G3,[(P1,P2)]); G3.parent=HG["root"]; G3.location=(.028,.146,.030); G3.rotation_euler=(.15,.0,.35); snd("breath",P1+.25,.3,pitch=.8)
     # P2: he eats it, a ring of light goes out over the ground
-    ring=strip_mesh("RG",[[(r_*math.cos(a),r_*math.sin(a),z_) for a in[2*PI*i/120 for i in range(121)]] for r_,z_ in((.90,0),(.96,.03),(1.0,.05),(1.04,.03),(1.08,0))],"ringM" if "ringM" in M else "dhG",0); m_("ringM",(1,.7,.3),1,Emission_Color=(1,.60,.20,1),Emission_Strength=3.2); ring.data.materials[0]=M["ringM"]; ring.visible_shadow=False; kf(ring,P2+.20,location=(0,-1.3,.10),scale=(.3,.3,1.5)); kf(ring,R2,scale=(9,9,3)); lin(ring,"scale"); visible(ring,[(P2+.20,R2)])
-    pt("P2l",(0,-.75,1.15),0,(1,.66,.26),[(P2,R2)],.15,[(P2,5),(P2+.20,10),(P2+.34,700),(R2,260)]); snd("drum",P2+.24,1.2,pitch=.5); snd("temple_bell",P2+.26,.9,pitch=.8)
+    ring=strip_mesh("RG",[[(r_*math.cos(a),r_*math.sin(a),z_) for a in[2*PI*i/120 for i in range(121)]] for r_,z_ in((.90,0),(.96,.03),(1.0,.05),(1.04,.03),(1.08,0))],"ringM" if "ringM" in M else "dhG",0); m_("ringM",(1,.7,.3),1,Emission_Color=(1,.60,.20,1),Emission_Strength=3.2); ring.data.materials[0]=M["ringM"]; ring.visible_shadow=False; kf(ring,P2+.20,location=(0,-1.3,.10),scale=(.3,.3,1.5)); kf(ring,R2,scale=(3.6,3.6,3)); lin(ring,"scale"); visible(ring,[(P2+.20,R2)])
+    pt("P2l",(0,-.75,1.15),0,(1,.66,.26),[(P2,R2)],.15,[(P2,5),(P2+.20,10),(P2+.34,280),(R2,130)]); snd("drum",P2+.24,1.2,pitch=.5); snd("temple_bell",P2+.26,.9,pitch=.8)
     # light of the camp
     D1=[(FC,DU)]; D2=[(DU,CR)]; D3=[(CU,RV)]; D4=[(TA,KR)]; D5=[(KR,R2)]
     light("SUN","Fs",(5.5,8.5,6.4),(0,0,0),5.0,(1,.70,.38),[(FC,CR),(TA,R2)],angle=.02); light("SUN","Ff",(-4,-7,8),(0,0,0),.85,(.78,.86,.82),[(FC,CR),(TA,R2)],angle=.6)
@@ -328,24 +328,24 @@ if on("E"):
     X=900; bump(m_("egr",(.10,.065,.05),.9),7,.6,.03); G_=terrain("eg",X,30,160,80,120,lambda a,b,N_:.05*N_.noise((a*.5,b*.5,1))*min(1,abs(b-.2)/2)+.9*max(0,(b-30)/30)*N_.noise((a*.08,b*.08,3)),"egr"); visible(G_,EVE)
     VL=vessel("VL"); visible(VL,EVE); tipped(VL,X,.66,L1,1.44,1.35); tipped(VL,X,.66,L2-.05,1.44,1.35); leaf=None
     if on("H"): b2=banana("BL2",(X+.02,.10,.0),.10); visible(b2,[(L1,L2)])
-    G4=grainmesh(.165,"riceG",36,"G4"); G4.location=(X+.07,-.46,.040); G4.rotation_euler=(.2,0,.35); visible(G4,[(L1,L2)]); kf(G4,L1,rotation_euler=(.0,0,.30)); kf(G4,L2,rotation_euler=(.35,0,.45))
+    G4=grainmesh(.165,"riceG",36,"G4"); G4.location=(X+.07,-.63,.040); G4.rotation_euler=(.2,0,.35); visible(G4,[(L1,L2)]); kf(G4,L1,rotation_euler=(.0,0,.30)); kf(G4,L2,rotation_euler=(.35,0,.45))
     cosmos("cos",[(L2,0),(45.75,0),(47.15,1),(END,1)])
     KC=krishna2("KC",True); e=KC["root"]; paintall(e,"cos"); e.location=(X,1.9,0); visible(e,[(L2,END+1)]); arms(KC,[(0,(-.42,.24,.95),(.42,.24,.95))],b=.88); rk(KC["head"],[(L2,(.02,0,0)),(46.6,(-.04,0,0)),(END,(-.06,0,0))]); fe=KC["feather"]; r0=tuple(fe.rotation_euler); [kf(fe,L2+k/24,rotation_euler=(r0[0]+.05*math.sin(k/8),r0[1]+.07*math.sin(k/9+1),r0[2])) for k in range(0,76,4)]
     kf(VL,L2,location=(X+.84,2.75,.02),rotation_euler=(0,0,0),scale=(.95,)*3); VL.rotation_euler=(0,0,0)
-    ar("E1",(X-1.3,-1.6,1.9),(X,.1,.2),16,(.62,.70,1),[(L1,L2)],.9,.9); ar("E2",(X+1.5,1.3,1.1),(X,.2,.3),42,(1,.50,.20),[(L1,L2)],.4,1.2); pt("E3",(X+.07,-.50,.30),1.6,(1,.80,.50),[(L1,L2)],.03); ar("E4",(X+2.6,4.6,1.8),(X+.9,1.4,.3),120,(1,.48,.20),[(L2,END+1)],1,1.5); pt("E5",(X,1.15,.75),0,(.72,.50,1),[(L2,END+1)],.3,[(L2,0),(45.9,0),(47.2,26),(END,26)])
+    ar("E1",(X-1.3,-1.6,1.9),(X,.1,.2),16,(.62,.70,1),[(L1,L2)],.9,.9); ar("E2",(X+1.5,1.3,1.1),(X,.2,.3),42,(1,.50,.20),[(L1,L2)],.4,1.2); pt("E3",(X+.07,-.66,.30),1.6,(1,.80,.50),[(L1,L2)],.03); ar("E4",(X+2.6,4.6,1.8),(X+.9,1.4,.3),120,(1,.48,.20),[(L2,END+1)],1,1.5); pt("E5",(X,1.15,.75),0,(.72,.50,1),[(L2,END+1)],.3,[(L2,0),(45.9,0),(47.2,26),(END,26)])
     jet("st",(X,2.1,1.0),(0,0,.12),.34,300,.0055,46.1,END+1,[(46.1,END+1)],life=2.3,r0=.75,floor=-1,stretch=1.0,g=-.05,m="riceS" if "riceS" in M else "haloN"); snd("fire_near",L2+.9,.35,dur=1.9,pitch=.6)
     snd("wood_light",L1+.1,.25,pitch=1.6); snd("frog",L1+.5,.3,pitch=.9)
 # ================================================ sky, air, camera ================================================
 m_("sunD",(1,.8,.5),.5,Emission_Color=(1,.62,.28,1),Emission_Strength=3.0)
 def disc(x,y,z,r,spans,m="sunD"): o=ball("SUND",(x,y,z),r,m,seg=48); o.visible_shadow=False; o.visible_diffuse=False; visible(o,spans)
-disc(900,620,66,46,EVE)
+disc(900,620,62,46,EVE)
 MO=(1,.66,.36); MF=(.95,.74,.42); MD=(.16,.19,.26); ME=(.55,.20,.16)
 DAY=((1.0,.68,.34),(.20,.46,.80),1.0); FO=((1.0,.70,.34),(.30,.54,.62),.75); DK=((.20,.24,.33),(.05,.07,.13),.60); EV=((1.0,.34,.13),(.045,.045,.20),.85); RD=((1.0,.72,.38),(.20,.48,.76),1.0)
 SK=[(0,*DAY),(FC,*FO),(CR,*DAY),(CU,*FO)]+[(18.3+.1*i,*[tuple(a+(b-a)*ss(i/7) for a,b in zip(FO[j],DK[j])) for j in(0,1)],FO[2]+(DK[2]-FO[2])*ss(i/7)) for i in range(8)]+[(RV,*RD),(TA,*FO),(R2,*RD),(L1,*EV)]; sky(SK)
 mist([(0,(1,.64,.32),.0085),(FC,(.92,.66,.33),.013),(CR,(1,.64,.32),.0085),(CU,(.92,.66,.33),.013)]+[(18.3+.1*i,tuple(a+(b-a)*ss(i/7) for a,b in zip((.92,.66,.33),(.10,.13,.19))),.013) for i in range(8)]+[(RV,(1,.70,.38),.010),(TA,(.92,.66,.33),.013),(R2,(1,.70,.38),.010),(GO,(.80,.58,.30),.014),(L1,(.62,.20,.12),.010)],skip=("sunD","cos","dhG","ringM","World"))
 A=lambda x,*p:[(x+a,b,z) for a,b,z in p]
 SH_=[(HK,*A(300,(.06,-1.88,.84),(.0,.20,.30),(.03,-1.55,.62),(.03,.10,.36))),
- (GR,*A(300,(.10,-1.02,.30),(.07,-.44,.075),(.06,-.90,.22),(.07,-.44,.085))),
+ (GR,*A(300,(.10,-1.20,.32),(.07,-.62,.045),(.06,-1.08,.24),(.07,-.62,.055))),
  (FC,(.35,-6.3,1.95),(0,.2,.95),(.10,-4.5,1.58),(0,.1,.72)),
  (PO,(11.42,-1.72,1.02),(11.62,.05,.36),(12.45,-1.62,.96),(12.62,.05,.36)),
  (RU,(-.50,-1.85,1.36),(.17,-.16,PZ+.16),(-.34,-1.68,1.38),(.25,-.18,PZ+.14)),
@@ -363,15 +363,15 @@ SH_=[(HK,*A(300,(.06,-1.88,.84),(.0,.20,.30),(.03,-1.55,.62),(.03,.10,.36))),
  (BR,(-.25,-1.75,1.28),(.04,-.1,PZ+.18),(-.14,-1.55,1.18),(.06,-.1,PZ+.16)),
  (RI,(-.12,-.86,1.30),(.02,-.24,PZ+.38),(-.02,-.66,1.10),(.02,-.31,PZ+.37)),
  (P1,(-.04,-1.46,1.16),(.01,-.9,1.085),(-.03,-1.36,1.15),(.0,-.9,1.10)),
- (P2,(.28,-3.7,1.35),(.0,-1.2,.80),(.28,-4.1,1.60),(.0,-1.2,.74)),
+ (P2,(1.10,-3.5,1.35),(.05,-1.2,.80),(1.20,-3.9,1.55),(.05,-1.2,.74)),
  (R2,*A(600,(.25,.2,1.55),(.0,6,.50),(.10,.9,1.45),(.0,6,.55))),
  (BE,*A(600,(.10,-.75,1.08),(.08,2.3,.78),(.09,-.35,1.05),(.08,2.3,.80))),
  (GO,*A(600,(.25,-.9,1.75),(.0,-5,1.05),(.15,-1.5,1.65),(.0,-6,1.10))),
- (L1,*A(900,(.10,-1.55,.52),(.05,-.05,.22),(.06,-1.25,.40),(.06,-.16,.17))),
- (L2,*A(900,(.15,-2.5,.95),(.10,1.9,.86),(.0,-.45,.95),(.0,1.9,.84)))]
+ (L1,*A(900,(.10,-1.80,.66),(.05,-.30,.16),(.06,-1.52,.56),(.06,-.40,.10))),
+ (L2,*A(900,(.12,-1.7,.95),(.08,1.9,.72),(.0,-.45,.95),(.0,1.9,.68)))]
 shots(SH_,END)
 for t,f in((0,4.0),(1.75,4.0),(2.55,22),(GR-.05,22)): cam.dof.aperture_fstop=f; cam.dof.keyframe_insert("aperture_fstop",frame=1+t*FPS)
 for t,f in((GR,5.0),(FC,4.0),(CR,8),(CU,5),(RV,11),(TA,4),(R2,11),(BE,6),(L1,4),(L2,9)): cam.dof.aperture_fstop=f; cam.dof.keyframe_insert("aperture_fstop",frame=fr(t))
 cut_holds(CUTS_); const(cam) if False else None
-a1=empty("a1",(.9,2.2,2.35)); a2=empty("a2",(.30,-4.3,2.45)); S.cycles.sample_clamp_direct=8
+a1=empty("a1",(.9,2.2,2.35)); a2=empty("a2",(.30,-4.3,2.45)); S.cycles.sample_clamp_direct=8; faster()
 finish(END,dict(VN=(a1,(0,0,0)),DU=(a2,(0,0,0))),exposure=float(os.environ.get("EXPO","-.10")))

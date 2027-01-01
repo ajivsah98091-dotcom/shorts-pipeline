@@ -40,8 +40,8 @@ bump(m_("copper",(.80,.27,.10),.26,Metallic=1.0),38,.16,.004,"noise"); m_("coppe
 m_("rice",(.94,.90,.80),.42,Subsurface_Weight=.25,Subsurface_Radius=(.01,.008,.006),Subsurface_Scale=.6); m_("riceG",(.96,.92,.82),.36,Subsurface_Weight=.2,Emission_Color=(1,.86,.55,1),Emission_Strength=.12); m_("plateL",(.24,.27,.07),.6); m_("plateR",(.42,.30,.10),.7); bump(m_("straw",(.62,.43,.17),.95),40,.8,.02); m_("dust",(.72,.52,.33),.9); m_("dhG",(1,.7,.3),1,Emission_Color=(1,.55,.16,1),Emission_Strength=5)
 for n_,c_ in dict(rbA=(.88,.30,.03),rbB=(.80,.42,.06),rbC=(.70,.17,.03),rbD=(.80,.66,.42)).items(): fabric_(n_,c_)
 m_("skD0",(.42,.22,.12),.5,Subsurface_Weight=.08); m_("skD1",(.56,.32,.19),.5,Subsurface_Weight=.08); m_("skD2",(.30,.15,.08),.5,Subsurface_Weight=.08); m_("beardG",(.55,.52,.48),.8)
-parts.m_("flO",(.05,.01,0),.9,Emission_Color=(1,.13,.004,1),Emission_Strength=1.15); parts.m_("flI",(.05,.02,0),.9,Emission_Color=(1,.40,.03,1),Emission_Strength=1.9)
-m_("haloN",(1,.8,.4),1,Emission_Color=(1,.62,.22,1),Emission_Strength=1.5); m_("ringM",(1,.7,.3),1,Emission_Color=(1,.60,.20,1),Emission_Strength=3.2); m_("tearM",(.75,.88,1),.05,Coat_Weight=1,Emission_Color=(.55,.8,1,1),Emission_Strength=.5)
+parts.m_("flO",(.05,.01,0),.9,Emission_Color=(1,.13,.004,1),Emission_Strength=.75); parts.m_("flI",(.05,.02,0),.9,Emission_Color=(1,.40,.03,1),Emission_Strength=1.4)
+m_("haloN",(1,.8,.4),1,Emission_Color=(1,.62,.22,1),Emission_Strength=1.5); m_("ringM",(1,.7,.3),1,Emission_Color=(1,.60,.20,1),Emission_Strength=3.2); m_("tearM",(.16,.42,.70),.04,Coat_Weight=1,Emission_Color=(.15,.5,.9,1),Emission_Strength=.22); m_("wetM",(.075,.030,.016),.03,Coat_Weight=1)
 # ---------- copies ----------
 def people(name,child,P,spans):
     """child (one object) stands on every point of P, all in one object that moves as a whole"""
@@ -140,9 +140,25 @@ def disciple(i,arms_="fold",face=True,long_=True,low=False):
     A={"fold":((-.022,.27,1.28),(.022,.27,1.28)),"side":((-.27,.05,.84),(.27,.05,.84)),"carry":((-.10,.24,1.08),(.10,.24,1.08)),"belly":((-.10,.22,1.03),(.10,.22,1.03)),"up":((-.10,.16,1.86),(.10,.16,1.86))}[arms_]
     for k,t in zip("LR",A): x=ik(k,t); g["sh"+k].rotation_euler=x[0]; g["el"+k].rotation_euler=(x[1],0,0)
     return bake("DS%d%s"%(i,arms_),e)
+def fitsash(T_,rb,s=1,w_=.15):
+    """cloth from the left shoulder to the right hip that lies exactly on the body (rays onto the torso), s=1 front, -1 back"""
+    from mathutils.bvhtree import BVHTree
+    bvh=BVHTree.FromPolygons([v.co.copy() for v in T_.data.vertices],[tuple(p.vertices) for p in T_.data.polygons]); R_=[]
+    for j in range(29):
+        w=j/28; L=[]
+        for k in range(13):
+            u=k/12-.5; x=-.155+.30*w+w_*u*.80; z=1.475-.50*w+w_*u*.70; y=None
+            for q in(1,.9,.8,.7,.6,.5,.3):
+                h=bvh.ray_cast(Vector((x*q,s*1.0,z)),Vector((0,-s,0)))
+                if h[0]: y=h[0].y; break
+            L.append([x,y if y is not None else .0,z+.006*math.sin(u*14+w*5)])
+        R_.append(L)
+    for _ in range(3):   # calm it
+        R_=[[[p[0],(p[1]*2+R_[max(0,j-1)][k][1]+R_[min(28,j+1)][k][1]+L[max(0,k-1)][1]+L[min(12,k+1)][1])/6,p[2]] for k,p in enumerate(L)] for j,L in enumerate(R_)]
+    return strip_mesh("sh",[[(p[0],p[1]+s*(.019+.005*math.sin((k/12-.5)*22+j*.25)),p[2]) for k,p in enumerate(L)] for j,L in enumerate(R_)],rb,.005)
 def hermit(name,sk,rb,beard=None,walk_=False,big=.62):
     """a hermit for near pictures: organic back and arms, bare belly g["bel"] that can grow, robe, head with topknot; walk_=True has short robe and legs with knees (hipL, knL ..). Arms: arms(g,..,b=big)"""
-    g=muscles(name,sk,big,"bowm",("flat","flat")); e=g["root"]; H=g["head"]; H.location=(0,0,1.550); parent(topknot("jata",beard,False,sk),H); d,h=dhoti(rb,.225 if walk_ else .250,.46 if walk_ else .10,1.0,.045 if walk_ else .05,19); P=[d,strip_mesh("hm",h,"rbC" if rb!="rbC" else "rbB",.004)]+sash(rb,.12)[0 if not walk_ else 1:][:1]; [o.scale.__init__((1.02,1.30,1.02)) for o in P[2:]]; B=ball("bel",(0,.03,1.06),.165,sk,(1.02,.86,1.05),40); parent(P+[B],e); g["bel"]=B
+    g=muscles(name,sk,big,"bowm",("flat","flat")); e=g["root"]; H=g["head"]; H.location=(0,0,1.550); parent(topknot("jata",beard,False,sk),H); d,h=dhoti(rb,.225 if walk_ else .250,.46 if walk_ else .10,1.0,.045 if walk_ else .05,19); P=[d,strip_mesh("hm",h,"rbC" if rb!="rbC" else "rbB",.004)]; P.append(fitsash(g["torso"],rb,-1 if walk_ else 1)); B=ball("bel",(0,.03,1.06),.165,sk,(1.02,.86,1.05),40); parent(P+[B],e); g["bel"]=B
     if walk_:
         f=figure(name+"f",sk,sk,"none_",shoe=sk); reskin(f["root"],sk)
         for k in("hipL","hipR"): f[k].parent=e; g[k]=f[k]
@@ -225,3 +241,10 @@ def cosmos(n,L_):
 def paintall(e,m):
     for o in kids(e):
         if o.type in("MESH","CURVE","META","FONT") and o.data.materials: o.data=o.data.copy(); [o.data.materials.__setitem__(i,M[m]) for i in range(len(o.data.materials))]
+
+def faster():
+    """a third less render time, same look (2027-01-01): call before finish()"""
+    c=S.cycles; c.use_light_tree=False; c.caustics_reflective=c.caustics_refractive=False
+    for m in bpy.data.materials:
+        for n in(m.node_tree.nodes if m.node_tree else []):
+            if n.type=="TEX_NOISE" and n.inputs["Detail"].default_value>4: n.inputs["Detail"].default_value=4

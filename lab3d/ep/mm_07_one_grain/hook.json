@@ -1,0 +1,29 @@
+{
+ "voiced": true,
+ "object": "the big copper cooking vessel of the Pandavas",
+ "claim": "ten thousand hungry guests, and only one grain of rice is left in the vessel",
+ "belief": "one grain feeds nobody, ten thousand people need mountains of food",
+ "first_picture": "a huge shining copper vessel, already tipping, in front of ten thousand people",
+ "by_1s": "it lies on its side, dark and empty, one single grain of rice rolls out",
+ "until_3s": "same shot: the grain stops on a green leaf, behind it the crowd to the horizon gets sharp",
+ "headline": "एक दाना दस हज़ार मेहमान",
+ "scores": {
+  "known": [2, "everybody in India knows this kind of vessel and a grain of rice"],
+  "impossible": [2, "one grain for ten thousand guests"],
+  "seen": [2, "the vessel tips at once and only one grain rolls out, clear without sound"],
+  "one": [2, "one vessel fills the middle, one shot until 3 s"],
+  "pull": [1, "a believer sends it to the family as a story about sharing food"]
+ },
+ "hooks": [["दस हज़ार भूखे मेहमान। और बर्तन में बचा है... चावल का एक दाना।", 9]],
+ "engine": "ESCALATION",
+ "loops": [
+  ["Why is there only one grain?", "the magic vessel is empty every day after Draupadi has eaten"],
+  ["Who comes just then?", "Durvasa with ten thousand pupils, and everybody fears his curse"],
+  ["Who can help?", "Krishna comes, but he is hungry too"],
+  ["What can she give him?", "nothing, only one grain sticks to the rim"],
+  ["What happens when he eats it?", "ten thousand people at the river are full at once"]
+ ],
+ "turn": "the helper asks for food himself, and his one grain fills all the others",
+ "last_line": "दाना एक ही था। पर खाने वाले में... पूरा संसार था।",
+ "share": "A believer sends this to the family because it shows that God needs only one grain given with love"
+}
