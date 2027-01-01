@@ -6,4 +6,4 @@ export JOB=long-mm-02-p5-r1; bash "$REPO/lab3d/real/part.sh" long_mm_02_p5 clip:
 # p6 = 863
 export JOB=long-mm-02-p6-r1; bash "$REPO/lab3d/real/part.sh" long_mm_02_p6 clip:ugna-p6a-c1:197 "face:poet_1:48:1120,560,1420:1090,540,1280:dust=110:gain=.95" clip:ugna-p6b-c1:127 "face:poet_night:46:1090,700,760:1080,710,680:flick=.06:gain=1.25:dust=10" clip:ugna-p6b-c1:128:128 clip:ugna-p6c-c1:317
 # p7 = 978 (ugna-p1c-c1: look for the best 70 pictures with the two rotis and the lota, all in one shot)
-export JOB=long-mm-02-p7-r1; bash "$REPO/lab3d/real/part.sh" long_mm_02_p7 "face:poet_light:49:1080,470,1000:1075,455,880:dust=60" clip:ugna-p7a-c1:288 clip:ugna-p7b-c1:313 clip:ugna-p1c-c1:70:2:memory clip:ugna-p7c-c1:258
+export JOB=long-mm-02-p7-r1; bash "$REPO/lab3d/real/part.sh" long_mm_02_p7 "face:poet_light:49:1080,470,1000:1075,455,880:dust=60" clip:ugna-p7a-c1:288 clip:ugna-p7b-c1:313 clip:ugna-p1c-c1:70:40:memory clip:ugna-p7c-c1:258
