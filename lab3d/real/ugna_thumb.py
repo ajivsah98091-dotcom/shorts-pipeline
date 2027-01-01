@@ -26,5 +26,5 @@ for i,(dx,dy,r,a) in enumerate(((0,0,.021,.026),(.022,.008,.010,.014),(-.020,-.0
 D1=ball("gd",.0055,shw,2); q=random.Random(3)
 for i in range(190): a=q.uniform(0,6.28); t=q.uniform(.02,.34); v=q.uniform(.15,.75); o=bpy.data.objects.new("gdr",D1.data); C.objects.link(o); z=.20+q.uniform(.5,1.7)*t-4.9*t*t; o.location=(GX+v*t*math.cos(a),GY+v*t*math.sin(a),max(.012,z)); o.scale=(q.uniform(.4,1.3),)*3
 lightat((GX,GY,.36),16,size=.06); lightat((GX+.05,GY-.28,.45),5,size=.08); spot(GX,GY,-1,z=.02,r=.62,hold=.8,e=2); backlight((-.8,2.2,2.6),(0,0,.9),150,1.0,(.60,.78,1)); backlight((1.9,1.2,1.6),(0,0,.8),70,.8,(1,.80,.52)); fill((1.9,-1.5,1.3),(0,0,.7),15,1.0,(1,.82,.62)); fill((-1.6,-1.2,1.2),(0,0,.6),9,1.0,(.60,.75,1))
-camera([(37,8,(.42,-3.0,.92),(-.42,.3,.86),(.42,-3.0,.92),(-.42,.3,.86))],shake=0)
+camera([(34,8,(.42,-3.0,.94),(-.42,.3,.90),(.42,-3.0,.94),(-.42,.3,.90))],shake=0)
 save([US[0],US[1],h1,h2],exposure=.05)
