@@ -15,7 +15,7 @@ stars(y=60,z0=2); mark([0,1,2,3])
 mahadev(u,US[0],X,MY,face=0,f=mid(0),side=1); glory(0); mark([0])
 # 1 from behind him: his hand over the bowed head of the poet
 A1,_,_,_=mahadev(u,US[1],X,MY,face=0,f=mid(1),side=1,arms=(30,64,-30,4)); hb=empty("HB"); A1.grip("l",hb); each(lambda f,t:at(hb,f,(X+.14,MY-.60,1.40-.05*tr(t,(t0(1)+.1,0),(t0(1)+1.5,1))))); A1.curl("l",8)
-PX,PY=X+.16,MY-.98; P1=Actor(VS[1],ground=.0); a1,b1=empty("A1"),empty("B1"); P1.grip("l",a1); P1.grip("r",b1); P1.curl("l",4); P1.curl("r",4); each(lambda f,t:kneel(P1,f,PX,PY,180,w=.8*math.sin(t*1.8),nod=38,bend=6,join=(a1,b1,.028,.93,.47))); bunhair(v,VS[1],f=mid(1)); drape(v,VS[1],f=mid(1)); dhotiback(v,VS[1],f=mid(1),m=shawlm,front=True)
+PX,PY=X+.16,MY-.98; P1=Actor(VS[1],ground=.0); a1,b1=empty("A1"),empty("B1"); P1.grip("l",a1); P1.grip("r",b1); flat(P1); each(lambda f,t:(kneel(P1,f,PX,PY,180,w=.8*math.sin(t*1.8),nod=38,bend=6,join=(a1,b1,.072,.93,.47)),palms(P1,f))); bunhair(v,VS[1],f=mid(1)); drape(v,VS[1],f=mid(1)); dhotiback(v,VS[1],f=mid(1),m=shawlm,front=True)
 backlight((X+.5,MY-.25,2.3),(PX,PY,.9),55,.5,(1,.86,.62)); backlight((X-1.9,MY-1.6,2.0),(X,MY,1.4),45,.9,(.45,.70,1)); backlight((X+2.2,MY-1.8,1.6),(X+.1,MY-.3,1.3),40,.9,(1,.80,.52)); backlight((X-1.0,MY+1.7,2.7),(X,MY,1.5),40,.8,(.45,.70,1)); sparks(60,lambda q:(X+q.uniform(-1.0,1.0),MY-.8+q.uniform(-.8,.6),q.uniform(.2,1.8)),t0(1)-1.2,t0(2)-.2,life=2,r=.0024,m=gold); mark([1])
 # 2 one condition: the raised hand against the light; the light grows small
 K2=((t0(2),1.0),(t0(2)+1.2,1.0),(t0(3),.55)); mahadev(u,US[2],X,MY,face=0,f=mid(2),side=1,arms=(34,30,-118,-4)); glory(2,e=.42,keys=K2); A2_=Actor(US[2]); A2_.curl('l',5); S.frame_set(mid(2)); HND=bonepos(US[2],"middle_01_l"); print("HAND",tuple(HND)); mark([2])

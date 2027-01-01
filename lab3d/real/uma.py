@@ -259,3 +259,10 @@ def breakpot(x,y,z,th,m=None,seed=3,s=1.0,milk=True):
     if milk:
         mm=pm("milk",(.90,.87,.80),.22,Subsurface_Weight=.15); su=lathe("milkp",[(.001,.012),(.5,.011),(.85,.008),(.97,.004),(1.0,-.004)],mm,(x,y,gz(x,y)+.004),n=70,dent=.55); each(lambda f,t:(setattr(su,"scale",(1e-4,)*3 if t<th else ((.12+.34*(1-math.exp(-(t-th)*3.2))),)*2+(1,)),su.keyframe_insert("scale",frame=f))); bm_=ball("md",.006,mm,2); bm_.hide_render=True; drops(150,lambda t:(x,y,.06),lambda q_:(q_.gauss(0,.85),q_.gauss(0,.85),q_.uniform(.4,2.4)),th,th+.05,.0,seed=5,me=bm_.data,r=(.35,1.5),spread=.05)
     return o
+def flat(P,g=3,f=1,close=.9,sides="lr"):
+    """flat hands with the fingers side by side (for folded hands, blessing, pointing)"""
+    for s in sides:
+        D=lambda n:(P.b[n].tail_local-P.b[n].head_local).normalized(); dm=D("middle_01_"+s); ax=P.__dict__["curlax_"+s]
+        for fi in("index","middle","ring","pinky"):
+            q_=D(f"{fi}_01_{s}").rotation_difference(dm); a=q_.axis; d=math.degrees(q_.angle)*close
+            for j in(1,2,3): P.rot(f"{fi}_0{j}_{s}",f,*(((a,d),(ax,g*.8)) if j==1 else ((ax,g),)))

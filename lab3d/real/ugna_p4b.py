@@ -18,7 +18,7 @@ def fn(f,t):
     k=tr(t,(R1,0),(R2,1),(R3,1),(R3+.75,.28)); j=tr(t,(R2,0),(R3,1),(R3+.3,0))*.006*math.sin(t*40); P.curl("r",12+34*(1-k),f); at(hr2,f,(PX-.34+.12*(1-k)+j,PY-.16-.44*k,1.00+.38*k+j)); P.pose(f,PX,PY,-14,spread=-1,drop=.02,feet=((.06+.10*k,0,2),(-.08,0,4)),bend=(2+3*k,2+4*k,3),neck=3,head=(4+6*(1-k),-4,0),armL=(47,-3,-15,8),armR=(36,46,-34,6))
 each(fn); bunhair(v,VS[2],f=F(R2)); drape(v,VS[2],f=F(R2)); dhotiback(v,VS[2],f=F(R2),m=shawlm); _,B2,fw,rt=sweep(US[2],2,-2.0,-4.0,20,T=1.1); dhotiback(u,US[2],f=mid(2)); jata_down(u,US[2],f=mid(2),front=.2); dusty(2,lambda t:(-1.6,-4.6,.03),t0(2)-.3,t0(3)-.2,20,5); mark([2])
 # 3 the palms want to meet and may not
-QX,QY=.0,-.50; P=Actor(VS[3],ground=.165); hl,hr0=empty("H3L"),empty("H3R"); P.grip("l",hl); P.grip("r",hr0); P.curl("l",6); P.curl("r",6); J1,J2,J3=27.55-B0,28.55-B0,29.30-B0
+QX,QY=.0,-.50; P=Actor(VS[3],ground=.165); hl,hr0=empty("H3L"),empty("H3R"); P.grip("l",hl); P.grip("r",hr0); flat(P); J1,J2,J3=27.55-B0,28.55-B0,29.30-B0
 def fn(f,t): k=tr(t,(J1,0),(J2,1),(J3,.96),(J3+.9,.10)); j=.004*math.sin(t*33)*k; g=.078+.15*(1-k); z=1.49-.30*(1-k); at(hl,f,(QX+g+j,QY-.27,z)); at(hr0,f,(QX-g-j,QY-.27,z)); P.pose(f,QX,QY,0,spread=-2,drop=.02,bend=(2,2+.8*math.sin(t*1.6),3),neck=5,head=(10,0,0),armL=(34,46,-84,20),armR=(34,46,-84,20)); palms(P,f)
 each(fn); drape(v,VS[3],f=mid(3)); dhotiback(v,VS[3],f=mid(3),m=shawlm,front=True,long=.14); mark([3])
 # 4 people look over the wall
