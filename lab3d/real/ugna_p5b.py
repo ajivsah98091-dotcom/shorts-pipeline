@@ -19,7 +19,7 @@ U_=Vector((.2,-3.6)); W_=Vector((1.95,-2.72)); D_=(U_-W_).normalized(); FW=math.
 def hand2(t,z=1.66,a=.0): return Vector((W_.x+RT.x*.24+D_.x*.20,W_.y+RT.y*.24+D_.y*.20,z+.008*math.sin(t*11)*(1-a)))
 def dir2(t,a=.0): return Vector((-D_.x*.10+.03*math.sin(t*5)*(1-a),-D_.y*.10,.95)).normalized()
 # 0 the burning wood against the evening sky, seen from below
-_,_,_,tip=holdwood(0,W_.x,W_.y,FW,lambda t:hand2(t,1.52+.18*tr(t,(.2,0),(2.6,1))),dir2,seed=4,lit=26); sari(w_,WS[0],mid(0)); fire("f0",tip,-1,99,size=1.25,n=30,e=6,light=26,seed=12); embers(120,tip,-.8,t0(1),vz=(.1,1.1),spread=.28,r=.003,seed=6); mark([0])
+_,_,_,tip=holdwood(0,W_.x,W_.y,FW,lambda t:hand2(t,1.50+.16*tr(t,(.2,0),(2.6,1)))+Vector((RT.x*.24,RT.y*.24,0)),dir2,seed=4,lit=26); sari(w_,WS[0],mid(0)); fire("f0",tip,-1,99,size=1.25,n=30,e=6,light=26,seed=12); embers(120,tip,-.8,t0(1),vz=(.1,1.1),spread=.28,r=.003,seed=6); mark([0])
 # 1 he would go away for ever: shining steps lead out of the gate and go out
 FP=[(-.05+.10*(-1)**i+.02*i,-3.3-.50*i,math.pi+.03,(-1)**i) for i in range(10)]; prints(FP,[t0(1)+.45+.20*i for i in range(10)]); halo((.0,-9.2,1.25),1.9,9,keys=((t0(1),1),(t0(1)+1.3,.85),(t0(1)+2.6,0)),rays=.7); l1=lota("LOTA1",br,(.52,-3.25,gz(.52,-3.25)+.001)); l1.rotation_euler=(0,0,2.4); backlight((-1.8,-2.2,2.0),(0,-3.6,.1),26,.8,(.45,.70,1)); mark([1])
 # 2 one moment: everything stands still, the sparks hang in the air
@@ -45,7 +45,7 @@ def tip5(t):
 fire("f5",tip5,t0(5)-1,TH+.10,size=1.0,n=24,e=6,light=16,seed=15); each(lambda f,t:(setattr(em5,"default_value",9 if t<TH else 9*math.exp(-(t-TH)*5)),em5.keyframe_insert("default_value",frame=f))); tp=tip5(TH+.1); embers(90,tip5,t0(5)-.5,TH,burst=TH,vz=(.3,1.3),spread=.6,r=.003,seed=16,life=(.25,.6)); du=puffmat("dust",(.80,.60,.40),.35); puffs("d5",du,16,(tp[0]+.15,tp[1]+.12,.03),(0,0,.12),1.0,.05,.34,t0=TH,t1=TH+.10,seed=3,spread=.18); sm=puffmat("smoke",(.42,.42,.44),.30); puffs("s5",sm,14,(tp[0],tp[1],.05),(.03,.0,.34),1.2,.02,.14,t0=TH+.05,t1=99,seed=4,spread=.02); mark([5])
 c2=Vector((W_.x,W_.y))-D_*1.55+Vector((D_.y,-D_.x))*-.62; t2=(U_+W_)/2
 fill((c2.x-.2,c2.y+1.2,2.4),(t2.x,t2.y,1.2),34,1.4,(.70,.78,1),spans=[2]); fill((-1.6,-.4,2.4),(0,-1.6,1.2),16,1.2,(1,.80,.60),spans=[3])
-camera([(46,3.4,(W_.x+D_.x*1.05-.25,W_.y+D_.y*1.05-.35,1.10),(W_.x+RT.x*.92,W_.y+RT.y*.92,2.02),(W_.x+D_.x*1.00-.10,W_.y+D_.y*1.0-.40,1.10),(W_.x+RT.x*.86,W_.y+RT.y*.86,2.20)),
+camera([(40,3.4,(W_.x+D_.x*1.05-.25,W_.y+D_.y*1.05-.35,1.10),(W_.x+RT.x*.60,W_.y+RT.y*.60,2.02),(W_.x+D_.x*1.00-.10,W_.y+D_.y*1.0-.40,1.10),(W_.x+RT.x*.56,W_.y+RT.y*.56,2.18)),
         (30,4.0,(-.30,-2.15,.95),(.02,-5.4,.10),(-.25,-2.35,.90),(.05,-6.4,.25)),
         (27,4.0,(c2.x,c2.y,1.56),(t2.x-.10,t2.y+.05,1.56),(c2.x+.35,c2.y-.35,1.60),(t2.x-.10,t2.y+.10,1.58)),
         (28,3.6,(-.34,.85,1.60),(.42,-3.0,1.30),(-.26,.45,1.58),(.46,-3.0,1.32)),

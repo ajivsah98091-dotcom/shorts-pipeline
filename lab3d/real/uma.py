@@ -222,7 +222,10 @@ def sari_mats():
     global SARI,BLOU,BANG
     SARI=ph.tex(["rough_linen","cotton_jersey","fabric_pattern_05"],.30,tint=(.60,.115,.075),name="sari"); BLOU=SARI; BANG=pm("bang",(.50,.02,.03),.15); [setattr(m,"use_fake_user",True) for m in(SARI,BLOU,BANG)]
 def sushila(name="SUSH"):
-    b,r=man(name,gender=0,age=.55,weight=.50,muscle=.42,height=.46,tone=(.20,.165,.130),rough=.62,once=True,skin="middleage_caucasian_female"); wrap(b,r,"blouse",{"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","upperarm_l","upperarm_r"},.016,BLOU,folds=.004,zmin=1.0,zmax=1.50,extra=lambda c:abs(c.x)<.30,hidx=lambda c:c.z<1.22 and abs(c.x)<.12); return b,r
+    b,r=man(name,gender=0,age=.55,weight=.50,muscle=.42,height=.46,tone=(.20,.165,.130),rough=.62,once=True,skin="middleage_caucasian_female"); wrap(b,r,"blouse",{"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","upperarm_l","upperarm_r"},.016,BLOU,folds=.004,zmin=1.0,zmax=1.50,extra=lambda c:abs(c.x)<.30,hidx=lambda c:c.z<1.22 and abs(c.x)<.12)
+    bi=b.vertex_groups["body"].index if "body" in b.vertex_groups else None; kz=(b.data.shape_keys and [k.co.z for k in b.shape_key_add(name="tmp2_",from_mix=True).data]) or [v_.co.z for v_ in b.data.vertices]
+    if b.data.shape_keys and "tmp2_" in b.data.shape_keys.key_blocks: b.shape_key_remove(b.data.shape_keys.key_blocks["tmp2_"])
+    g=b.vertex_groups.new(name="hid_legs"); g.add([i for i,z_ in enumerate(kz) if .16<z_<.90 and abs(b.data.vertices[i].co.x)<.30],1,"REPLACE"); mk=b.modifiers.new("hid_legs","MASK"); mk.vertex_group="hid_legs"; mk.invert_vertex_group=True; return b,r
 def sari(b,r,f,veil_=True,length=.95,open_=.80):
     """skirt with folds from the waist to the ankles, cloth over head and back; bangles"""
     S.frame_set(f); p=bonepos(r,"pelvis"); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); fw=Vector((fw.x,fw.y,0)).normalized(); sd=Vector((0,0,1)).cross(fw); gr=min(bonepos(r,"foot_l").z,bonepos(r,"foot_r").z)-.075; n=120; rows=22; V_=[]; zt=p.z+.13
