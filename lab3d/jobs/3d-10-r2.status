@@ -1,0 +1,7 @@
+job=3d-10-r2 ep=10_spaghetti_ice result=PASS rc=0 frames=995/995
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/3d-10-r2/final.mp4
+AUDIBLE: 81 of 88 sounds can be heard; HARD TO HEAR: wood_light 13.9 s (-7 dB), wood_light 27.9 s (-2 dB), wood_light 31.6 s (-2 dB), wood 35.1 s (-2 dB), wood 35.6 s (-3 dB), wood 35.7 s (-3 dB), wood 35.9 s (-4 dB) -> louder, 0.1 to 0.3 s into a pause of the voice if the picture allows it, or leave it out
+SOUND: 88 sounds, 8 places, no music; quietest second without the voice -32 dB; seconds with only the background: 18.6-20.4, 36.4-38.5
+QA3D: PASS video 41.5s voice 41.2s last word 40.8s size 40 MB captions 43 words matched 0.98
+MOTION: 18 planned cuts, voice shift +0 ms (match 0.90)
+LOOK AT: 23.08 s jump
