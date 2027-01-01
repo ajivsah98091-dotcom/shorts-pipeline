@@ -184,3 +184,78 @@ def veil(b,r,f,m,length=.62,open_=.72):
         for i in range(n+1):
             a=-math.pi*open_+2*math.pi*open_*i/n; w=1+.06*math.sin(a*9+u*1.5)*min(1,max(0,u)) ; sx=1.0 if u<1.2 else 1.35; V_.append(z+bk*(math.cos(a)*rad*w+.01)+sd*(math.sin(a)*rad*w*sx)+Vector((0,0,.004*noise.noise(Vector((a*3,u*2,1))))))
     F_=[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(len(rows)-1) for i in range(n)]; me=bpy.data.meshes.new("veil"); me.from_pydata([tuple(p) for p in V_],[],F_); o=obj("veil",me,m); so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.004; s_=o.modifiers.new("s","SUBSURF"); s_.levels=1; s_.render_levels=1; fixto(o,r,"spine_03"); return o
+def softsky(c=3.0):
+    """the sky picture has its own bright sun: cut it off, so that only our sun throws hard light"""
+    n=S.world.node_tree; e=[x for x in n.nodes if x.type=="TEX_ENVIRONMENT"][0]; v=n.nodes.new("ShaderNodeVectorMath"); v.operation="MINIMUM"; v.inputs[1].default_value=(c,c,c); n.links.new(e.outputs[0],v.inputs[0]); n.links.new(v.outputs[0],n.nodes["Background"].inputs[0])
+def palms(P,f,ext=26):
+    """turns both hands outwards, so that the palms can meet flat"""
+    for s,sg in(("l",1),("r",-1)): P.rot("hand_"+s,f,(P.__dict__["curlax_"+s],-ext),(P.tw(s)[0],14*sg))
+# ---------- fire ----------
+def fire(name,src,t0_,t1_,size=1.0,n=26,e=7,light=40,seed=1,still=None,col=(1,.40,.08),up=.55):
+    """living flames at src(t): soft glowing puffs, tongues, a flickering light and sparks. still=(a,b): between these seconds everything stands still in the air"""
+    q=random.Random(seed); T_=(lambda t:t) if not still else (lambda t:t if t<still[0] else still[0]+(t-still[0])*.06 if t<still[1] else still[0]+(still[1]-still[0])*.06+(t-still[1]))
+    om=bpy.data.materials.get("fireo") or puffmat("fireo",(1,.30,.05),.55,em=e); ym=bpy.data.materials.get("firey") or puffmat("firey",(1,.62,.22),.75,em=e*1.9); me=bpy.data.meshes.new(name); me.from_pydata([(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[],[(0,1,2,3)])
+    for i in range(n):
+        y_=i%2; m2=me.copy(); m2.materials.append(ym if y_ else om); o=bpy.data.objects.new(name,m2); C.objects.link(o); c=o.constraints.new("COPY_ROTATION"); c.target=co; o.visible_shadow=False; L=q.uniform(.32,.55)*(1 if not y_ else .7); off=q.random()*L; j=[q.gauss(0,1) for _ in range(4)]
+        def fn(f,t,o=o,L=L,off=off,j=j,y_=y_):
+            tt=T_(t); u=((tt+off)/L)%1; on=t0_<=t<=t1_; p=Vector(src(t-(u*L*.35 if not still else 0))); k=size*(.055 if y_ else .075)*(.45+1.1*math.sin(math.pi*min(1,u*.9+.12))); o.location=p+Vector((.022*j[0]+.03*math.sin(tt*9+j[2])*u,.022*j[1],u*.26*up/.55+.01*j[3]))*size; a=(min(1,u*7)*(1-u)**.8) if on else 0; o.scale=(k*.62*(a>0),k*1.35*(a>0),k); o.color=(a,a,a,1); [o.keyframe_insert(w,frame=f) for w in("location","scale","color")]
+        each(fn)
+    l=bpy.data.lights.new("firel","POINT"); l.color=(1,.46,.16); l.shadow_soft_size=.06*size; lo_=bpy.data.objects.new("firel",l); C.objects.link(lo_)
+    def fl(f,t): tt=T_(t); l.energy=light*(1+.22*math.sin(tt*13.1)+.16*math.sin(tt*29.3+1)+.1*math.sin(tt*6.1)) if t0_<=t<=t1_ else 0; lo_.location=Vector(src(t))+Vector((0,0,.13*size)); l.keyframe_insert("energy",frame=f); lo_.keyframe_insert("location",frame=f)
+    each(fl); return lo_
+def embers(n,src,t0_,t1_,vz=(.3,1.1),spread=.25,r=.0032,seed=7,still=None,life=(.5,1.3),burst=None):
+    """sparks that fly out of a fire; still=(a,b): they hang in the air; burst=second: most of them start there"""
+    T_=(lambda t:t) if not still else (lambda t:t if t<still[0] else still[0]+(t-still[0])*.05 if t<still[1] else still[0]+(still[1]-still[0])*.05+(t-still[1]))
+    q=random.Random(seed); m=bpy.data.materials.get("ember") or pm("ember",(1,.4,.1),.5,Emission_Color=(1,.36,.06,1),Emission_Strength=30); d_=ball("em0",r,m,1); d_.hide_render=True
+    for i in range(n):
+        o=bpy.data.objects.new("emb",d_.data); C.objects.link(o); b=burst+abs(q.gauss(0,.12)) if burst is not None and q.random()<.8 else q.uniform(t0_,t1_); p=Vector(src(b)); v=Vector((q.gauss(0,spread),q.gauss(0,spread),q.uniform(*vz))); L=q.uniform(*life); k0=q.uniform(.5,1.5); a=q.uniform(0,6)
+        def fn(f,t,o=o,b=b,p=p,v=v,L=L,k0=k0,a=a): u=T_(t)-T_(b); s=k0*max(0,1-u/L) if 0<=u<L and t>=b else 0; o.location=p+v*max(0,u)+Vector((.03*math.sin(u*9+a),.03*math.cos(u*8+a),-.9*max(0,u)**2)); o.scale=(s,s,s*1.6); o.keyframe_insert("location",frame=f); o.keyframe_insert("scale",frame=f)
+        each(fn)
+def burnwood(l=.72,seed=4):
+    """a piece of fire wood, origin where the hand holds it, the other end (+z) burns"""
+    E_=empty("WOODB"); bk=bpy.data.materials.get("bark") or ph.tex(["bark_brown_02","bark_brown_01","bark_willow"],.8,tint=(.75,.68,.62),name="bark"); q=random.Random(seed)
+    def part(z0,z1,m,r0,r1): L=smooth_line([Vector((.012*math.sin(z*9+seed),.010*math.cos(z*7),z)) for z in [z0+(z1-z0)*i/5 for i in range(6)]],5); v,f=tube(L,lambda s:(r0+(r1-r0)*s)*(1+.10*math.sin(s*17+seed)+.05*math.sin(s*43)),12); me=bpy.data.meshes.new("bw"); me.from_pydata(v,[],f); return obj("bw",me,m,E_)
+    part(-.12,l*.62,bk,.020,.024); cm=pm("charw",(.012,.010,.009),.9); n=cm.node_tree; t=n.nodes.new("ShaderNodeTexNoise"); t.inputs["Scale"].default_value=34; t.inputs["Detail"].default_value=4; tc=n.nodes.new("ShaderNodeTexCoord"); r=n.nodes.new("ShaderNodeValToRGB"); r.color_ramp.elements[0].position=.52; r.color_ramp.elements[0].color=(0,0,0,1); r.color_ramp.elements[1].position=.64; r.color_ramp.elements[1].color=(1,.20,.02,1); n.links.new(tc.outputs["Object"],t.inputs[0]); n.links.new(t.outputs[0],r.inputs[0]); b=n.nodes["Principled BSDF"]; n.links.new(r.outputs[0],b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value=9
+    part(l*.60,l,cm,.0245,.015); return E_,b.inputs["Emission Strength"]
+# ---------- Sushila: only from behind, hands, or dark (her face is the picture wife_1) ----------
+def sari_mats():
+    global SARI,BLOU,BANG
+    SARI=ph.tex(["rough_linen","cotton_jersey","fabric_pattern_05"],.30,tint=(.60,.115,.075),name="sari"); BLOU=ph.tex(["cotton_jersey","rough_linen"],.3,tint=(.50,.16,.07),name="blou"); BANG=pm("bang",(.50,.02,.03),.15); [setattr(m,"use_fake_user",True) for m in(SARI,BLOU,BANG)]
+def sushila(name="SUSH"):
+    b,r=man(name,gender=0,age=.55,weight=.50,muscle=.42,height=.46,tone=(.20,.165,.130),rough=.62,once=True,skin="middleage_caucasian_female"); wrap(b,r,"blouse",{"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","upperarm_l","upperarm_r"},.016,BLOU,folds=.004,zmin=1.0,zmax=1.50,extra=lambda c:abs(c.x)<.30,hidx=lambda c:c.z<1.22 and abs(c.x)<.12); return b,r
+def sari(b,r,f,veil_=True,length=.95,open_=.80):
+    """skirt with folds from the waist to the ankles, cloth over head and back; bangles"""
+    S.frame_set(f); p=bonepos(r,"pelvis"); fw=(r.matrix_world.to_3x3()@Vector((0,-1,0))).normalized(); fw=Vector((fw.x,fw.y,0)).normalized(); sd=Vector((0,0,1)).cross(fw); gr=min(bonepos(r,"foot_l").z,bonepos(r,"foot_r").z)-.075; n=120; rows=22; V_=[]; zt=p.z+.13
+    for j in range(rows+1):
+        u=j/rows; z=zt+(gr+.03-zt)*u; a_=.150+.045*math.sin(math.pi*min(1,u*2.2))+.055*u; b_=.118+.050*math.sin(math.pi*min(1,u*2.0))+.075*u
+        for i in range(n):
+            w=2*math.pi*i/n; fr=max(0,math.cos(w))**3; d=.004+.020*u*(.5+.9*fr); fold=math.sin(w*(13+0)+2.0*noise.noise(Vector((math.cos(w)*2,math.sin(w)*2,u*.8))))*d+.016*u*noise.noise(Vector((math.cos(w)*1.5,math.sin(w)*1.5,u*1.5+3))); V_.append(Vector((p.x,p.y,z))+fw*(math.cos(w)*(b_+fold))+sd*(math.sin(w)*(a_+fold))+Vector((0,0,.010*noise.noise(Vector((w*2,u,5)))*u)))
+    F_=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(rows) for i in range(n)]; me=bpy.data.meshes.new("skirt"); me.from_pydata([tuple(v_) for v_ in V_],[],F_); o=obj("skirt",me,SARI); so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.003; fixto(o,r,"pelvis"); R_=[o]
+    if veil_: R_.append(veil(b,r,f,SARI,length=length,open_=open_))
+    for s in "lr":
+        a=bonepos(r,"hand_"+s); e=bonepos(r,"lowerarm_"+s); d=(a-e).normalized(); u1=d.cross(Vector((.1,.3,1))).normalized(); u2=d.cross(u1)
+        for k in range(4): c=a-d*(.030+.011*k); v,fc=tube([c+(u1*math.cos(w)+u2*math.sin(w))*.033 for w in [i*2*math.pi/20 for i in range(21)]],lambda s_:.0034,6); me=bpy.data.meshes.new("bangle"); me.from_pydata([tuple(x) for x in v],[],fc); bo=obj("bangle",me,BANG if k%2 else br); fixto(bo,r,"lowerarm_"+s); R_.append(bo)
+    return R_
+def stove(x,y,rot=0):
+    """clay stove: open in front, a pot on top"""
+    E_=empty("STOVE",(x,y,0)); E_.rotation_euler=(0,0,math.radians(rot))
+    for a in((-.36,-.20,-.24,.26),(.20,.36,-.24,.26),(-.36,.36,.16,.32)): slab("stv",MUD,a[0],a[1],a[2],a[3],-.05,.34,cell=.07,amp=.020,bev=.05,parent=E_,seed=int(a[0]*50))
+    slab("stv",MUD,-.38,.38,-.26,.02,.31,.38,cell=.07,amp=.012,bev=.03,parent=E_,seed=77); am=pm("ash",(.16,.14,.13),.95); q=random.Random(4)
+    for i in range(7): a=q.uniform(-.5,.5); L=[Vector((q.uniform(-.10,.10)+a*t*.3,.10-.42*t*q.uniform(.7,1),.06+.02*i*.4-.02*t)) for t in(0,.5,1)]; v,f=tube(smooth_line(L,4),lambda s:.016,8); me=bpy.data.meshes.new("stk"); me.from_pydata(v,[],f); obj("stk",me,bpy.data.materials.get("bark"),E_)
+    lathe("ash",[(.001,.03),(.12,.025),(.19,.0)],am,(0,0,.0),n=24,dent=.3,parent=E_); return E_
+def breakpot(x,y,z,th,m=None,seed=3,s=1.0,milk=True):
+    """clay pot falls from height z (lets go so that it hits at second th) and breaks: pieces and milk"""
+    o=pot(x,y,s,z); tf=math.sqrt(2*z/9.8)
+    def fn(f,t): u=t-(th-tf); zz=z-.5*9.8*max(0,u)**2; k=0 if t>=th else 1; o.location=(x,y,max(0,zz)); o.rotation_euler=(.5*max(0,u),.3*max(0,u),0); o.scale=(s*k,)*3; [o.keyframe_insert(w,frame=f) for w in("location","rotation_euler","scale")]
+    q=random.Random(seed); prof=[(.14,.05),(.185,.13),(.18,.21),(.12,.285),(.095,.33)]
+    for i in range(18):
+        a0=q.uniform(0,6.28); k=q.randint(0,3); da=q.uniform(.45,.9); (r0,z0),(r1,z1)=prof[k],prof[k+1]; V_=[]; g=5
+        for jj in range(g+1):
+            for ii in range(g+1): u=ii/g; w=jj/g; e=1-.16*(abs(u-.5)*2)**2*q.uniform(.6,1); rr=r0+(r1-r0)*w*e; zz=z0+(z1-z0)*w; a=a0+da*(u-.5)*(1-.35*abs(w-.5)); V_.append(Vector((rr*math.cos(a),rr*math.sin(a),zz))*s)
+        c=sum(V_,Vector())/len(V_); me=bpy.data.meshes.new("shard"); me.from_pydata([tuple(v-c) for v in V_],[],[(jj*(g+1)+ii,jj*(g+1)+ii+1,(jj+1)*(g+1)+ii+1,(jj+1)*(g+1)+ii) for jj in range(g) for ii in range(g)]); p=obj("shard",me,m or claym); so=p.modifiers.new("so","SOLIDIFY"); so.thickness=.010; out_=Vector((c.x,c.y,0)).normalized(); v0=out_*q.uniform(.4,1.5)+Vector((0,0,q.uniform(.3,1.5))); w=[q.uniform(-9,9) for _ in range(3)]; z00=max(.02,c.z*.6); tl=(v0.z+math.sqrt(v0.z**2+19.6*z00))/9.8; fin=[q.uniform(-.3,.3)+(math.pi/2 if q.random()<.5 else 0),q.uniform(-.3,.3),q.uniform(0,6)]
+        def fs(f,t,p=p,c=c,v0=v0,w=w,tl=tl,fin=fin,z00=z00): u=t-th; k=0 if u<0 else 1; uu=max(0,min(u,tl)); fr=min(1,uu/tl); p.location=Vector((x+c.x,y+c.y,0))+Vector((v0.x,v0.y,0))*uu+Vector((0,0,max(.022,z00+v0.z*uu-4.9*uu*uu))); p.rotation_euler=[fin[i_]+w[i_]*(tl-uu)*.8 for i_ in range(3)]; p.scale=(k,)*3; [p.keyframe_insert(w_,frame=f) for w_ in("location","rotation_euler","scale")]
+        each(fs)
+    each(fn)
+    if milk:
+        mm=pm("milk",(.90,.87,.80),.22,Subsurface_Weight=.15); su=lathe("milkp",[(.001,.012),(.5,.011),(.85,.008),(.97,.004),(1.0,-.004)],mm,(x,y,gz(x,y)+.004),n=70,dent=.55); each(lambda f,t:(setattr(su,"scale",(1e-4,)*3 if t<th else ((.12+.34*(1-math.exp(-(t-th)*3.2))),)*2+(1,)),su.keyframe_insert("scale",frame=f))); bm_=ball("md",.006,mm,2); bm_.hide_render=True; drops(150,lambda t:(x,y,.06),lambda q_:(q_.gauss(0,.85),q_.gauss(0,.85),q_.uniform(.4,2.4)),th,th+.05,.0,seed=5,me=bm_.data,r=(.35,1.5),spread=.05)
+    return o
