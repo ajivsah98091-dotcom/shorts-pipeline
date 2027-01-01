@@ -1,7 +1,7 @@
 """Ugna part 3, 24.417 to 33.5 s (218 pictures): the hair still drips / every drop shines in the dust / the poet sees them / the lota slips out of his hand."""
 exec(open("/home/user/real/ubase.py").read()); T0=24.417
 cuts([0,26.75-T0,29.333-T0,31.667-T0]); exec(open("/home/user/real/uyard.py").read()); exec(open("/home/user/real/uplain.py").read())
-br=brass(); br.use_fake_user=True; keep(); exec(open("/home/user/real/uma.py").read()); plain(12.0,-.5,3.0,n=640,az=-25,el=52); stones(140,x=6,y0=-3,y1=9); bigtree(); haze((-42,-85),(.10,.30),col=(1,.88,.70),e=1.0); hills(-150,9,(.80,.66,.52),5)
+br=brass(); br.use_fake_user=True; keep(); exec(open("/home/user/real/uma.py").read()); plain(12.0,-.5,3.0,n=640,az=-25,el=52); stones(140,x=6,y0=-3,y1=9); bt=bigtree(); only(bt,[3]); haze((-42,-85),(.10,.30),col=(1,.88,.70),e=1.0); hills(-150,9,(.80,.66,.52),5)
 for o in S.objects:
     if o.name.startswith("Plane"): o.scale=(900,300,1)
 for k_,(x_,y_,s_) in enumerate(((-14,-46,1.6),(17,-70,1.7))): baretree(x_,y_,s_,seed=11+k_)
@@ -42,5 +42,5 @@ fill((PX+2.2,PY+1.0,1.7),(PX,PY,.8),30,1.4,(1,.92,.80),spans=[2]); fill((X3-1.3,
 camera([(85,5.6,(cx-.50,cy+.78,cz+.05),(cx+.01,cy-.03,cz+.045),(cx-.40,cy+.74,cz-.03),(cx+.01,cy-.03,cz+.005)),
         (60,3.6,(UX-.62,UY+1.15,.30),(UX-.01,UY+.24,.10),(UX-.46,UY+1.02,.24),(UX-.01,UY+.28,.08)),
         (38,4.0,(PX+.10,PY+1.28,1.62),(PX+.20,PY-.95,.42),(PX+.16,PY+1.02,1.58),(PX+.24,PY-1.05,.34)),
-        (50,3.2,(X3-1.02,Y3-.98,.52),(X3-.04,Y3,.52),(X3-.90,Y3-.90,.34),(X3-.07,Y3-.01,.27))],shake=.003)
+        (50,3.4,(X3-.72,Y3-.90,1.24),(X3+.0,Y3+.03,.60),(X3-.66,Y3-.80,1.00),(X3-.05,Y3+.0,.24))],shake=.003)
 save(list(US.values())+list(VS.values())+[l2,l3,h3,h4],exposure=-.12)
