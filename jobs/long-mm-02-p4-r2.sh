@@ -1,0 +1,1 @@
+export JOB=long-mm-02-p4-r2; bash "$REPO/lab3d/real/part.sh" long_mm_02_p4 "face:poet_light:37:1180,560,1560:1160,545,1300:dust=70" clip:ugna-p2a-c1:27:296:memory clip:ugna-p2a-c1:25:323:memory clip:ugna-p4a-c2:317 clip:ugna-p4b-c1:122 "face:poet_dusk:67:1080,540,1420:1070,520,1260:dust=40:warm=.9" clip:ugna-p4c-c1:63 clip:ugna-p4b-c1:262:186
