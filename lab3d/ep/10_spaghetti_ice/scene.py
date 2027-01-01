@@ -131,7 +131,7 @@ def disc(name,m,zf,rf,n=72,k=18):
 lobe=lambda a,s=0:.62+.10*math.sin(5*a+1+s)+.07*math.sin(3*a+2*s)+.05*math.sin(9*a+s)
 def saucez(x,y,t): return dome(x,y)+.085+.060*(1-t**5)+.022*nz(x,y,5,3)-(.10 if t>.97 else 0)
 def mk_core(name="core",bite=None):
-    o=disc(name,"vansm",lambda x,y,t:max(dome(x,y)+.015,pz(math.hypot(x,y))),lambda a:.84,*((150,44) if bite else (72,18)))
+    o=disc(name,"vansm",lambda x,y,t:max(.07+HH*max(0,1-(x*x+y*y)/.93**2)**.62*1.0-.01,pz(math.hypot(x,y))-.004),lambda a:.97,*((150,44) if bite else (72,18)))
     if bite:
         c,br=Vector(bite[0]),bite[1]
         for q in o.data.vertices:
@@ -261,7 +261,7 @@ set_(3)
 X=200; table(X,"mintw"); inst("P4",bake("P4m",grp("x",[mk_plate(),mk_core(),noodles("n",STR)])),(X,0,0)); TI=9.98; sa=mk_sauce("s4",s=2); sa.location=(X,0,0); spread(sa,[(TI,.06),(TI+.20,.62),(TI+.40,.72),(10.60,.74),(10.80,1.0)]); visible(sa,[(TI,B[5])])
 for n_,(t,dx,dy,s) in enumerate(((TI,0,-.05,1.45),(10.60,-.10,-.10,1.2))):
     e,o,l=straw("sw%d"%n_,s); z=dome(0,0)+.16; lk(e,[(t-.32,(X+dx,dy,3.3)),(t,(X+dx,dy,z+.30*s)),(t+.10,(X+dx,dy,z+.05)),(t+.26,(X+dx,dy,z-.05))],"LINEAR"); rk(e,[(t-.32,(.3,.5,0)),(t,(0,.05,.5))]); sk(o,[(t,1),(t+.10,(1.7,1.7,.30)),(t+.26,(2.0,2.0,.05))]); visible(e,[(max(t-.32,B[4]),t+.27)])
-    _,_,l2=straw("sx%d"%n_,s); pr=l2; pr.parent=None; pr.scale=(s,)*3; toss(pr,t+.05,B[5],(X+dx,dy,z+.25),((.9,-1.0)[n_],-1.5,2.6),.05,spin_=(5,4,2)); visible(pr,[(t+.05,B[5])])
+    visible(l,[(max(t-.32,B[4]),t+.05)]); _,_,l2=straw("sx%d"%n_,s); pr=l2; pr.parent=None; pr.scale=(s,)*3; toss(pr,t+.05,B[5],(X+dx,dy,z+.25),((.9,-1.0)[n_],-1.5,2.6),.05,spin_=(5,4,2)); visible(pr,[(t+.05,B[5])])
     jet("js%d"%n_,(X+dx,dy,z+.1),(0,-.2,1.8),2.2,260,.026,t,t+.12,sp(4),life=.55,r0=.15,floor=.05,stretch=1.3,seed=n_,m="sauce"); snd("squish",t+.02,1.3-.2*n_,pitch=.75+.15*n_)
 e,o,l=straw("sy",1.0); e.location=(X+1.05,-1.05,.24); e.rotation_euler=(1.5,0,.7); e,o,l=straw("sz",1.1); e.location=(X-1.45,-.95,.27); e.rotation_euler=(1.5,0,-.8)
 set_(4)
@@ -277,7 +277,7 @@ for i in range(8): t=11.45+.24*i; o=bits("b5%d"%i,34,40+i,r=.60,lift=.12); lk(o,
 set_(5)
 # ========== 6 map ==========
 X=300; box("mt",(X,0,-.16),(30,24,.1),"walnut",0); U=flatmap("DE",(X,0,0),(10.2,50.6,1500),4.4,7.4); U.rise("DEU",13.86,.4,.13,"mapB"); H0=U.pt(8.47,49.49); TM=15.50
-C6=inst("c6",CONE,(0,0,0),0,.34); lk(C6,[(TM-.26,(X+H0.x,H0.y,2.9)),(TM,(X+H0.x,H0.y,.15)),(TM+.07,(X+H0.x,H0.y,.20)),(TM+.14,(X+H0.x,H0.y,.15))],"LINEAR"); rk(C6,[(TM,(0,0,0)),(TM+.10,(0,.16,0)),(TM+.22,(0,-.08,0)),(TM+.34,(0,0,0))]); visible(C6,[(TM-.26,B[7])]); snd("wood",TM,1.0,pitch=.9); U.done(sp(6)); closeset(sp(6))
+C6=inst("c6",CONE,(0,0,0),0,.34); lk(C6,[(TM-.26,(X+H0.x,H0.y,2.9)),(TM,(X+H0.x,H0.y,.15)),(TM+.07,(X+H0.x,H0.y,.20)),(TM+.14,(X+H0.x,H0.y,.15))],"LINEAR"); rk(C6,[(TM,(0,0,0)),(TM+.10,(0,.16,0)),(TM+.22,(0,-.08,0)),(TM+.34,(0,0,0))]); visible(C6,[(TM-.26,B[7])]); snd("wood",TM,1.5,pitch=.9); U.done(sp(6)); closeset(sp(6))
 # ========== 7 the father's ice cream shop ==========
 ICE=[("ic1",(.92,.70,.34)),("ic2",(.85,.25,.28)),("ic3",(.28,.13,.07)),("ic4",(.45,.72,.35)),("ic5",(.92,.60,.15))]
 for n,c in ICE: M2(n,c,.5,26,.4,.02)
@@ -316,7 +316,7 @@ def squeeze(u,pl,L):
     """L=[(t,angle of the upper handle)], the plunger follows"""
     rk(u,[(t,(0,-a,0)) for t,a in L]); lk(pl,[(t,(0,0,.13+.46*math.sin(a)+.02)) for t,a in L])
 def hands(e,u,sl):
-    a=fist("fa",sl,1.0); a.scale=(2.3,)*3; a.parent=e; a.location=(1.30,-.02,.50); a.rotation_euler=(PI/2,.9,-.35); b=fist("fb",sl,1.0); b.scale=(2.3,)*3; b.parent=u; b.location=(1.74,-.02,.06); b.rotation_euler=(PI/2,-.5,-.35)
+    a=fist("fa",sl,1.0); a.scale=(2.3,)*3; a.parent=e; a.location=(1.30,-.02,.64); a.rotation_euler=(PI/2,.9,-.35); b=fist("fb",sl,1.0); b.scale=(2.3,)*3; b.parent=u; b.location=(1.74,-.04,.09); b.rotation_euler=(PI/2,-.5,-.35)
 X=400; table(X,"skyw","tabw",z=0)
 P8,U8,L8=press("P8"); P8.location=(X,0,1.35); squeeze(U8,L8,[(19.85,1.05),(20.9,1.05),(21.30,.55),(21.9,.34),(22.6,.10)]); hands(P8,U8,"yel")
 sb=mk_scoop("vanil",(X,0,3.3),.30); lk(sb,[(20.10,(X,0,3.4)),(20.42,(X,0,1.78)),(20.9,(X,0,1.76)),(21.3,(X,0,1.56))]); sk(sb,[(20.42,1),(20.50,(1.03,1.03,.9)),(20.9,(1.03,1.03,.95)),(21.35,(1.03,1.03,.5))]); visible(sb,[(20.10,21.5)]); snd("squish",20.42,.9); snd("squish",21.25,1.0,pitch=.7)
@@ -391,11 +391,13 @@ snd("drip",28.95,.5,pitch=1.3); snd("drip",29.3,.5,pitch=1.4); snd("drip",29.65,
 set_(13)
 # ========== 14 wanted ice cream, got spaghetti ==========
 X=600; kroom(X,"pinkw"); ktable(X); g=kid("W","blue","hair2"); put(g,0,X,.92,PI); TP=31.30
-mood(g,[(0,TP+.02)],[(TP+.02,60)],[]); look(g,[(30.1,-.30,.0),(30.6,-.36,.06),(31.2,-.34,-.05),(31.5,-.1,0),(31.72,.30,0),(33.0,.34,.05)]); arms(g,[(30.1,(.22,.34,1.08)),(30.5,(.16,.30,1.20)),(31.3,(.16,.30,1.20)),(31.6,(.28,.34,1.06)),(33.0,(.28,.34,1.05))])
+mood(g,[(0,TP+.02)],[(TP+.02,60)],[]); look(g,[(30.1,-.30,.0),(30.6,-.36,.06),(31.2,-.34,-.05),(31.5,-.1,0),(31.72,.30,0),(31.95,.30,.0),(32.2,.24,.26),(32.45,.26,-.26),(32.7,.26,.20),(33.0,.34,-.05)]); arms(g,[(30.1,(.22,.34,1.08)),(30.5,(.16,.30,1.20)),(31.3,(.16,.30,1.20)),(31.6,(.28,.34,1.06)),(32.0,(.28,.34,1.05)),(32.25,(.33,.30,1.16)),(32.55,(.28,.34,1.04)),(33.0,(.30,.33,1.08))])
 BU=empty("BU",(X+.07,1.15,1.70)); parent([ball("bu",(x,.05,z),r,"bubb",(1,.45,1),22) for x,z,r in((0,0,.27),(-.21,-.04,.19),(.21,-.03,.20),(-.12,.15,.19),(.13,.15,.18),(0,-.14,.20))]+[ball("bv",(.17,-.05,-.36),.055,"bubb",seg=14),ball("bw",(.115,-.10,-.455),.033,"bubb",seg=12)],BU); ci=inst("ci",CONE,(0,-.17,-.20),0,.185); ci.parent=BU
 sk(BU,[(30.14,.02),(30.42,1.08),(30.52,1.0),(31.0,1.04),(TP-.06,1.1),(TP+.06,.01)]); rk(ci,[(30.3,(0,-.12,0)),(30.7,(0,.12,0)),(31.1,(0,-.10,0))]); visible(BU,[(30.14,TP+.06)]); snd("bubbles",TP,.6)
 for i in range(9): a=2*PI*i/9; o=ball("bp",(0,0,0),.035,"bubb",seg=10); lk(o,[(TP,(X+.15*math.cos(a),1.0,1.72+.15*math.sin(a))),(TP+.28,(X+.52*math.cos(a),.95,1.72+.50*math.sin(a)))]); sk(o,[(TP,1),(TP+.28,.05)]); visible(o,[(TP,TP+.28)])
 F4=inst("F4",FOOD,(X,.12,.632),.4,.21); lk(F4,[(31.52,(X+1.5,.12,.632)),(31.80,(X-.03,.12,.632)),(31.90,(X,.12,.632))]); visible(F4,[(31.50,B[15])]); snd("china",31.80,1.0); snd("wood_light",31.56,.4)
+for s_t,t in((-1,32.02),(1,32.42)):   # two tears
+    o=ball("t14",(0,0,0),.014,"tear",(1,1,1.5),12); lk(o,[(t,(X+s_t*.036,.92-.105,.74*1.55+.10)),(t+.22,(X+s_t*.040,.92-.115,.74*1.55+.045)),(t+.52,(X+s_t*.046,.92-.14,.66))],"QUAD"); sk(o,[(t,.2),(t+.15,1)]); visible(o,[(t,t+.53)])
 set_(14)
 # ========== 15 never patented ==========
 X=650; box("d1",(X,.4,-.06),(7,4,.12),"walnut",.02); box("d2",(X,3.2,2),(12,.2,9),"lilw",0); PP=empty("PP",(X,0,.045)); TW=33.62
@@ -411,7 +413,7 @@ SM=[bake("SM%d"%i,grp("x",shop(w_,a_))) for i,(w_,a_) in enumerate((("shB","awR"
 n=0
 for j in range(7):
     for s in(-1,1):
-        t=34.48+.155*(n-2) if n>1 else B[16]; y=.2+3.9*j; o=inst("shp%d"%n,SM[(n*2+j)%5],(X+s*2.75,y,0),-s*(PI/2-.55),1.0); n>1 and keys(o,"scale",[(t,(1,1,.01)),(t+.17,(1,1,1.14)),(t+.27,(1,1,.95)),(t+.34,(1,1,1))]); visible(o,[(t,B[17])]); 1<n<12 and snd("wood_heavy" if n<4 else "wood",t+.16,(.9 if n==0 else .6)-.025*n,pitch=.9+.04*(n%5)); n+=1
+        t=34.48+.155*(n-2) if n>1 else B[16]; y=.2+3.9*j; o=inst("shp%d"%n,SM[(n*2+j)%5],(X+s*2.75,y,0),-s*(PI/2-.55),1.0); n>1 and keys(o,"scale",[(t,(1,1,.01)),(t+.17,(1,1,1.14)),(t+.27,(1,1,.95)),(t+.34,(1,1,1))]); visible(o,[(t,B[17])]); 1<n<12 and snd("wood_heavy" if n<4 else "wood",t+.16,(1.5 if n<5 else 1.1)-.03*n,pitch=.9+.04*(n%5)); n+=1
 for i in range(12): inst("tr",RT[i%2],(X+(-1)**i*(7.0+(i%3)),3+3.2*i,0),i,1.15)
 set_(16)
 # ========== 17 looks like dinner, it's dessert ==========
