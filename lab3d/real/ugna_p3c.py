@@ -30,9 +30,9 @@ for i,(x,y,t) in enumerate(((UX-.16,UY+.50,.55),(UX+.12,UY+.30,1.25),(UX-.05,UY+
 mark([2])
 # 3 the lota slips out of his fingers; slowly; the water keeps shining
 P3=Actor(VS[3],ground=.0); h4=empty("H4"); P3.grip("r",h4); P3.curl("l",30); l3,m3=fullota("LOTA3",em=2.6); X3,Y3=PX-.05,PY-.72; TD=32.70-T0; G=1.75; Z3=.50; TL=math.sqrt(2*(Z3-.07)/G)
-each(lambda f,t:(at(h4,f,(X3,Y3+.18,.725)),sit(P3,f,0,2,0))); S.frame_set(mid(3)); p_=bonepos(VS[3],'middle_02_r'); HX3,HY3,HZ3=X3,Y3+.18,.725; X3,Y3,Z3=p_.x+.01,p_.y-.095,p_.z-.222; TL=math.sqrt(2*(Z3-.07)/G); print('HAND3',tuple(p_))
+each(lambda f,t:(at(h4,f,(X3,Y3+.18,.725)),sit(P3,f,0,0,-14))); S.frame_set(mid(3)); p_=bonepos(VS[3],'middle_02_r'); HX3,HY3,HZ3=X3,Y3+.18,.725; X3,Y3,Z3=p_.x+.01,p_.y-.095,p_.z-.222; TL=math.sqrt(2*(Z3-.07)/G); print('HAND3',tuple(p_))
 def fn(f,t):
-    u=max(0,t-TD); k=min(1,u/TL); z=Z3-.5*G*min(u,TL)**2; w=math.sin(t*26)*.004*tr(t,(t0(3),0),(TD-.3,1),(TD,1),(TD+.1,0)); P3.curl("r",tr(t,(TD-.10,60),(TD+.18,14)),f); at(h4,f,(HX3+w,HY3,HZ3+w+.03*tr(t,(TD,0),(TD+.4,1)))); sit(P3,f,0,2,0); at(l3,f,(X3+w-.06*k,Y3+.02-.05*k,z),(-16*k,-58*k**1.3,140+30*k))
+    u=max(0,t-TD); k=min(1,u/TL); z=Z3-.5*G*min(u,TL)**2; w=math.sin(t*26)*.004*tr(t,(t0(3),0),(TD-.3,1),(TD,1),(TD+.1,0)); P3.curl("r",tr(t,(TD-.10,60),(TD+.18,14)),f); at(h4,f,(HX3+w,HY3,HZ3+w+.03*tr(t,(TD,0),(TD+.4,1)))); sit(P3,f,0,0,-14); at(l3,f,(X3+w-.06*k,Y3+.02-.05*k,z),(-16*k,-58*k**1.3,140+30*k))
 each(fn); bunhair(v,VS[3],f=mid(3)); drape(v,VS[3],f=mid(3)); q=random.Random(4); dm_=ball("wd",1,shinem,2); dm_.hide_render=True
 for i in range(280):   # the water leaves the falling lota: slower than the lota, it hangs in the air
     o=bpy.data.objects.new("wdrop",dm_.data); C.objects.link(o); b=TD+q.uniform(.06,TL+.25); zb=Z3-.5*G*min(b-TD,TL)**2; kb=min(1,(b-TD)/TL); p=Vector((X3-.06*kb-.085*kb-.02+q.gauss(0,.022),Y3-.03+q.gauss(0,.03),zb+.20-.07*kb+q.gauss(0,.01))); v_=Vector((-.10-.30*kb+q.gauss(0,.10),q.gauss(-.04,.10),-.25*(b-TD)+q.uniform(.0,.55))); r_=.0016+.0048*q.random()**2.2
@@ -43,5 +43,5 @@ fill((PX+2.2,PY+1.0,1.7),(PX,PY,.8),30,1.4,(1,.92,.80),spans=[2]); fill((X3-1.3,
 camera([(85,5.6,(cx-.50,cy+.78,cz+.05),(cx+.01,cy-.03,cz+.045),(cx-.40,cy+.74,cz-.03),(cx+.01,cy-.03,cz+.005)),
         (60,3.6,(UX-.62,UY+1.15,.30),(UX-.01,UY+.24,.10),(UX-.46,UY+1.02,.24),(UX-.01,UY+.28,.08)),
         (38,4.0,(PX+.10,PY+1.28,1.62),(PX+.20,PY-.95,.42),(PX+.16,PY+1.02,1.58),(PX+.24,PY-1.05,.34)),
-        (38,3.6,(X3-.66,Y3-.86,1.42),(X3+.02,Y3+.03,.56),(X3-.64,Y3-.84,1.24),(X3+.0,Y3+.0,.40))],shake=.003)
+        (46,3.6,(X3-.66,Y3-.86,1.42),(X3+.13,Y3-.06,.56),(X3-.64,Y3-.84,1.24),(X3+.10,Y3-.08,.36))],shake=.003)
 save(list(US.values())+list(VS.values())+[l2,l3,h3,h4],exposure=-.12)

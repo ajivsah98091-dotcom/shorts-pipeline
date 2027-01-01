@@ -25,7 +25,7 @@ def jump(*K):
     for i,k in enumerate(K): a=CUT[i]; b=(CUT+[N/FPS])[i+1]-1/FPS; x,y=(k if isinstance(k,tuple) else (k,k)); o+=[(a,x),(b-.01,y)]
     return o
 shinem=pm("shine",(.6,.85,1),.1,Emission_Color=(.36,.70,1,1),Emission_Strength=1.9); shinem.use_fake_user=True
-gangam=pm("ganga",(.16,.40,.66),.05,Emission_Color=(.16,.50,1,1),Emission_Strength=.17,Specular_IOR_Level=.9); gangam.use_fake_user=True
+gangam=pm("ganga",(.82,.94,1),.03,Transmission_Weight=1.0,IOR=1.333,Emission_Color=(.30,.62,1,1),Emission_Strength=.20); gangam.use_fake_user=True
 def lightat(loc,e,col=(.50,.80,1),size=.05,keys=None):
     l=bpy.data.lights.new("pt","POINT"); l.energy=e; l.color=col; l.shadow_soft_size=size; o=bpy.data.objects.new("pt",l); C.objects.link(o); o.location=loc
     if keys: each(lambda f,t:(setattr(l,"energy",e*tr(t,*keys)),l.keyframe_insert("energy",frame=f)))
