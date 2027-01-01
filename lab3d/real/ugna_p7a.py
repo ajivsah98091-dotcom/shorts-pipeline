@@ -28,10 +28,10 @@ for i in range(64):   # clods that are pushed aside
     a=q.uniform(0,6.28); s=q.uniform(.025,.070); me=bpy.data.meshes.new("clod"); b_=bmesh.new(); bmesh.ops.create_icosphere(b_,subdivisions=3,radius=s)
     for w_ in b_.verts: w_.co*=1+.45*noise.noise(w_.co*22+Vector((i,0,0)))
     b_.to_mesh(me); b_.free(); o=obj("clod",me,soil); r1=q.uniform(.15,.30)+(.10 if s<.04 else 0); ti=R1+q.uniform(0,.5); r0=r1*.35
-    def fn(f,t,o=o,a=a,r0=r0,r1=r1,ti=ti,s=s): k=tr(t,(ti,0),(ti+.9,1)); r=r0+(r1-r0)*k; at(o,f,(GX+r*math.cos(a),GY+r*math.sin(a),gz_-.05+(.05+s*.35)*k+.07*math.sin(math.pi*k)),(200*k*math.cos(a),200*k*math.sin(a),0))
+    def fn(f,t,o=o,a=a,r0=r0,r1=r1,ti=ti,s=s): k=tr(t,(ti,0),(ti+.9,1)); r=r0+(r1-r0)*k; at(o,f,(GX+r*math.cos(a),GY+r*math.sin(a),gz_-.05+(.05+s*.35)*k+.02*math.sin(math.pi*k)),(200*k*math.cos(a),200*k*math.sin(a),0))
     each(fn)
 du=puffmat("dust",(.72,.58,.44),.30); puffs("sd",du,26,lambda t:(GX+.18*math.cos(t*17),GY+.18*math.sin(t*17),gz_+.03),(0,0,.16),1.5,.05,.34,t0=R1,t1=R2,seed=5,spread=.10); lz=lota("LOTA3",br,(GX+.52,GY-.10,fz(GX+.52,GY-.10)+.02)); lz.rotation_euler=(0,0,2.6)
-halo((GX,GY+.55,gz_+.28),1.5,9,keys=((t0(3),.35),(R1,.5),(R2,1.0),(14.0-T0,.9)),rays=.7); lightat((GX,GY+.40,gz_+.35),40,col=(1,.84,.60),size=.15,keys=((t0(3),.4),(R1,.5),(R2,1.0))); lightat((GX,GY,gz_+.02),16,col=(1,.72,.42),size=.1,keys=((t0(3),.6),(R1,1.2),(R2,.3))); fill((GX-1.2,GY-1.6,1.1),(GX,GY,.2),18,.8,(.70,.80,1),spans=[3]); sparks(70,lambda q:(GX+q.gauss(0,.25),GY+q.gauss(0,.25),gz_+.05),R1-.2,13.6-T0,life=1.8,vz=(.2,.5),r=.0022,m=gold,seed=9)
+halo((GX,GY+.55,gz_+.28),1.5,9,keys=((t0(3),.35),(R1,.5),(R2,1.0),(14.0-T0,.9)),rays=.7); lightat((GX,GY+.40,gz_+.35),40,col=(1,.84,.60),size=.15,keys=((t0(3),.4),(R1,.5),(R2,1.0))); lightat((GX,GY,gz_+.02),16,col=(1,.72,.42),size=.1,keys=((t0(3),.6),(R1,1.2),(R2,.3))); fill((GX-1.0,GY-2.2,1.5),(GX,GY,.2),30,2.6,(.70,.80,1),spans=[3]); sparks(70,lambda q:(GX+q.gauss(0,.25),GY+q.gauss(0,.25),gz_+.05),R1-.2,13.6-T0,life=1.8,vz=(.2,.5),r=.0022,m=gold,seed=9)
 mark([3])
 camera([(46,3.2,(QX+.62,QY+1.55,1.42),(QX-.02,QY-.30,1.06),(QX+.50,QY+1.40,1.36),(QX-.02,QY-.32,1.10)),(36,4.0,(MX+1.05,MY-1.15,1.95),(PX-.15,PY-.2,.82),(MX+.90,MY-.95,1.90),(PX-.12,PY-.2,.80)),(30,4.5,(MX+.55,MY+4.6,1.15),(MX,MY,1.25),(MX+.35,MY+3.9,.85),(MX,MY+.3,.75)),(44,3.2,(GX-.55,GY-1.95,.62),(GX+.10,GY+.05,gz_+.10),(GX-.30,GY-1.55,.48),(GX+.10,GY+.05,gz_+.20))],shake=.003)
 save(list(US.values())+list(VS.values())+[a0,b0,a1,b1],exposure=.15)
