@@ -1,0 +1,14 @@
+mm-07-r2 pictures + sound of mm07-final-r3, final.mp4 downloaded complete, looked at two pictures per second, four full-size pictures, motion and sound sheet (2027-01-02)
+result=PASS, QA3D PASS: yes, 1164/1164 pictures, captions matched 1.00
+opening: the vessel tips at once, one single grain rolls out by 1.2 s, ten thousand people behind it, clear without sound: yes
+paper headline from the first picture: yes
+Hindi captions and label spelled as in script.txt, whole letters, inside the picture, on time: yes
+voice in sync: shift 0 ms: yes
+sounds belong to the picture, no music: yes (r2 had a temple bell, a drum and a fire without a picture: taken out in r3; last 3 s only the night)
+nothing pops, vanishes, flickers, floats or freezes: yes (r1: the tear popped up in the air and the sky darkened in steps, fixed in r2)
+no broken or missing objects: yes
+RESPECT: Krishna, Draupadi, Durvasa and the Pandavas only from behind or as hands; last picture Krishna as a figure full of stars; only the pupils have faces: yes
+no copy of a film, series, comic or known painting: yes
+every sentence has a matching picture: yes
+every claim in title, headline, label and caption is in facts.md, CAPTION sentence included, a green leaf lies beside the grain: yes
+look at least as good as mm_01, no shot reused: yes
