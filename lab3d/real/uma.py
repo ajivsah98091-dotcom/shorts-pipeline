@@ -178,11 +178,11 @@ def turban(b,r,f,m,seed=2):
     me=bpy.data.meshes.new("turban"); me.from_pydata(V_,[],F_); o=obj("turban",me,m); s_=ball("turbantop",.108,m); s_.location=t_+ax_*.02; [fixto(x,r,"head") for x in(o,s_)]; return o
 def veil(b,r,f,m,length=.62,open_=.72):
     """cloth of a sari over head and shoulders, open in front"""
-    h0,h1,ax_,bk,sd,c=head_axes(r,f); n=46; K=[(-.9,.02,.0),(-.55,.085,.0),(-.1,.118,.0),(.35,.129,.0),(.85,.160,.012),(1.2,.222,.02),(1.6,.252,.02),(2.2,.275,.02),(3.0,.285,.02),(4.2,.292,.02),(5.6,.30,.0)]; V_=[]; rows=smooth_line([Vector(k) for k in K],4); z0=c+ax_*.125; L_=length+.28
+    h0,h1,ax_,bk,sd,c=head_axes(r,f); n=46; K=[(-.9,.02,.0),(-.55,.085,.0),(-.1,.118,.0),(.35,.129,.0),(.85,.160,.012),(1.2,.218,.02),(1.6,.246,.02),(2.2,.262,.02),(3.0,.266,.02),(4.2,.272,.02),(5.6,.285,.0)]; V_=[]; rows=smooth_line([Vector(k) for k in K],4); z0=c+ax_*.125; L_=length+.28
     for j,(u,rad,_) in enumerate([tuple(p) for p in rows]):
         h=(u+.9)/6.5; z=z0-Vector((0,0,1))*(h**1.05*L_)+ax_*0
         for i in range(n+1):
-            a=-math.pi*open_+2*math.pi*open_*i/n; w=1+.06*math.sin(a*9+u*1.5)*min(1,max(0,u)) ; q9=max(0,min(1,(u-.45)/.6)); sx=1+.35*q9*q9*(3-2*q9); V_.append(z+bk*(math.cos(a)*rad*w+.01)+sd*(math.sin(a)*rad*w*sx)+Vector((0,0,.004*noise.noise(Vector((a*3,u*2,1))))))
+            a=-math.pi*open_+2*math.pi*open_*i/n; fq=min(1,max(0,(u-.2)/1.4)); w=1+(.050*math.sin(a*10+u*.5+2.2*noise.noise(Vector((a*1.3,u*.5,7))))+.075*noise.noise(Vector((a*2.1,u*.45,3))))*fq ; q9=max(0,min(1,(u-.45)/.6)); sx=1+.24*q9*q9*(3-2*q9); V_.append(z+bk*(math.cos(a)*rad*w+.01)+sd*(math.sin(a)*rad*w*sx)+Vector((0,0,.004*noise.noise(Vector((a*3,u*2,1))))))
     F_=[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(len(rows)-1) for i in range(n)]; me=bpy.data.meshes.new("veil"); me.from_pydata([tuple(p) for p in V_],[],F_); o=obj("veil",me,m); so=o.modifiers.new("so","SOLIDIFY"); so.thickness=.004; s_=o.modifiers.new("s","SUBSURF"); s_.levels=1; s_.render_levels=1; fixto(o,r,"spine_03"); return o
 def softsky(c=3.0):
     """the sky picture has its own bright sun: cut it off, so that only our sun throws hard light"""

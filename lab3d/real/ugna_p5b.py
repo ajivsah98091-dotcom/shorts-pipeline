@@ -51,4 +51,4 @@ camera([(46,3.4,(W_.x+D_.x*1.05-.25,W_.y+D_.y*1.05-.35,1.10),(W_.x+RT.x*.92,W_.y
         (28,3.6,(-.34,.85,1.60),(.42,-3.0,1.30),(-.26,.45,1.58),(.46,-3.0,1.32)),
         (44,4.0,(MX-.30,MY-2.9,.95),(MX,MY,1.55),(MX-.20,MY-2.4,1.00),(MX,MY,1.62)),
         (42,3.2,(X5-1.10,Y5-1.20,.62),(X5-.05,Y5,.66),(X5-1.00,Y5-1.10,.46),(X5-.22,Y5-.14,.14))],shake=.003)
-save(list(US.values())+list(WS.values())+list(VS.values())+WO+[hl,hr0],exposure=.10)
+save(list(US.values())+list(WS.values())+list(VS.values())+WO+[hl,hr0],exposure=.22)
