@@ -1,0 +1,14 @@
+Final check of 3d-10-r2, 2027-01-01: 30 pictures, three large ones, cut strip, sound sheet of r1 (same sounds, some louder)
+OK  result=PASS, QA3D PASS (41.5 s, 1080x1920, words matched 0.98)
+OK  opening: one plate of spaghetti, drips and sinks from 0.1 s, flat by 2.3 s, the fork falls; clear without sound
+OK  paper headline from the first frame; Germany tag all the time, the whole story is in Germany
+OK  captions and labels (1969, Mannheim) readable, spelled right, inside the picture, on time
+OK  voice in sync: shift 0 ms, match 0.90
+OK  flagged moment 23.08 s is meant: the press drops into the ice
+OK  18 cuts, each on a new idea
+OK  no broken or unintended objects (r1: heap hovered over the plate, a still of 0.8 s at 32 s, hands below the handles; all repaired in r2)
+OK  no brand, logo or real person: Dario and his father are simple figures, no likeness
+OK  every sentence has a matching picture; map 3 s, cone on Mannheim
+OK  claims in title, headline, labels and caption are in the Drive document; caption says "by most accounts" and names the claim from Neuss
+OK  sound: only real sounds of the picture, no music
+OK  look at least as good as episode 07; last picture = first picture (the plate melts)
