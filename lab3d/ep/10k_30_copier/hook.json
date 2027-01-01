@@ -1,0 +1,60 @@
+{
+ "voiced": true,
+ "object": "a color copier",
+ "claim": "This color copier won't copy money",
+ "belief": "a copier copies everything you put on the glass",
+ "first_picture": "a banknote (own design) lies on the glass of a copier, half of the picture, the light bar comes in",
+ "by_1s": "at 0.3 s the light bar slams against the note, everything turns red and the note jumps up",
+ "until_3s": "the copier pushes the note away two more times, then a shopping list lands on the glass",
+ "headline": "THIS COPIER REFUSES MONEY",
+ "scores": {
+  "known": [
+   2,
+   "everybody knows a copier and a banknote"
+  ],
+  "impossible": [
+   1,
+   "surprising, but the rings were told before (a Short with 1.5M views)"
+  ],
+  "seen": [
+   2,
+   "red light and jumping note at 0.3 s, clear without sound"
+  ],
+  "one": [
+   2,
+   "one note on one copier until 2.5 s"
+  ],
+  "pull": [
+   2,
+   "viewers can check the zeros on their own twenty"
+  ]
+ },
+ "hooks": [
+  [
+   "This color copier won't copy money.",
+   9
+  ]
+ ],
+ "loops": [
+  [
+   "How does a copier know what money is?",
+   "it hunts for five tiny rings"
+  ],
+  [
+   "Where are the rings?",
+   "the zeros of the little yellow twenties"
+  ],
+  [
+   "Who told us?",
+   "a scientist who tested a copier in 2002"
+  ],
+  [
+   "Is it the money or just the rings?",
+   "a page with only rings is refused too"
+  ]
+ ],
+ "turn": "a page with no face and no number is refused too",
+ "last_line": "It was only afraid of five little zeros.",
+ "share": "somebody turns over a twenty, finds the rings and shows a friend",
+ "engine": "RIDDLE"
+}
