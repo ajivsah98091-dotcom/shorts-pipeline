@@ -156,9 +156,17 @@ def fitsash(T_,rb,s=1,w_=.15):
     for _ in range(3):   # calm it
         R_=[[[p[0],(p[1]*2+R_[max(0,j-1)][k][1]+R_[min(28,j+1)][k][1]+L[max(0,k-1)][1]+L[min(12,k+1)][1])/6,p[2]] for k,p in enumerate(L)] for j,L in enumerate(R_)]
     return strip_mesh("sh",[[(p[0],p[1]+s*(.019+.005*math.sin((k/12-.5)*22+j*.25)),p[2]) for k,p in enumerate(L)] for j,L in enumerate(R_)],rb,.005)
+def beard3(H,i):
+    """three beards that leave the mouth free: 0 short, 1 long, 2 white"""
+    m=("jata","jata","beardG")[i]; P=[ball("be",(0,.056,-.014),.060,m,(1.12,.78,(.85,1.0,1.0)[i]),20)]+[ball("bs",(s*.072,.040,.030),.030,m,(.60,1,1.7),14) for s in(-1,1)]+[rope("mu",[(s*.004,.113,.063),(s*.024,.109,.064),(s*.046,.092,.050),(s*.058,.078,.030)],.0085,.004,m) for s in(-1,1)]
+    if i: P.append(ball("bl",(0,.070,-.075 if i==1 else -.065),.040,m,(1,.7,1.9 if i==1 else 1.5),18))
+    parent(P,H)
 def hermit(name,sk,rb,beard=None,walk_=False,big=.62):
     """a hermit for near pictures: organic back and arms, bare belly g["bel"] that can grow, robe, head with topknot; walk_=True has short robe and legs with knees (hipL, knL ..). Arms: arms(g,..,b=big)"""
-    g=muscles(name,sk,big,"bowm",("flat","flat")); e=g["root"]; H=g["head"]; H.location=(0,0,1.550); parent(topknot("jata",beard,False,sk),H); d,h=dhoti(rb,.225 if walk_ else .250,.46 if walk_ else .10,1.0,.045 if walk_ else .05,19); P=[d,strip_mesh("hm",h,"rbC" if rb!="rbC" else "rbB",.004)]; P.append(fitsash(g["torso"],rb,-1 if walk_ else 1)); B=ball("bel",(0,.03,1.06),.165,sk,(1.02,.86,1.05),40); parent(P+[B],e); g["bel"]=B
+    g=muscles(name,sk,big,"bowm",("flat","flat")); e=g["root"]; H=g["head"]; H.location=(0,0,1.550); parent(topknot("jata",beard,False,sk),H); d,h=dhoti(rb,.225 if walk_ else .250,.46 if walk_ else .10,1.0,.045 if walk_ else .05,19); P=[d,strip_mesh("hm",h,"rbC" if rb!="rbC" else "rbB",.004)]; 
+    for v in g["torso"].data.vertices:   # flat chest of a thin man
+        if v.co.z>1.16 and v.co.y>.095: v.co.y=.095+(v.co.y-.095)*.22
+    P.append(fitsash(g["torso"],rb,-1 if walk_ else 1)); B=ball("bel",(0,.03,1.06),.165,sk,(1.02,.86,1.05),40); parent(P+[B],e); g["bel"]=B
     if walk_:
         f=figure(name+"f",sk,sk,"none_",shoe=sk); reskin(f["root"],sk)
         for k in("hipL","hipR"): f[k].parent=e; g[k]=f[k]

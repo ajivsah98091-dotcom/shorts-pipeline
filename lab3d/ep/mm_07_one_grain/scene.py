@@ -202,9 +202,9 @@ if on("F"):
         for k in range(int(KR*FPS),int(R2*FPS)+2,4): t=k/24; kf(fe,t,rotation_euler=(r0[0]+.05*math.sin(t*3.1),r0[1]+.07*math.sin(t*2.6+1),r0[2]))
     kf(V,SI,location=(0,0,PZ),rotation_euler=(0,0,0))
     # TE: a tear falls into the empty vessel, then she turns it: nothing
-    TR=ball("tear",(0,0,0),.016,"tearM",(1,1,1.9),16); TR.data.materials[0]=M["tearM"]; bz=PZ+.024
-    for k in range(0,12): t=30.06+k/24; d=k/24; kf(TR,t,location=(.03,-.02,max(bz+.01,PZ+.95-4.9*d*d)))
-    visible(TR,[(30.06,30.50)]); tb_=30.06+math.sqrt(.926/4.9); sp=jet("ts",(.03,-.02,bz),(0,0,.55),.40,70,.006,tb_,tb_+.05,[(tb_,tb_+.6)],life=.5,r0=.01,floor=bz-.01,stretch=1.2,m="tearM")
+    TR=ball("tear",(0,0,0),.0105,"tearM",(1,1,1.7),16); TR.data.materials[0]=M["tearM"]; bz=PZ+.024
+    for k in range(0,16): t=29.96+k/24; d=k/24+.04; kf(TR,t,location=(.03,-.02,max(bz+.01,PZ+1.72-4.9*d*d)))
+    lin(TR); visible(TR,[(29.96,30.48)]); tb_=29.96-.04+math.sqrt(1.69/4.9); sp=jet("ts",(.03,-.02,bz),(0,0,.55),.40,70,.006,tb_,tb_+.05,[(tb_,tb_+.6)],life=.5,r0=.01,floor=bz-.01,stretch=1.2,m="tearM")
     for i in range(3): o=curve("tr",[(math.cos(a),math.sin(a),0) for a in[2*PI*k/48 for k in range(48)]],.035,"tearM",True); o.location=(.03,-.02,bz+.004); t0=tb_+.10*i; kf(o,t0,scale=(.005,)*3); kf(o,t0+.55,scale=(.15,.15,.03)); visible(o,[(t0,t0+.5)])
     pu=ball("tp",(.03,-.02,bz),.055,"wetM",(1,1,.07),20); kf(pu,tb_,scale=(.2,.2,1)); kf(pu,tb_+.15,scale=(1,1,1)); visible(pu,[(tb_,BR)]); snd("drip",tb_,1.5,pitch=.75)
     TV=31.18
@@ -298,7 +298,7 @@ if on("R"):
     # BE: three of them, the bellies grow
     BEL=[]
     for i,(x,y,sk,rb,bd,w_) in enumerate(((-.50,2.35,"skD1","rbA",None,1.0),(.10,2.05,"skD0","rbB","jata",1.2),(.66,2.55,"skD2","rbC",None,1.05))):
-        g=hermit("hb%d"%i,sk,rb,bd); e=g["root"]; EY=eyes(g); EB=[curve("eb",[(s*(.016+.048*k/6),.106-.014*(k/6),.146+.012*math.sin(PI*k/6)+.014*(1-k/6)) for k in range(7)],.0052,"jata") for s in(-1,1)]; parent(EB,g["head"]); mo=ball("mo",(0,.104,.040),.013,"ink",(1,.4,.8),14); mo.parent=g["head"]; nz=ball("nz",(0,.110,.088),.019,sk,(.9,1,1.15),12); nz.parent=g["head"]
+        g=hermit("hb%d"%i,sk,rb,bd); e=g["root"]; EY=eyes(g); EB=[curve("eb",[(s*(.016+.048*k/6),.106-.014*(k/6),.146+.012*math.sin(PI*k/6)+.014*(1-k/6)) for k in range(7)],.0052,"jata") for s in(-1,1)]; parent(EB,g["head"]); beard3(g["head"],i); mo=ball("mo",(0,.108,.036),.013,"ink",(1,.4,.8),14); mo.parent=g["head"]; nz=ball("nz",(0,.110,.088),.019,sk,(.9,1,1.15),12); nz.parent=g["head"]
         B=g["bel"]
         t0=40.35+.16*i; GZ=gr(y)
         for t,sx,sy_ in((BE,.90,.72),(t0,.90,.72),(t0+.55,1.28,1.72*w_**.3),(t0+.70,1.22,1.60*w_**.3),(t0+.85,1.27,1.68*w_**.3),(GO,1.27,1.68*w_**.3)): kf(B,t,scale=(sx,sy_,1.02+.16*(sx-.9)),location=(0,.03+.045*(sy_-.72),1.06))
@@ -310,7 +310,7 @@ if on("R"):
         rk(g["head"],[(BE,(0,0,.25*(1-i))),(t0,(0,0,.2*(1-i))),(t0+.25,(.34,0,0)),(t0+.75,(.30,0,0)),(t0+1.0,(-.02,.05,(-.5,0,.5)[i])),(41.9,(-.02,-.05,(-.55,.1,.55)[i])),(GO,(.0,.05,(-.3,-.15,.3)[i]))]+([] if i!=1 else []))
         kf(mo,BE,scale=(.7,1,.35)); kf(mo,t0,scale=(.7,1,.35)); kf(mo,t0+.18,scale=(1.1,1,1.35)); kf(mo,GO,scale=(.9,1,.9)); kf(e,BE,location=(X+x,y,GZ),rotation_euler=(0,0,PI+(.12,0,-.12)[i])); 
         for k_ in range(0,66,6): t=BE+k_/24; kf(e,t,location=(X+x,y,GZ),rotation_euler=(-.05*ss((t-t0)/.5)+.012*math.sin(3*t+i),.02*math.sin(2.1*t+i),PI+(.16,0,-.16)[i]))
-        visible(e,[(BE,GO)]); snd("squish",t0+.1,.55,pitch=.7); snd("fist",t0+.28,.35,pitch=1.3)
+        visible(e,[(BE,GO)]); snd("squish",t0+.1,.55,pitch=.7); None
     # the leaf bowl with food that nobody wants floats away
     LB=empty("LB"); a=inst("lb",leafplate(.17,60),(0,0,0),0); b=inst("lh",heap(.10,.06,240,.022,20),(0,0,.022)); a.parent=b.parent=LB; [kf(LB,BE+k/24,location=(X+.12-.34*ss((k/24-.9)/1.7),1.52-.18*ss((k/24-.9)/1.7),.035+.012*math.sin(k/5)),rotation_euler=(.05*math.sin(k/7),.05*math.cos(k/6),.5*k/24)) for k in range(0,66,3)]; visible(LB,[(BE,GO)]); snd("wave",41.3,.35)
     # GO: on tiptoe back into the forest
@@ -341,8 +341,8 @@ def disc(x,y,z,r,spans,m="sunD"): o=ball("SUND",(x,y,z),r,m,seg=48); o.visible_s
 disc(900,620,62,46,EVE)
 MO=(1,.66,.36); MF=(.95,.74,.42); MD=(.16,.19,.26); ME=(.55,.20,.16)
 DAY=((1.0,.68,.34),(.20,.46,.80),1.0); FO=((1.0,.70,.34),(.30,.54,.62),.75); DK=((.20,.24,.33),(.05,.07,.13),.60); EV=((1.0,.34,.13),(.045,.045,.20),.85); RD=((1.0,.72,.38),(.20,.48,.76),1.0)
-SK=[(0,*DAY),(FC,*FO),(CR,*DAY),(CU,*FO)]+[(18.3+.1*i,*[tuple(a+(b-a)*ss(i/7) for a,b in zip(FO[j],DK[j])) for j in(0,1)],FO[2]+(DK[2]-FO[2])*ss(i/7)) for i in range(8)]+[(RV,*RD),(TA,*FO),(R2,*RD),(L1,*EV)]; sky(SK)
-mist([(0,(1,.64,.32),.0085),(FC,(.92,.66,.33),.013),(CR,(1,.64,.32),.0085),(CU,(.92,.66,.33),.013)]+[(18.3+.1*i,tuple(a+(b-a)*ss(i/7) for a,b in zip((.92,.66,.33),(.10,.13,.19))),.013) for i in range(8)]+[(RV,(1,.70,.38),.010),(TA,(.92,.66,.33),.013),(R2,(1,.70,.38),.010),(GO,(.80,.58,.30),.014),(L1,(.62,.20,.12),.010)],skip=("sunD","cos","dhG","ringM","World"))
+SK=[(0,*DAY),(FC,*FO),(CR,*DAY),(CU,*FO)]+[(18.3+i/24,*[tuple(a+(b-a)*ss(i/17) for a,b in zip(FO[j],DK[j])) for j in(0,1)],FO[2]+(DK[2]-FO[2])*ss(i/17)) for i in range(18)]+[(RV,*RD),(TA,*FO),(R2,*RD),(L1,*EV)]; sky(SK)
+mist([(0,(1,.64,.32),.0085),(FC,(.92,.66,.33),.013),(CR,(1,.64,.32),.0085),(CU,(.92,.66,.33),.013)]+[(18.3+i/24,tuple(a+(b-a)*ss(i/17) for a,b in zip((.92,.66,.33),(.10,.13,.19))),.013) for i in range(18)]+[(RV,(1,.70,.38),.010),(TA,(.92,.66,.33),.013),(R2,(1,.70,.38),.010),(GO,(.80,.58,.30),.014),(L1,(.62,.20,.12),.010)],skip=("sunD","cos","dhG","ringM","World"))
 A=lambda x,*p:[(x+a,b,z) for a,b,z in p]
 SH_=[(HK,*A(300,(.06,-1.88,.84),(.0,.20,.30),(.03,-1.55,.62),(.03,.10,.36))),
  (GR,*A(300,(.10,-1.20,.32),(.07,-.62,.045),(.06,-1.08,.24),(.07,-.62,.055))),
