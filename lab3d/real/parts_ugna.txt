@@ -1,0 +1,9 @@
+# How the parts of long_mm_02 are put together (write the line into jobs/long-mm-02-p<N>-r<K>.sh when all its clips are in the releases). Pictures must add up.
+# p4 = 920
+export JOB=long-mm-02-p4-r1; bash "$REPO/lab3d/real/part.sh" long_mm_02_p4 "face:poet_light:37:1180,560,1560:1160,545,1300:dust=70" clip:ugna-p2a-c1:27:296:memory clip:ugna-p2a-c1:25:323:memory clip:ugna-p4a-c2:317 clip:ugna-p4b-c1:122 "face:poet_dusk:67:1080,540,1420:1070,520,1260:dust=40:warm=.9" clip:ugna-p4b-c1:325:123
+# p5 = 1120
+export JOB=long-mm-02-p5-r1; bash "$REPO/lab3d/real/part.sh" long_mm_02_p5 clip:ugna-p5a-c1:139 "face:wife_1:50:920,580,1760:900,540,1440:dust=20:flick=.07" "face:wife_1:37:860,470,980:850,450,860:dust=20:flick=.10" clip:ugna-p5a-c1:188:140 "face:poet_dusk:52:1180,560,1700:1160,550,1600:flick=.08:dust=30" clip:ugna-p5b-c1:244 "face:poet_dusk:54:1080,600,1060:1080,610,880:flick=.12:dust=30:gain=1.1" clip:ugna-p5b-c1:141:245 "face:wife_1:43:820,480,1240:835,470,1160:flick=.05:dust=30:warm=.85:gain=.9" clip:ugna-p5c-c1:172
+# p6 = 863
+export JOB=long-mm-02-p6-r1; bash "$REPO/lab3d/real/part.sh" long_mm_02_p6 clip:ugna-p6a-c1:197 "face:poet_1:48:1120,560,1420:1090,540,1280:dust=110:gain=.95" clip:ugna-p6b-c1:127 "face:poet_night:46:1090,700,760:1080,710,680:flick=.06:gain=1.25:dust=10" clip:ugna-p6b-c1:128:128 clip:ugna-p6c-c1:317
+# p7 = 978 (ugna-p1c-c1: look for the best 70 pictures with the two rotis and the lota, all in one shot)
+export JOB=long-mm-02-p7-r1; bash "$REPO/lab3d/real/part.sh" long_mm_02_p7 "face:poet_light:49:1080,470,1000:1075,455,880:dust=60" clip:ugna-p7a-c1:288 clip:ugna-p7b-c1:313 clip:ugna-p1c-c1:70:2:memory clip:ugna-p7c-c1:258
