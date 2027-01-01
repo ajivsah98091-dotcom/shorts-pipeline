@@ -1,5 +1,5 @@
 {
- "voiced": false,
+ "voiced": true,
  "engine": "RIDDLE",
  "object": "a color copier with a banknote on the glass",
  "claim": "the copier refuses to copy money",
