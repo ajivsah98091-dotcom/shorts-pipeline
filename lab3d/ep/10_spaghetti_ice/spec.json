@@ -1,0 +1,103 @@
+{
+"title": "The Spaghetti That Melts 🍝🇩🇪",
+"hot": [
+"spaghetti",
+"melt",
+"noodles",
+"tomato",
+"cheese",
+"none",
+"pasta",
+"vanilla",
+"strawberry",
+"white",
+"chocolate",
+"mannheim",
+"seventeen",
+"press",
+"ice",
+"cold",
+"perfect",
+"cry",
+"plate",
+"patented",
+"copied",
+"germany",
+"dessert",
+"fools"
+],
+"head": [
+"THIS SPAGHETTI",
+"MELTS"
+],
+"head_end": 2.35,
+"where": [
+[
+0,
+"de"
+]
+],
+"labels": [
+[
+"YR",
+"1969",
+13.9,
+15.35,
+1
+],
+[
+"MA",
+"Mannheim",
+15.62,
+16.5,
+1
+]
+],
+"beds": [
+[
+0,
+"room",
+0.8
+],
+[
+13.5417,
+"room",
+0.5
+],
+[
+16.5833,
+"street_quiet",
+0.8
+],
+[
+19.8333,
+"room",
+0.8
+],
+[
+22.8333,
+"fridge",
+0.9
+],
+[
+24.4167,
+"room",
+0.8
+],
+[
+34.4167,
+"street_quiet",
+0.8
+],
+[
+37.2083,
+"room",
+0.8
+]
+],
+"sfx": [],
+"fit": {
+"map": "yes: map3d 13.54-16.58, Germany rises, an ice cream cone lands on Mannheim = the place where it was invented",
+"speaker": "no: nobody is quoted in the script, the plate and the children carry every sentence"
+}
+}

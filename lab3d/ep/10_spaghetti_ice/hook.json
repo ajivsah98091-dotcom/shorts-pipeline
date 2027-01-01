@@ -1,0 +1,64 @@
+{
+ "voiced": true,
+ "object": "a plate of spaghetti",
+ "claim": "This plate of spaghetti melts",
+ "belief": "spaghetti is hot pasta and cannot melt",
+ "first_picture": "a big plate of spaghetti with red sauce and cheese, close, a fork stands in it",
+ "by_1s": "cream drips over the rim of the plate and the heap is sinking",
+ "until_3s": "the whole heap is flat, the fork has fallen over, white puddles on the table",
+ "headline": "THIS SPAGHETTI MELTS",
+ "scores": {
+  "known": [
+   2,
+   "everybody has eaten a plate of spaghetti"
+  ],
+  "impossible": [
+   2,
+   "noodles do not melt like ice cream"
+  ],
+  "seen": [
+   2,
+   "the heap sinks and drips from 0.1 s on, clear without sound"
+  ],
+  "one": [
+   2,
+   "one plate, one shot until 2.9 s"
+  ],
+  "pull": [
+   2,
+   "you want to send it to children and to people who love Italian food"
+  ]
+ },
+ "hooks": [
+  [
+   "This plate of spaghetti is about to melt.",
+   10
+  ]
+ ],
+ "engine": "RIDDLE",
+ "loops": [
+  [
+   "Why does it melt?",
+   "none of it is pasta: vanilla ice cream, strawberry, white chocolate"
+  ],
+  [
+   "Who makes such a thing?",
+   "Dario, seventeen, the son of an ice cream maker in Mannheim"
+  ],
+  [
+   "How do you get noodles out of ice cream?",
+   "with a noodle press, and only when the press is ice cold"
+  ],
+  [
+   "Did the children love it?",
+   "no, some of them cried"
+  ],
+  [
+   "Why is it everywhere in Germany?",
+   "he never patented it, so everybody copied it"
+  ]
+ ],
+ "turn": "the children cry, because they wanted ice cream and got spaghetti",
+ "last_line": "And it still fools people.",
+ "share": "A parent sends this to another parent, because the children would be fooled too"
+}
