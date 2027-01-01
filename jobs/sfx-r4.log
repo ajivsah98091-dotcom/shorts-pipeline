@@ -1,0 +1,57 @@
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: python3 -m pip install --upgrade pip
+== train_pass - a train passing by on rails
+== train_horn - a train horn blowing
+== ship_horn - a deep ship horn
+== train_inside - inside a moving train, rails clattering
+== train_station - a busy train station hall with people
+== cash_drawer - an old cash register opening with a bell
+== keys - a bunch of keys jingling
+== switch - a light switch clicking
+== stamp - a rubber stamp hitting paper on a desk
+== bottle_open - a bottle being opened with a fizz
+== glasses_clink - two drinking glasses clinking together
+== cart - a metal shopping cart rattling
+== paper_tear - paper being torn
+== suitcase_drop - a heavy bag dropped on the floor
+== wood_crack - a piece of wood cracking and breaking
+== temple_bell - a temple bell ringing
+== conch - a conch shell horn being blown
+(earshot: downloading the listening model laion/larger_clap_general@16c8cc3 (about 776 MB, once) into /home/runner/.cache/earshot/hf; `earshot doctor --fetch` downloads the models ahead of time)
+   LIMIT reached, retry after: 8940 {'x-ratelimit-limit-anon_burst': '100/min', 'x-ratelimit-available-anon_burst': '99', 'x-ratelimit-limit-anon_sustained': '1000/day', 'x-ratelimit-available-anon_sustained': '981', 'x-ratelimit-limit-anon_search': '10/day', 'x-ratelimit-available-anon_search': '0'}
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files: 100%|██████████| 8/8 [00:03<00:00,  2.02it/s]Fetching 8 files: 100%|██████████| 8/8 [00:03<00:00,  2.02it/s]
+== office - an office with people typing and talking quietly
+== restaurant - a busy restaurant with voices and cutlery
+== supermarket - inside a supermarket with checkout beeps
+== market - a crowded outdoor market with voices
+== cheer - a crowd cheering
+== printing_press - a printing press running
+== washing_machine - a washing machine running
+
+NEW SOUNDS
+train_pass       HAVE IT    fit +4.8 real 1.00  Train passing at high speed
+train_horn       HAVE IT    fit +5.4 real 1.00  Train horn
+ship_horn        HAVE IT    fit +4.5 real 1.00  powerfull horn
+train_inside     HAVE IT    fit +5.8 real 1.00  Steam Train In Motion 2 (from inside).wav
+train_station    HAVE IT    fit +5.3 real 1.00  Victoria Train Station Announcement and Ambience
+cash_drawer      HAVE IT    fit +4.8 real 1.00  Cash Register.wav
+keys             HAVE IT    fit +5.2 real 1.00  Keys Jingling 2_3
+switch           HAVE IT    fit +3.1 real 1.00  Light switch
+stamp            HAVE IT    fit +2.4 real 1.00  Thump.mp3
+bottle_open      HAVE IT    fit +2.9 real 1.00  Glass bottle open.wav
+glasses_clink    HAVE IT    fit +4.5 real 1.00  Cocktail Sounds.wav
+cart             HAVE IT    fit +3.9 real 1.00  Shopping Cart Return.flac
+paper_tear       HAVE IT    fit +4.8 real 1.00  Paper Tear
+suitcase_drop    HAVE IT    fit +3.5 real 1.00  suitcase-down-2.aif
+wood_crack       HAVE IT    fit +4.7 real 1.00  SFX_wood_crack_small.wav
+temple_bell      HAVE IT    fit +3.5 real 1.00  Bb003.wav
+conch            MADE       fit +4.1 real 0.94  earshot
+office           NOTHING    fit +1.8 real 0.80  best recording z -9.0
+restaurant       MADE       fit +5.0 real 0.71  earshot
+supermarket      NOTHING    fit -0.7 real 0.94  best recording z -9.0
+market           MADE       fit +4.1 real 0.71  earshot
+cheer            MADE       fit +2.0 real 0.99  earshot
+printing_press   NOTHING    fit +1.1 real 0.74  best recording z -9.0
+washing_machine  MADE       fit +3.8 real 0.83  earshot
