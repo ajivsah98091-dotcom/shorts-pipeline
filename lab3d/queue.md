@@ -16,7 +16,7 @@
 03 SCHEDULED slot=2026-12-30 job=3d-03-r2 post=633cae41-2390-48f1-95eb-2be3ad14e7ef ep=50 title="The Dollar Is Named After a Valley" url="https://www.youtube.com/watch?v=Bzs9CUUgVuQ" meta=491871646
 04 SCHEDULED slot=2026-12-31 job=3d-04-r2 post=5be060a0-e33d-4a97-b472-37e45baafd67 ep=51 title="German Chocolate Cake Isn't German" url="https://www.youtube.com/watch?v=OfCE0obfgMM" meta=493910195
 45 SCHEDULED slot=2027-01-01 job=3d-45-r2 post=82c12725-d392-49cc-8892-0d82a4f7cd69 ep=52 title="The Sidewalk That Melts Snow" url="https://www.youtube.com/watch?v=mjKWd3hzpew" meta=496018425
-10 RENDERED run=2027-01-01T0945 slot=2027-01-02 start=2027-01-01T10:45 seen=2027-01-01T11:42 job=3d-10-r1
+10 RENDERING run=2027-01-01T0945 slot=2027-01-02 start=2027-01-01T10:45 seen=2027-01-01T11:45 job=3d-10-r2
 38 open
 02 open
 39 open
