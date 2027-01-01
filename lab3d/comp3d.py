@@ -87,7 +87,7 @@ def overlay(im,t):
     if HEAD and t<HE+.3:
         o=max(0,(t-HE)/.3)**2
         for i,l in enumerate(HEAD): q=paper(l,HS,CREAM if i==0 else GOLD,(-1.6,1.2)[i%2]); put(im,q,sp.get("head_x",W/2)+(-1 if i==0 else 1)*o*(1600 if WIDE else 1150),sp.get("head_y",130 if WIDE else 384)+i*HS*1.28)
-lf=font("Bold",42); CY=sp.get("caption_y",950 if WIDE else 1430)
+lf=font("Bold",42); CY=sp.get("caption_y",950 if WIDE else 1430); CYA=sp.get("caption_y_at",[])   # [[from s, to s, y],...]: captions elsewhere for a moment, e.g. when they would hide a speaking mouth
 ONLY=[int(x) for x in os.environ.get("STILLS","").split(",") if x]   # STILLS=1,40,90 python comp3d.py ep frames outfolder  -> only these pictures
 ff=None if ONLY else subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(fps),"-i","-","-vf","unsharp=5:5:0.5","-c:v","libx264","-crf","17","-preset","medium","-pix_fmt","yuv420p","v.mp4"],stdin=subprocess.PIPE)
 miss=[f for f in ONLY or range(1,N+1) if not os.path.exists(f"{FD}/f_{f:04d}.jpg")]
@@ -98,21 +98,21 @@ for f in ONLY or range(1,N+1):
         if a<=t<b:
             p=pop((t-a)/.25)*pop((b-t)/.18); x,y,z=an[k][f-1]
             if z<0: continue
-            q=paper(tx,58 if HI else 40,PC[country(t)[0]] if h else CREAM,(1.6,-1.4)[len(tx)%2]); x=max(50+q.width/2,min(W-120-q.width/2,x*W+q.width/2-34)); y=max(70 if WIDE else 300,min(CY-(110 if WIDE else 170),y*H))
+            q=paper(tx,sp.get("label_size",58 if HI else 40),PC[country(t)[0]] if h else CREAM,(1.6,-1.4)[len(tx)%2]); x=max(50+q.width/2,min(W-120-q.width/2,x*W+q.width/2-34)); y=max(70 if WIDE else 300,min(CY-(110 if WIDE else 170),y*H))
             for u in ([] if country(t)[0]=="both" else used):   # side by side: the two labels stand next to each other
                 if abs(u-y)<92: y=u+92
             used.append(y); put(im,q,x,y,p)
     overlay(im,t)
     for a,b,tx in caps:
         if a<=t<b:
-            z=[.88,.97,1.0][min(2,int((t-a)*fps))]; q=capimg(tx,z); im.paste(q,((W-q.width)//2,CY-115),q)
+            z=[.88,.97,1.0][min(2,int((t-a)*fps))]; q=capimg(tx,z); im.paste(q,((W-q.width)//2,next((y for u,v,y in CYA if u<=a<v),CY)-115),q)
     if ONLY: im.save(f"{OUT}/c_{f:04d}.jpg",quality=90); continue
     ff.stdin.write(im.tobytes())
 if ONLY: sys.exit(0)
 ff.stdin.close(); assert ff.wait()==0
 # --- sound: the voice and the real sounds of the picture, no music (Ajiv, 2026-12-26). See sound3d.py
 import sound3d
-dur=N/fps; EV,GAPS=sound3d.mix(E,dur,"sound.wav",A.get("sounds",[]))
+dur=N/fps; EV,GAPS=sound3d.mix(E,dur,"sound.wav",[[x[0],x[1],x[2]*sp.get("snd_gain",{}).get(x[0],1),*x[3:]] for x in A.get("sounds",[])])   # spec.json "snd_gain":{"step_stone":2} = this sound louder everywhere, without a new render
 subprocess.check_call(["ffmpeg","-y","-v","error","-i","v.mp4","-i","sound.wav","-map","0:v","-map","1:a","-t",f"{dur:.2f}","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",OUT])
 sound3d.sheet(E,EV,OUT,dur,"sound.jpg")
 # --- checks

@@ -51,15 +51,22 @@
  "labels": [
   [
    "ADR",
-   "Alt-Nied 19 · Frankfurt-Nied",
+   "Alt-Nied 19, Frankfurt",
    41.1,
    44.3,
    1
   ],
   [
    "ZEI",
-   "Mo–Sa 10–23 Uhr · So 10–22 Uhr",
+   "Mo–Sa 10–23 Uhr",
    42.2,
+   44.3,
+   0
+  ],
+  [
+   "ZEI",
+   "So 10–22 Uhr",
+   42.5,
    44.3,
    0
   ]
@@ -111,5 +118,17 @@
  "fit": {
   "map": "no: the tram sign, the river and the address already say where, a map would stop the story",
   "speaker": "no: cup and seller speak themselves as own cartoon characters with lip sync, a realistic person would break the look"
+ },
+ "label_size": 66,
+ "caption_y_at": [
+  [
+   15.1,
+   18.84,
+   1610
+  ]
+ ],
+ "snd_gain": {
+  "step_stone": 2.3,
+  "thud_soft": 1.6
  }
 }
