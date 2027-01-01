@@ -79,3 +79,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2027-01-01T14:42Z 10K 3D: started
 2027-01-01T16:59Z 10K 3D: 10k-20-r1 UNKNOWN: two slow render machines hit the 60-minute limit (1151 of 1287 pictures); scene made a third cheaper (no light tree, glowing tickets are not lamps), started again as r2
 2027-01-01T17:51Z 10K 3D: scheduled #44 for 2027-01-02 18:30 (slot=2027-01-02 18:30; job=10k-20-r2; post=498082020; minutes=189; attempts=10k-20-r1,10k-20-r2; fails=0; unknown=1; stills=6; issue=render too slow: thousands of glowing tickets counted as lamps, two machines hit the 60-minute limit; switched off lamp sampling and the light tree, a third faster with the same look)
+2027-01-01T19:11Z MM 3D: started
