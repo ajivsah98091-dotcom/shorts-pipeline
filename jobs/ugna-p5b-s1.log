@@ -1,0 +1,53 @@
+TEX rough_linen
+TEX clay_plaster
+TEX clay_plaster
+TEX old_planks_02
+TEX thatch_roof_angled
+TEX clay_floor_001
+TEX rusty_metal_04
+TEX rough_linen
+TEX cotton_jersey
+SKY qwantani_puresky
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+SKIN shared UGNA.body
+WRAP dhoti 1331
+SKIN middleage_lightskinned_female_diffuse.png
+SKIN shared SUSH.body
+SKIN shared SUSH.body
+SKIN shared SUSH.body
+SKIN shared SUSH.body
+SKIN shared SUSH.body
+SKIN shared SUSH.body
+WRAP blouse 1614
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+WRAP pdhoti 1440
+WRAP pshawl 1126
+TEX bark_brown_02
+JATA (0.32, -3.54, 1.78)
+JATA (0.29, -3.5, 1.78)
+JATA (0.2, -4.61, 1.8)
+SAVED objects 1042 MB 116
+FRAME 20 16.5
+FRAME 70 14.3
+FRAME 100 25.1
+FRAME 140 24.4
+FRAME 170 23.3
+FRAME 225 24.0
+FRAME 255 33.3
+FRAME 285 31.2
+FRAME 310 31.6
+FRAME 330 30.4
+FRAME 350 32.0
+FRAME 366 31.9
+FRAME 380 32.3
