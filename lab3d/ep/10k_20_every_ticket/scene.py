@@ -553,6 +553,11 @@ CAMS=[
 visible(AST,PRINT)
 for o in S.objects:
     if o.type=="FONT": o.data.space_character=1.07
+for n_,m in M.items():   # weakly glowing things are not lamps: many times less work for the renderer
+    try:
+        m.cycles.emission_sampling="NONE"
+    except AttributeError: pass
+S.cycles.use_light_tree=False   # three to five lamps per shot: the plain way is a quarter faster
 shots([(C_[i],*c) for i,c in enumerate(CAMS)],END)
 cam.dof.aperture_fstop=8; cam.clip_end=300
 cut_holds(C_[1:-1])

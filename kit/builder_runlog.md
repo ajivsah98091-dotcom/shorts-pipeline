@@ -77,3 +77,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2027-01-01T09:45Z 3D daily: started
 2027-01-01T11:20Z 3D daily: scheduled #53 for 2027-01-02 18:30 (slot=2027-01-02 18:30; job=3d-10-r2; post=32a486cf-9fac-415a-b631-08b169d44fd6; minutes=95; attempts=3d-10-r1,3d-10-r2; fails=0; unknown=0; stills=7; open=one; issue=the heap of noodles hovered over the plate (the core ended above it) and one shot stood still for 0.8 s, seen only in the full render r1; let every heap touch its plate and keep something moving until the cut)
 2027-01-01T14:42Z 10K 3D: started
+2027-01-01T16:59Z 10K 3D: 10k-20-r1 UNKNOWN: two slow render machines hit the 60-minute limit (1151 of 1287 pictures); scene made a third cheaper (no light tree, glowing tickets are not lamps), started again as r2
