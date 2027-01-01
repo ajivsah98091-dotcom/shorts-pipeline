@@ -1,0 +1,115 @@
+{
+ "title": "Dieser Kaffeebecher kündigt gerade seinen Job",
+ "lang": "de",
+ "hot": [
+  "Kaffeebecher",
+  "kündigt",
+  "Fenster",
+  "reicht's",
+  "heiß",
+  "Noch",
+  "Weg",
+  "Zu",
+  "Sonntag",
+  "Eiskaffee",
+  "leuchtet",
+  "Chips",
+  "Eis",
+  "Getränke",
+  "lächelt",
+  "Hunger",
+  "arbeiten",
+  "doch",
+  "Koffer",
+  "Arbeit",
+  "Pixie",
+  "Kiosk",
+  "Alt-Nied",
+  "neunzehn",
+  "zehn",
+  "elf",
+  "gucken",
+  "wirklich"
+ ],
+ "head": [
+  "DIESER BECHER",
+  "KÜNDIGT"
+ ],
+ "head_end": 2.7,
+ "head_y": 215,
+ "where": [
+  [
+   0,
+   ""
+  ]
+ ],
+ "look": {
+  "bloom": 0.45,
+  "warm": 0.3,
+  "vig": 0.28
+ },
+ "labels": [
+  [
+   "ADR",
+   "Alt-Nied 19 · Frankfurt-Nied",
+   41.1,
+   44.3,
+   1
+  ],
+  [
+   "ZEI",
+   "Mo–Sa 10–23 Uhr · So 10–22 Uhr",
+   42.2,
+   44.3,
+   0
+  ]
+ ],
+ "beds": [
+  [
+   0,
+   "night",
+   0.8
+  ],
+  [
+   6.2,
+   "street_quiet",
+   0.8
+  ],
+  [
+   11.47,
+   "train_station",
+   0.5
+  ],
+  [
+   12.83,
+   "street_quiet",
+   0.7
+  ],
+  [
+   15.15,
+   "river",
+   0.8
+  ],
+  [
+   18.84,
+   "night",
+   0.9
+  ],
+  [
+   21.85,
+   "fridge",
+   1.1
+  ],
+  [
+   33.38,
+   "night",
+   0.8
+  ]
+ ],
+ "sfx": [],
+ "front": 1,
+ "fit": {
+  "map": "no: the tram sign, the river and the address already say where, a map would stop the story",
+  "speaker": "no: cup and seller speak themselves as own cartoon characters with lip sync, a realistic person would break the look"
+ }
+}

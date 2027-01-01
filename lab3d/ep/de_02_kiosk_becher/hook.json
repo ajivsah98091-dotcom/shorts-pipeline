@@ -1,0 +1,76 @@
+{
+ "voiced": true,
+ "object": "a paper coffee cup with a face",
+ "claim": "This coffee cup is quitting its job",
+ "belief": "a sticker on a shop window never moves",
+ "first_picture": "the cup sticker runs on a warm, colourful shop window, half of the picture",
+ "by_1s": "it pops out of the glass and lands on the sill",
+ "until_3s": "it slaps its notice on the glass, same shot",
+ "headline": "DIESER BECHER KÜNDIGT",
+ "scores": {
+  "known": [
+   2,
+   "everybody holds such a cup every day"
+  ],
+  "impossible": [
+   2,
+   "a cup cannot quit; it is a joke, not a fact, and clearly a cartoon"
+  ],
+  "seen": [
+   2,
+   "pops out at 0.4 s, clear without sound"
+  ],
+  "one": [
+   2,
+   "one cup, one shot until 2.8 s"
+  ],
+  "pull": [
+   1,
+   "people in Nied can check the real window, others only laugh"
+  ]
+ },
+ "hooks": [
+  [
+   "Dieser Kaffeebecher kündigt gerade seinen Job.",
+   9
+  ],
+  [
+   "Diese Chipstüte wartet, bis der Supermarkt zumacht.",
+   7
+  ],
+  [
+   "Dieses Fenster in Nied leuchtet, wenn alles zu ist.",
+   7
+  ],
+  [
+   "Dieser Kiosk klaut dem Supermarkt den Sonntag.",
+   6
+  ],
+  [
+   "Diese Eistruhe hat mehr Freunde als du.",
+   6
+  ]
+ ],
+ "loops": [
+  [
+   "Why does he quit?",
+   "weeks on the same window"
+  ],
+  [
+   "Where can he go?",
+   "no tram, supermarket shut, freezing at the river"
+  ],
+  [
+   "Who is still open?",
+   "one window is lit"
+  ],
+  [
+   "Would he like to work there?",
+   "he already does"
+  ]
+ ],
+ "turn": "it is his own kiosk",
+ "last_line": "Komm gucken! Ich häng wirklich da!",
+ "share": "somebody in Nied sends this to a neighbour because the cup really hangs in that window",
+ "engine": "ESCALATION"
+}
