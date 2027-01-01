@@ -75,6 +75,15 @@ Tool: `from map3d import *` (lab3d/map3d.py, read its first lines): turning glob
 - Borders are political. Crimea is shown with Ukraine (as the UN does). Never make a disputed border the subject, never colour Kashmir, Taiwan, Kosovo, Western Sahara or Palestine/Israel as part of a claim.
 - Existing stories and their storyboards stay as they are; a map may replace one shot if it fits these rules. The stories of the OPENING TEST keep their opening.
 
+## SCULTA PROPS (Ajiv, 2027-01-01: "Implement it"), for hard objects that open, split or get cut
+Tool: `from sculta3d import *` (lab3d/sculta3d.py, read its first lines). Ready models: `lab3d/props/<set>/`, list with `python3 lab3d/sculta3d.py <set>`. Example: `lab3d/ep/test_sculta_props/scene.py`.
+- USE IT when the object of the story is hard and exact AND the story shows it cut, opened, split or taken apart: coin, lock, socket, safe, valve, machine, scale. Two parts from one cut always fit together without a gap.
+- DO NOT use it for people, animals, gods, cloth, food, plants, rooms and simple boxes: kit3d, lib3d and the other tools stay the first choice. Never rebuild a finished episode for it.
+- Look in `lab3d/props/` first. New model: `lab3d/props/<set>/<set>.sculta`, then `bash lab3d/props/build.sh <set>` (one second, needs node), look at the parts, commit BOTH files. The render only reads the .glb; Sculta does not run on GitHub.
+- Parts that touch or overlap with the same plane flicker black: cut one from the other (`cut`, `intersect`) or join them (`add`). Round lettering: draw it with `extrude2d`, its `text3d` looks blocky.
+- The model is a claim too: parts, layers and material must be in facts.md. No copies of real coins, banknotes, logos or product designs.
+- If a prop makes trouble on a daily run, build the object with kit3d and go on: no video waits for Sculta.
+
 ## Work order
 1. Print the sentences with their start and end times. Write a shot list first: one shot per idea, 2 to 4.5 s each, 9 to 14 shots.
 2. Model the objects, then the action, then the camera. Everything is timed in seconds of the voice.

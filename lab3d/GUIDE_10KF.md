@@ -66,5 +66,7 @@ AI label ON everywhere (Ajiv's rule of 2026-10-30): youtubeData isAiGeneratedCon
 
 ## Map and speaking person: default where they fit (since 2026-12-31)
 Rule, tools and the check in spec.json "fit": lab3d/GUIDE.md, section MAP AND SPEAKING PERSON. Read it for every story.
+## Sculta props (since 2027-01-01)
+`from sculta3d import *`: coins, safes, locks and machines that are cut open or split. Rule: lab3d/GUIDE.md, section SCULTA PROPS. Ready: `coin_set` (coin with and without ridges, whole, cut, split in layers, blade).
 ## Maps (since 2026-12-29)
 `from map3d import *`, rules in lab3d/GUIDE.md, section MAPS. Good here: where a true story happened, or its route (2 to 4 s, never the first or the last picture, place and route must be in facts.md).
