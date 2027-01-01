@@ -1,0 +1,17 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+TEX rough_linen
+TEX clay_plaster
+TEX clay_plaster
+TEX old_planks_02
+TEX thatch_roof_angled
+TEX clay_floor_001
+TEX rusty_metal_04
+TEX rough_linen
+TEX bark_brown_02
+SKY qwantani_puresky
+RIM (0.22095359861850739, -3.6498425006866455, 0.015691926702857018)
+SAVED objects 208 MB 62
+FRAME 10 37.4
+FRAME 45 51.5
+FRAME 170 35.6
