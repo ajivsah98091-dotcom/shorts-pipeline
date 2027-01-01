@@ -88,7 +88,7 @@ def track(s,lens,fs,cam_,tgt_,shake=.006):
 # ---------- Shivling, temple ----------
 def stone_mats():
     global LING,STN,WHT,GOLD,ASHM
-    LING=ph.tex(["slab_tiles","granite_tile","rock_surface","dark_rock","rock_face_03"],.5,tint=(.16,.155,.16),rough=-.28,bump=.25,name="ling"); STN=ph.tex(["rock_wall_08","stone_wall","rock_face_03","sandstone_blocks"],1.2,tint=(.62,.60,.56),name="stonem"); WHT=ph.tex(["painted_plaster_wall","plastered_wall","white_plaster_02","beige_wall_001"],2.0,tint=(.92,.84,.70),bump=.5,name="limew"); GOLD=pm("gold",(.95,.58,.16),.24,Metallic=1); ASHM=pm("ashm",(.80,.78,.72),.9); [setattr(m,"use_fake_user",True) for m in(LING,STN,WHT,GOLD,ASHM)]
+    LING=ph.tex(["slab_tiles","granite_tile","rock_surface","dark_rock","rock_face_03"],.5,tint=(.26,.25,.26),rough=-.12,bump=.25,name="ling"); STN=ph.tex(["rock_wall_08","stone_wall","rock_face_03","sandstone_blocks"],1.2,tint=(.62,.60,.56),name="stonem"); WHT=ph.tex(["painted_plaster_wall","plastered_wall","white_plaster_02","beige_wall_001"],2.0,tint=(.92,.84,.70),bump=.5,name="limew"); GOLD=pm("gold",(.95,.58,.16),.24,Metallic=1); ASHM=pm("ashm",(.80,.78,.72),.9); [setattr(m,"use_fake_user",True) for m in(LING,STN,WHT,GOLD,ASHM)]
 def shivling(x,y,z=0,s=1.0,base=False,parent=None):
     """smooth dark stone with three lines of ash; base=True: on the round stone with the spout"""
     E_=empty("LINGAM",(x,y,z),parent); E_.scale=(s,)*3; h=.40; prof=[(.001,-.30),(.120,-.30),(.122,0),(.121,.14),(.118,.22)]+[(.118*math.cos(a),.22+.165*math.sin(a)) for a in [i*math.pi/2/9 for i in range(1,9)]]+[(.001,.385)]

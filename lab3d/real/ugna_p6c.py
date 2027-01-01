@@ -12,13 +12,13 @@ def fn(f,t):
     x,y=px(t); k=tr(t,(KN-.25,0),(KN+.10,1)); d=tr(t,(FL-.18,0),(FL+.12,1)); st=math.sin(t*5.6)*(1-k); w=math.sin(t*3); A.curl("r",62-46*d,f)
     at(h1,f,(x-.34+.04*k,y-.14-.14*k-.34*d,.90-.22*k-.60*d)); at(h2,f,(x+.30-.04*k,y-.20-.12*k-.36*d,1.0-.16*k-.77*d))
     A.pose(f,x,y,0+6*st,sway=.03*st,side=5*st,spread=2+7*k,drop=.06+.36*k+.10*d,hip=.02+.06*k-.10*d,feet=((.22*st*(1-k)-.24*k,.05*max(0,st)*(1-k)+.02*k,62*k),(-.22*st*(1-k)-.27*k,.05*max(0,-st)*(1-k)+.02*k,62*k)),bend=(12+6*k+16*d,13+6*k+16*d+w*(1-d),9+10*d),neck=12-4*d,head=(12+4*d,0,0),armL=(36,40,-30,8),armR=(40,24,-36,10))
-each(fn); dressV(VS[0],F(FL+.2)); S.frame_set(F(FL-.3)); p=bonepos(VS[0],"middle_02_r"); off=Vector((-.03,-.072,-.20)); GZ=fz(-.3,0)
+each(fn); bunhair(v,VS[0],f=F(KN-.5)); dhotiback(v,VS[0],f=F(KN-.1),m=shawlm); drape(v,VS[0],f=F(KN-.5)); S.frame_set(F(FL-.3)); p=bonepos(VS[0],"middle_02_r"); off=Vector((-.03,-.072,-.20)); GZ=fz(-.3,0)
 def fl(f,t):
     S_=t-(FL-.02)
     if S_<0: q_=Vector(h1.matrix_world.translation) if 0 else None; x,y=px(t); k=tr(t,(KN-.25,0),(KN+.10,1)); d=tr(t,(FL-.18,0),(FL+.12,1)); c=Vector((x-.34+.04*k,y-.14-.14*k-.34*d,.90-.22*k-.60*d))+Vector((-.02,-.16,-.24)); l0.location=c; l0.rotation_quaternion=Quaternion((1,0,0),.12*math.sin(t*4))
     else: k=min(1,S_/.9); x,y=px(FL); c=Vector((x-.40-.10*k,y-.68-.75*(1-(1-k)**2),.10+fz(-.4,0))); R_=Quaternion((1,0,0),-1.2+7.2*(1-(1-k)**2))@Quaternion((0,1,0),math.radians(90)); l0.location=c-R_@Vector((0,0,.10)); l0.rotation_quaternion=R_
     l0.keyframe_insert("location",frame=f); l0.keyframe_insert("rotation_quaternion",frame=f)
-each(fl); fill((2.8,-2.6,2.6),(0,.4,.8),60,1.3,(.50,.68,1),spans=[0]); fill((-2.6,3.4,2.4),(0,1,1),30,1.3,(.50,.68,1),spans=[0]); mark([0])
+each(fl); fill((2.8,-2.6,2.6),(0,.4,.8),130,1.3,(.50,.68,1),spans=[0]); fill((-2.6,3.4,2.4),(0,1,1),90,1.3,(.50,.68,1),spans=[0]); mark([0])
 # 1 the lota rolls away into the dark
 L=lota("LOTA1",br); E=empty("ROLL"); L.parent=E; L.location=(0,0,-.100); E.rotation_mode="QUATERNION"
 def fn(f,t): u_=max(0,t-t0(1)); s=1.9*(1-math.exp(-1.25*u_))/.82; y=.9-s*.80; x=.06*math.sin(y*2.2); z=.104+fz(x,y)+.012*abs(math.sin(s*9))*math.exp(-u_*1.2); E.location=(x,y,z); E.rotation_quaternion=Quaternion((1,0,0),s*.80/.104)@Quaternion((0,1,0),math.radians(86)); E.keyframe_insert("location",frame=f); E.keyframe_insert("rotation_quaternion",frame=f)
