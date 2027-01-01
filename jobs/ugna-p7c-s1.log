@@ -1,0 +1,37 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+TEX rough_linen
+TEX clay_plaster
+TEX clay_plaster
+TEX old_planks_02
+TEX thatch_roof_angled
+TEX clay_floor_001
+TEX rusty_metal_04
+TEX painted_plaster_wall
+TEX plastered_wall
+TEX concrete_floor_worn_001
+SKY qwantani_puresky
+TEX cotton_jersey
+TEX denim_fabric
+TEX rough_linen
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN shared WORK.body
+SKIN shared WORK.body
+SKIN shared WORK.body
+SKIN shared WORK.body
+SKIN shared WORK.body
+SKIN shared WORK.body
+Traceback (most recent call last):
+  File "/home/user/real/ugna_p7c.py", line 17, in <module>
+    m_,mr=man("WORK",age=.5,weight=.42,muscle=.78,height=.6,tone=(.100,.093,.079),rough=.62,once=True); wrap(m_,mr,"trou",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.022,trm,folds=.008,zmin=.10,zmax=1.10,low=.10); wrap(m_,mr,"shirt",{"spine_01","spine_02","spine_03","clavicle_l","clavicle_r","upperarm_l","upperarm_r","neck_01"},.020,shm,folds=.007,zmin=.93,zmax=1.56,low=.03,extra=lambda c:abs(c.x)<.40,hidx=lambda c:c.z<1.40 and abs(c.x)<.34)
+                                                                                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 77, in wrap
+  File "<string>", line 22, in obj
+ReferenceError: StructRNA of type Material has been removed
+Traceback (most recent call last):
+  File "/home/user/real/still.py", line 2, in <module>
+    bpy.ops.wm.open_mainfile(filepath=sys.argv[1]); S=bpy.context.scene; S.render.resolution_percentage=int(sys.argv[4]); S.cycles.samples=int(sys.argv[5]); os.makedirs(sys.argv[2],exist_ok=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: Cannot read file "/tmp/real/scene.blend": No such file or directory
+
+Error: Cannot read file "/tmp/real/scene.blend": No such file or directory
