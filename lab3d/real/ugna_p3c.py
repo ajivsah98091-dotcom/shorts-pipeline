@@ -1,6 +1,6 @@
 """Ugna part 3, 24.417 to 33.5 s (218 pictures): the hair still drips / every drop shines in the dust / the poet sees them / the lota slips out of his hand."""
 exec(open("/home/user/real/ubase.py").read()); T0=24.417
-cuts([0,26.75-T0,29.333-T0,31.667-T0]); [exec(open("/home/user/real/%s.py"%q).read()) for q in("uyard","uplain")]
+cuts([0,26.75-T0,29.333-T0,31.667-T0]); exec(open("/home/user/real/uyard.py").read()); exec(open("/home/user/real/uplain.py").read())
 br=brass(); br.use_fake_user=True; keep(); exec(open("/home/user/real/uma.py").read()); plain(12.0,-.5,3.0,n=640,az=-25,el=52); stones(140,x=6,y0=-3,y1=9); bigtree(); haze((-42,-85),(.10,.30),col=(1,.88,.70),e=1.0); hills(-150,9,(.80,.66,.52),5)
 for o in S.objects:
     if o.name.startswith("Plane"): o.scale=(900,300,1)
