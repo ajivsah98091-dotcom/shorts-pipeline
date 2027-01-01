@@ -144,7 +144,7 @@ if on("F"):
     rk(DR["head"],[(EA,(.22,0,0)),(13.45,(.22,0,0)),(13.85,(-.02,0,-.75)),(DU-.06,(-.02,0,-.80)),(PR,(-.06,0,0)),(24.25,(-.06,0,0)),(24.95,(.30,0,0)),(KR-.06,(.32,0,0)),(KR,(.10,0,.2)),(26.6,(-.05,0,.55))])
     for k in range(int(EA*FPS),int(SI*FPS)+1,3):
         t=k/24; w=1.0 if t>PR else .35; DR["hair"].rotation_euler=(.03*w*math.sin(2.1*t)-.06*w,.02*w*math.sin(1.7*t),.16*w*math.sin(2.6*t)+.06*w); DR["hair"].keyframe_insert("rotation_euler",frame=1+k); kf(DR["skirt"],t,rotation_euler=(.012*w*math.sin(2*t),.012*w*math.sin(2.3*t+1),.03*w*math.sin(1.8*t)))
-    snd("cloth",EA+.3,.5); snd("birds",EA+.05,.3,dur=1.1); snd("drum",13.50,.5,pitch=.5); snd("drum",13.82,.6,pitch=.5); snd("cloth",13.75,.4); snd("wind_soft",PR,.6,dur=2.2); snd("cloth",24.3,.4)
+    snd("cloth",EA+.3,.5); snd("birds",EA+.05,.3,dur=1.1); snd("ground",13.50,.5,pitch=.5); snd("ground",13.82,.6,pitch=.5); snd("cloth",13.75,.4); snd("wind_soft",PR,.6,dur=2.2); snd("cloth",24.3,.4)
     # ---- Durvasa
     DV=durvasa("DV"); r=DV["root"]; visible(r,[(DU,CR),(CU,RV)]); SF=staff(); visible(SF,[(DU,CR),(CU,RV),(RV,PR)])
     DX,DY=.30,-4.6; kf(r,DU,location=(DX,DY-.45,0),rotation_euler=(0,0,0)); kf(r,DU+.42,location=(DX,DY,0)); kf(r,CU,location=(DX,DY+.2,0),rotation_euler=(0,0,0)); kf(r,RV-.06,location=(DX,DY+.24,0))
@@ -237,7 +237,7 @@ if on("F"):
     G3=grainmesh(.056,"riceG",36,"G3"); visible(G3,[(P1,P2)]); G3.parent=HG["root"]; G3.location=(.028,.146,.030); G3.rotation_euler=(.15,.0,.35); snd("breath",P1+.25,.3,pitch=.8)
     # P2: he eats it, a ring of light goes out over the ground
     ring=strip_mesh("RG",[[(r_*math.cos(a),r_*math.sin(a),z_) for a in[2*PI*i/120 for i in range(121)]] for r_,z_ in((.90,0),(.96,.03),(1.0,.05),(1.04,.03),(1.08,0))],"ringM" if "ringM" in M else "dhG",0); m_("ringM",(1,.7,.3),1,Emission_Color=(1,.60,.20,1),Emission_Strength=3.2); ring.data.materials[0]=M["ringM"]; ring.visible_shadow=False; kf(ring,P2+.20,location=(0,-1.3,.10),scale=(.3,.3,1.5)); kf(ring,R2,scale=(3.6,3.6,3)); lin(ring,"scale"); visible(ring,[(P2+.20,R2)])
-    pt("P2l",(0,-.75,1.15),0,(1,.66,.26),[(P2,R2)],.15,[(P2,5),(P2+.20,10),(P2+.34,280),(R2,130)]); snd("drum",P2+.24,1.2,pitch=.5); snd("temple_bell",P2+.26,.9,pitch=.8)
+    pt("P2l",(0,-.75,1.15),0,(1,.66,.26),[(P2,R2)],.15,[(P2,5),(P2+.20,10),(P2+.34,280),(R2,130)])
     # light of the camp
     D1=[(FC,DU)]; D2=[(DU,CR)]; D3=[(CU,RV)]; D4=[(TA,KR)]; D5=[(KR,R2)]
     light("SUN","Fs",(5.5,8.5,6.4),(0,0,0),5.0,(1,.70,.38),[(FC,CR),(TA,R2)],angle=.02); light("SUN","Ff",(-4,-7,8),(0,0,0),.85,(.78,.86,.82),[(FC,CR),(TA,R2)],angle=.6)
@@ -333,7 +333,7 @@ if on("E"):
     KC=krishna2("KC",True); e=KC["root"]; paintall(e,"cos"); e.location=(X,1.9,0); visible(e,[(L2,END+1)]); arms(KC,[(0,(-.42,.24,.95),(.42,.24,.95))],b=.88); rk(KC["head"],[(L2,(.02,0,0)),(46.6,(-.04,0,0)),(END,(-.06,0,0))]); fe=KC["feather"]; r0=tuple(fe.rotation_euler); [kf(fe,L2+k/24,rotation_euler=(r0[0]+.05*math.sin(k/8),r0[1]+.07*math.sin(k/9+1),r0[2])) for k in range(0,76,4)]
     kf(VL,L2,location=(X+.84,2.75,.02),rotation_euler=(0,0,0),scale=(.95,)*3); VL.rotation_euler=(0,0,0)
     ar("E1",(X-1.3,-1.6,1.9),(X,.1,.2),16,(.62,.70,1),[(L1,L2)],.9,.9); ar("E2",(X+1.5,1.3,1.1),(X,.2,.3),42,(1,.50,.20),[(L1,L2)],.4,1.2); pt("E3",(X+.07,-.66,.30),1.6,(1,.80,.50),[(L1,L2)],.03); ar("E4",(X+2.6,4.6,1.8),(X+.9,1.4,.3),120,(1,.48,.20),[(L2,END+1)],1,1.5); pt("E5",(X,1.15,.75),0,(.72,.50,1),[(L2,END+1)],.3,[(L2,0),(45.9,0),(47.2,26),(END,26)])
-    jet("st",(X,2.1,1.0),(0,0,.12),.34,300,.0055,46.1,END+1,[(46.1,END+1)],life=2.3,r0=.75,floor=-1,stretch=1.0,g=-.05,m="riceS" if "riceS" in M else "haloN"); snd("fire_near",L2+.9,.35,dur=1.9,pitch=.6)
+    jet("st",(X,2.1,1.0),(0,0,.12),.34,300,.0055,46.1,END+1,[(46.1,END+1)],life=2.3,r0=.75,floor=-1,stretch=1.0,g=-.05,m="riceS" if "riceS" in M else "haloN")
     snd("wood_light",L1+.1,.25,pitch=1.6); snd("frog",L1+.5,.3,pitch=.9)
 # ================================================ sky, air, camera ================================================
 m_("sunD",(1,.8,.5),.5,Emission_Color=(1,.62,.28,1),Emission_Strength=3.0)
