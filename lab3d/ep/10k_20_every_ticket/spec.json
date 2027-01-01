@@ -1,6 +1,6 @@
 {"title":"He Bought Every Lottery Ticket",
 "hot":["lottery.","every","ticket.","dollar","$27","million.","everyone","printing","weeks.","Stacks","problem.","machine","three","enough.","up.","lose.","numbers","never","dig.","only","winning","luck.","lucky.","EVERY"],
-"head":["HE BUYS","EVERY TICKET"],"head_end":3.05,
+"head":["HE BUYS","EVERY TICKET"],"head_end":3.05,"head_y":205,
 "labels":[["VA","Virginia, 1992",3.62,5.40,1],["T7","7 million tickets",5.75,7.15,1],["M7","$7 million in",9.15,11.60,0],["M27","$27 million out",10.15,11.60,1],["HI","His",39.65,42.75,1],["NB","Never bought",40.85,42.75,0]],
 "beds":[[0,"room",1],[3.5,"street_quiet",1],[5.5,"street",0.9],[7.24,"room",1],[9.06,"street",0.8],[11.74,"street_quiet",1],[13.84,"machine",0.7],[18.02,"warehouse",1],[22.24,"room",1],[30.32,"street_quiet",1],[32.96,"room",1],[33.7,"rain",0.9],[38.24,"room",1],[42.9,"warehouse",1],[48.56,"room",1]],
 "sfx":[],
