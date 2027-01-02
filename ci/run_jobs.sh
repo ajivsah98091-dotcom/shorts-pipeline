@@ -2,7 +2,7 @@
 # Usage (runner only): bash ci/run_jobs.sh <id> [<id> ...]
 # For each id: runs jobs/<id>.sh from /home/user (like the old sandbox), writes jobs/<id>.log + jobs/<id>.status,
 # uploads every path listed in $PUBLISH to the GitHub Release "<id>" and writes the public URLs to jobs/<id>.urls,
-# then commits kit/ hf/ jobs/ back to main.
+# then commits kit/ hf/ jobs/ back to the branch it was started on (normally main).
 R="$GITHUB_WORKSPACE"; REPO_SLUG="$GITHUB_REPOSITORY"
 [ $# -eq 0 ] && { echo "no jobs"; exit 0; }
 FAILED=0
@@ -30,5 +30,5 @@ cd "$R"
 find kit hf jobs -type f -size +20M -not -path '*/node_modules/*' -print 2>/dev/null | while read -r f; do echo "$f" >> .git/info/exclude; done
 git add -A kit hf jobs 2>/dev/null
 git commit -q -m "results: $*" || echo "nothing to commit"
-for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*3)); done
+for i in 1 2 3 4 5; do git pull -q --rebase origin "${GITHUB_REF_NAME:-main}" && git push -q origin "HEAD:${GITHUB_REF_NAME:-main}" && break; sleep $((i*3)); done
 exit $FAILED

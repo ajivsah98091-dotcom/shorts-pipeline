@@ -78,7 +78,7 @@ def main(a):
             if k.get("meta",a[2])!=a[2]: sys.exit(f"story {n} already has Metricool post {k['meta']}: never a second one")
             k["meta"]=a[2]; write(n,s,k); push(f"{NAME} {n}: Instagram + Facebook",[Q],(n,s,k)); print(fmt(n,s,k)); return
         due=[(k["slot"],n,k) for n,s,k in rows() if s=="SCHEDULED" and "meta" not in k and "2026-12-24"<=k["slot"]<="2027-01-23" and D.datetime.fromisoformat(k["slot"]+"T"+HM).replace(tzinfo=TZ)>now()+D.timedelta(minutes=15)]
-        for d,n,k in sorted(due): print(f"DUE {n} slot={d}T18:30 job={k.get('job')} folder={(glob.glob(f'lab3d/ep/{n}_*') or ['?'])[0]} title={k.get('title')}")
+        for d,n,k in sorted(due): print(f"DUE {n} slot={d}T18:30 job={k.get('job')} file={'final_de.mp4 (German)' if k['slot']>='2027-01-04' else 'final.mp4'} folder={(glob.glob(f'lab3d/ep/{n}_*') or ['?'])[0]} title={k.get('title')}")
         if not due: print("NOTHING DUE")
         return
     if c=="next":
@@ -110,6 +110,9 @@ def main(a):
             if not E: sys.exit(f"story {n} has no folder in lab3d/ep yet")
             if any(subprocess.run([sys.executable,"kit/hook_gate.py",e]).returncode for e in E if not e.endswith("_en/")): sys.exit("NOT RENDERING: the hook card did not pass, stage unchanged. Rule: kit/HOOK_STORY.md")
             if not MM and any(subprocess.run([sys.executable,"kit/fit_gate.py",e]).returncode for e in E if not e.endswith("_en/")): sys.exit("NOT RENDERING: decide about map and speaking person first (spec.json \"fit\"), stage unchanged. Rule: lab3d/GUIDE.md, section MAP AND SPEAKING PERSON")
+        if st=="RENDERING" and not K10 and run>="2027-01-03":   # translated captions (Ajiv, 2027-01-02): mythical_Minds English, US vs Europe also a German version for Instagram and Facebook
+            E=glob.glob(f"lab3d/ep/{'mm_' if MM else ''}{n}_*/")
+            if not E or any(subprocess.run([sys.executable,"lab3d/caps.py",e]).returncode for e in E if not e.endswith("_en/")): sys.exit("NOT RENDERING: translated captions are missing or wrong, stage unchanged. Rule: lab3d/GUIDE.md, section TRANSLATED CAPTIONS")
         k.update(new); stamp(k); write(n,st,k); push(f"{NAME} {n}: {st}",[Q],(n,st,k)); print(fmt(n,st,k)); return
     if c=="done":
         k.update({x:y for x,y in new.items() if x in("title","url","ep","post")}); mins=int((now()-D.datetime.fromisoformat(k["start"]).replace(tzinfo=TZ)).total_seconds()/60) if "start" in k else ""

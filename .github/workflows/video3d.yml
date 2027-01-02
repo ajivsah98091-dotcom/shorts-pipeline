@@ -96,9 +96,13 @@ jobs:
               gh release upload "$ID" final.mp4 --clobber && URL=https://github.com/$GITHUB_REPOSITORY/releases/download/$ID/final.mp4 && break; sleep 10
             done
             [ "$URL" = none ] && [ $RES = PASS ] && RES=UNKNOWN && echo "the video is fine but could not be uploaded to the release" >> log.txt
+            if [ -f "lab3d/ep/$EP/captions_de.txt" ]; then   # the same pictures and sound with German captions, for Instagram and Facebook of US vs Europe; never stops the English video
+              GER=FAIL; CAPS=de python3 lab3d/comp3d.py "lab3d/ep/$EP" f final_de.mp4 > de.txt 2>&1 && gh release upload "$ID" final_de.mp4 --clobber && GER=PASS
+              { echo "GERMAN: $GER https://github.com/$GITHUB_REPOSITORY/releases/download/$ID/final_de.mp4"; grep -E '^(QA3D|CAPTION FAST)' de.txt || tail -2 de.txt; } | tee german.txt
+            fi
             ffmpeg -y -v error -i final.mp4 -vf "fps=1,scale=216:-1,tile=10x5" -frames:v 1 -q:v 3 "lab3d/jobs/$ID.jpg"
           fi
-          { echo "job=$ID ep=$EP result=$RES rc=$RC frames=$GOT/$WANT"; echo "$URL"; tail -5 log.txt; [ -f sat_credit.txt ] && sort -u sat_credit.txt | sed 's/^/CAPTION CREDIT: /'; cat motion.txt 2>/dev/null; } > "lab3d/jobs/$ID.status"
+          { echo "job=$ID ep=$EP result=$RES rc=$RC frames=$GOT/$WANT"; echo "$URL"; tail -5 log.txt; [ -f sat_credit.txt ] && sort -u sat_credit.txt | sed 's/^/CAPTION CREDIT: /'; cat motion.txt german.txt 2>/dev/null; } > "lab3d/jobs/$ID.status"
           git config user.name shorts-pipeline-bot; git config user.email shorts-pipeline-bot@users.noreply.github.com
           git add lab3d/jobs/$ID.status; [ -f sound.jpg ] && mv sound.jpg "lab3d/jobs/$ID-sound.jpg"; for x in "$ID.jpg" "$ID-motion.jpg" "$ID-sound.jpg"; do [ -f "lab3d/jobs/$x" ] && git add "lab3d/jobs/$x"; done; git commit -qm "3D result: $ID $RES"
           for i in 1 2 3 4 5 6; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*4)); done
