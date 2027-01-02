@@ -48,7 +48,7 @@ if cur: ch.append(cur)
 i=1
 while i<len(ch):   # no lonely last word when it still fits on the line before
     a=" ".join(S[c] for c in ch[i-1]); b=" ".join(S[c] for c in ch[i])
-    if len(ch[i])==1 and a[-1] not in ".?!:।" and len(a+" "+b)<=(42 if WIDE else 28 if CAPS=="de" else 22): ch[i-1]+=ch.pop(i)
+    if len(ch[i])==1 and a[-1] not in ".?!:।" and len(a+" "+b)<=(42 if WIDE else 25 if CAPS=="de" else 22): ch[i-1]+=ch.pop(i)
     else: i+=1
 caps=[[st[c[0]]," ".join(S[i] for i in c).rstrip(",;")] for c in ch]
 if CAPS!="de": caps=[[a,tx.upper()] for a,tx in caps]   # German: smaller letters and normal spelling (Ajiv, 2027-01-02)
