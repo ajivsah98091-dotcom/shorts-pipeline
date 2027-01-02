@@ -1,5 +1,5 @@
 # HOOK AND STORY: the one rule for EVERY video of EVERY channel, in a chat or in a scheduled task
-Ajiv, 2026-12-30: "I want to fix the storytelling and the hook ... whenever we make a new video, either in chat or scheduled, it should use that skills or the rule ... This is the most important part, because some videos got almost 500,000 views, but some are 1,000 only."
+Since 2026-12-30. Hook and story are the most important part of every video and decide most of its reach.
 This file wins over every older hook, opening and script rule. It never widens posting rights, never allows a re-voice, never changes facts or respect rules. No card = no render: `python3 kit/hook_gate.py <episode folder>` is called by `state.py set .. RENDERING` and by the GitHub render.
 
 ## What our own numbers say (42 Instagram Reels with 100+ views, all channels, read 2026-12-30)
@@ -44,8 +44,8 @@ Method behind it (facts first, story card, open loops): `.claude/skills/shorts-s
 
 ## The card: `hook.json` in the episode folder (copy lab3d/ep/07_invisible_hydrant/hook.json)
 voiced (true = the recording existed before, so only picture and headline can change), object, claim, belief, first_picture, by_1s, until_3s, headline, scores {known, impossible, seen, one, pull: [points, reason]}, hooks (5 with total; for voiced stories the spoken one is enough), engine, loops ([question, answer] x 4 to 6), turn, last_line, share.
-Order of work: research, facts, card, script, gate, voice, scene, gate, render. In a chat Ajiv sees the 5 hooks and the script before the voice is recorded.
+Order of work: research, facts, card, script, gate, voice, scene, gate, render. In a chat the 5 hooks and the script are shown for approval before the voice is recorded.
 After the render look at the pictures of 0, 1, 2 and 3 s: do they show what the card promises? If not, repair before posting.
 
 ## Learning (once a run, only if the newest "read" date in kit/hook_log.csv is 3 days old or older)
-Metricool getAnalyticsDataByMetrics for the brand of the channel, last 30 days, metrics IGRE02 IGRE03 IGRE06 IGRE23 IGRE30 IGRE24 IGRE21 IGRE12, saved to a file; then `python3 kit/hook_learn.py <channel> <file>`. It updates the log and prints what works. If Metricool is not there: skip it, never stop a video for it. Reels younger than 2 days are not judged. This file changes only when three videos say the same; Ajiv is told in the report.
+Metricool getAnalyticsDataByMetrics for the brand of the channel, last 30 days, metrics IGRE02 IGRE03 IGRE06 IGRE23 IGRE30 IGRE24 IGRE21 IGRE12, saved to a file; then `python3 kit/hook_learn.py <channel> <file>`. It updates the log and prints what works. If Metricool is not there: skip it, never stop a video for it. Reels younger than 2 days are not judged. This file changes only when three videos say the same; the owner is told in the report.

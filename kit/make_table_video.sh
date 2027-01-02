@@ -1,7 +1,7 @@
 #!/bin/bash
-# v2 (2026-10-25) TABLE-LANE pipeline, 5 s outro (Ajiv: "make the outro 5 sec").
+# v2 (2026-10-25) TABLE-LANE pipeline, 5 s outro.
 # usage: make_table_video.sh <dir>   (dir has config.json, voice.mp3, words.json from words.py)
-# Main video (table + captions, ends voice+0.4 s) + 5 s outro: follow slide plays TOGETHER with Ajiv's clone saying
+# Main video (table + captions, ends voice+0.4 s) + 5 s outro: follow slide plays TOGETHER with the cloned voice saying
 # "Follow along, and soon, you'll know more about your money than most people ever will." (captions on, y=1215), tagline "One question. Real numbers. Every day."
 # Output: final_full.mp4 (= main + outro5). Voice is never sped up.
 set -e; unset PYTHONPATH; D=$(cd "$1" && pwd); K=~/kit; O=$K/outro2; cd "$D"

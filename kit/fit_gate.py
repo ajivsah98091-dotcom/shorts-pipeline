@@ -1,4 +1,4 @@
-"""fit_gate.py <episode folder>     Ajiv, 2026-12-31: map and speaking person are used in every video where they fit, without asking him.
+"""fit_gate.py <episode folder>     Rule of 2026-12-31: map and speaking person are used in every video where they fit, without asking.
 spec.json must hold the decision for both, before the render:
   "fit":{"map":"yes: sat.py 12.4-15.6, Quebec = the place of the theft","speaker":"no: nobody is quoted, the object carries the story"}
 yes = the file or call is really there; no = a real reason (6 words or more). Rule: lab3d/GUIDE.md, section MAP AND SPEAKING PERSON."""

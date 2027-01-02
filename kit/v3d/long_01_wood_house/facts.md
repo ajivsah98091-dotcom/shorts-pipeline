@@ -1,5 +1,5 @@
-# LONG 01: Why American houses are made of wood (researched 2026-12-29, Ajiv chose the topic; slot Saturday 2027-01-09, 15:00 Berlin)
-Title: Why American Houses Are Made of Wood. Thumbnail: an empty wooden house burning at dusk, one huge glowing nail in front, words "FOR THE NAILS". Hook changed on 2026-12-29 (Ajiv: "Change the starting hook"): nails first, the brick wall is now the last surprise. Say "empty houses" and "sometimes"/"used to", never that everybody did it.
+# LONG 01: Why American houses are made of wood (researched 2026-12-29; slot Saturday 2027-01-09, 15:00 Berlin)
+Title: Why American Houses Are Made of Wood. Thumbnail: an empty wooden house burning at dusk, one huge glowing nail in front, words "FOR THE NAILS". Hook changed on 2026-12-29: nails first, the brick wall is now the last surprise. Say "empty houses" and "sometimes"/"used to", never that everybody did it.
 1. Brick veneer carries no house load; it stands on the foundation, is tied to the wood frame, 1 in. air space: Brick Industry Association TN 28 and 28A (gobrick.com). CAPTION: older American houses can be solid brick.
 2. 94% of single-family homes finished in 2025 had wood frames (947,000 of 1,005,000): NAHB / US Census, woodcentral.com.au/us-wood-framed-homes-2025
 3. Great Fire: 2 Sept 1666, baker Farriner, Pudding Lane, about four days, 13,200 houses: london-fire.gov.uk (museum)

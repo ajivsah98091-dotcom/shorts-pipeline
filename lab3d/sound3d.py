@@ -1,4 +1,4 @@
-"""sound3d: the sound of a 3D video = voice + the real sound of what the picture shows. No music, no clap, no whoosh, no ding (Ajiv, 2026-12-26).
+"""sound3d: the sound of a 3D video = voice + the real sound of what the picture shows. No music, no clap, no whoosh, no ding (2026-12-26).
 spec.json   "beds": [[0,"street",1],[12.4,"warehouse",1],...]   the place you are in: one from second 0, a new one exactly at every cut to another place
             "sfx":  [["wood_heavy",2.41,1],["pour",19.3,.8,{"dur":2.2}],["stone",3.0,1,{"pitch":.6}]]   name, the second of the contact in the picture, volume, options
 scene.py    snd("wood_heavy",2.41,1) right beside the movement (best: the time stands in one variable), walk(...,step="step_wood") puts every footstep by itself
@@ -99,7 +99,7 @@ def mix(E,dur,out,extra=()):
     sp=json.load(open(E+"/spec.json")); ev=sorted([list(e) for e in list(sp.get("sfx",[]))+list(extra)],key=lambda e:e[1]); bad=check(sp,ev,dur)
     if bad: sys.exit("QA3D: FAIL sound\n - "+"\n - ".join(bad))
     n=int(dur*SR); v=np.zeros(n)
-    front=sp.get("front")   # spec.json "front":1 = narrator always clearly in front, also on a phone speaker (Ajiv, 2026-12-27): less deep bass, more speech range, even loudness, background far down while he speaks
+    front=sp.get("front")   # spec.json "front":1 = narrator always clearly in front, also on a phone speaker (2026-12-27): less deep bass, more speech range, even loudness, background far down while he speaks
     af="highpass=f=85,equalizer=f=140:t=q:w=1:g=-3,equalizer=f=2600:t=q:w=.8:g=4,equalizer=f=4500:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=3:attack=8:release=120" if front else "anull"
     if os.path.exists(E+"/voice.mp3"): a=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",E+"/voice.mp3","-af",af,"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32)[:n]; v[:len(a)]=a
     k=int(.05*SR); en=np.array([rms(v[i:i+k]) for i in range(0,n,k)]); act=en>.1*max(en.max(),1e-6)
@@ -155,7 +155,7 @@ if __name__=="__main__":
         miss=[k for k,p in {**HIT,**RUN}.items() if p[0]!="@" and not files(p)]
         print("ONE MOMENT (sfx):",", ".join(list(HIT)+list(PASS))); print("LONG (beds, or sfx with dur):",", ".join(RUN)); print("NEVER:",", ".join(BANNED)); assert not miss,("no file for",miss)
     elif sys.argv[1:2]==["check"]:   # before the render: names, places, times
-        import datetime,zoneinfo; F=os.path.abspath(sys.argv[2]); g=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),"kit/hook_gate.py")   # hook gate (Ajiv, 2026-12-30): no card, no render
+        import datetime,zoneinfo; F=os.path.abspath(sys.argv[2]); g=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),"kit/hook_gate.py")   # hook gate (2026-12-30): no card, no render
         if not re.match(r"(test|long)_",os.path.basename(F)) and datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Berlin")).strftime("%Y-%m-%dT%H")>=os.environ.get("HOOK_FROM","2026-12-31T06"):
             r=subprocess.run([sys.executable,g,F],capture_output=True,text=True); print(r.stdout+r.stderr[-300:])
             if r.returncode: print("HOOK GATE FAIL (kit/HOOK_STORY.md): "+" | ".join(l[6:] for l in r.stdout.split("\n") if l.startswith("FAIL: "))); sys.exit(1)

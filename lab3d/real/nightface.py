@@ -1,4 +1,4 @@
-"""nightface.py <faces folder>     poet_1.jpg (the only face of the poet, Ajiv 2026-12-31) relit by an oil lamp -> poet_night.jpg + poet_night_m.png. The lamp comes from t_sing.jpg."""
+"""nightface.py <faces folder>     poet_1.jpg (the only face of the poet, 2026-12-31) relit by an oil lamp -> poet_night.jpg + poet_night_m.png. The lamp comes from t_sing.jpg."""
 import numpy as np,cv2,sys
 D=sys.argv[1]+"/"; a=cv2.imread(D+"poet_1.jpg").astype(np.float32)/255; H,W=a.shape[:2]; m=cv2.resize(cv2.imread(D+"poet_1_m.png",0),(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)/255; t=cv2.imread(D+"t_sing.jpg").astype(np.float32)/255
 Y,X=np.mgrid[0:H,0:W].astype(np.float32); lum=a.mean(2); hard=(cv2.GaussianBlur(m,(0,0),3)>.5).astype(np.uint8); p=cv2.copyMakeBorder(hard,1,1,1,1,cv2.BORDER_REPLICATE); dist=cv2.distanceTransform(cv2.copyMakeBorder(hard,90,90,90,90,cv2.BORDER_REPLICATE),cv2.DIST_L2,5)[90:-90,90:-90]

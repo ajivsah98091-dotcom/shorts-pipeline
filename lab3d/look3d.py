@@ -1,4 +1,4 @@
-"""look3d: glow (bloom), warm colour grading and a soft dark edge on the finished picture, before captions. Since 2026-12-29, Ajiv asked about these effects.
+"""look3d: glow (bloom), warm colour grading and a soft dark edge on the finished picture, before captions. Since 2026-12-29.
 Switched on per video in spec.json: "look":{"bloom":0.5,"warm":0.6,"vig":0.22}   (missing = picture stays as it is). Test on one picture: python3 look3d.py in.jpg out.jpg"""
 from PIL import Image,ImageFilter,ImageChops,ImageEnhance
 _c={}

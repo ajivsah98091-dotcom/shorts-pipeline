@@ -1,5 +1,5 @@
-# mm_12 the pillow of arrows: facts (read 2026-12-31). Voice recorded 2026-12-31 after Ajiv: "Use 11 labs audio" (one take, 397 credits). Film: lab3d/ep/mm_12_arrow_pillow/film.py (lab3d/pics3d.py). Shown to him, NOT yet approved for posting, not in the queue.
-Decided by research (Ajiv: "Do your research then decide"). Proposed slot: Tuesday 2027-01-12, three days before Makar Sankranti (15 January 2027 in India: drikpanchang.com, prokerala.com). Story 09 stays on 14 January; its festival date is 15 January, not 14.
+# mm_12 the pillow of arrows: facts (read 2026-12-31). Voice recorded 2026-12-31 (ElevenLabs, one take). Film: lab3d/ep/mm_12_arrow_pillow/film.py (lab3d/pics3d.py). NOT yet approved for posting, not in the queue.
+Decided by research. Proposed slot: Tuesday 2027-01-12, three days before Makar Sankranti (15 January 2027 in India: drikpanchang.com, prokerala.com). Story 09 stays on 14 January; its festival date is 15 January, not 14.
 Sources, Mahabharata, Bhishma Parva (Ganguli):
 - soft pillows brought by the kings, he laughs, "do not become a hero's bed", turns to Arjuna: https://www.ibiblio.org/sripedia/ebooks/mb/m06/m06121.htm
 - his head hangs down; Arjuna with eyes full of tears; three arrows hold the head; "divined his thought"; physicians sent away with gifts; he waits for the northern course: https://sacred-texts.com/hin/m06/m06122.htm

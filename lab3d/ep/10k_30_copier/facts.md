@@ -1,4 +1,4 @@
-# 30 This Copier Refuses Money: facts (read 2027-01-01). Script approved and voice recorded 2027-01-01 (Ajiv: "yes"). Scheduling for Wednesday 2027-01-06 18:30 approved (Ajiv, 2027-01-01: "ok schedule it")
+# 30 This Copier Refuses Money: facts (read 2027-01-01). Script approved and voice recorded 2027-01-01. Scheduling for Wednesday 2027-01-06 18:30 approved (2027-01-01)
 Headline: THIS COPIER / REFUSES MONEY
 - Modern color copiers refuse many recent banknotes; they search for five circles about 1 mm wide: Markus Kuhn, University of Cambridge, 8 February 2002, https://www.cl.cam.ac.uk/%7Emgk25/eurion.pdf ; https://en.wikipedia.org/wiki/EURion_constellation (found in early 2002 while testing a Xerox color copier, 10-euro note)
 - In general, printers and copiers recognize features of major currencies and refuse: National Academies 2007, https://www.nationalacademies.org/read/11874/chapter/4

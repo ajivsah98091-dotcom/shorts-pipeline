@@ -1,12 +1,12 @@
-"""S21 BRAND END CARD (Ajiv 2026-11-14: Canva outro in brand colours, shown OVER the spoken teaser, no extra length).
+"""S21 BRAND END CARD (2026-11-14: Canva outro in brand colours, shown OVER the spoken teaser, no extra length).
 Usage: python3 ~/kit/endcard.py <project_dir> <usvseu|10kf> <T> "<REASON>"   (T = start of the spoken "Tomorrow" word minus ~0.2 s)
-S23 REASON TO FOLLOW (Ajiv 2026-11-16 "on each video put a reason at the end to follow"): REASON is REQUIRED = a specific, curiosity-gap
+S23 REASON TO FOLLOW (2026-11-16): REASON is REQUIRED = a specific, curiosity-gap
 payoff of TOMORROW's video, max 28 characters, answer NOT given, e.g. "IF 55 BEATS 65", "WHO WRITES THE DATE RIGHT". It replaces the generic
 headline of the bottom band with "FOLLOW TO SEE" (white) + REASON (gold, auto-sized). Handle + FOLLOW button stay.
 Run AFTER build.py (it patches index.html). Copies the Canva bands (~/kit/endcards/<ch>_top.png 1080x235, <ch>_bot.png 1080x690 at y=1230)
 into assets/, fades them in at T, hides the series pill and captions from T. Keep the teaser object/title between y=260 and y=1130.
 Canva source designs: US vs EU DAHa5GD5X34, 10KF DAHa5FNcrkw (edit there, re-export PNG 1080 wide, re-crop with the same sizes)."""
-"""S31 BAND MODE (Ajiv 2026-12-01 "Apply fixes"; US vs EU): add --band. No separate end screen (the end card lost 51-71% of the remaining
+"""S31 BAND MODE (2026-12-01; US vs EU): add --band. No separate end screen (the end card lost 51-71% of the remaining
 viewers in the last 2-3 s): the reason sits in a slim band at the top (y 172-292) over the last item from T (= BAND_T printed by build.py),
 the pill + dots hide while it shows, and it is gone 0.45 s before the end so the last frame = frame 0 (seamless loop). Captions stay.
 """

@@ -29,23 +29,23 @@ For other question types, copy render_lasts.py and adapt the chart/labels but ke
 ## v5 (2026-10-25): TABLE LANE HAS ITS OWN OUTRO
 The 10,000-futures outro ("one money question through 10,000 futures") does not fit calculation/table videos.
 Table lane: `bash ~/kit/make_table_video.sh <dir>` (dir = config.json + voice.mp3 + words.json) -> final_full.mp4.
- - outro voice (Ajiv clone, kept ending): "Every day, I run the numbers on one money question. Follow along, and soon, you'll know more about your money than most people ever will." (env OUTRO_TABLE_VOICE_URL = cloud mp3 if ~/kit/outro2/outro_table_voice.mp3 is missing)
+ - outro voice (cloned voice, retired): "Every day, I run the numbers on one money question. Follow along, and soon, you'll know more about your money than most people ever will." (env OUTRO_TABLE_VOICE_URL = cloud mp3 if ~/kit/outro2/outro_table_voice.mp3 is missing)
  - plays over the table's last frame WITH captions, then slide "One question. Real numbers. Every day." (outro_anim_table.py)
 Animated lane (render_lasts / render_compare) keeps finish.sh v2 + the original outro.
 
 ## v6 (2026-10-25): table-lane outro is 5 s (replaces the 14 s v5 outro)
 make_table_video.sh v2: main.mp4 (captions built in) + 5 s outro (slide plays together with the voice line "Follow along, and soon, you'll know more about your money than most people ever will.", captions y=1215). outro_anim_table5.py renders the compact slide. Voice never sped up.
 
-## v8 (2026-10-28): FIX 1 - NO OUTRO IN THE VIDEO (Ajiv). Outro (5-10 s) was 15-30% of every Short = guaranteed drop-off.
-Publish main.mp4 (captions built in, ends on the answer/last line). Follow prompt goes in the caption + pinned comment. finish_cap.sh / finish_table5.sh are kept but NOT used until Ajiv decides otherwise.
+## v8 (2026-10-28): FIX 1 - NO OUTRO IN THE VIDEO. Outro (5-10 s) was 15-30% of every Short = guaranteed drop-off.
+Publish main.mp4 (captions built in, ends on the answer/last line). Follow prompt goes in the caption + pinned comment. finish_cap.sh / finish_table5.sh are kept but NOT used until decided otherwise.
 
-## v9 (2026-10-29): FIX 2 - QUESTION FIRST, ANSWER AT ~70%, LOOP ENDING (Ajiv). Frame 1 = the question + what's at stake, never the number.
+## v9 (2026-10-29): FIX 2 - QUESTION FIRST, ANSWER AT ~70%, LOOP ENDING. Frame 1 = the question + what's at stake, never the number.
 Clues/evidence build the tension; the answer lands at ~65-75% of the voice; the last line loops back to the opening question.
 NEW render_race.py (question -> clues -> bar race, A stops first, B continues -> gap -> blocks -> loop card), example ~/kit/usvseu_02/config.json.
 US vs Europe channel: ledger ~/kit/usvseu_ledger.md, episodes in ~/kit/usvseu_NN/.
 
-## v10 (2026-10-29): US vs Europe SHARE OUTRO (Ajiv). render_share.py appends a 2.6 s silent share card (freeze+blur last frame, card with paper-plane icon, "SEND THIS TO" + gold topic line + emoji, SHARE pill, whoosh+chime). Usage: python3 render_share.py main.mp4 out.mp4 "SOMEONE WHO NEEDS A VACATION" "🏖️" 2.6. Line must be topic-specific.
+## v10 (2026-10-29): US vs Europe SHARE OUTRO. render_share.py appends a 2.6 s silent share card (freeze+blur last frame, card with paper-plane icon, "SEND THIS TO" + gold topic line + emoji, SHARE pill, whoosh+chime). Usage: python3 render_share.py main.mp4 out.mp4 "SOMEONE WHO NEEDS A VACATION" "🏖️" 2.6. Line must be topic-specific.
 
-## v11 (2026-10-30): FIX 2 no simulations + FIX 3 PSYCHOLOGY FIRST (Ajiv). NEW render_story.py: scene list of items (text/emoji/warn/faces/phone/jar), captions built in (cap_y 1170), hook opaque on frame 1, cover from cfg "cover". Example ~/kit/today_1030/config.json.
+## v11 (2026-10-30): FIX 2 no simulations + FIX 3 PSYCHOLOGY FIRST. NEW render_story.py: scene list of items (text/emoji/warn/faces/phone/jar), captions built in (cap_y 1170), hook opaque on frame 1, cover from cfg "cover". Example ~/kit/today_1030/config.json.
 
 ## Backup v15 (2026-11-07 22:08): kit scripts+rules+sfx+music, HyperFrames Short template (~/hf/ssa3), long-form pipeline (~/long) -> https://d2ol7oe51mr4n9.cloudfront.net/user_3COSEmBpTuzboEx29RoNS4J3yze/806d4b18-02b5-4c4e-9b45-a00f6f0895f9.gz (tar.gz, restore: curl -o b.tgz URL && tar xzf b.tgz -C ~)

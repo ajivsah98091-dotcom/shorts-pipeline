@@ -1,4 +1,4 @@
-"""S18 (Ajiv 2026-11-12): no double pop. A caption chunk is hidden while big on-screen text shows the same words
+"""S18 (2026-11-12): no double pop. A caption chunk is hidden while big on-screen text shows the same words
 (>= 50% of the chunk's words are visible in a big title/number/teaser). Patches a HyperFrames tpl.txt in place."""
 import sys
 p=sys.argv[1]; s=open(p).read()

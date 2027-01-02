@@ -1,4 +1,4 @@
-"""US vs EU MOTION template (S20, Ajiv 2026-11-14 "usvseu still uses old formatting, fix it").
+"""US vs EU MOTION template (S20, 2026-11-14).
 One continuous motion world: two objects side by side (US left / EU right) on a glowing floor, camera travels US -> EU -> surprise -> TOMORROW object.
 Copy folder to ~/hf/usvseu<NN>m, edit EDIT block + the OBJECTS/TL for the new topic, python3 build.py, bash job.sh."""
 import json,re,subprocess

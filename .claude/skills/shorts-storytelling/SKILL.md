@@ -12,7 +12,7 @@ Use before any script or scene. Pair with million-view-shorts (hooks, gates) and
 Story method adapted (MIT) from social-media-skills/skills `storytelling-and-narrative` (BEATS), jtydhr88/screenwriting-skills `sw-story-structure` (premise questions, a value turn in every beat, setup-develop-turn-land) and wshobson/agents `data-storytelling` (numbers need meaning, rule of three). The six steps are adapted (MIT) from mromidev/claude-animated-shorts, whose formula was measured on 20 Shorts of one channel.
 
 ## Why
-People share feeling and meaning, not information. A Short that narrates a calculation or a catalogue gets watched at best. The one Ajiv video that people actually shared (driving licence, Jake & Lukas, 16 shares) had characters, stakes and a twist. On this channel only about half of the views count as engaged, so the first two seconds matter most; the one hit held 69%.
+People share feeling and meaning, not information. A Short that narrates a calculation or a catalogue gets watched at best. The one older video that people actually shared (driving licence, Jake & Lukas, 16 shares) had characters, stakes and a twist. On this channel only about half of the views count as engaged, so the first two seconds matter most; the one hit held 69%.
 
 ## The format
 - One question per video. Never a list of six.
@@ -77,7 +77,7 @@ When Jake is in the story, each beat runs: expectation, German reality, why in o
 - No spoken request to follow or share.
 - Keep a list of phrases used in earlier videos and do not repeat them. Vary the hook shape too, so videos do not feel like a template.
 
-## Open loops (Ajiv, 2026-12-26, from a retention video: a closed circle and an open one with a question mark; "the story telling art of hydrant video is pretty good, it follows the rule")
+## Open loops (2026-12-26, from a retention video: a closed circle and an open one with a question mark)
 - Never close a loop without opening the next one, in the same or the next sentence. Fire hydrant: lid (closed) > "But how do firefighters find it at night, under snow?" > sign (closed) > strange numbers? > map > treasure map. Only the very last line closes everything.
 - Write the chain first, before the text: question > answer that makes a new question > ... 4 to 6 links, one every 6 to 10 seconds. Put it as LOOPS at the top of storyboard.md.
 - The question is short and is what the viewer thinks right now: "Who puts water in there?", "Right?", "So what goes wrong?". Then the answer comes with a small surprise, never the obvious one.
@@ -89,7 +89,7 @@ When Jake is in the story, each beat runs: expectation, German reality, why in o
 Write five hooks in different shapes. Keep the one a stranger would understand with the sound off.
 
 ## Map and speaking person
-Decide for every story, without asking Ajiv: does a place carry it (satellite map shot, 2 to 5 s)? Does somebody say or think a line (speaking 3D person, 2 to 4 s)? Rules: lab3d/GUIDE.md, section MAP AND SPEAKING PERSON.
+Decide for every story, without asking: does a place carry it (satellite map shot, 2 to 5 s)? Does somebody say or think a line (speaking 3D person, 2 to 4 s)? Rules: lab3d/GUIDE.md, section MAP AND SPEAKING PERSON.
 
 ## Step 5 - gate before the voice and the scene
 - Would a stranger stop at the first frame and care within 3 seconds?

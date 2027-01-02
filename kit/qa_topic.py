@@ -3,7 +3,7 @@ FAIL if a ledger entry from the last 60 days on the same channel shares >= 50 % 
 import sys, re, datetime
 ch, topic = sys.argv[1], sys.argv[2]
 _t = sys.argv[sys.argv.index('--type')+1] if '--type' in sys.argv else None
-_ok={'usvseu':{'everyday_q','list6'},'10kf':{'dilemma_ab'}}[ch]  # S25 list6 = '6 differences' list (Ajiv 2026-11-18)
+_ok={'usvseu':{'everyday_q','list6'},'10kf':{'dilemma_ab'}}[ch]  # S25 list6 = '6 differences' list (2026-11-18)
 if _t not in _ok:
     print('RESULT: FAIL (S16 T1 type gate: --type must be one of %s, got %s)'%(sorted(_ok),_t)); sys.exit(1)
 led={'10kf':'/home/user/kit/topic_ledger.md','usvseu':'/home/user/kit/usvseu_ledger.md'}[ch]

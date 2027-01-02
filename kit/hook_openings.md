@@ -33,13 +33,13 @@ Judged by hand with kit/HOOK_STORY.md before posting; a judgement, not a measure
 | 11 | **6** (2 1 1 1 1) | One power pole sinks into the sidewalk with its wires, sky stays. |
 | 31 | **6** (2 1 1 1 1) | One bed; one blanket tears itself into two. |
 | 06 | **8** (2 2 1 2 1) | A groundhog comes out of its hole; its shadow on the snow is a badger. |
-| 27 | **5** (0 1 1 2 1) | too weak: needs a new hook, script and voice, or stays out (Ajiv decides) |
-| 25 | **5** (1 1 1 1 1) | too weak: needs a new hook, script and voice, or stays out (Ajiv decides) |
-| 05 | **5** (2 1 0 1 1) | too weak: needs a new hook, script and voice, or stays out (Ajiv decides) |
-| 08 | **4** (1 1 1 1 0) | too weak: needs a new hook, script and voice, or stays out (Ajiv decides) |
-| 13 | **4** (1 1 1 1 0) | too weak: needs a new hook, script and voice, or stays out (Ajiv decides) |
-| 28 | **4** (0 1 1 2 0) | too weak: needs a new hook, script and voice, or stays out (Ajiv decides) |
-| 15 | **4** (1 1 0 1 1) | too weak: needs a new hook, script and voice, or stays out (Ajiv decides) |
+| 27 | **5** (0 1 1 2 1) | too weak: needs a new hook, script and voice, or stays out (owner decides) |
+| 25 | **5** (1 1 1 1 1) | too weak: needs a new hook, script and voice, or stays out (owner decides) |
+| 05 | **5** (2 1 0 1 1) | too weak: needs a new hook, script and voice, or stays out (owner decides) |
+| 08 | **4** (1 1 1 1 0) | too weak: needs a new hook, script and voice, or stays out (owner decides) |
+| 13 | **4** (1 1 1 1 0) | too weak: needs a new hook, script and voice, or stays out (owner decides) |
+| 28 | **4** (0 1 1 2 0) | too weak: needs a new hook, script and voice, or stays out (owner decides) |
+| 15 | **4** (1 1 0 1 1) | too weak: needs a new hook, script and voice, or stays out (owner decides) |
 
 ## 10kf
 | story | points | first 3 seconds |

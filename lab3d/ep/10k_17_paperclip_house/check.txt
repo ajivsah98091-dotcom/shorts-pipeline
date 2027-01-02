@@ -9,4 +9,4 @@ no brand, logo, real person, band name, party symbol, weapon or banknote; the co
 claims in title, headline, label and caption are in facts.md; "not every trade is shown", "to become known" and "one year" are in the caption: ok
 sound: no music, 142 real sounds, 8 places, sound sheet looked at: ok (not listened to by a person)
 look: every shot is a real place (room, garden, stage door, concert, collector's room, film studio, prairie, town), richer than 10k_26: ok
-note: the voice was shortened from 54 to 46 s with retime.py before the scene was built (GUIDE_10KF.md, Ajiv: "Currently it's slow"); the original is in long/
+note: the voice was shortened from 54 to 46 s with retime.py before the scene was built (GUIDE_10KF.md); the original is in long/

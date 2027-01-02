@@ -1,4 +1,4 @@
-"""godface3d (2027-01-02, asked by Ajiv: "Faces and expressions could make it work every video"): faces of holy persons with real eyes, lids, lips and feelings. TRIAL: no face goes into a video before Ajiv has seen and approved it.
+"""godface3d (2027-01-02): faces of holy persons with real eyes, lids, lips and feelings. TRIAL: no face goes into a video before the owner has seen and approved it.
 from godface3d import *      F=hanumanface("HF") -> dict: root (middle of the head), M_ = all parts that change; mood(F,[(second,{"smile":1}),..]) blends moods; look(F,[(second,side,up)]) moves the eyes; names in MOODS."""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from hanuman3d import *

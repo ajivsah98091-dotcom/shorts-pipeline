@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""satmap: satellite map films for Shorts (Ajiv, 2026-12-30: maps like geoglobe_tales): real pictures of the Earth, coloured and hatched countries, big tilted labels, growing borders and routes, flags, and a dive from a continent down to single houses.
+"""satmap: satellite map films for Shorts (2026-12-30: maps like geoglobe_tales): real pictures of the Earth, coloured and hatched countries, big tilted labels, growing borders and routes, flags, and a dive from a continent down to single houses.
   from satmap import *;  m=Map(w=1080,h=1920,fps=24)
   m.cam([(t,lon,lat,zoom,bearing,pitch),..])   zoom like on web maps: 3.5 continent, 6 country, 12 town, 18 houses; pitch 0 = straight down, 45 = tilted. Between two times the camera flies softly, zoom runs evenly
   m.country("ESP",t0,t1,color=ORANGE,hatch=False,alpha=.62)      m.border("ESP","FRA",t0,t1,d=.8)    the common border draws itself

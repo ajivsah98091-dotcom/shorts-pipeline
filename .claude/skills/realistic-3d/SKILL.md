@@ -1,11 +1,11 @@
 ---
 name: "realistic-3d"
-description: "Build realistic 3D scenes with human people, period clothes, streets and natural movement for Ajiv's Shorts, free and fully scripted (Blender, MPFB people, Poly Haven materials, rendered on GitHub). Not used at the moment: since 2026-12-26 both channels use the simple look. Use only when Ajiv asks for a realistic video."
+description: "Build realistic 3D scenes with human people, period clothes, streets and natural movement for Shorts, free and fully scripted (Blender, MPFB people, Poly Haven materials, rendered on GitHub). Not used at the moment: since 2026-12-26 both channels use the simple look. Use only when asked for a realistic video."
 ---
 
 # Realistic 3D
 
-Status 2026-12-25: chosen by Ajiv for every new 10,000 Futures video. Never for US vs Europe. Work order: `lab3d/GUIDE_10KF.md`, section REALISTIC LOOK. The section "Whole video" at the end is the newest.
+Status 2026-12-25: chosen for every new 10,000 Futures video. Never for US vs Europe. Work order: `lab3d/GUIDE_10KF.md`, section REALISTIC LOOK. The section "Whole video" at the end is the newest.
 
 ## Where it runs
 - The people and materials are downloaded on the GitHub runner only (lab3d/real/setup.sh). This session's shell cannot reach those sites. Never commit downloaded files.

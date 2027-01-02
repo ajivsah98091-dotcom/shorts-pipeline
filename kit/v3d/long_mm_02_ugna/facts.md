@@ -1,4 +1,4 @@
-# mythical_Minds long 2: Ugna Mahadev (draft 2026-12-30, APPROVED by Ajiv 2026-12-30: "Great suggestions go ahead"). 16:9, about 5 minutes
+# mythical_Minds long 2: Ugna Mahadev (draft 2026-12-30, APPROVED 2026-12-30). 16:9, about 5 minutes
 Title: नौकर की जटा से निकली गंगा! 😱 शिव जब बने नौकर | उगना महादेव की कथा | Ugna Mahadev
 Headline: नौकर की जटा से / गंगा निकली!
 FOLK LEGEND of Mithila, not from a Purana. The poet Vidyapati is a real person (14th/15th century).

@@ -1,5 +1,5 @@
 # 40 picture plan, part 1. The run that builds it first writes the shot list with seconds from words.json (like 37), then follows it
-Method: five anchors and three details per shot from Ajiv's skill history-shot-director (2026-12-27). Look = fire hydrant 07, simple 3D. Not used from that skill: old film, grain, sepia, AI pictures.
+Method: five anchors and three details per shot from a shot-list method (2026-12-27). Look = fire hydrant 07, simple 3D. Not used from that skill: old film, grain, sepia, AI pictures.
 - EMOTION: wait, what?
 - MOTIF that comes back: the wet rug
 - ANCHOR OBJECT, big in the first picture and already moving: the rug

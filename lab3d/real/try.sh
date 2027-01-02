@@ -4,8 +4,7 @@ cd "$(git rev-parse --show-toplevel)"; exec 9>/tmp/save.lock; flock 9
 sed -e "s#SCENE#$2#" -e "s#FRAMES#$3#" -e "s#JOBID#$1#g" lab3d/real/job_template.txt > jobs/$1.sh
 rm -rf lab3d/real/__pycache__; git add lab3d/real jobs/$1.sh; git commit -qm "realistic scene stills $1
 
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01KnRUJ2Qd6euUZH8GtZmKJ4"
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 4; done; git log -1 --format=%s; flock -u 9
 END=$(( $(date +%s) + ${4:-20}*60 ))
 while [ "$(date +%s)" -lt "$END" ]; do      # one at a time pulls

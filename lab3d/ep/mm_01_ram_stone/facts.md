@@ -1,4 +1,4 @@
-# mythical_Minds demo 1: the stone that sank (script and voice, 2026-12-26). Ajiv heard it and said "Render Video for it"
+# mythical_Minds demo 1: the stone that sank (script and voice, 2026-12-26). Voice approved, render ordered.
 Told as a popular devotional story, not as history and not as Valmiki's text (there Nala builds the bridge in five days).
 SOURCES: Webdunia Hindi, "राम नाम की महिमा" (Rama throws a stone himself, it sinks, Hanuman sees it and answers); ApratimBlog, "राम नाम की महिमा" (the same, 2021); wisdom.srisriravishankar.org, "devotion ramayana story" (Rama moves away so that nobody sees it; a monkey answers). Wording is our own.
 CAPTION must say: यह रामायण से जुड़ी एक लोकप्रिय भक्ति कथा है, वाल्मीकि रामायण का प्रसंग नहीं। No claim about a real bridge.

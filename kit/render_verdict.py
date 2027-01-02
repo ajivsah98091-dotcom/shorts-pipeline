@@ -1,5 +1,5 @@
 """10,000 Futures - render_verdict.py (v1, 2026-10-28). "What does the research say?" Short (myth test / study verdict), Pillar A.
-Scene-by-scene reveal synced to the voice (Ajiv 2026-10-28: never the whole dashboard at once). Built for the card-vs-cash meta-analysis:
+Scene-by-scene reveal synced to the voice (2026-10-28: never the whole dashboard at once). Built for the card-vs-cash meta-analysis:
 1 hook (card vs cash on a scale) -> 2 the evidence base (study counter + chips) -> 3 verdict gauge (YES, but SMALL, shrinking)
 -> 4 where it differs (bars: average / visible purchases / charity) -> 5 the one-question takeaway.
 Hook text fully opaque on frame 1, first visual pops 0.3 s, captions built in (y 1170). NOT a simulation -> table-lane 5 s outro (finish_table5.sh).

@@ -1,4 +1,4 @@
-"""Background music under a finished long video, a different track for every chapter (Ajiv, 2026-12-30: "Add bg music. Not same but different at different places"). Only when he asks for music.
+"""Background music under a finished long video, a different track for every chapter (2026-12-30). Only when music is asked for.
 python3 lab3d/long_music.py <folder in kit/v3d> <joined.mp4> <out.mp4>
 <folder>/music/cues.json = [[from, to, "track", volume, start inside the track], ...] in seconds; tracks = <folder>/music/<track>.mp3. The picture is copied, not rendered again.
 Volume 1 = quiet: about 19 dB under the voice while somebody speaks, a little louder in the pauses. A track that is too short is continued at a place that sounds the same."""

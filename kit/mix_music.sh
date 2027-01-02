@@ -1,5 +1,5 @@
 #!/bin/bash
-# mix_music.sh in.mp4 music.mp3 out.mp4  (Ajiv 2026-11-04: audio MUST be 44.1 kHz stereo AAC; loudnorm upsamples to 192k -> resample after it)
+# mix_music.sh in.mp4 music.mp3 out.mp4  (2026-11-04: audio MUST be 44.1 kHz stereo AAC; loudnorm upsamples to 192k -> resample after it)
 set -e
 IN="$1"; MUS="$2"; OUT="$3"
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$IN")
