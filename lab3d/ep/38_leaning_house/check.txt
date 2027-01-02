@@ -1,0 +1,13 @@
+Final check 3d-38-r2, 2027-01-02
+result=PASS, QA3D PASS: yes
+Opening: house tips over the street in jerks from 0.1 s, done by 2.4 s, clear without sound: yes
+Headline from the first picture; USA tag only 38.58 to 40.75; place labels "Amsterdam, Netherlands" and "Amsterdam, 1532": yes
+Captions and labels readable, spelled right, inside the picture, in time: yes
+Voice in sync (+0 ms): yes
+Flagged moments: none; r1 had a board and brick rows that appeared in the air and a black gap in a pile of bricks, repaired in r2
+Cuts on the new idea: yes
+Broken or unintended objects: none
+Brands, logos, real persons: none
+Every sentence has its picture: yes
+Claims in title, headline, labels, caption are in facts.md; the sentence about sunk piles and about rain, lifting and looks is in the caption: yes
+Look at least as good as 07: yes
