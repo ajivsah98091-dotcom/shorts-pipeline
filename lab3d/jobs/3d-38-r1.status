@@ -1,0 +1,7 @@
+job=3d-38-r1 ep=38_leaning_house result=PASS rc=0 frames=1047/1047
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/3d-38-r1/final.mp4
+AUDIBLE: 64 of 73 sounds can be heard; HARD TO HEAR: wood_heavy 4.6 s (-0 dB), stone 5.4 s (-6 dB), step_stone 9.3 s (-2 dB), wood 14.5 s (-6 dB), step_stone 30.4 s (-5 dB), step_stone 30.6 s (-3 dB), step_stone 30.8 s (-1 dB), step_stone 31.0 s (-4 dB), step_stone 38.9 s (-7 dB) -> louder, 0.1 to 0.3 s into a pause of the voice if the picture allows it, or leave it out
+SOUND: 73 sounds, 11 places, no music; quietest second without the voice -38 dB; seconds with only the background: 9.7-11.6, 22.8-25.2, 31.3-36.2, 40.1-42.1
+QA3D: PASS video 43.6s voice 43.4s last word 42.9s size 73 MB captions 48 words matched 1.00
+MOTION: 17 planned cuts, voice shift +0 ms (match 0.92)
+LOOK AT: nothing unusual
