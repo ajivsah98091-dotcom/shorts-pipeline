@@ -4,4 +4,4 @@
 - Mine stopped in 1992: falun.se (history of the Falu mine). Paint still made, about 2 million litres a year, enough pigment for 80 years or more: Smithsonian
 - US barns: iron oxide was plentiful and cheap, tradition from the late 1700s: blogs.loc.gov/picturethis/2018/05 (Library of Congress)
 - Caption MUST say: red spread to ordinary country houses mostly in the 19th century; today many use other red paints.
-- Status: voiced 2026-12-27 (ElevenLabs Theo, one take, Ajiv's yes). Never re-voice.
+- Status: voiced 2026-12-27 (ElevenLabs Theo, one take, approved). Never re-voice.

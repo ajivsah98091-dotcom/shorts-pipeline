@@ -29,7 +29,7 @@ Numbers of others: Paddy Galloway: the best Shorts keep 70 to 90 % of people at 
 | Tulsi leaf (34 %) | wide scale scene, much gold, small leaf | one leaf falls on the pan, very close, and the mountain of gold flies up: "One leaf was heavier than all this gold." |
 | Ram's stone (35 %) | sea, many stones, a cut at 2 s | one stone floats, one hand lets go of a second, it sinks. Same shot. |
 
-## New ideas with these engines (ideas only: facts NOT checked, no script, Ajiv decides)
+## New ideas with these engines (ideas only: facts NOT checked, no script, not approved)
 | channel | hook | first picture | engine | points |
 |---|---|---|---|---|
 | US vs Europe | "This shopping cart is holding your coin hostage." | the coin is swallowed, the chain falls off | DUEL: carts vanish, coin lock, fake coins | 9 |

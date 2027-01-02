@@ -1,5 +1,5 @@
-# Plan for 27 December: story 24 "They Paid Cash for Rat Tails" (Ajiv, 2026-12-26 evening: "Plan for tomorrow the fixes")
-Fixes, all from Ajiv's words about #37: same quality as the fire hydrant video, faster, real sounds.
+# Plan for 27 December: story 24 "They Paid Cash for Rat Tails" (2026-12-26 evening)
+Fixes after #37: same quality as the fire hydrant video, faster, real sounds.
 1. Voice: done. 46.5 s instead of 55 (voice.mp3 and words.json here are the short ones, the long ones are in long/). Do NOT copy the files from kit/v3d again.
 2. Every shot a real place, no empty studio:
    0.0 Hanoi street, morning: yellow house, green shutters, balcony, paving. Fat rat in the middle, gold tail with price tag; a hand pulls, pop, a coin lands; the rat looks at its back, then at us.
@@ -13,4 +13,4 @@ Fixes, all from Ajiv's words about #37: same quality as the fire hydrant video, 
    40.7 the street from the first picture: the official on a mountain of tails with an empty cash box, everywhere rats without tails.
 3. Compare stills with lab3d/jobs/3d-07-r3.jpg before the render.
 4. Sounds: beds street, cave (sewer), room (office), night, birds (farm); every step, coin, pop, lid.
-5. Music: only if Ajiv says yes to the test of 2026-12-26 (own_music in spec.json). Without his yes: no music.
+5. Music: only if the music test of 2026-12-26 is approved (own_music in spec.json). Without approval: no music.

@@ -1,5 +1,5 @@
 """10,000 Futures - render_spread.py (v1, 2026-10-28). "Same plan, different luck" Monte Carlo Short: SCENE-BY-SCENE reveal
-(Ajiv 2026-10-28: never show the whole result dashboard at once; reveal one element at a time, synced to the voice).
+(2026-10-28: never show the whole result dashboard at once; reveal one element at a time, synced to the voice).
 Scenes (each replaces the previous): 1 hook (two bars, friend's grows 5x) -> 2 the 10,000 savers + inputs + shuffled real years ->
 3 outcome histogram builds, P10 then P90 pop -> 4 crash timing (year 2 vs year 24) -> 5 takeaway.
 Hook text is fully opaque on frame 1; first visual pops at 0.3 s. Captions built in (cfg captions.y, default 1170).

@@ -1,7 +1,7 @@
-# 10,000 Futures 3D queue: ONE VIDEO A DAY, 18:30 Berlin, since 2026-12-27 (Ajiv, 2026-12-26: "If script is ready the upload will be started from tomorrow"), top to bottom, last slot 2027-01-22 (Metricool plan ends 2027-01-24).
-# FROM 2027-01-04 ONLY MONDAY, WEDNESDAY, FRIDAY 18:30 (Ajiv, 2026-12-29). No video on the other days is right, not a fault. Until 2027-01-03 still one a day.
+# 10,000 Futures 3D queue: ONE VIDEO A DAY, 18:30 Berlin, since 2026-12-27, top to bottom, last slot 2027-01-22.
+# FROM 2027-01-04 ONLY MONDAY, WEDNESDAY, FRIDAY 18:30 (2026-12-29). No video on the other days is right, not a fault. Until 2027-01-03 still one a day.
 # Written by CH=10kf python3 lab3d/state.py. Do not edit a line by hand while a run is working on it.
-# Material of every story: kit/v3d/10k_<NN>_<slug>/. 12 to 27 = true money stories, best hooks first. 02 to 10 (calculations) stay off: they did badly; never open them without Ajiv.
+# Material of every story: kit/v3d/10k_<NN>_<slug>/. 12 to 27 = true money stories, best hooks first. 02 to 10 (calculations) stay off: they did badly; never open them without approval.
 01 POSTED slot=2026-12-25 job=10k-01-r2 ep=35 post=484437260 th=484437593 title="What Do 40 Christmases Really Cost?" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=131775951554497577"
 11 POSTED slot=2026-12-25 job=10k-11-r2 ep=36 post=485840636 th=485840652 title="He Dumped the Cash and Stole the Suitcase" url="https://app.metricool.com/planner/calendar?blogId=7610598&openWithPostUuid=-4216121126613138604"
 26 POSTED slot=2026-12-26 job=10k-26-r3 ep=37 post=487358857 title="The Barrel That Gave Away an $18 Million Heist" url=https://www.youtube.com/shorts/MWS-HrlI6Mc

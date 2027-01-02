@@ -1,4 +1,4 @@
-"""sfx_find.py <list.txt>     NEW REAL SOUNDS for the library, free, on the GitHub runner (Ajiv, 2026-12-31: use Openverse, Clipwing/skills and Leonxlnx/earshot for sound effects).
+"""sfx_find.py <list.txt>     NEW REAL SOUNDS for the library, free, on the GitHub runner (2026-12-31: use Openverse, Clipwing/skills and Leonxlnx/earshot for sound effects).
 One line per sound:   name | hit or run | search words | what it must sound like (one plain English sentence)
    train_pass | hit | train passing by | a train passing by on rails
 1. Openverse (WordPress, Freesound and others): recordings with licence CC0 only   2. earshot listens to every candidate, compares it with the sentence and checks that it is a real recording

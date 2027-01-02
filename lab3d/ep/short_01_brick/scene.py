@@ -1,4 +1,4 @@
-"""SHORT 01 of the long video long_01 (Ajiv, 2027-01-02: "Go"): this brick house is made of wood. Tool: lab3d/cutdown.py. Only the opening (0 to 7.2 s) is new, the rest are sets of long_01, filmed upright."""
+"""SHORT 01 of the long video long_01 (2027-01-02): this brick house is made of wood. Tool: lab3d/cutdown.py. Only the opening (0 to 7.2 s) is new, the rest are sets of long_01, filmed upright."""
 import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..")); sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"..",".."))
 from cutdown import build
 N=1214; P="long_01_p"

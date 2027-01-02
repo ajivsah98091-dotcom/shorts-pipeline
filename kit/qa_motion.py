@@ -1,4 +1,4 @@
-"""qa_motion.py (2026-11-07, Ajiv "feels still, not like animated video"): python3 qa_motion.py final.mp4
+"""qa_motion.py (2026-11-07): python3 qa_motion.py final.mp4
 Samples 8 fps at 270 px wide, measures mean absolute pixel change between samples.
 FAIL if the longest still stretch (change < 0.6) is > 1.5 s, or still time > 25 % of the video."""
 import sys, subprocess, numpy as np

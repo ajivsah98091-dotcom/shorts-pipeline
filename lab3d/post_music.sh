@@ -1,5 +1,5 @@
 #!/bin/bash
-# GitHub runner: finished video + its own music track (only when Ajiv asks for music in a video) + repair of wrong pictures beside a cut, no new render
+# GitHub runner: finished video + its own music track (only when music is asked for) + repair of wrong pictures beside a cut, no new render
 # bash "$REPO/lab3d/post_music.sh" <episode folder> <render job id> "<music url or ->" <volume, 1 = quiet> [cuts for dejump.py]
 set -e; pip install -q numpy pillow; cd "$REPO/lab3d"; E=ep/$1; KM="$REPO/kit/v3d/$1/music.mp3"
 [ -s "$KM" ] || curl -sfL --retry 3 -o "$KM" "$3"

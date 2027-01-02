@@ -1,20 +1,20 @@
 # mythical_Minds in 3D: Hindi devotional stories, Tuesday, Thursday, Saturday 15:00 Berlin (19:30 in India)
 
-**HOOK AND STORY RULE, FIRST OF ALL (Ajiv, 2026-12-30: "This is the most important part"): read `kit/HOOK_STORY.md` completely before any script, scene or opening picture, and fill `hook.json` in the episode folder. It wins over every older hook or opening rule in this file. `state.py set .. RENDERING` and the render itself refuse a video without a passed card (`python3 kit/hook_gate.py <folder>`). Waiting stories: points and first picture are in `kit/hook_openings.md`.**
+**HOOK AND STORY RULE, FIRST OF ALL (2026-12-30): read `kit/HOOK_STORY.md` completely before any script, scene or opening picture, and fill `hook.json` in the episode folder. It wins over every older hook or opening rule in this file. `state.py set .. RENDERING` and the render itself refuse a video without a passed card (`python3 kit/hook_gate.py <folder>`). Waiting stories: points and first picture are in `kit/hook_openings.md`.**
 
 
-Ajiv, 2026-12-28: "Automate this too. As this is also connected to metricool. As i say content hook and script is the best effort choose best devotional hindi voice also. Keep the GitHub computing power in mind". Building, sound, rendering, saving and recovery: `lab3d/GUIDE.md` (work order 1 to 6). This file has what is different. S = `CH=mm python3 lab3d/state.py`. Order: `lab3d/queue_mm.md`.
+Made and posted automatically since 2026-12-28. Most effort goes into content, hook and script; best devotional Hindi voice; keep the GitHub computing time in mind. Building, sound, rendering, saving and recovery: `lab3d/GUIDE.md` (work order 1 to 6). This file has what is different. S = `CH=mm python3 lab3d/state.py`. Order: `lab3d/queue_mm.md`.
 
-## CAPTIONS ARE ENGLISH (Ajiv, 2027-01-02: "for every hindi videos the captions will be in english from tomorrow ... each current word is highlighted in yellow")
-Later the same day: "from next rendering, leave as is the finished ones": the finished Bhishma reel (12) and the long Ugna Mahadev video keep Hindi captions.
+## CAPTIONS ARE ENGLISH (2027-01-02)
+Valid from the next rendering on: the finished Bhishma reel (12) and the long Ugna Mahadev video keep Hindi captions.
 Wins over every older line here and in the task texts ("Hindi captions", "spelled as in script.txt"). Voice, headline, labels, title and description stay Hindi. File `captions_en.txt` in the episode folder, rules in lab3d/GUIDE.md, section TRANSLATED CAPTIONS. In the final check compare the captions with captions_en.txt. `hot` in spec.json no longer colours anything here.
 
 ## Goal
-YouTube monetization of a channel whose subscribers mostly came from paid promotion, so every video must win strangers in the feed. Best Shorts so far: "Krishna vs Creator" (54K), "3 secrets of Shivratri" (44K); the others 1.2K to 4K. Maha Shivratri is 2027-03-06.
+Every video must win strangers in the feed. Best Shorts so far: "Krishna vs Creator" (54K), "3 secrets of Shivratri" (44K); the others 1.2K to 4K. Maha Shivratri is 2027-03-06.
 YouTube refuses channels that look mass-produced: every video has its own place, light, first picture and ending. Never reuse a whole shot of an earlier episode.
 
-## OUR FIRST HIT: story 10, sindoor (Instagram insights from Ajiv, 2026-12-29, 18 h after posting)
-306,737 views, 210,535 viewers, 18,400 likes, 326 new followers, average 23 of 47 s, skip rate 18.9 %. Shares not shown. Ajiv also reports about 50 new YouTube subscribers from the three 3D videos.
+## OUR FIRST HIT: story 10, sindoor (Instagram insights, 18 h after posting)
+306,737 views, 210,535 viewers, 18,400 likes, 326 new followers, average 23 of 47 s, skip rate 18.9 %. Shares not shown.
 Who was still watching: 100 % at 0 s, 64 % at 8 to 9 s, about 61 % at 13 s, 50 % at 14 s, 39 % at 18 s, then almost flat, about 33 % at 47 s. So:
 1. Biggest loss = 13 to 18 s, right after the jump from the statue to "Ayodhya": new place, calm picture, the exciting thing (falling sindoor) is gone. When a story jumps to the past, carry the object of the hook into the first picture there and let it move, name the new danger or secret in the first sentence, and be at the first action within 2 s.
 2. Second loss = 3 to 7 s: place and year right after the hook. Put the "why?" question directly after the hook; place and year only as a label.
@@ -29,7 +29,7 @@ Reusable parts in `lab3d/ep/mm_10_sindoor/parts.py`: sculpt() (organic bodies), 
 
 ## Material (never write, voice, cut or speed up again in a scheduled run)
 `kit/v3d/mm_<NN>_<slug>/`: script.txt, voice.mp3 (already shortened), words.json, facts.md (headline, title, sources, what the caption MUST say, what the picture must not show), storyboard.md (LOOPS and shot list). Copy script.txt, voice.mp3, words.json, facts.md to `lab3d/ep/mm_<NN>_<slug>/`. Queue lines NEEDS_VOICE are not ready: never build them, never call ElevenLabs.
-Voice since 2026-12-28 (Ajiv about Yatin: "Choose some heavy strong and fast. Voice these both are too slow"): ElevenLabs "Shardul K, Hindu Mythology Storyteller", 6EphsklDopDQ6eRkwNHT, eleven_v4, prompt starts "[powerful, commanding, intense, fast-paced]", the text in one block with commas and "!" instead of "..." and line breaks (those make it slow), one take, only in a chat with Ajiv. Ajiv, same night: "Shardul-k is perfect even with expressions". Never Yatin. (Story 1 had Raunak M.) New voice: `jobs/<id>.sh` = `bash ~/kit/voice_mm.sh <folder> "<url>"`.
+Voice since 2026-12-28 (heavy, strong, fast; older voices were too slow): ElevenLabs "Shardul K, Hindu Mythology Storyteller", 6EphsklDopDQ6eRkwNHT, eleven_v4, prompt starts "[powerful, commanding, intense, fast-paced]", the text in one block with commas and "!" instead of "..." and line breaks (those make it slow), one take, only in a chat with the owner. Never Yatin. (Story 1 had Raunak M.) New voice: `jobs/<id>.sh` = `bash ~/kit/voice_mm.sh <folder> "<url>"`.
 
 ## Look
 - Model for look and craft: `lab3d/ep/mm_01_ram_stone` (scene.py, spec.json). Start scene.py with the usual three lines, then `from myth3d import *` (rock, hand, ram, hanuman, vanara, lanka; lib3d and nature3d come with it). New figures and props go into myth3d.py when a later story can use them.
@@ -49,7 +49,7 @@ Voice since 2026-12-28 (Ajiv about Yatin: "Choose some heavy strong and fast. Vo
 - Title: from facts.md, at most 100 characters. Caption: strange claim in one line; two or three short lines; the MUST sentence of facts.md; one easy question 👇; "जिसे यह कथा सुननी चाहिए, उसे भेजिए 📤"; "स्रोत: ..."; "🤖 AI से बना वीडियो: 3D दृश्य Blender से, आवाज़ ElevenLabs (AI)। ध्वनियाँ: ज़्यादातर असली रिकॉर्डिंग।"; 5 hashtags. Example: lab3d/ep/mm_01_ram_stone/caption.txt.
 - Metricool brand 9335946 "mythicalminds", YouTube only (channel UCpZvgc6Wxc-Wk3YUygiKDvA). Never another brand, never Instagram in a scheduled run. Instagram posts asked for in a chat: TRIAL_REEL (lab3d/GUIDE.md, TRIAL REELS).
 - AI label on: youtubeData isAiGeneratedContent true.
-- Metricool is paid until 2027-01-24: last slot 2027-01-23.
+- Last slot 2027-01-23.
 
 ## Maps (since 2026-12-29)
 Almost never here. Rules in lab3d/GUIDE.md, section MAPS. Never a map with modern borders and never the outline of India (wrong borders hurt viewers and are a legal risk there). A route from a holy story only as a drawn, borderless picture, and only when facts.md calls it tradition.
@@ -58,16 +58,16 @@ Almost never here. Rules in lab3d/GUIDE.md, section MAPS. Never a map with moder
 - `lab3d/squirrel3d.py`: furry palm squirrel in real size (15 cm), blinks, ears, sits, runs, shakes; stripes, glow, wet and sand by `val()`. `lab3d/vanar3d.py`: furry vanaras with faces (`face`, `gaze`, `laugh`), heavy walk `strut`, `ram2` = Ram from behind. Figures in the distance: dens .4 to .55 (longer, wilder hairs, so that they still look like vanaras and never like people); never the darkest kinds far away.
 - `lab3d/look3d.py`: glow, warm colour grading, soft dark edge; only when spec.json has `"look":{"bloom":0.5,"warm":0.6,"vig":0.22}`. Haze over the sea: `haze()` in `lab3d/ep/mm_11_squirrel/scene.py` (colour follows the time of day).
 - spec.json `"head_y"` moves the headline (default 384, 258 = higher). In the first picture the headline must never cover the head of the main figure.
-- Music: normally none (Ajiv, 2026-12-26). For story 11 he asked in the chat (2026-12-29): "Just add background devotional music which matches story". Only this video until he says more. How: one ElevenLabs track for the story (eleven_music_v2_5, instrumental, 37 s = 278 credits, only in a chat with him), check that it is not silent in the first seconds, then `lab3d/post_music.sh` on the runner (no new render).
+- Music: normally none (2026-12-26). Story 11 has devotional background music that matches the story; only this video until told otherwise. How: one ElevenLabs track for the story (eleven_music_v2_5, instrumental, 37 s = 278 credits, only in a chat with the owner), check that it is not silent in the first seconds, then `lab3d/post_music.sh` on the runner (no new render).
 - Camera: `const(cam)` freezes the camera moves, write `const(cam.data)`. `motioncheck.py` now reports "jump beside a cut"; `dejump.py` repairs single wrong pictures in a finished video.
 
 ## New tools (2026-12-30, story 04)
 - `lab3d/hanuman3d.py`: `hanu()` = Hanuman from behind with real fur and hands that grip (his feet hang 4 cm above his root: set root z to -FT as in scene.py of story 04), `bighand()` for close pictures (furry or human), `pearl`, `half`, `psim` (falling pearls with physics and the moments of the hits), `fly`, `man`/`putman` (a whole court for little memory, heads turn).
 - `rays`, `raymat`, `rimglow` in lab3d/ep/mm_04_hanuman_pearls/scene.py: soft rays of light, holy figures as shining silhouettes without faces. The green marble hall belongs to story 04: use another place and colour next time.
 
-## Picture stories (since 2026-12-31, first: 12, the pillow of arrows; Ajiv saw it, "Use 11 labs audio", "Bg music?", "Okay go on")
-Only in a chat with Ajiv, never in a scheduled run; the daily stories stay 3D. Still pictures from Higgsfield, only free ones (soul_cinematic, 9:16, use_free_gens true, one at a time, 0 credits), set in motion by `lab3d/pics3d.py` (figure apart from the background, flying pieces, arrows that strike, dust); film list = `film.py` in the episode, all times come from words.json, so another voice needs no new work. Then comp3d.py (captions, real sounds), music with `lab3d/long_music.py` and `<kit folder>/music/cues.json`. Model for the runner: jobs/mm12-final-r2.sh.
-Look at every picture for wrong signs: Yama came with a trident (Shiva's) and got a mace; arrows in the ground have feathers up; the number of arrows must fit the text. First a free test voice (`kit/voice_kokoro_hi.py`, only for previews), he watches, then one ElevenLabs take.
+## Picture stories (since 2026-12-31, first: 12, the pillow of arrows)
+Only in a chat with the owner, never in a scheduled run; the daily stories stay 3D. Still pictures from Higgsfield, only free ones (soul_cinematic, 9:16, use_free_gens true, one at a time, 0 credits), set in motion by `lab3d/pics3d.py` (figure apart from the background, flying pieces, arrows that strike, dust); film list = `film.py` in the episode, all times come from words.json, so another voice needs no new work. Then comp3d.py (captions, real sounds), music with `lab3d/long_music.py` and `<kit folder>/music/cues.json`. Model for the runner: jobs/mm12-final-r2.sh.
+Look at every picture for wrong signs: Yama came with a trident (Shiva's) and got a mace; arrows in the ground have feathers up; the number of arrows must fit the text. First a free test voice (`kit/voice_kokoro_hi.py`, only for previews), then approval, then one ElevenLabs take.
 Story 12 is on Instagram mythical__minds77 too (now connected to brand 9335946). To learn: compare its first 3 s and shares on 2027-01-14 with the 3D stories.
 Makar Sankranti 2027 is on 15 January in India: story 09 must not say "today" on the 14th.
 

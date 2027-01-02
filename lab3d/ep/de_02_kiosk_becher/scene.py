@@ -1,4 +1,4 @@
-"""de 02 The coffee cup that quits: promo for a real kiosk in Frankfurt-Nied. Sets: kiosk inside and outside (x 0), street (x ST), tram stop (x TR), supermarket (x SU), river (x RI).
+"""de 02 The coffee cup that quits: promo for a kiosk. Sets: kiosk inside and outside (x 0), street (x ST), tram stop (x TR), supermarket (x SU), river (x RI).
 No tobacco, vapes, alcohol, lottery or real brands anywhere. The seller is an invented person."""
 import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"..",".."))
 from toon3d import *

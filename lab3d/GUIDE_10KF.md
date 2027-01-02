@@ -1,20 +1,20 @@
 # 10,000 Futures in 3D: true, strange money stories, ONE VIDEO A DAY since 2026-12-27
 
-**HOOK AND STORY RULE, FIRST OF ALL (Ajiv, 2026-12-30: "This is the most important part"): read `kit/HOOK_STORY.md` completely before any script, scene or opening picture, and fill `hook.json` in the episode folder. It wins over every older hook or opening rule in this file. `state.py set .. RENDERING` and the render itself refuse a video without a passed card (`python3 kit/hook_gate.py <folder>`). Waiting stories: points and first picture are in `kit/hook_openings.md`.**
+**HOOK AND STORY RULE, FIRST OF ALL (2026-12-30): read `kit/HOOK_STORY.md` completely before any script, scene or opening picture, and fill `hook.json` in the episode folder. It wins over every older hook or opening rule in this file. `state.py set .. RENDERING` and the render itself refuse a video without a passed card (`python3 kit/hook_gate.py <folder>`). Waiting stories: points and first picture are in `kit/hook_openings.md`.**
 
 
-## THREE A WEEK FROM 2027-01-04 (Ajiv, 2026-12-29, "Okay schedule" to this plan)
+## THREE A WEEK FROM 2027-01-04
 Until 2027-01-03 one video a day; from Monday 2027-01-04 only Monday, Wednesday, Friday 18:30. The saved time goes into long videos. This wins over every "one a day" below and in task texts; state.py gives only these days. `NONE` on another day is normal: stop quietly.
 Why: the four true stories with numbers so far had 1,479 to 3,253 Instagram views (calculations: about 1,376) but only 3 shares and about 2 new followers together.
 
 Building, rendering, saving and recovery: `lab3d/GUIDE.md`. This file has what is different. S = `CH=10kf python3 lab3d/state.py`. Order: `lab3d/queue_10kf.md`. Older rules (realistic look, calculations, two a week) are in `lab3d/archive/` and are not valid.
 
-## SIMPLE LOOK SINCE 2026-12-26 (Ajiv: "Simple look like hydrant can also work here. Just script and hook and storytelling is key here").
+## SIMPLE LOOK SINCE 2026-12-26
 - New videos use the simple 3D look of US vs Europe: models are `lab3d/ep/10k_26_syrup_heist` (first of all), `lab3d/ep/07_invisible_hydrant` and `lab3d/ep/35_hydrant_code`. Build, test, render and check exactly as in `lab3d/GUIDE.md`, work order 1 to 6; render job `lab3d/jobs/10k-<NN>-r1.txt`, `bash lab3d/wait3d.sh 10k-<NN>-r1 9`. No clip.sh, no try.sh, no lab3d/real.
 - It must still be clearly this channel: no country tags, no `where`, the money of the story always gold #FFD166, own headline.
 - The time goes into the opening and the story, not into skin and cloth: first picture = the object doing the impossible thing, finished by 3 s; every sentence one visible action; the last picture is the first one, seen differently.
 - Storyboards of 12 to 15 stay the shot list (their light and "animals not possible" notes were for the realistic look; simple animals are fine).
-- ONE A DAY, 18:30 Berlin, from 2026-12-27 (Ajiv, 2026-12-26: "If script is ready the upload will be started from tomorrow"). Order in queue_10kf.md. Stories 02 to 10 (calculations) stay off.
+- ONE A DAY, 18:30 Berlin, from 2026-12-27 until 2027-01-03. Order in queue_10kf.md. Stories 02 to 10 (calculations) stay off.
 - Stories 16 to 27: open-loop scripts, ElevenLabs voices, facts.md, words.json and storyboard.md are ready in `kit/v3d/10k_<NN>_<slug>/`. screen.txt becomes script.txt in the episode folder. Title idea and headline are at the top of facts.md. Never voice again.
 - Tools: start scene.py with the three usual lines, then `from lib3d import *` (lab3d/lib3d.py: figures with eyes, walk, keys, water and syrup jets, puddles, `daylight`, `light`, `cut_holds`). Reference: `lab3d/ep/10k_26_syrup_heist/scene.py`. Call `cut_holds([all cuts])` right before finish(), or figures glide from one shot into the next.
 - More ready parts since 2026-12-27: in lib3d.py `ik`, `hold2` (hands reach a thing), `hand`, `tube`, `rope`, `bake`+`inst` (crowds), `visible_j` (use it instead of visible: `import lib3d; visible=lib3d.visible=visible_j`). To copy from the scenes: rats, colonial street, sewer cut, office, farm (10k_24); wooden houses, garden, concert, shelf room, film studio, prairie town, crowd, truck, snow globes (10k_17).
@@ -31,7 +31,7 @@ Building, rendering, saving and recovery: `lab3d/GUIDE.md`. This file has what i
 Rules, names and check: section SOUND in `lab3d/GUIDE.md`. It is also valid where a task text still speaks of music, music_vol or sfx_vol: leave those out.
 Story 26: only job 10k-26-r3 (45 seconds, real sounds) or a newer one may be scheduled; -r1 and -r2 have the old music, -s1 is the slow 55-second version. Its spec.json is the example for a full sound list.
 
-## NATURE AND BIG PLACES since 2026-12-26 (Ajiv: "If it really makes better implement your suggestions for 10k futures as test")
+## NATURE AND BIG PLACES since 2026-12-26
 Tested on story 13, before and after: `lab3d/ep/test_nature_13`, pictures `lab3d/jobs/test-nature-r1.jpg`. Clearly better, so it is used, as a test, in the four stories whose place is nature: 13 (sea), 22 (hills and river mist), 25 (forest and rain), 27 (snow and frozen river). Tools: `from nature3d import *` (lab3d/nature3d.py; its first lines explain everything): rock with moss, terrain, moving sea, light under water, mist, thousands of blades, sky colours.
 - For the PLACE only. People, hands and the object of the story stay in the simple look; the object stays the brightest and biggest thing. If the eye goes to the water or the hills first, it is too much.
 - One or two such places per video; mist or light rays in at most two shots. Indoor and town shots stay as they are.
@@ -39,18 +39,18 @@ Tested on story 13, before and after: `lab3d/ep/test_nature_13`, pictures `lab3d
 - About 2 to 3 times the render time of a simple shot. A 45% test still must stay under 16 s.
 - Judge after these four videos: first 3 seconds, shares and followers against the other daily videos. No difference = back to the plain look, because it costs building time.
 
-## QUALITY = THE FIRE HYDRANT VIDEO (Ajiv, 2026-12-26: "It should be same quality of fire hydrant")
+## QUALITY = THE FIRE HYDRANT VIDEO (2026-12-26)
 Compared picture by picture, #37 (syrup) lost against the hydrant video for one reason: half of its shots stood in an empty blue studio. So:
 - NO EMPTY STUDIO. Every shot is a real place of the story, with a foreground, the object and a background that lives: walls with windows and shutters, paving, plants, tools, sky. Also comparisons, sums and close-ups: they happen on the pavement, on a table, against a house wall.
 - At least three different places per video, one of them with another light (evening, night, inside, under the ground).
 - Before the render put stills next to `lab3d/jobs/3d-07-r3.jpg`: is every picture as rich as those? A picture that could belong to any video is not finished.
 - Story 24 is prepared: follow `lab3d/ep/10k_24_rat_tails/plan.md` (its short voice is already in that folder; do not copy the material from kit/v3d over it).
-- Own music per story (ElevenLabs) is only a TEST: never without Ajiv's yes, never made by a scheduled task.
-- Speed (Ajiv, same evening: "Currently it's slow"): about 40 to 47 seconds. First `python3 lab3d/retime.py <episode folder> 46 voice`, then build the scene on the new word times.
+- Own music per story (ElevenLabs) is only a TEST: never without the owner's yes, never made by a scheduled task.
+- Speed: about 40 to 47 seconds. First `python3 lab3d/retime.py <episode folder> 46 voice`, then build the scene on the new word times.
 
 ## Story and voice
-- Script, ElevenLabs voice, words.json, facts.md and storyboard.md of stories 12 to 27 are ready in `kit/v3d/10k_<NN>_<slug>/`. Never write, voice, cut or speed up again; the scheduled task never calls ElevenLabs. If a spoken sentence turns out wrong: HELD and tell Ajiv.
-- New stories only with Ajiv's yes, by `.claude/skills/shorts-storytelling/SKILL.md`: true, two sources, six steps, OPEN LOOPS, 120 to 155 words, 46 to 55 s, the last line turns the hook round. Never calculations: 37 of those brought 11 subscribers and 4 shares.
+- Script, ElevenLabs voice, words.json, facts.md and storyboard.md of stories 12 to 27 are ready in `kit/v3d/10k_<NN>_<slug>/`. Never write, voice, cut or speed up again; the scheduled task never calls ElevenLabs. If a spoken sentence turns out wrong: HELD and tell the owner.
+- New stories only with the owner's yes, by `.claude/skills/shorts-storytelling/SKILL.md`: true, two sources, six steps, OPEN LOOPS, 120 to 155 words, 46 to 55 s, the last line turns the hook round. Never calculations: 37 of those brought 11 subscribers and 4 shares.
 - THE FIRST THREE SECONDS: 1) first picture = the object of the story, big in the middle under the headline, bright, already moving; 2) the strange thing happens by about 1 s and is finished by 3 s, one shot, no cut; 3) headline = the same claim; 4) check stills at 0, 1, 2, 3 s without text: would a stranger say "wait, what?" Numbers behind it: the fire hydrant lost 18.4 % of the viewers in 3 s, the realistic story 11 33.8 %, money questions 35 to 62 %.
 - Fill the pictures with people who do something. Time and place must look right. No real person's likeness, flags, party symbols, weapons, brands or copies of real banknotes.
 
@@ -58,11 +58,11 @@ Compared picture by picture, #37 (syrup) lost against the hydrant video for one 
 - `head` (top of facts.md), `head_end` = end of the first sentences; no `where`; labels: place and year in the first seconds ("Quebec, 2012"), last value 1 = gold.
 - Title: the strange fact, then "| 10,000 Futures #<EP>" (at most 70 characters).
 - Caption: the fact in one line with one emoji; two or three short lines of story; every sentence that facts.md asks for after CAPTION:; one easy question 👇; "Send this to someone who loves strange stories 📤"; "Sources: ..."; "🤖 AI-generated video: 3D scenes made with Blender by AI. Voice AI-generated (ElevenLabs). Sound effects: mostly real recordings."; 5 hashtags including #10000futures and #history. Example: `lab3d/ep/10k_26_syrup_heist/caption.txt`. Ledger type: true_story.
-- After seven daily videos (from 2027-01-03) compare shares and new followers per 1,000 views with the earlier videos and tell Ajiv plainly what works. In every report give shares and new followers next to the views.
+- After seven daily videos (from 2027-01-03) compare shares and new followers per 1,000 views with the earlier videos and tell the owner plainly what works. In every report give shares and new followers next to the views.
 
-## Posting (Metricool brand 7610598 "Aadi"; never brand 7740729)
+## Posting (Metricool brand 7610598 = 10,000 Futures; never brand 7740729)
 YouTube 10,000 Futures, Instagram, Facebook, TikTok (all 10000futuressimulated) in ONE post; its id goes into the queue line: post=<id>. Never Threads. Instagram type stays REEL for now: trial reels (lab3d/GUIDE.md, TRIAL REELS) need 200 followers. Look first (getScheduledPosts for that day), create once, write the id down at once.
-AI label ON everywhere (Ajiv's rule of 2026-10-30): youtubeData isAiGeneratedContent true, instagramData isAiGenerated true, tiktokData isAigc true, and the "🤖 AI-generated video" line in the text. Metricool has no AI switch for Facebook: only Ajiv can set it there by hand, so never report the Facebook label as done.
+AI label ON everywhere (2026-10-30): youtubeData isAiGeneratedContent true, instagramData isAiGenerated true, tiktokData isAigc true, and the "🤖 AI-generated video" line in the text. Metricool has no AI switch for Facebook: only the owner can set it there by hand, so never report the Facebook label as done.
 
 ## Map and speaking person: default where they fit (since 2026-12-31)
 Rule, tools and the check in spec.json "fit": lab3d/GUIDE.md, section MAP AND SPEAKING PERSON. Read it for every story.

@@ -1,4 +1,4 @@
-"""retime: makes a finished story shorter without a new voice and without touching scene.py (Ajiv, 2026-12-26: "Make this 55 sec into 45. Currently it's slow").
+"""retime: makes a finished story shorter without a new voice and without touching scene.py (2026-12-26).
 python3 retime.py <episode folder> <seconds> voice [...]     BEFORE a scene is built: only the voice and words.json (the normal way for a new story)
 python3 retime.py <episode folder> <seconds> [pause=.15] [beat=.22] [keep=17.13:.34,22.9:.34]     keep = longer pauses before a reveal (start of the pause in the old voice)
 1. The voice: the pauses get short, then the whole voice a little faster (tempo, same pitch). Above 1.12 it says so: then cut a sentence instead.

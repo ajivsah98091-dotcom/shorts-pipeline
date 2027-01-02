@@ -1,4 +1,4 @@
-"""S25 US vs EU LIST TEMPLATE ("6 differences", Ajiv 2026-11-18: every video in the format of #21 American home vs German home, 10.9K YT views, 84% avg view).
+"""S25 US vs EU LIST TEMPLATE (2026-11-18: every video in the format of #21 American home vs German home, 10.9K YT views, 84% avg view).
 Copy to ~/hf/usvseu<NN>L, put voice.mp3 in assets/, edit ONLY the EDIT block, `python3 build.py` (prints ok), then
 `python3 ~/kit/endcard.py . usvseu <T_END> "<REASON>"` (T_END is printed by build.py), lint, snapshot, render with job.sh.
 Script shape (62-74 words, 26-30 s):  HOOK (<=2.5 s, e.g. "American home versus German home: six differences.")

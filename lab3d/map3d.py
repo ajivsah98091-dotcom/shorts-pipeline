@@ -1,4 +1,4 @@
-"""map3d: animated 3D maps for all channels (Ajiv, 2026-12-29: "implement it from next rendering"). After the usual imports:  from map3d import *
+"""map3d: animated 3D maps for all channels (2026-12-29). After the usual imports:  from map3d import *
 Rules (GUIDE.md, section MAPS): 2 to 4 s, never the first picture, only when the place matters, every coloured country has a source in facts.md.
 Data: Natural Earth, public domain (lab3d/maps). Countries by three-letter code: DEU FRA ITA GBR ESP NLD POL USA IND .. ; states by postal code: TX CA NY ..   codes("ital") finds a code.
 flatmap(name,loc,region,W=4,H=4,states=False)  map lying on a sea plate, W x H metres, up = north = +y. region = "europe" | "usa" | "world" | (lon,lat,km across).  m=flatmap(..); m.pt(lon,lat) = place on the map

@@ -105,12 +105,12 @@ def main(a):
     if c=="set":
         st=a[3]; assert st in OPEN_STAGES+("HELD","FAILED","STOPPED","POSTED"),"unknown stage"
         if "post" in k and "post" in new and new["post"]!=k["post"]: sys.exit(f"story {n} already has post {k['post']}: use that one, never a second draft")
-        if st=="RENDERING" and run>="2026-12-31T06":   # hook gate (Ajiv, 2026-12-30), rule: kit/HOOK_STORY.md
+        if st=="RENDERING" and run>="2026-12-31T06":   # hook gate (2026-12-30), rule: kit/HOOK_STORY.md
             E=glob.glob(f"lab3d/ep/{'mm_' if MM else '10k_' if K10 else ''}{n}_*/")
             if not E: sys.exit(f"story {n} has no folder in lab3d/ep yet")
             if any(subprocess.run([sys.executable,"kit/hook_gate.py",e]).returncode for e in E if not e.endswith("_en/")): sys.exit("NOT RENDERING: the hook card did not pass, stage unchanged. Rule: kit/HOOK_STORY.md")
             if not MM and any(subprocess.run([sys.executable,"kit/fit_gate.py",e]).returncode for e in E if not e.endswith("_en/")): sys.exit("NOT RENDERING: decide about map and speaking person first (spec.json \"fit\"), stage unchanged. Rule: lab3d/GUIDE.md, section MAP AND SPEAKING PERSON")
-        if st=="RENDERING" and not K10 and run>="2027-01-03":   # translated captions (Ajiv, 2027-01-02): mythical_Minds English, US vs Europe also a German version for Instagram and Facebook
+        if st=="RENDERING" and not K10 and run>="2027-01-03":   # translated captions (2027-01-02): mythical_Minds English, US vs Europe also a German version for Instagram and Facebook
             E=glob.glob(f"lab3d/ep/{'mm_' if MM else ''}{n}_*/")
             if not E or any(subprocess.run([sys.executable,"lab3d/caps.py",e]).returncode for e in E if not e.endswith("_en/")): sys.exit("NOT RENDERING: translated captions are missing or wrong, stage unchanged. Rule: lab3d/GUIDE.md, section TRANSLATED CAPTIONS")
         k.update(new); stamp(k); write(n,st,k); push(f"{NAME} {n}: {st}",[Q],(n,st,k)); print(fmt(n,st,k)); return

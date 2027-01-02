@@ -1,4 +1,4 @@
-"""Trial for Ajiv, 2027-01-02: Hanuman's face with feelings. One second = one mood. Nothing here is for publishing."""
+"""Trial, 2027-01-02: Hanuman's face with feelings. One second = one mood. Nothing here is for publishing."""
 import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"..",".."))
 from godface3d import *
 import lib3d,myth3d,nature3d,parts,squirrel3d,vanar3d,hanuman3d

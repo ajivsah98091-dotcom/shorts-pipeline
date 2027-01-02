@@ -1,4 +1,4 @@
-"""earth3d: realistic Earth and the cloud dive (since 2026-12-30, Ajiv: "Fix this"). After the usual imports:  from earth3d import *
+"""earth3d: realistic Earth and the cloud dive (since 2026-12-30). After the usual imports:  from earth3d import *
 Pictures: NASA Blue Marble and NASA city lights, clouds from the package three-globe (MIT; there from turban/webgl-earth), in lab3d/maps/earth. The caption says "Earth pictures: NASA Earth Observatory".
 e=earth("E",(0,0,1.35),1.0)            real Earth: relief, shining sea, moving clouds, blue air, city lights on the night side. Camera looks towards +y
   e.turn([(t,lon,lat),..])             brings that place to the front, soft

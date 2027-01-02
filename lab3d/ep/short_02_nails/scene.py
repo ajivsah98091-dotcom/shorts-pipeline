@@ -1,4 +1,4 @@
-"""SHORT 02 of the long video long_01 (Ajiv, 2027-01-02: "Go"): houses burned for their nails. Tool: lab3d/cutdown.py. Only the opening (0 to 3.4 s) is new, the rest are sets of long_01, filmed upright."""
+"""SHORT 02 of the long video long_01 (2027-01-02): houses burned for their nails. Tool: lab3d/cutdown.py. Only the opening (0 to 3.4 s) is new, the rest are sets of long_01, filmed upright."""
 import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"..",".."))
 from cutdown import build
 N=1100; P="long_01_p"

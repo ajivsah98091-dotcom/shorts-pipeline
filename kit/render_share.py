@@ -1,4 +1,4 @@
-"""render_share.py (v1, 2026-10-29) - polished SHARE OUTRO for the US vs Europe channel (Ajiv: "keep the sharing outro very fine").
+"""render_share.py (v1, 2026-10-29) - polished SHARE OUTRO for the US vs Europe channel.
 Appends a short (default 2.6 s) silent-voice share card to a finished main.mp4: last frame freezes, dims + blurs,
 a card rises with a paper-plane icon, "SEND THIS TO" + a gold, topic-specific line (+ optional emoji) and a small share pill.
 Soft whoosh + chime SFX. Safe zone respected (x 65-940, y 269-1440). No voice, no follow request (follow goes in the caption).

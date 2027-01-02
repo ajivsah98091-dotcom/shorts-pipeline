@@ -8,11 +8,11 @@ E,FD,OUT=sys.argv[1:4]; ROOT=os.path.dirname(os.path.abspath(__file__)); K=os.pa
 A=json.load(open(E+"/anchors.json")); sp=json.load(open(E+"/spec.json")); WIDE=bool(sp.get("wide")); W,H=(1920,1080) if WIDE else (W,H); fps,N,an=A["fps"],A["frames"],A["anchors"]
 # spec.json "end_card":{"s":3.5,"y":300,"lines":[["PIXIE KIOSK",110,1],["Alt-Nied 19",84,0]],"photos":["photo1.jpg"]}: the last picture stays s seconds (slow zoom) with paper strips and real photos from the episode folder (only photos we may use)
 EC=sp.get("end_card"); RN=N; N+=int(EC["s"]*fps) if EC else 0
-# Ajiv, 2026-12-24: "apply this new format on each and every video including the 10 futures"
+# Since 2026-12-24: paper look on every video of both channels
 if not WIDE and not(1<=len(sp.get("head",[]))<=2): sys.exit('QA3D: FAIL spec.json has no paper headline: add "head" (one or two short lines) and "head_end", see "Paper look" in lab3d/GUIDE.md')
 if "where" not in sp and not os.path.basename(os.path.abspath(E)).startswith("10k_"): sys.exit('QA3D: FAIL spec.json has no country tags: add "where" [[0,"us"],[12.3,"de"],...], see "Paper look" in lab3d/GUIDE.md')
 HI=sp.get("lang")=="hi"   # Hindi voice: spec.json "lang":"hi"
-# Language of the captions when it is not the language of the voice. Hindi voice: always English (Ajiv, 2027-01-02). CAPS=de python3 comp3d.py .. = German version of an English video (Instagram and Facebook of US vs Europe):
+# Language of the captions when it is not the language of the voice. Hindi voice: always English (2027-01-02). CAPS=de python3 comp3d.py .. = German version of an English video (Instagram and Facebook of US vs Europe):
 # captions_de.txt, and in spec.json "head_de":["ZEILE 1","ZEILE 2"] and "labels_de":{"English label":"German label"}
 CAPS=os.environ.get("CAPS","") or ("en" if HI and sp.get("captions")!="hi" else "")   # spec.json "captions":"hi" = Hindi captions as before the rule (only long_mm_02)
 try: P=phrases(E,CAPS) if CAPS else []; sp=german(sp) if CAPS=="de" else sp
@@ -31,7 +31,7 @@ for t,i,j,k,l in difflib.SequenceMatcher(None,[n(x) for x in S],[n(x["w"]) for x
     for q in range(i,j):
         if t=="equal": st[q],en[q]=T[k+q-i]["s"],T[k+q-i]["e"]
         else: st[q]=a+(b-a)*(q-i)/(j-i); en[q]=a+(b-a)*(q-i+1)/(j-i)
-# Translated captions (Ajiv, 2027-01-02): the voice stays, the captions are another language, the word being spoken is yellow. captions_en.txt / captions_de.txt, one phrase per line: words of script.txt | translation
+# Translated captions (2027-01-02): the voice stays, the captions are another language, the word being spoken is yellow. captions_en.txt / captions_de.txt, one phrase per line: words of script.txt | translation
 if CAPS:
     i=0; S2,st2,en2=[],[],[]
     for k_,eng in P:   # the translated words share the time of their phrase, long words get more of it
@@ -51,7 +51,7 @@ while i<len(ch):   # no lonely last word when it still fits on the line before
     if len(ch[i])==1 and a.rstrip('"”')[-1:] not in tuple(".?!:।") and len(a+" "+b)<=(42 if WIDE else 25 if CAPS=="de" else 22): ch[i-1]+=ch.pop(i)
     else: i+=1
 caps=[[st[c[0]]," ".join(S[i] for i in c).rstrip(",;।" if HI and not CAPS else ",;")] for c in ch]
-if CAPS!="de": caps=[[a,tx.upper()] for a,tx in caps]   # German: smaller letters and normal spelling (Ajiv, 2027-01-02)
+if CAPS!="de": caps=[[a,tx.upper()] for a,tx in caps]   # German: smaller letters and normal spelling (2027-01-02)
 caps=[(a,(caps[i+1][0] if i+1<len(caps) else N/fps),tx) for i,(a,tx) in enumerate(caps)]
 caps=[(a,min(b,en[ch[i][-1]]+.55),tx,[st[c] for c in ch[i]]) for i,(a,b,tx) in enumerate(caps)]
 hot={n(x) for x in sp.get("hot",[])}
@@ -145,7 +145,7 @@ for f in ONLY or range(1,N+1):
     ff.stdin.write(im.tobytes())
 if ONLY: sys.exit(0)
 ff.stdin.close(); assert ff.wait()==0
-# --- sound: the voice and the real sounds of the picture, no music (Ajiv, 2026-12-26). See sound3d.py
+# --- sound: the voice and the real sounds of the picture, no music (2026-12-26). See sound3d.py
 import sound3d
 dur=N/fps; EV,GAPS=sound3d.mix(E,dur,"sound.wav",[[x[0],x[1],x[2]*sp.get("snd_gain",{}).get(x[0],1),*x[3:]] for x in A.get("sounds",[])])   # spec.json "snd_gain":{"step_stone":2} = this sound louder everywhere, without a new render
 subprocess.check_call(["ffmpeg","-y","-v","error","-i","v.mp4","-i","sound.wav","-map","0:v","-map","1:a","-t",f"{dur:.2f}","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",OUT])

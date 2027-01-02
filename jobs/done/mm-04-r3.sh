@@ -1,4 +1,4 @@
-# the finished video of mm-04-r2 + its own devotional music (Ajiv asked for it in the chat, 2026-12-30); the picture is copied unchanged
+# the finished video of mm-04-r2 + its own devotional music (2026-12-30); the picture is copied unchanged
 set -e; pip install -q numpy pillow; cd "$REPO/lab3d"; E=ep/mm_04_hanuman_pearls; T=/tmp/ep4; rm -rf $T; cp -r $E $T; cp $E/post_anchors.json $T/anchors.json; cp "$REPO/kit/v3d/mm_04_hanuman_pearls/music.mp3" $T/
 curl -sfL --retry 3 -o in.mp4 "https://github.com/$GITHUB_REPOSITORY/releases/download/mm-04-r2/final.mp4"
 python3 - $T 1.35 <<'P'

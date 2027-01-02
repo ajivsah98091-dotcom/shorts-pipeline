@@ -1,10 +1,10 @@
 # 3D queue: one story a day, top to bottom. Numbers = file numbers in the Drive folder "US vs Europe - Voice Library Jan 2027".
 # Written by lab3d/state.py (see its first lines for the stages). Do not edit a line by hand while a run is working on it.
 # Story 06 only for the slot of 2027-02-01.
-# Order after the opening test (12 04 14 10 20 17) set on 2026-12-26 with Ajiv's yes: stories most like the fire hydrant first (07: a hidden everyday thing, one question, the answer in steps); topics that already ran as older videos later.
+# Order after the opening test (12 04 14 10 20 17) set on 2026-12-26 with the owner's yes: stories most like the fire hydrant first (07: a hidden everyday thing, one question, the answer in steps); topics that already ran as older videos later.
 # 35 to 37 = new stories of 2026-12-26 (hydrant code, empty house, moved door): material in kit/v3d, see GUIDE.md "Stories 35 and up", not in Drive.
-# 35, 36, 37 = 27, 28, 29 December (Ajiv, 2026-12-26: "Schedule these 3 for next 3 days").
-# 03 (Czech Republic) moved to 30 December, 34 taken out (Ajiv, 2026-12-27: "Its biased as if only Germany is whole europe"). The opening test goes on from 31 December in the same order.
+# 35, 36, 37 = 27, 28, 29 December (2026-12-26).
+# 03 (Czech Republic) moved to 30 December, 34 taken out (2026-12-27). The opening test goes on from 31 December in the same order.
 # 38 to 45 = eight new stories from other countries (Netherlands, UK, France, Italy, Spain, Poland, Sweden, Iceland), voiced 2026-12-27, material in kit/v3d like 35 to 37. Every second video from 1 January is one of them.
 # 2026-12-30: open stories sorted by hook points (kit/hook_openings.md); every second video stays one from another country while they last.
 01 POSTED slot=2026-12-24 job=3d-01-paper-r1 post=3867329a-bd5c-4db3-a7a7-588eacb194ab ep=44 url="https://www.youtube.com/watch?v=vc2r_3f26HI" title="Box Springs With No Springs?!" meta=484228802
@@ -39,7 +39,7 @@
 29 open
 32 open
 17 open
-34 STOPPED why="unfair to America: many towns outside the ten deposit states recycle too (Ajiv, 2026-12-27)"
+34 STOPPED why="unfair to America: many towns outside the ten deposit states recycle too (2026-12-27)"
 16 open
 30 open
 11 open

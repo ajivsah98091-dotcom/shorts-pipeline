@@ -1,4 +1,4 @@
-"""US vs Europe - render_race.py (v1, 2026-10-29). QUESTION-FIRST comparison Short (Ajiv's FIX 2): frame 1 asks the question,
+"""US vs Europe - render_race.py (v1, 2026-10-29). QUESTION-FIRST comparison Short (FIX 2): frame 1 asks the question,
 clue cards build tension, two bars race and the ANSWER lands at ~65-70% of the video, the last scene loops back to the opening question.
 Scenes: 1 question (flags + '?' cards) -> 2 clues (cfg clues: card + people icons) -> 3 bar race (A stops first, B continues)
 -> 4 gap -> converted into blocks (e.g. weeks) -> 5 loop card. Captions built in (y 1170). No outro. Writes out_cover.png (no answer shown).
