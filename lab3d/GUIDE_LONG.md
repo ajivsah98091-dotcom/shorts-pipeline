@@ -29,6 +29,10 @@ Values: open > built (scene ready, stills looked at) > rendering:<job> > rendere
 ## Checks before the upload (all must be true)
 Every part PASS; the whole joined video looked at with one picture per second, every joint with 4 pictures before and after; captions spelled as in script.txt; the hook (empty house burns, a hand lifts one nail out of the ashes) is clear without sound; a new picture every 3 to 4 s; no part looks weaker than the others; every claim, label and number is in facts.md; Germany label says "permits 2024"; map only as in the storyboard; fires show houses, light and smoke, never people suffering; voice in sync at 0:10, 2:10 and 4:10; no click at the joints.
 
+# Shorts cut from a long video (2027-01-02, Ajiv: "plan 2 shorts from this video", "Go")
+Tool lab3d/cutdown.py: cuts the voice from the long recording (no new credits), builds the old part scenes again upright, adds a new opening shot; render3d.py reads several scenes from one scene.blend. Made: lab3d/ep/short_01_brick (release short-01-brick-r1, 51 s) and lab3d/ep/short_02_nails (release short-02-nails-r1, 46 s), caption.txt in each folder. About 35 to 45 minutes of render each.
+STATUS shorts of long_01 | both rendered PASS and sent to Ajiv | NOT posted, not scheduled: he must say yes first. Plan offered: brick Monday 2027-01-04, nails Thursday 2027-01-07, 18:30, in place of that day's story, "Related video" = KzntUFFajH4.
+
 # mythical_Minds: long Hindi video for Maha Shivratri (Ajiv, 2026-12-29: "Schedule long video too")
 Story: kit/v3d/long_mm_01_hunter (script.txt, facts.md, storyboard.md). Slot Saturday 2027-02-13, 15:00 Berlin (19:30 in India), three weeks before 6 March, only YouTube mythical_Minds (UCpZvgc6Wxc-Wk3YUygiKDvA, Metricool brand 9335946). Same tools and checks as above, with these differences:
 - GUIDE_MM.md wins for look, respect, Hindi text and caption (section OUR FIRST HIT: the object of the hook travels through the whole video). spec.json also has "lang":"hi"; headline, labels and captions in Hindi at 16:9 were tested as stills on 2026-12-29 and fit.
