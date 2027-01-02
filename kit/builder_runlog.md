@@ -88,3 +88,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2027-01-01T23:30Z MM 3D: Ajiv asked to upload 07 at once; YouTube refused at 00:23 Berlin (Metricool: Quota exceeded, Video Uploads per day); nothing went live; same post moved back to 2027-01-02 15:00, its id is now 498554030
 2027-01-01T23:50Z MM 3D: Ajiv asked in the chat for story 07 on Instagram too (only this video): live since 00:43 Berlin, Metricool post 498567036; YouTube stays at 15:00 (post 498554030)
 2027-01-02T09:45Z 3D daily: started
+2027-01-02T10:19Z MM 3D: 07 live on YouTube since 11:10 Berlin (asked by Ajiv), https://www.youtube.com/shorts/TxICoxGNF80, post 499187474; nothing is left for 15:00
