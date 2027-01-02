@@ -17,7 +17,7 @@
 04 SCHEDULED slot=2026-12-31 job=3d-04-r2 post=5be060a0-e33d-4a97-b472-37e45baafd67 ep=51 title="German Chocolate Cake Isn't German" url="https://www.youtube.com/watch?v=OfCE0obfgMM" meta=493910195
 45 SCHEDULED slot=2027-01-01 job=3d-45-r2 post=82c12725-d392-49cc-8892-0d82a4f7cd69 ep=52 title="The Sidewalk That Melts Snow" url="https://www.youtube.com/watch?v=mjKWd3hzpew" meta=496018425
 10 SCHEDULED slot=2027-01-02 job=3d-10-r2 post=32a486cf-9fac-415a-b631-08b169d44fd6 ep=53 title="This Spaghetti Melts 🍝🇩🇪" url="https://www.youtube.com/watch?v=iJdz1jqcefQ" meta=497571546
-38 DRAFTED run=2027-01-02T0944 slot=2027-01-03 start=2027-01-02T10:45 seen=2027-01-02T12:33 job=3d-38-r2 upload=64f71a61-1dbd-4f63-afeb-017d81a69bf1 post=02e20505-4741-436c-80de-b6be02fa5d27 ep=54
+38 PUBLISHING run=2027-01-02T0944 slot=2027-01-03 start=2027-01-02T10:45 seen=2027-01-02T12:33 job=3d-38-r2 upload=64f71a61-1dbd-4f63-afeb-017d81a69bf1 post=02e20505-4741-436c-80de-b6be02fa5d27 ep=54
 02 open
 39 open
 09 open
