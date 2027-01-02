@@ -1,0 +1,45 @@
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+TEX rough_linen
+TEX clay_plaster
+TEX clay_plaster
+TEX old_planks_02
+TEX thatch_roof_angled
+TEX clay_floor_001
+TEX rusty_metal_04
+TEX painted_plaster_wall
+TEX plastered_wall
+TEX concrete_floor_worn_001
+SKY qwantani_puresky
+TEX cotton_jersey
+TEX denim_fabric
+TEX rough_linen
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN shared WORK.body
+SKIN shared WORK.body
+SKIN shared WORK.body
+SKIN shared WORK.body
+SKIN shared WORK.body
+SKIN shared WORK.body
+WRAP trou 1502
+WRAP shirt 2492
+LOOSE 1596 away 94 [(0.21, -0.14, 0.08), (0.19, -0.17, 0.11), (0.17, -0.17, 0.09), (0.26, -0.18, 0.11)]
+SKIN middleage_lightskinned_male_diffuse.png
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+SKIN shared POET.body
+WRAP pdhoti 1440
+WRAP pshawl 1126
+JATA (-0.08, -3.22, 1.73)
+JATA (0.1, -0.74, 1.73)
+JATA (0.02, -0.7, 1.71)
+JATA (0.18, -1.16, 1.74)
+DROP 39.95
+SAVED objects 136 MB 91
+FRAME 30 49.8
+FRAME 95 50.3
+FRAME 195 53.6
+FRAME 215 54.7
+FRAME 250 53.7
