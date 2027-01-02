@@ -31,7 +31,7 @@ Every part PASS; the whole joined video looked at with one picture per second, e
 
 # Shorts cut from a long video (2027-01-02, Ajiv: "plan 2 shorts from this video", "Go")
 Tool lab3d/cutdown.py: cuts the voice from the long recording (no new credits), builds the old part scenes again upright, adds a new opening shot; render3d.py reads several scenes from one scene.blend. Made: lab3d/ep/short_01_brick (release short-01-brick-r1, 51 s) and lab3d/ep/short_02_nails (release short-02-nails-r1, 46 s), caption.txt in each folder. About 35 to 45 minutes of render each.
-STATUS shorts of long_01 | both rendered PASS and sent to Ajiv | NOT posted, not scheduled: he must say yes first. Plan offered: brick Monday 2027-01-04, nails Thursday 2027-01-07, 18:30, in place of that day's story, "Related video" = KzntUFFajH4.
+STATUS shorts of long_01 | Ajiv 2027-01-02 17:55: "upload both as trial reels n youtube directly" | Metricool brand 7740729, YouTube public + Instagram TRIAL_REEL: brick post 499786167 (18:05), nails post 499786271 (18:08), 2027-01-02 | the slots of 4 and 7 January stay with the normal daily stories | never upload these two again. Open: Related video = KzntUFFajH4, by hand in YouTube Studio.
 
 # mythical_Minds: long Hindi video for Maha Shivratri (Ajiv, 2026-12-29: "Schedule long video too")
 Story: kit/v3d/long_mm_01_hunter (script.txt, facts.md, storyboard.md). Slot Saturday 2027-02-13, 15:00 Berlin (19:30 in India), three weeks before 6 March, only YouTube mythical_Minds (UCpZvgc6Wxc-Wk3YUygiKDvA, Metricool brand 9335946). Same tools and checks as above, with these differences:
