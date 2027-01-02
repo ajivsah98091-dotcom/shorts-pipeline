@@ -61,7 +61,7 @@ Compared picture by picture, #37 (syrup) lost against the hydrant video for one 
 - After seven daily videos (from 2027-01-03) compare shares and new followers per 1,000 views with the earlier videos and tell Ajiv plainly what works. In every report give shares and new followers next to the views.
 
 ## Posting (Metricool brand 7610598 "Aadi"; never brand 7740729)
-YouTube 10,000 Futures, Instagram, Facebook, TikTok (all 10000futuressimulated) in ONE post; its id goes into the queue line: post=<id>. Never Threads (Ajiv, 2026-12-25: "Remove threads"). Look first (getScheduledPosts for that day), create once, write the id down at once.
+YouTube 10,000 Futures, Instagram, Facebook, TikTok (all 10000futuressimulated) in ONE post; its id goes into the queue line: post=<id>. Never Threads. Instagram type stays REEL for now: trial reels (lab3d/GUIDE.md, TRIAL REELS) need 200 followers. Look first (getScheduledPosts for that day), create once, write the id down at once.
 AI label ON everywhere (Ajiv's rule of 2026-10-30): youtubeData isAiGeneratedContent true, instagramData isAiGenerated true, tiktokData isAigc true, and the "🤖 AI-generated video" line in the text. Metricool has no AI switch for Facebook: only Ajiv can set it there by hand, so never report the Facebook label as done.
 
 ## Map and speaking person: default where they fit (since 2026-12-31)

@@ -136,6 +136,13 @@ The voice never changes, only the text in the picture. The word being spoken is 
 - Valid from the next render on (Ajiv, 2027-01-02: "from next rendering, leave as is the finished ones"): never change finished or scheduled videos for this.
 - Only captions new, pictures stay: `bash ~/kit/recomp3d.sh <run> <folder>`, with `CAPS=de` in front for German.
 
+## TRIAL REELS on Instagram (since 2027-01-02; wins over every older line, also over "instagramData {type REEL, showReelOnFeed true}" in the task texts)
+- Every new Instagram Reel: `instagramData {type TRIAL_REEL, isAiGenerated true}`, without showReelOnFeed. Only the Instagram type changes: Facebook stays REEL; YouTube, TikTok, caption and time stay as they are.
+- Instagram allows it only for a public account with 200 followers or more: US vs Europe and mythical_Minds yes. 10,000 Futures not yet: normal REEL there until it has 200 followers, otherwise the post fails.
+- A trial reel is shown to non-followers only and is not on the profile. The Metricool tool cannot switch on automatic sharing (tested 2027-01-02: shareTrialAutomatically stays false), so followers see it only after the owner taps share in the Instagram app. Never report that it is shared by itself.
+- Refused as a trial ("does not meet the trial reel follower requirement" or "maximum number of trial reels"): do not post it as a normal Reel instead, report the exact reason.
+- After creating the post read it back: type must be TRIAL_REEL.
+
 ## Instagram + Facebook (Ajiv, 2026-12-24; last slot 2027-01-23)
 Since 2027-01-03 these two get the GERMAN file: `final_de.mp4`, the link behind `GERMAN: PASS` in lab3d/jobs/<job>.status. Look at 12 pictures of it first (spelling, umlauts, nothing cut off). No German file or GERMAN: FAIL: repair it with recomp3d.sh; if that fails, post the English final.mp4 and say so in the report. The post text stays as in caption.txt. Videos scheduled before this rule (up to story 38) stay as they are.
 Only for videos that are SCHEDULED on YouTube. `python3 lab3d/state.py meta` lists what is still missing. For each DUE line: look in Metricool (getScheduledPosts, brand 7740729, that day) first; if a post is there already, only save its id; otherwise create ONE post for that slot, then `python3 lab3d/state.py meta NN <id>`. A problem here never stops or delays YouTube.

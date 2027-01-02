@@ -47,7 +47,7 @@ Voice since 2026-12-28 (Ajiv about Yatin: "Choose some heavy strong and fast. Vo
 
 ## Title, caption, posting
 - Title: from facts.md, at most 100 characters. Caption: strange claim in one line; two or three short lines; the MUST sentence of facts.md; one easy question 👇; "जिसे यह कथा सुननी चाहिए, उसे भेजिए 📤"; "स्रोत: ..."; "🤖 AI से बना वीडियो: 3D दृश्य Blender से, आवाज़ ElevenLabs (AI)। ध्वनियाँ: ज़्यादातर असली रिकॉर्डिंग।"; 5 hashtags. Example: lab3d/ep/mm_01_ram_stone/caption.txt.
-- Metricool brand 9335946 "mythicalminds", YouTube only (channel UCpZvgc6Wxc-Wk3YUygiKDvA). Never another brand, never Instagram here (Ajiv, 2026-12-27: "Ignore insta its not possible").
+- Metricool brand 9335946 "mythicalminds", YouTube only (channel UCpZvgc6Wxc-Wk3YUygiKDvA). Never another brand, never Instagram in a scheduled run. Instagram posts asked for in a chat: TRIAL_REEL (lab3d/GUIDE.md, TRIAL REELS).
 - AI label on: youtubeData isAiGeneratedContent true.
 - Metricool is paid until 2027-01-24: last slot 2027-01-23.
 
