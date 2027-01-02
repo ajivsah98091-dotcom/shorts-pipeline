@@ -1,0 +1,19 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+PIECE clip:ugna-p5a-c1:139 -> 139
+PIECE face:wife_1:50:920,580,1760:900,540,1440:dust=20:flick=.07 -> 189
+PIECE face:wife_1:37:860,470,980:850,450,860:dust=20:flick=.10 -> 226
+PIECE clip:ugna-p5a-c1:188:140 -> 414
+PIECE face:poet_dusk:52:1180,560,1700:1160,550,1600:flick=.08:dust=30 -> 466
+PIECE clip:ugna-p5b-c1:244 -> 710
+PIECE face:poet_dusk:54:1080,600,1060:1080,610,880:flick=.12:dust=30:gain=1.1 -> 764
+PIECE clip:ugna-p5b-c1:52:245 -> 816
+PIECE clip:ugna-p5b-c1:46:297:shade -> 862
+PIECE clip:ugna-p5b-c1:43:343 -> 905
+PIECE face:wife_1:43:820,480,1240:835,470,1160:flick=.05:dust=30:warm=.85:gain=.9 -> 948
+PIECE clip:ugna-p5c-c1:172 -> 1120
+pictures 1120 = 46.667 s, voice 46.706939
+AUDIBLE: 30 of 35 sounds can be heard; HARD TO HEAR: wood_light 10.9 s (-9 dB), wood 11.9 s (-4 dB), step_gravel 32.1 s (-5 dB), tin 43.5 s (-6 dB), metal_ring 44.6 s (-6 dB) -> louder, 0.1 to 0.3 s into a pause of the voice if the picture allows it, or leave it out
+SOUND: 35 sounds, 8 places, no music; quietest second without the voice -41 dB; seconds with only the background: 22.8-29.6, 34.0-35.9
+QA3D: FAIL video 46.7s voice 46.7s last word 46.7s size 50 MB captions 31 words matched 1.00
