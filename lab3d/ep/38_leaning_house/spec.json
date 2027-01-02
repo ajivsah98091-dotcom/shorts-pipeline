@@ -1,0 +1,139 @@
+{
+ "title": "The House That Leans On Purpose 🇳🇱",
+ "hot": [
+  "amsterdam",
+  "leaning",
+  "purpose",
+  "sinking",
+  "builders",
+  "crooked",
+  "hook",
+  "stairs",
+  "narrow",
+  "couch",
+  "rope",
+  "breath",
+  "scratches",
+  "everyone",
+  "before",
+  "rain",
+  "water",
+  "wooden",
+  "rule",
+  "lean",
+  "america",
+  "umbrella",
+  "house"
+ ],
+ "head": [
+  "THIS HOUSE LEANS",
+  "ON PURPOSE"
+ ],
+ "head_end": 3.55,
+ "where": [
+  [
+   0,
+   ""
+  ],
+  [
+   38.5833,
+   "us"
+  ],
+  [
+   40.75,
+   ""
+  ]
+ ],
+ "labels": [
+  [
+   "AM",
+   "Amsterdam, Netherlands",
+   3.95,
+   5.1,
+   1
+  ],
+  [
+   "NH",
+   "No hook yet",
+   26.7,
+   28.2,
+   1
+  ],
+  [
+   "DR",
+   "Stays dry",
+   33.7,
+   35.2,
+   1
+  ],
+  [
+   "RU",
+   "Amsterdam, 1532",
+   35.75,
+   37.6,
+   1
+  ]
+ ],
+ "beds": [
+  [
+   0,
+   "street_quiet",
+   0.8
+  ],
+  [
+   3.8333,
+   "street_quiet",
+   0.5
+  ],
+  [
+   5.1667,
+   "wind_soft",
+   0.7
+  ],
+  [
+   8.2083,
+   "street_quiet",
+   0.8
+  ],
+  [
+   13.5833,
+   "room",
+   0.8
+  ],
+  [
+   15.3333,
+   "street_quiet",
+   0.8
+  ],
+  [
+   25.0417,
+   "wind",
+   0.7
+  ],
+  [
+   28.3333,
+   "wind_soft",
+   0.7
+  ],
+  [
+   29.9167,
+   "rain",
+   0.9
+  ],
+  [
+   35.3333,
+   "wind_soft",
+   0.8
+  ],
+  [
+   38.5833,
+   "rain",
+   0.9
+  ]
+ ],
+ "sfx": [],
+ "fit": {
+  "map": "no: Amsterdam is only the address, no route, border, distance or size is part of the story, the leaning wall carries it",
+  "speaker": "no: nobody is quoted, the line about everyone is the narrator's own; a simple guide with a nodding group shows it"
+ }
+}

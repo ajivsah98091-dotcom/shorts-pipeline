@@ -1,0 +1,64 @@
+{
+ "voiced": true,
+ "object": "one tall narrow Amsterdam house",
+ "claim": "The house leans over the street on purpose",
+ "belief": "a leaning house is broken or sinking",
+ "first_picture": "one tall red brick house, big in the middle, neighbours straight behind it, it starts to tip",
+ "by_1s": "the whole front has tipped forward in a first jerk, a cat looks up",
+ "until_3s": "it tips further and further, stops with a jerk over the street, a flower pot falls",
+ "headline": "THIS HOUSE LEANS ON PURPOSE",
+ "scores": {
+  "known": [
+   1,
+   "everybody knows houses, few know the leaning ones of Amsterdam"
+  ],
+  "impossible": [
+   2,
+   "a house leans over the street and that is how it was built"
+  ],
+  "seen": [
+   2,
+   "the house tips forward in the picture, clear without sound"
+  ],
+  "one": [
+   2,
+   "one house, one shot until 3.8 s"
+  ],
+  "pull": [
+   1,
+   "for everybody who has been to Amsterdam and thought they were sinking"
+  ]
+ },
+ "hooks": [
+  [
+   "This Amsterdam house is leaning over the street. On purpose.",
+   8
+  ]
+ ],
+ "loops": [
+  [
+   "Is it sinking?",
+   "no, it was built like that"
+  ],
+  [
+   "Who builds a crooked house?",
+   "look up: there is a hook for the couch"
+  ],
+  [
+   "So it leans for the couch?",
+   "no, houses leaned before anyone pulled things up"
+  ],
+  [
+   "So what was it for?",
+   "rain: the water drops onto the street, not onto the wooden front"
+  ],
+  [
+   "How far could it lean?",
+   "the city had a rule"
+  ]
+ ],
+ "turn": "the answer everybody tells you is not the reason",
+ "last_line": "In Amsterdam, the house is the umbrella.",
+ "share": "Somebody sends this to the friend they went to Amsterdam with, because the guide told them about the hook",
+ "engine": "RIDDLE"
+}
