@@ -43,12 +43,12 @@ ch=[]; cur=[]
 for i,x in enumerate(S):
     if cur and (len(cur)>=(8 if WIDE else 4) or len(" ".join(S[c] for c in cur)+" "+x)>(36 if WIDE else 24 if CAPS=="de" else 17)): ch.append(cur); cur=[]
     cur.append(i)
-    if x[-1] in ".?!:,;।": ch.append(cur); cur=[]
+    if x.rstrip('"”')[-1:] in tuple(".?!:,;।"): ch.append(cur); cur=[]
 if cur: ch.append(cur)
 i=1
 while i<len(ch):   # no lonely last word when it still fits on the line before
     a=" ".join(S[c] for c in ch[i-1]); b=" ".join(S[c] for c in ch[i])
-    if len(ch[i])==1 and a[-1] not in ".?!:।" and len(a+" "+b)<=(42 if WIDE else 25 if CAPS=="de" else 22): ch[i-1]+=ch.pop(i)
+    if len(ch[i])==1 and a.rstrip('"”')[-1:] not in tuple(".?!:।") and len(a+" "+b)<=(42 if WIDE else 25 if CAPS=="de" else 22): ch[i-1]+=ch.pop(i)
     else: i+=1
 caps=[[st[c[0]]," ".join(S[i] for i in c).rstrip(",;")] for c in ch]
 if CAPS!="de": caps=[[a,tx.upper()] for a,tx in caps]   # German: smaller letters and normal spelling (Ajiv, 2027-01-02)
