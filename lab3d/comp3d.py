@@ -3,6 +3,7 @@ Adds word-synced captions, labels that follow 3D objects, voice and the real sou
 import json,os,sys,re,glob,random,subprocess,difflib
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 import look3d
+from caps import phrases,german
 E,FD,OUT=sys.argv[1:4]; ROOT=os.path.dirname(os.path.abspath(__file__)); K=os.path.join(ROOT,"..","kit"); W,H=1080,1920
 A=json.load(open(E+"/anchors.json")); sp=json.load(open(E+"/spec.json")); WIDE=bool(sp.get("wide")); W,H=(1920,1080) if WIDE else (W,H); fps,N,an=A["fps"],A["frames"],A["anchors"]
 # spec.json "end_card":{"s":3.5,"y":300,"lines":[["PIXIE KIOSK",110,1],["Alt-Nied 19",84,0]],"photos":["photo1.jpg"]}: the last picture stays s seconds (slow zoom) with paper strips and real photos from the episode folder (only photos we may use)
@@ -10,7 +11,12 @@ EC=sp.get("end_card"); RN=N; N+=int(EC["s"]*fps) if EC else 0
 # Ajiv, 2026-12-24: "apply this new format on each and every video including the 10 futures"
 if not WIDE and not(1<=len(sp.get("head",[]))<=2): sys.exit('QA3D: FAIL spec.json has no paper headline: add "head" (one or two short lines) and "head_end", see "Paper look" in lab3d/GUIDE.md')
 if "where" not in sp and not os.path.basename(os.path.abspath(E)).startswith("10k_"): sys.exit('QA3D: FAIL spec.json has no country tags: add "where" [[0,"us"],[12.3,"de"],...], see "Paper look" in lab3d/GUIDE.md')
-HI=sp.get("lang")=="hi"   # Hindi captions: spec.json "lang":"hi"
+HI=sp.get("lang")=="hi"   # Hindi voice: spec.json "lang":"hi"
+# Language of the captions when it is not the language of the voice. Hindi voice: always English (Ajiv, 2027-01-02). CAPS=de python3 comp3d.py .. = German version of an English video (Instagram and Facebook of US vs Europe):
+# captions_de.txt, and in spec.json "head_de":["ZEILE 1","ZEILE 2"] and "labels_de":{"English label":"German label"}
+CAPS=os.environ.get("CAPS","") or ("en" if HI else "")
+try: P=phrases(E,CAPS) if CAPS else []; sp=german(sp) if CAPS=="de" else sp
+except ValueError as e: sys.exit(f"QA3D: FAIL {e}")
 def font(w,s):
     if HI: return ImageFont.truetype(f"{K}/fonts/NotoSansDevanagari-{'Black' if w=='Black' else 'Bold'}.ttf",s)
     p=glob.glob(f"/usr/share/fonts/**/InterDisplay-{w}.otf",recursive=True)+glob.glob(f"/usr/share/fonts/**/Inter-{w}.otf",recursive=True)+["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
@@ -25,35 +31,45 @@ for t,i,j,k,l in difflib.SequenceMatcher(None,[n(x) for x in S],[n(x["w"]) for x
     for q in range(i,j):
         if t=="equal": st[q],en[q]=T[k+q-i]["s"],T[k+q-i]["e"]
         else: st[q]=a+(b-a)*(q-i)/(j-i); en[q]=a+(b-a)*(q-i+1)/(j-i)
+# Translated captions (Ajiv, 2027-01-02): the voice stays, the captions are another language, the word being spoken is yellow. captions_en.txt / captions_de.txt, one phrase per line: words of script.txt | translation
+if CAPS:
+    i=0; S2,st2,en2=[],[],[]
+    for k_,eng in P:   # the translated words share the time of their phrase, long words get more of it
+        a,b=st[i],en[i+k_-1]; i+=k_; g=[len(x)+2 for x in eng]; q=0
+        if len(eng)/max(.01,b-a)>5: print(f"CAPTION FAST {len(eng)/max(.01,b-a):.1f} words a second: {' '.join(eng)}")
+        for x,w in zip(eng,g): S2.append(x); st2.append(a+(b-a)*q/sum(g)); q+=w; en2.append(a+(b-a)*q/sum(g))
+    S,st,en=S2,st2,en2
 ch=[]; cur=[]
 for i,x in enumerate(S):
-    if cur and (len(cur)>=(8 if WIDE else 4) or len(" ".join(S[c] for c in cur)+" "+x)>(36 if WIDE else 17)): ch.append(cur); cur=[]
+    if cur and (len(cur)>=(8 if WIDE else 4) or len(" ".join(S[c] for c in cur)+" "+x)>(36 if WIDE else 24 if CAPS=="de" else 17)): ch.append(cur); cur=[]
     cur.append(i)
     if x[-1] in ".?!:,;।": ch.append(cur); cur=[]
 if cur: ch.append(cur)
 i=1
 while i<len(ch):   # no lonely last word when it still fits on the line before
     a=" ".join(S[c] for c in ch[i-1]); b=" ".join(S[c] for c in ch[i])
-    if len(ch[i])==1 and a[-1] not in ".?!:।" and len(a+" "+b)<=(42 if WIDE else 22): ch[i-1]+=ch.pop(i)
+    if len(ch[i])==1 and a[-1] not in ".?!:।" and len(a+" "+b)<=(42 if WIDE else 28 if CAPS=="de" else 22): ch[i-1]+=ch.pop(i)
     else: i+=1
-caps=[[st[c[0]]," ".join(S[i] for i in c).upper().rstrip(",;।" if HI else ",;")] for c in ch]
+caps=[[st[c[0]]," ".join(S[i] for i in c).rstrip(",;")] for c in ch]
+if CAPS!="de": caps=[[a,tx.upper()] for a,tx in caps]   # German: smaller letters and normal spelling (Ajiv, 2027-01-02)
 caps=[(a,(caps[i+1][0] if i+1<len(caps) else N/fps),tx) for i,(a,tx) in enumerate(caps)]
-caps=[(a,min(b,en[ch[i][-1]]+.55),tx) for i,(a,b,tx) in enumerate(caps)]
+caps=[(a,min(b,en[ch[i][-1]]+.55),tx,[st[c] for c in ch[i]]) for i,(a,b,tx) in enumerate(caps)]
 hot={n(x) for x in sp.get("hot",[])}
 def pop(k): k=max(0,min(1,k)); return 1-(1-k)**3
 _c={}
-def capimg(tx,z):
-    if (tx,z) in _c: return _c[tx,z]
-    s=74 if WIDE else 104
-    while font("Black",s).getlength(tx)>W-110: s-=4
-    f=font("Black",int(s*z)); wd=int(f.getlength(tx)); im=Image.new("RGBA",(wd+80,230)); x=40
+cfont=(lambda s:ImageFont.truetype(f"{K}/fonts/InterDisplay-Black.otf",s)) if CAPS else (lambda s:font("Black",s))   # bundled font: the Devanagari font has no English letters
+def capimg(tx,z,on=None):   # on = number of the word being spoken (yellow); None = the old way, yellow key words
+    if (tx,z,on) in _c: return _c[tx,z,on]
+    s=(56 if WIDE else 76) if CAPS=="de" else 74 if WIDE else 104
+    while cfont(s).getlength(tx)>W-110: s-=4
+    f=cfont(int(s*z)); wd=int(f.getlength(tx)); im=Image.new("RGBA",(wd+80,230)); x=40
     d=ImageDraw.Draw(im); d.text((x,121),tx,font=f,fill=(0,0,0,220),anchor="lm",stroke_width=8,stroke_fill=(0,0,0,220)); im=im.filter(ImageFilter.GaussianBlur(8)); d=ImageDraw.Draw(im)
-    for w_ in tx.split(" "):
-        d.text((x,115),w_,font=f,fill=(255,209,64) if n(w_) in hot else "white",anchor="lm",stroke_width=5,stroke_fill=(14,18,30)); x+=f.getlength(w_+" ")
-    _c[tx,z]=im; return im
+    for i_,w_ in enumerate(tx.split(" ")):
+        d.text((x,115),w_,font=f,fill=(255,209,64) if (n(w_) in hot if on is None else i_==on) else "white",anchor="lm",stroke_width=5,stroke_fill=(14,18,30)); x+=f.getlength(w_+" ")
+    _c[tx,z,on]=im; return im
 # --- paper look (2026-12-24, from the older papercraft videos): headline in the first seconds, country tag with flag, labels as paper strips
 # spec.json: "head":["LINE ONE","LINE TWO"], "head_end":2.4, "where":[[second,"us"|"de"|"both"|""],...]; "both" = USA tag left and GERMANY tag right, for a side-by-side picture. Yellow labels (last value 1) take the country's colour.
-CREAM,GOLD,BLUE=(240,235,224),(246,196,92),(150,176,255); INK=(20,24,38); PC={"us":BLUE,"de":GOLD,"":GOLD,"both":GOLD}; PN={"us":"USA","de":"GERMANY"}; _p={}
+CREAM,GOLD,BLUE=(240,235,224),(246,196,92),(150,176,255); INK=(20,24,38); PC={"us":BLUE,"de":GOLD,"":GOLD,"both":GOLD}; PN={"us":"USA","de":"DEUTSCHLAND" if CAPS=="de" else "GERMANY"}; _p={}
 def paper(tx,size,bg,ang,flag=None):
     k=(tx,size,bg,ang,flag)
     if k in _p: return _p[k]
@@ -122,9 +138,9 @@ for f in ONLY or range(1,N+1):
             k=pop((e-.05-.16*i)/.25); q=paper(tx,z,GOLD if h else CREAM,(-1.2,1.0)[i%2]); y+=z*.73
             if k>0: put(im,q,W/2,y,k)
             y+=z*.73+14
-    for a,b,tx in caps:
+    for a,b,tx,ws in caps:
         if a<=t<b:
-            z=[.88,.97,1.0][min(2,int((t-a)*fps))]; q=capimg(tx,z); im.paste(q,((W-q.width)//2,next((y for u,v,y in CYA if u<=a<v),CY)-115),q)
+            z=[.88,.97,1.0][min(2,int((t-a)*fps))]; q=capimg(tx,z,max(0,sum(x<=t+1e-6 for x in ws)-1) if CAPS else None); im.paste(q,((W-q.width)//2,next((y for u,v,y in CYA if u<=a<v),CY)-115),q)
     if ONLY: im.save(f"{OUT}/c_{f:04d}.jpg",quality=90); continue
     ff.stdin.write(im.tobytes())
 if ONLY: sys.exit(0)

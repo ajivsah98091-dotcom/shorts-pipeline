@@ -1,5 +1,6 @@
 #!/bin/bash
 # GitHub runner: puts captions, labels and sound on an already rendered 3D episode again, without rendering (about 3 min).
+# CAPS=de before it: the German version (captions_de.txt).
 # The only line of jobs/<id>.sh:  bash ~/kit/recomp3d.sh <number of the video3d run> <episode folder> [speed, e.g. 1.125]
 set -e
 R="$REPO/lab3d"; W=$(mktemp -d); cd "$W"

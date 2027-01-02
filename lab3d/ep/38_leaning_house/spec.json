@@ -136,5 +136,15 @@
   "map": "no: Amsterdam is only the address, no route, border, distance or size is part of the story, the leaning wall carries it",
   "speaker": "no: nobody is quoted, the line about everyone is the narrator's own; a simple guide with a nodding group shows it"
  },
- "head_y": 250
+ "head_y": 250,
+ "head_de": [
+  "DIESES HAUS STEHT",
+  "MIT ABSICHT SCHIEF"
+ ],
+ "labels_de": {
+  "Amsterdam, Netherlands": "Amsterdam, Niederlande",
+  "No hook yet": "Noch kein Haken",
+  "Stays dry": "Bleibt trocken",
+  "Amsterdam, 1532": "Amsterdam, 1532"
+ }
 }
