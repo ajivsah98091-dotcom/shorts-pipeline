@@ -90,3 +90,4 @@ Wed Dec 23 00:17:58 UTC 2026
 2027-01-02T09:45Z 3D daily: started
 2027-01-02T10:19Z MM 3D: 07 live on YouTube since 11:10 Berlin (asked by Ajiv), https://www.youtube.com/shorts/TxICoxGNF80, post 499187474; nothing is left for 15:00
 2027-01-02T11:35Z 3D daily: scheduled #54 for 2027-01-03 18:30 (slot=2027-01-03 18:30; job=3d-38-r2; post=02e20505-4741-436c-80de-b6be02fa5d27; minutes=110; attempts=3d-38-r1,3d-38-r2; fails=0; unknown=0; stills=7; issue=brick rows and a board appeared in the middle of the air and a stack of bricks had a black gap, seen only in the full render r1; let falling things start above the picture. Rain and drops are flat: seen from the side use rainx() of ep 38)
+2027-01-02T14:42:06Z 10K 3D: started
