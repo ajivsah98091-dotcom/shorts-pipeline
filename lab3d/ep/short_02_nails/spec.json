@@ -1,0 +1,157 @@
+{
+ "title": "They Burned Houses for the Nails",
+ "head": [
+  "THEY BURNED HOUSES",
+  "FOR THE NAILS"
+ ],
+ "head_end": 3.3,
+ "where": [],
+ "hot": [
+  "burn",
+  "nails",
+  "nail",
+  "ashes",
+  "nothing",
+  "treasure",
+  "hand",
+  "ships",
+  "beams",
+  "master",
+  "friends",
+  "machines",
+  "drops",
+  "tenth",
+  "crazy",
+  "thin",
+  "boards",
+  "catalog",
+  "house",
+  "pounds",
+  "nobody"
+ ],
+ "labels": [
+  [
+   "p3TEN",
+   "about 1/10 of the price",
+   25.8,
+   27.15,
+   1
+  ],
+  [
+   "p5Y08",
+   "1908",
+   36.6,
+   38.8,
+   1
+  ],
+  [
+   "p5LBS",
+   "750 lb = 340 kg",
+   41.35,
+   43.5,
+   1
+  ]
+ ],
+ "fit": {
+  "map": "no: the story is about a thing, not a place, and no country is compared",
+  "speaker": "no: a historical story, nobody is quoted, the nail itself is the hero"
+ },
+ "look": {
+  "bloom": 0.45,
+  "warm": 0.5,
+  "vig": 0.18
+ },
+ "beds": [
+  [
+   0,
+   "fire_near",
+   1
+  ],
+  [
+   1.6,
+   "fire",
+   0.9
+  ],
+  [
+   3.38,
+   "fire",
+   0.8
+  ],
+  [
+   4.14,
+   "fire_near",
+   0.8
+  ],
+  [
+   5.2,
+   "wind_soft",
+   0.8
+  ],
+  [
+   7.58,
+   "fire_near",
+   1
+  ],
+  [
+   9.37,
+   "room",
+   0.8
+  ],
+  [
+   11.17,
+   "fire",
+   0.8
+  ],
+  [
+   13.46,
+   "birds",
+   0.7
+  ],
+  [
+   15.37,
+   "warehouse",
+   0.8
+  ],
+  [
+   17.87,
+   "birds",
+   0.8
+  ],
+  [
+   20.29,
+   "machine",
+   0.7
+  ],
+  [
+   22.27,
+   "room",
+   0.8
+  ],
+  [
+   27.21,
+   "night",
+   0.7
+  ],
+  [
+   31.61,
+   "birds",
+   0.7
+  ],
+  [
+   36.42,
+   "room",
+   0.8
+  ],
+  [
+   40.08,
+   "warehouse",
+   0.8
+  ],
+  [
+   43.66,
+   "night",
+   0.8
+  ]
+ ],
+ "sfx": []
+}

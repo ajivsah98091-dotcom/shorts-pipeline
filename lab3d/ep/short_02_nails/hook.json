@@ -1,0 +1,64 @@
+{
+ "voiced": true,
+ "object": "an old wooden house",
+ "claim": "People burned down empty houses to get the nails back",
+ "belief": "a house is worth more than its nails",
+ "first_picture": "a wooden house in full fire at dusk, half of the picture",
+ "by_1s": "the roof and walls give way",
+ "until_3s": "the house is gone, a heap of glowing nails is left",
+ "headline": "THEY BURNED HOUSES FOR THE NAILS",
+ "scores": {
+  "known": [
+   2,
+   "everybody knows a house and a nail"
+  ],
+  "impossible": [
+   2,
+   "a whole house is burned for its nails"
+  ],
+  "seen": [
+   2,
+   "the house falls and only glowing nails are left"
+  ],
+  "one": [
+   2,
+   "one house, one shot until 3.4 s"
+  ],
+  "pull": [
+   1,
+   "good to tell at dinner, nothing to check at home"
+  ]
+ },
+ "hooks": [
+  [
+   "People used to burn down empty houses, just to get the nails back.",
+   9
+  ]
+ ],
+ "engine": "CONSEQUENCE",
+ "loops": [
+  [
+   "Why burn a house?",
+   "the nails were treasure"
+  ],
+  [
+   "Why so precious?",
+   "every nail was made by hand"
+  ],
+  [
+   "How do you build without nails?",
+   "heavy beams like a ship, a master, many friends"
+  ],
+  [
+   "What changed it?",
+   "machines, a tenth of the price"
+  ],
+  [
+   "What can you do with cheap nails?",
+   "thin boards, just nailed together"
+  ]
+ ],
+ "turn": "the cheap nail turns a house into something you order from a catalog",
+ "last_line": "Nobody burned down a house for those.",
+ "share": "A man sends this to a friend who builds or repairs his own house because nobody believes it"
+}

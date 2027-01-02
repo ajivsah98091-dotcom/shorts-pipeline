@@ -1,0 +1,214 @@
+{
+ "title": "This Brick House Is Made of Wood",
+ "head": [
+  "THIS BRICK HOUSE",
+  "IS MADE OF WOOD"
+ ],
+ "head_end": 3.25,
+ "where": [
+  [
+   0,
+   "us"
+  ],
+  [
+   7.2083,
+   ""
+  ]
+ ],
+ "hot": [
+  "brick",
+  "gap",
+  "wood",
+  "nothing",
+  "themselves",
+  "europeans",
+  "laugh",
+  "paper",
+  "sticks",
+  "london",
+  "baker",
+  "bad",
+  "night",
+  "thirteen",
+  "thousand",
+  "gone",
+  "law",
+  "stone",
+  "chicago",
+  "burns",
+  "america",
+  "europe",
+  "why",
+  "couldn't",
+  "pay",
+  "two",
+  "burned",
+  "one",
+  "wall"
+ ],
+ "labels": [
+  [
+   "p1LON",
+   "London",
+   13.05,
+   14.25,
+   1
+  ],
+  [
+   "p2SEP",
+   "London, 1666",
+   17.1,
+   18.7,
+   1
+  ],
+  [
+   "p2GON",
+   "13,200 houses",
+   18.95,
+   20.6,
+   1
+  ],
+  [
+   "p4Y71",
+   "Chicago, 1871",
+   26.5,
+   27.6,
+   1
+  ],
+  [
+   "p4LDN",
+   "London",
+   30.7,
+   32.5,
+   0
+  ],
+  [
+   "p4CHI",
+   "Chicago",
+   30.7,
+   32.5,
+   1
+  ],
+  [
+   "p6LDN",
+   "London",
+   43.6,
+   45.15,
+   1
+  ],
+  [
+   "p6CHI",
+   "Chicago",
+   46.3,
+   47.45,
+   1
+  ]
+ ],
+ "fit": {
+  "map": "no: London and Chicago are only named, the brick wall and the two fires carry the story",
+  "speaker": "no: a historical story, nobody is quoted, the wall itself is the hero"
+ },
+ "look": {
+  "bloom": 0.45,
+  "warm": 0.5,
+  "vig": 0.18
+ },
+ "beds": [
+  [
+   0,
+   "birds",
+   0.8
+  ],
+  [
+   7.21,
+   "street_quiet",
+   0.7
+  ],
+  [
+   9.29,
+   "room",
+   0.8
+  ],
+  [
+   10.55,
+   "birds",
+   0.8
+  ],
+  [
+   12.4,
+   "crowd",
+   0.45
+  ],
+  [
+   14.37,
+   "room",
+   0.9
+  ],
+  [
+   15.8,
+   "night",
+   0.9
+  ],
+  [
+   17.0,
+   "fire",
+   1
+  ],
+  [
+   18.73,
+   "wind_soft",
+   0.9
+  ],
+  [
+   20.67,
+   "room",
+   0.8
+  ],
+  [
+   22.32,
+   "street_quiet",
+   0.7
+  ],
+  [
+   26.17,
+   "wind_soft",
+   0.9
+  ],
+  [
+   29.06,
+   "fire_near",
+   1
+  ],
+  [
+   30.54,
+   "room",
+   0.8
+  ],
+  [
+   32.61,
+   "street_quiet",
+   0.7
+  ],
+  [
+   39.25,
+   "wind_soft",
+   0.7
+  ],
+  [
+   41.28,
+   "street_quiet",
+   0.6
+  ],
+  [
+   43.12,
+   "wind_soft",
+   0.7
+  ],
+  [
+   47.51,
+   "night",
+   0.8
+  ]
+ ],
+ "sfx": []
+}

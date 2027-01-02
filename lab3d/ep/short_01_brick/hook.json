@@ -1,0 +1,64 @@
+{
+ "voiced": true,
+ "object": "a red brick house",
+ "claim": "Pull out a brick and the brick house turns out to be a wooden house",
+ "belief": "a brick house is built of bricks",
+ "first_picture": "a hand holds one brick in the wall of a brick house, close",
+ "by_1s": "the brick is out and the bricks around the hole begin to fall",
+ "until_3s": "the whole brick wall has come down, a wooden house still stands",
+ "headline": "THIS BRICK HOUSE IS MADE OF WOOD",
+ "scores": {
+  "known": [
+   2,
+   "everybody has seen a brick house"
+  ],
+  "impossible": [
+   2,
+   "the bricks carry nothing, the house is wood"
+  ],
+  "seen": [
+   2,
+   "the wall falls off and a wooden house stands, clear without sound"
+  ],
+  "one": [
+   2,
+   "one house, one shot until 2.95 s"
+  ],
+  "pull": [
+   2,
+   "owners of a brick house want to know what is behind their own wall"
+  ]
+ },
+ "hooks": [
+  [
+   "Pull out a brick. There's a gap. And behind the gap? Wood.",
+   10
+  ]
+ ],
+ "engine": "RIDDLE",
+ "loops": [
+  [
+   "What is behind the brick?",
+   "air, then wood"
+  ],
+  [
+   "Who builds a home out of sticks?",
+   "London did, until it burned"
+  ],
+  [
+   "What did London do?",
+   "a law: brick or stone outside"
+  ],
+  [
+   "And when Chicago burned?",
+   "the same rule"
+  ],
+  [
+   "Why didn't America turn into Europe?",
+   "many who had lost everything could not pay for brick"
+  ]
+ ],
+ "turn": "the brick skin and the wooden frame are two burned cities",
+ "last_line": "Two cities that burned, standing in one wall.",
+ "share": "An American sends this to a friend with a brick house because he never knew what is behind it"
+}
