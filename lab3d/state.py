@@ -78,7 +78,7 @@ def main(a):
             if k.get("meta",a[2])!=a[2]: sys.exit(f"story {n} already has Metricool post {k['meta']}: never a second one")
             k["meta"]=a[2]; write(n,s,k); push(f"{NAME} {n}: Instagram + Facebook",[Q],(n,s,k)); print(fmt(n,s,k)); return
         due=[(k["slot"],n,k) for n,s,k in rows() if s=="SCHEDULED" and "meta" not in k and "2026-12-24"<=k["slot"]<="2027-01-23" and D.datetime.fromisoformat(k["slot"]+"T"+HM).replace(tzinfo=TZ)>now()+D.timedelta(minutes=15)]
-        for d,n,k in sorted(due): print(f"DUE {n} slot={d}T18:30 job={k.get('job')} file={'final_de.mp4 (German)' if k['slot']>='2027-01-04' else 'final.mp4'} folder={(glob.glob(f'lab3d/ep/{n}_*') or ['?'])[0]} title={k.get('title')}")
+        for d,n,k in sorted(due): print(f"DUE {n} slot={d}T18:30 instagram=TRIAL_REEL (GUIDE.md, TRIAL REELS; facebook stays REEL) job={k.get('job')} file={'final_de.mp4 (German)' if k['slot']>='2027-01-04' else 'final.mp4'} folder={(glob.glob(f'lab3d/ep/{n}_*') or ['?'])[0]} title={k.get('title')}")
         if not due: print("NOTHING DUE")
         return
     if c=="next":

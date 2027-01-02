@@ -12,6 +12,9 @@ Before any script, voice, scene or opening picture, on every channel (US vs Euro
 ## Captions in another language, spoken word yellow (Ajiv, 2027-01-02)
 "for every hindi videos the captions will be in english from tomorrow the burn in caption each current word is highlighted in yellow"; for US vs Europe "the caption will be in german", then "great implement this" to two versions: German for Instagram and Facebook, English for YouTube; German in "smaller letter". Rules: `lab3d/GUIDE.md`, section TRANSLATED CAPTIONS; check `python3 lab3d/caps.py <episode folder>`.
 
+## Instagram: every Reel as a trial reel (since 2027-01-02)
+US vs Europe and mythical_Minds: Metricool type TRIAL_REEL; 10,000 Futures stays REEL until it has 200 followers (Instagram's minimum). Rules: `lab3d/GUIDE.md`, section TRIAL REELS.
+
 ## Sounds: three free tools (Ajiv, 2026-12-31)
 "Use these 3 github repos in the pipeline for sound effects": WordPress/openverse (its public search, CC0 only), Leonxlnx/earshot (MIT, fixed version in `kit/sfx_job.sh`), Clipwing/skills real-sfx (MIT, only its hearing model, `lab3d/vendor/maskmodel.py`). When a story needs a sound that is not in `python3 lab3d/sound3d.py list`: `lab3d/GUIDE.md`, section SOUND, "NEW SINCE 2026-12-31". The rule of 2026-12-26 stays: only real sounds of the picture, no music, no whoosh.
 
