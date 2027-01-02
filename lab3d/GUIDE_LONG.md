@@ -41,8 +41,9 @@ Story: kit/v3d/long_mm_01_hunter (script.txt, facts.md, storyboard.md). Slot Sat
 - Metricool was paid until 2027-01-24. If it cannot post on 13 February, Ajiv uploads the finished file by hand in YouTube Studio.
 STATUS long_mm_01 | slot=2027-02-13T15:00 | script=approved | voice=done | p1=open | p2=open | p3=open | p4=open | p5=open | p6=open | join=open | thumb=open | upload=open | notes=
 
-# ENGLISH CAPTIONS in both long Hindi videos (Ajiv, 2027-01-02): see GUIDE_MM.md, first section
-captions_en.txt is ready in every part folder of long_mm_01 and long_mm_02. Ugna Mahadev: parts 1 to 6 were put together with Hindi captions before this rule. BEFORE the join put them together again with the newest part.sh lines (same clips, no new render): new ids long-mm-02-p1-r2, p2-r3, p3-r3, p4-r4, p5-r3, p6-r2, each a copy of the last jobs/long-mm-02-p<N>-r<K>.sh with its own JOB name; then the join takes these ids (also in lab3d/real/parts_ugna.txt). Part 7 gets them by itself.
+# CAPTIONS of the long Hindi videos (Ajiv, 2027-01-02: "from next rendering, leave as is the finished ones")
+- Ugna Mahadev (long_mm_02): parts 1 to 6 were finished with Hindi captions, so the WHOLE video keeps Hindi captions, part 7 too. This is set in its spec.json files ("captions":"hi"). Nothing to repeat.
+- Hunter (long_mm_01) and every later Hindi video: English captions, see GUIDE_MM.md, first section. captions_en.txt is ready in every part folder of long_mm_01.
 
 # mythical_Minds long 2: Ugna Mahadev (Ajiv, 2026-12-30: "Great suggestions go ahead" to script, slot and music)
 Story: kit/v3d/long_mm_02_ugna (script.txt, facts.md, storyboard.md, parts.json, music/). Slot Sunday 2027-01-17, 15:00 Berlin (19:30 in India), only YouTube mythical_Minds through Metricool brand 9335946. The rules of the hunter section above are valid too (Hindi, respect, GUIDE_MM.md first), with these differences:

@@ -128,11 +128,12 @@ Say and show only what the Drive document says (stories 35 and up: facts.md of t
 
 ## TRANSLATED CAPTIONS (Ajiv, 2027-01-02; wins over every older line, also in the task texts)
 The voice never changes, only the text in the picture. The word being spoken is yellow (comp3d.py does this by itself). Before every render: `python3 lab3d/caps.py <episode folder>`; state.py starts no render without a PASS.
-- **Hindi videos (mythical_Minds, Shorts and long): captions in ENGLISH.** File `captions_en.txt`. Headline and labels stay Hindi. Ready for stories 03, 05, 06, 08, 09, 12 and both long videos: copy `captions_en.txt` from kit/v3d/<folder>/ together with script.txt.
+- **Hindi videos (mythical_Minds, Shorts and long): captions in ENGLISH.** File `captions_en.txt`. Headline and labels stay Hindi. Ready for stories 03, 05, 06, 08, 09 and the long video of the hunter (not for Ugna Mahadev, GUIDE_LONG.md): copy `captions_en.txt` from kit/v3d/<folder>/ together with script.txt.
 - **US vs Europe: two versions of the same render.** YouTube = `final.mp4`, English, as before. Instagram and Facebook = `final_de.mp4`, German captions, headline and labels. Needed in the episode folder: `captions_de.txt`, and in spec.json `"head_de":["ZEILE 1","ZEILE 2"]` and `"labels_de":{"<English label>":"<German label>"}` for every label. The render machine then makes both files; the status file says `GERMAN: PASS <link>`. Example: lab3d/ep/38_leaning_house.
 - German letters are smaller than the English ones and in normal spelling, not all capitals (Ajiv: "smaller letter"). Good natural German, "du", real umlauts, no word-for-word translation; check every noun and every claim against facts.md.
 - File format, one phrase per line: `words of script.txt | translation`. The left sides together are script.txt, word for word. Cut at commas and full stops, 2 to 8 words per phrase, so that the yellow word stays close to the voice. Names as on the channel (Shiva, Bhishma, Mahadev). Speech in "quotation marks".
 - A line `CAPTION FAST` above 6 words a second: shorten the translation.
+- Valid from the next render on (Ajiv, 2027-01-02: "from next rendering, leave as is the finished ones"): never change finished or scheduled videos for this.
 - Only captions new, pictures stay: `bash ~/kit/recomp3d.sh <run> <folder>`, with `CAPS=de` in front for German.
 
 ## Instagram + Facebook (Ajiv, 2026-12-24; last slot 2027-01-23)

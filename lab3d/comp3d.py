@@ -14,7 +14,7 @@ if "where" not in sp and not os.path.basename(os.path.abspath(E)).startswith("10
 HI=sp.get("lang")=="hi"   # Hindi voice: spec.json "lang":"hi"
 # Language of the captions when it is not the language of the voice. Hindi voice: always English (Ajiv, 2027-01-02). CAPS=de python3 comp3d.py .. = German version of an English video (Instagram and Facebook of US vs Europe):
 # captions_de.txt, and in spec.json "head_de":["ZEILE 1","ZEILE 2"] and "labels_de":{"English label":"German label"}
-CAPS=os.environ.get("CAPS","") or ("en" if HI else "")
+CAPS=os.environ.get("CAPS","") or ("en" if HI and sp.get("captions")!="hi" else "")   # spec.json "captions":"hi" = Hindi captions as before the rule (only long_mm_02)
 try: P=phrases(E,CAPS) if CAPS else []; sp=german(sp) if CAPS=="de" else sp
 except ValueError as e: sys.exit(f"QA3D: FAIL {e}")
 def font(w,s):
@@ -50,7 +50,7 @@ while i<len(ch):   # no lonely last word when it still fits on the line before
     a=" ".join(S[c] for c in ch[i-1]); b=" ".join(S[c] for c in ch[i])
     if len(ch[i])==1 and a.rstrip('"”')[-1:] not in tuple(".?!:।") and len(a+" "+b)<=(42 if WIDE else 25 if CAPS=="de" else 22): ch[i-1]+=ch.pop(i)
     else: i+=1
-caps=[[st[c[0]]," ".join(S[i] for i in c).rstrip(",;")] for c in ch]
+caps=[[st[c[0]]," ".join(S[i] for i in c).rstrip(",;।" if HI and not CAPS else ",;")] for c in ch]
 if CAPS!="de": caps=[[a,tx.upper()] for a,tx in caps]   # German: smaller letters and normal spelling (Ajiv, 2027-01-02)
 caps=[(a,(caps[i+1][0] if i+1<len(caps) else N/fps),tx) for i,(a,tx) in enumerate(caps)]
 caps=[(a,min(b,en[ch[i][-1]]+.55),tx,[st[c] for c in ch[i]]) for i,(a,b,tx) in enumerate(caps)]

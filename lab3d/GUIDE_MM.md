@@ -6,7 +6,8 @@
 Ajiv, 2026-12-28: "Automate this too. As this is also connected to metricool. As i say content hook and script is the best effort choose best devotional hindi voice also. Keep the GitHub computing power in mind". Building, sound, rendering, saving and recovery: `lab3d/GUIDE.md` (work order 1 to 6). This file has what is different. S = `CH=mm python3 lab3d/state.py`. Order: `lab3d/queue_mm.md`.
 
 ## CAPTIONS ARE ENGLISH (Ajiv, 2027-01-02: "for every hindi videos the captions will be in english from tomorrow ... each current word is highlighted in yellow")
-Wins over every older line here, in GUIDE_LONG.md and in the task texts ("Hindi captions", "spelled as in script.txt"). Voice, headline, labels, title and description stay Hindi. File `captions_en.txt` in the episode folder, rules in lab3d/GUIDE.md, section TRANSLATED CAPTIONS. In the final check compare the captions with captions_en.txt. `hot` in spec.json no longer colours anything here.
+Later the same day: "from next rendering, leave as is the finished ones": the finished Bhishma reel (12) and the long Ugna Mahadev video keep Hindi captions.
+Wins over every older line here and in the task texts ("Hindi captions", "spelled as in script.txt"). Voice, headline, labels, title and description stay Hindi. File `captions_en.txt` in the episode folder, rules in lab3d/GUIDE.md, section TRANSLATED CAPTIONS. In the final check compare the captions with captions_en.txt. `hot` in spec.json no longer colours anything here.
 
 ## Goal
 YouTube monetization of a channel whose subscribers mostly came from paid promotion, so every video must win strangers in the feed. Best Shorts so far: "Krishna vs Creator" (54K), "3 secrets of Shivratri" (44K); the others 1.2K to 4K. Maha Shivratri is 2027-03-06.
