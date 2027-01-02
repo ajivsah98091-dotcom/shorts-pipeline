@@ -1,0 +1,14 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+third arrow line [   0.57013429 -305.79262378]
+END 48.1 frames 1154
+CAPTION FAST 5.4 words a second: All sent away.
+AUDIBLE: 28 of 29 sounds can be heard; HARD TO HEAR: step_gravel 26.8 s (-3 dB) -> louder, 0.1 to 0.3 s into a pause of the voice if the picture allows it, or leave it out
+SOUND: 29 sounds, 6 places, no music; quietest second without the voice -36 dB; seconds with only the background: 3.3-7.8, 9.8-11.7, 12.1-15.3, 15.8-20.6, 24.9-26.8, 30.5-33.6, 34.7-42.2
+QA3D: PASS video 48.1s voice 47.7s last word 47.6s size 47 MB captions 57 words matched 1.00
+   0.00-  14.95 fire      volume 1.65
+  15.75-  33.45 reveal    volume 1.95
+  34.55-  48.10 finale    volume 2.0
+voice and sounds -18.4 dB, music while speaking -32.2 dB, music in the pauses -33.4 dB
+48.100000,33605352
