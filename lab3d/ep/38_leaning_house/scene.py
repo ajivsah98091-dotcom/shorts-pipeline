@@ -200,15 +200,15 @@ for i in range(NR):
     L=[]; y=-KB*RH*(i+.5); x=-1.9-(.0 if i%2 else .19)
     while x<1.9-.01: a=max(x,-1.9); b=min(x+.38,1.9); x+=.38; (b-a>.04) and L.append(((a+b)/2,y,0,b-a-.014,.42,RH-.014,R.randrange(3)))
     o=boxes("row",L,["bk1","bk2","bk3"],.012); zf=RH*(i+.5); o.location=(BX,0,zf)
-    if i>4: t=B[2]+.05+.245*(i-5); lk(o,[(t-.01,(BX,-.0,zf+1.5)),(t+.17,(BX,0,zf-.01)),(t+.21,(BX,0,zf))],"LINEAR"); visible(o,[(t,B[3])]); snd("stone",t+.17,.75,pitch=.75+.03*(i%4))
+    if i>4: t=B[2]+.05+.245*(i-5); lk(o,[(t-.09,(BX,0,8.2)),(t+.17,(BX,0,zf-.01)),(t+.21,(BX,0,zf))],"LINEAR"); visible(o,[(max(B[2],t-.09),B[3])]); snd("stone",t+.17,.75,pitch=.75+.03*(i%4))
 # scaffold behind the wall with a mason, one in front
 boxes("sc",[(BX+x,y,1.9,.09,.09,3.8,0) for x in(-2.2,2.25) for y in(.75,1.9)]+[(BX,y,1.30,4.7,.07,.09,0) for y in(.75,1.9)]+[(BX,1.32,1.38,4.9,1.3,.06,0)],["pile"],.01)
 m1=guy("MA1","linenw","brwn","hair2",hat="cap"); put(m1,BX+.5,1.12,PI-.1,1.41); arm(m1,"R",[(B[2]+.3*i,(.24,.36,1.20 if i%2 else 1.42)) for i in range(11)]); arm(m1,"L",[(B[2],(-.25,.40,1.15)),(B[3]-.06,(-.25,.42,1.25))]); look(m1,[(B[2]+.6*i,-.25+.15*(i%2),.1) for i in range(6)])
 parent([box("tw",(0,.12,-.30),(.09,.22,.012),"rim",.003),cyl("th",(0,.01,-.29),.016,.10,"oak",rot=(PI/2,0,0),n=10)],m1["elR"])
 m2=guy("MA2","brwn2","fblack","hair",hat="cap"); put(m2,BX+2.15,-2.5,.42); arm(m2,"R",[(B[2],(.3,.3,1.0)),(5.9,(.25,.35,1.25)),(6.6,(.22,.38,1.95)),(7.3,(.22,.40,1.85)),(B[3]-.06,(.22,.38,1.98))]); look(m2,[(B[2],.15,0),(6.4,.5,.1),(7.2,.35,.1),(B[3]-.06,.5,.05)]); parent([lathe("apr",[(.235,.50),(.232,1.0),(.20,1.05)],"linenw",sy=.80)],m2["root"])
 # plumb line at the end of the wall: straight down, the wall goes its own way
-ZT=RH*NR; YT=-KB*ZT-.25; PL=grp("PL",[curve("pl",[(0,0,0),(0,0,-ZT+.42)],.010,"wht"),lathe("bo",[(.003,-ZT+.16),(.055,-ZT+.30),(.055,-ZT+.38),(.012,-ZT+.44)],"gold2",n=20)],(BX+2.02,YT,ZT+.02)); box("pa",(BX+1.95,YT+.30,ZT+.05),(.07,.85,.07),"pile",.01); S.objects["pa"].name="PARM"; visible(S.objects["PARM"],[(7.0,B[3])]); lk(S.objects["PARM"],[(7.0,(BX+1.95,YT+1.3,ZT+.6)),(7.22,(BX+1.95,YT+.30,ZT+.05))]); sk(PL,[(7.22,(1,1,.02)),(7.55,(1,1,1))],"QUAD"); rk(PL,[(7.22,(.0,0,0)),(7.55,(.10,0,0)),(7.8,(-.07,0,0)),(8.05,(.04,0,0))]); visible(PL,[(7.22,B[3])]); snd("metal_light",7.55,.5,pitch=.7)
-boxes("pal",[(BX+3.0+.24*(i%4),-3.9+.5*(i//4%2)*.5,.07+.13*(i//8),.22,.40,.12,0) for i in range(24)],["bk1"],.01)
+ZT=RH*NR; YT=-KB*ZT-.25; PL=grp("PL",[curve("pl",[(0,0,0),(0,0,-ZT+.42)],.010,"wht"),lathe("bo",[(.003,-ZT+.16),(.055,-ZT+.30),(.055,-ZT+.38),(.012,-ZT+.44)],"gold2",n=20)],(BX+2.02,YT,ZT+.02)); box("pa",(BX+1.95,YT+.30,ZT+.05),(.07,.85,.07),"pile",.01); S.objects["pa"].name="PARM"; visible(S.objects["PARM"],[(6.95,B[3])]); lk(S.objects["PARM"],[(6.95,(BX+1.95,YT+.30,ZT+4.6)),(7.62,(BX+1.95,YT+.30,ZT+.05))]); sk(PL,[(7.64,(1,1,.02)),(7.86,(1,1,1))],"QUAD"); rk(PL,[(7.64,(.0,0,0)),(7.86,(.08,0,0)),(8.02,(-.05,0,0)),(8.13,(.02,0,0))]); visible(PL,[(7.64,B[3])]); snd("wood_light",7.62,.8); snd("metal_light",7.87,.5,pitch=.7)
+boxes("pal",[(BX+3.0+.24*(i%4),-3.9+.42*(i//4%2),.07+.13*(i//8),.22,.40,.12,0) for i in range(24)],["bk1"],.01)
 closeset(sp(2))
 # ---------- 4: tourist bends like the house ----------
 def tourist(n): 
