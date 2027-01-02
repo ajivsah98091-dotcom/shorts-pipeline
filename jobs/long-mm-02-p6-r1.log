@@ -1,0 +1,17 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+PIECE clip:ugna-p6a-c1:197 -> 197
+PIECE face:poet_1:48:1120,560,1420:1090,540,1280:dust=110:gain=.95 -> 245
+PIECE clip:ugna-p6b-c1:33:1 -> 278
+PIECE clip:ugna-p6b-c1:94:34:lift -> 372
+PIECE face:poet_night:46:1090,700,760:1080,710,680:flick=.06:gain=1.25:dust=10 -> 418
+PIECE clip:ugna-p6b-c1:128:128:lift -> 546
+PIECE clip:ugna-p6c-c1:101:1:lift -> 647
+PIECE clip:ugna-p6c-c1:87:102 -> 734
+PIECE clip:ugna-p6c-c1:32:189:lift -> 766
+PIECE clip:ugna-p6c-c1:97:221:shade:760,230,1130,885 -> 863
+pictures 863 = 35.958 s, voice 35.996735
+AUDIBLE: 49 of 78 sounds can be heard; HARD TO HEAR: step_gravel 0.4 s (-0 dB), step_grass 2.2 s (-5 dB), step_grass 2.9 s (-6 dB), step_gravel 6.3 s (-6 dB), cloth 6.6 s (-5 dB), step_gravel 6.6 s (-10 dB), step_gravel 7.0 s (-9 dB), step_grass 10.6 s (-6 dB), step_grass 10.9 s (-4 dB), step_grass 12.0 s (-12 dB), step_grass 12.3 s (-1 dB), step_grass 12.7 s (-9 dB), step_grass 13.0 s (-12 dB), step_grass 13.3 s (-10 dB) -> louder, 0.1 to 0.3 s into a pause of the voice if the picture allows it, or leave it out
+SOUND: 78 sounds, 10 places, no music; quietest second without the voice -36 dB; seconds with only the background: 8.3-10.2, 31.2-33.9
+QA3D: FAIL video 36.0s voice 36.0s last word 36.0s size 80 MB captions 26 words matched 1.00
