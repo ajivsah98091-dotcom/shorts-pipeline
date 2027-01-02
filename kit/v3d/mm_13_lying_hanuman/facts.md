@@ -1,0 +1,9 @@
+# mythical_Minds 13 lying Hanuman: facts (read 2027-01-02). DRAFT: waits for Ajiv's yes, no voice, not in the queue.
+1. Prayagraj, Bade (Lete) Hanuman temple at the Sangam. Ganga rises to the temple in the monsoon, puja and aarti; belief: Ganga herself bathes him, like her son: https://www.aajtak.in/uttar-pradesh/story/rising-ganga-water-level-in-prayagraj-awaits-auspicious-snan-at-lete-hanuman-mandir-lclam-strc-2609753-2026-07-27 . Flooding seen as auspicious and celebrated: https://www.lokmattimes.com/national/ganga-bathes-bade-hanuman-temple-in-ups-prayagraj/amp
+2. 2026: water from 30 August, doors closed 13 days: https://www.aajtak.in/uttar-pradesh/story/prayagraj-lete-hanuman-ji-mandir-kapat-open-ganga-flood-aarti-lclcn-strc-2641656-2026-09-12
+3. Why he lies: tired after Lanka, Sita saw it and told him to rest at the Sangam, he obeyed: https://www.jeevanjali.com/dharm/lete-hanuman-temple-hanuman-ji-in-lying-posture-in-temple-know-history-of-lete-hanuman-temple-2025-05-27 ; https://news4nation.com/uttarpradesh/spirituality/in-prayagraj-mother-ganga-bathes-hanumanji-is-present-in-a-lying-for-330447 ; https://www.hindu-blog.com/2025/11/lete-hanuman-ji-mandir-in-prayagraj.html . Temple tradition, NOT found as a Valmiki episode.
+4. Never say "every year": one year without it is reported (news4nation). Statue about 20 feet.
+CAPTION MUST: लेटने की यह कथा मंदिर की लोक मान्यता है, इसके और रूप भी सुनाए जाते हैं। 3D मूर्ति काल्पनिक है। One respectful line: floods are also hardship.
+Sita's sentence in the script is our wording of fact 3.
+PICTURE: nobody in danger, water calm. Satellite picture of the Sangam (Sentinel, not Google Earth) on "संगम के किनारे", no borders.
+Demand (vidIQ): raw 11 s phone clip of this bath 2.6M on a 68.3K channel (37T9ccdc-7w, August 2026); 358K on a 2.3K channel (SBvSqeLej64).

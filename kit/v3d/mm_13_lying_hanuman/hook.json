@@ -1,0 +1,9 @@
+{"voiced":false,"object":"a big orange Hanuman statue that lies on its back","claim":"The river comes into the temple and people do not run, they pray","belief":"when a river enters a building, people run away; Hanuman always stands or flies",
+"first_picture":"the lying orange statue fills the picture, lamp light, brown water already runs down the steps",
+"by_1s":"the water reaches his feet and rises","until_3s":"flowers and small lamps float around him, hands with a burning aarti plate come in from the edge, same shot",
+"headline":"नदी मंदिर में आई / लोग भागे नहीं!",
+"scores":{"known":[2,"everybody knows Hanuman and a temple statue; lying is new"],"impossible":[2,"a flood in the temple, and people celebrate"],"seen":[2,"water climbs on the statue, clear without sound"],"one":[1,"statue and water are two things, hands come in at 2 s"],"pull":[2,"people send it to somebody who never rests, and to their mother"]},
+"hooks":[["नदी मंदिर में घुस आई... और लोग भागे नहीं, आरती उतारने लगे!",9],["ये हनुमान जी खड़े नहीं हैं। लेटे हुए हैं!",8],["इस मंदिर में हनुमान जी को नदी नहलाती है!",8],["जिसे पूरी लंका नहीं रोक पाई, वो यहाँ लेट गया।",7],["हनुमान जी भी एक बार थक गए थे।",7]],
+"engine":"RIDDLE","loops":[["लोग भागे क्यों नहीं?","पानी हनुमान के पास जा रहा है"],["वो लेटे क्यों हैं?","वो थक गए थे"],["किसने रोका?","सीता माता ने"],["सोते हुए बेटे के पास कौन आता है?","माँ, गंगा"]],
+"turn":"जिसे पूरी लंका नहीं रोक पाई, वो एक माँ के कहने पर रुक गया","last_line":"वो कहते हैं... माँ आई है, बेटे को नहलाने।",
+"share":"A son or daughter sends this to the mother, or to somebody who never rests"}
