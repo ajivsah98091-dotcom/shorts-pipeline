@@ -135,5 +135,6 @@
  "fit": {
   "map": "no: Amsterdam is only the address, no route, border, distance or size is part of the story, the leaning wall carries it",
   "speaker": "no: nobody is quoted, the line about everyone is the narrator's own; a simple guide with a nodding group shows it"
- }
+ },
+ "head_y": 250
 }

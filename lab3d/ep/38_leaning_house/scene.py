@@ -107,7 +107,7 @@ HO=bpy.data.objects.new("HOUSE",HM); C.objects.link(HO); HO.shape_key_add(name="
 for i,v in enumerate(HM.vertices): kk.data[i].co=shear(v.co,.2,HM["d"])
 def leankeys(L):
     for t,v in L: kk.value=v/.2; kk.keyframe_insert("value",frame=1+t*FPS)
-TIP=[(0,.0),(.06,.006),(.50,.080),(.66,.070),(.86,.074),(1.28,.150),(1.44,.138),(1.60,.142),(2.0,.240),(2.14,.185),(2.28,.212),(2.44,.198),(B[1]-.05,.200),(B[3],K),(B[17],K),(42.10,K),(42.45,.200),(42.62,.182),(42.78,.190),(44,.190)]
+TIP=[(0,.0),(.06,.006),(.50,.095),(.66,.082),(.86,.086),(1.28,.185),(1.44,.170),(1.60,.174),(2.0,.300),(2.14,.235),(2.28,.262),(2.44,.246),(B[1]-.05,.250),(B[3],K),(B[17],K),(42.10,K),(42.45,.200),(42.62,.182),(42.78,.190),(44,.190)]
 leankeys(TIP); HM.shape_keys.animation_data.action
 HL=leaned(HM,K); ZB=EV+GH*.665; HY=-1.00-K*ZB   # where the hook hangs
 NB=[hous("n1",4.4,"brB",7.2,2.6,"step",((4.2,1.5),(6.2,1.2)),seed=2,beam=True,lit=(1,),pc=("nv","nv2")),hous("n2",5.0,"brC",8.3,2.5,"bell",((4.5,1.6),(7.0,1.3)),seed=3,lit=(3,),beam=False,pc=("brp","brp2")),hous("n3",4.2,"brD",7.6,2.3,"bell",((4.3,1.5),(6.6,1.2)),seed=4,roof="rtil2",pc=("pui","pui2")),hous("n4",4.6,"brN",8.0,2.6,"step",((4.4,1.5),(6.8,1.3)),seed=5,lit=(0,),beam=False,pc=("gyp","gyp2"))]
@@ -292,22 +292,24 @@ W2=guy("WOM","brwn","brwn","hair2",long=True); parent([lathe("cap",[(.118,.06),(
 # ---------- 12: the drop on the nose ----------
 C2=sitcat("CAT2",(.35,-3.1,0),.35,1.25); visible(C2[0],sp(12)); tn=28.83
 rk(C2[1],[(B[12],(.05,0,0)),(28.55,(-.35,0,0)),(tn,(-.38,0,0)),(tn+.10,(.12,0,0)),(tn+.22,(.05,.30,.1)),(tn+.34,(.05,-.30,-.1)),(tn+.46,(0,.2,0)),(tn+.62,(-.1,0,0)),(29.5,(-.30,0,.35)),(B[13]-.06,(-.32,0,.4))]); rk(C2[2],[(B[12]+.3*i,(0,0,.14*(-1)**i)) for i in range(6)])
-def drop(x,y,z,t,r=.03,spot=True,sp_=None,h=2.6):
+def drop(x,y,z,t,r=.03,spot=True,sp_=None,h=2.6,sz=1):
     o=ball("dr",(0,0,0),r,"drop",(1,1,1.9),12); lk(o,[(t-.34,(x,y,z+h)),(t,(x,y,z))],"LINEAR"); visible(o,[(t-.34,t)])
     for i in range(5):
-        a=i*1.256+t; p=ball("dp",(0,0,0),r*.35,"drop",seg=8); lk(p,[(t+u*.26,(x+.20*u*math.cos(a),y+.20*u*math.sin(a),z+.22*math.sin(PI*u)*1.0)) for u in(0,.25,.5,.75,1)],"LINEAR"); visible(p,[(t,t+.26)])
+        a=i*1.256+t; p=ball("dp",(0,0,0),r*.35,"drop",seg=8); lk(p,[(t+u*.26,(x+.20*sz*u*math.cos(a),y+.20*sz*u*math.sin(a),z+.22*sz*math.sin(PI*u))) for u in(0,.25,.5,.75,1)],"LINEAR"); visible(p,[(t,t+.26)])
     if spot: w_=cyl("ws",(x,y,.003),r*2.4,.004,"wet",n=18,bev=0); sk(w_,[(t,(.1,.1,1)),(t+.08,(1,1,1))]); visible(w_,[(t,sp_ or B[13])])
-nx=(.35+math.sin(.35)*.17,-3.1-math.cos(.35)*.20,.60); drop(*nx,tn,.026,False); snd("drip",tn,1.4)
-for i in range(16): t=29.0+.055*i; drop(R.uniform(-.7,1.2),R.uniform(-3.95,-2.3) if i%3 else -3.75,.01,t,.018); i%3==0 and snd("drip",t,.45,pitch=.8+.05*i)
+nx=(.41,-3.27,.545); drop(*nx,tn,.026,False,sz=.45); snd("drip",tn,1.4)
+for i in range(16): t=29.0+.055*i; drop(R.choice((-1,1))*R.uniform(.32,1.0)+.35,R.uniform(-3.95,-2.3) if i%3 else -3.75,.01,t,.018); i%3==0 and snd("drip",t,.45,pitch=.8+.05*i)
 # ---------- 13, 14, 17: rain ----------
 YD=-K*(EV+GH)-.30
-def rainset(i,cx0,cx1,y0,n,h=12.,top=None): rain("RA%d"%i,cx0,cx1,y0,YD-.08,n,sp(i),h=h,seed=i,w=.0045,l=.26)
+def rainx(name,x0,x1,y0,y1,n,spans,**k):
+    o=rain(name,y0,y1,-x1,-x0,n,spans,**k); o.rotation_euler[2]=PI/2; return o
+def rainset(i,cx0,cx1,y0,n,h=12.,top=None): (rain if i==17 else rainx)("RA%d"%i,cx0,cx1,y0,YD-.08,n,sp(i),h=h,seed=i,w=.0045,l=.26)
 rainset(13,-9,3.5,-6.0,900); rainset(14,-9,2.9,-6.0,800); rainset(17,-14,5.5,-8.5,1700)
 # the drops that fall from the gable and the cornice: a thin curtain in front of the wall
 def curtain(i,spans,x0=-2.25,x1=2.25): 
-    for j,(h,y) in enumerate(((EV+.1,-K*EV-.30),)): rain("CU%d%d"%(i,j),x0,x1,y-.03,y+.03,58,spans,h=h-4.2,seed=40+i,w=.016,l=.30,m="drop")
+    for j,(h,y) in enumerate(((EV+.1,-K*EV-.30),)): (rain if i==17 else rainx)("CU%d%d"%(i,j),x0,x1,y-.05,y+.05,58,spans,h=h-4.2,seed=40+i,w=.014,l=.26,m="drop")
 for i in(13,14,17): curtain(i,sp(i))
-rain("CU2",-2.25,2.25,-K*EV-.34,-K*EV-.28,90,sp(14),h=EV-4.1,seed=91,w=.017,l=.24,m="drop")
+rainx("CU2",-2.25,2.25,-K*EV-.36,-K*EV-.26,80,sp(14),h=EV-4.1,seed=91,w=.017,l=.24,m="drop")
 for i in(13,14,17): jet("SPL%d"%i,(0,-K*EV-.30,.02),(0,0,1.15),.5,260,.014,B[i]-1,B[i+1]+1,sp(i),life=.34,r0=.03,floor=.0,stretch=1.2,seed=i) if 0 else None
 q=random.Random(77)
 for i in(13,14,17):
@@ -381,7 +383,7 @@ sh=[
  (B[3],(6.9,-2.9,1.35),(0,-2.05,1.95),(6.0,-3.0,1.25),(0,-2.10,2.0)),
  (B[4],(.9,-4.6,1.5),(.1,-.3,2.2),(.9,-4.9,1.6),(.0,-1.1,8.2)),
  (B[5],(2.4,-4.9,7.9),(.0,HY+.25,8.95),(1.7,-4.4,8.3),(.0,HY+.08,8.95)),
- (B[6],(TX+.05,-3.0,1.75),(TX,1.6,1.95),(TX-.05,-2.5,1.65),(TX,1.6,1.95)),
+ (B[6],(TX+.05,-2.9,2.75),(TX,1.6,2.3),(TX-.05,-2.5,2.55),(TX,1.6,2.25)),
  (B[7],(6.2,-8.6,1.6),(.3,-1.7,3.6),(5.6,-8.2,2.1),(.3,-1.7,4.4)),
  (B[8],(3.55,-4.0,1.05),(.75,-3.15,2.05),(3.05,-3.95,1.15),(.80,-3.2,2.05)),
  (B[9],(7.2,-3.3,5.0),(0,-1.45,5.35),(6.6,-3.1,6.9),(0,-1.50,7.1)),
@@ -390,7 +392,7 @@ sh=[
  (B[12],(.85,-4.75,.55),(.37,-3.15,.42),(.72,-4.45,.50),(.37,-3.15,.45)),
  (B[13],(6.6,-3.6,1.5),(.1,-1.75,1.95),(5.9,-2.9,1.45),(.1,-1.55,1.95)),
  (B[14],(6.0,-3.3,7.4),(0,-1.75,7.3),(6.0,-2.35,1.3),(0,-1.25,1.55)),
- (B[15],(WX+6.6,-4.2,1.5),(WX,-1.05,2.35),(WX+5.7,-3.7,1.45),(WX+.1,-1.0,1.85)),
+ (B[15],(WX+6.6,-4.2,1.5),(WX,-1.05,2.1),(WX+5.7,-3.7,1.45),(WX+.1,-1.0,1.2)),
  (B[16],(X+1.3,-8.2,1.5),(X-.1,-1.9,1.85),(X+.7,-7.2,1.5),(X-.05,-2.0,1.75)),
  (B[17],(5.0,-5.6,1.3),(.35,-.75,1.75),(10.4,-11.6,1.6),(-.1,-.85,3.5)),
 ]
