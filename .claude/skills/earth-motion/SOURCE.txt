@@ -1,0 +1,1 @@
+github.com/cdritik-cyber/earth-motion, MIT, commit 56957a918d13655977d3066effd1834b231a86f7 (2026-12-17), copied unchanged on 2027-01-02. Do not update without reading the new code. How we use it: lab3d/GUIDE.md, section GOOGLE EARTH SHOT.

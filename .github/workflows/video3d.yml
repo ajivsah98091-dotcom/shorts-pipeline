@@ -83,7 +83,7 @@ jobs:
           else
             sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null; pip install -q pillow numpy
             if command -v ffmpeg >/dev/null; then
-              SAT=0; if [ -f "lab3d/ep/$EP/sat.py" ] || [ -f "lab3d/ep/$EP/mapcast.json" ]; then python3 lab3d/satshots.py "lab3d/ep/$EP" f "$WANT" > sat.txt 2>&1; SAT=$?; tail -4 sat.txt; fi
+              SAT=0; if [ -f "lab3d/ep/$EP/sat.py" ] || [ -f "lab3d/ep/$EP/mapcast.json" ] || [ -f "lab3d/ep/$EP/earth.json" ]; then python3 lab3d/satshots.py "lab3d/ep/$EP" f "$WANT" > sat.txt 2>&1; SAT=$?; tail -4 sat.txt; fi
               if [ $SAT -ne 0 ]; then tail -4 sat.txt > log.txt; RC=$SAT; [ $SAT -eq 3 ] && RES=UNKNOWN || RES=FAIL
               else python3 lab3d/comp3d.py "lab3d/ep/$EP" f final.mp4 > log.txt 2>&1; RC=$?; [ $RC -eq 0 ] && RES=PASS || RES=FAIL; fi
             else echo "ffmpeg could not be installed" > log.txt; fi

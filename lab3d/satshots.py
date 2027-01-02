@@ -1,5 +1,6 @@
 """satshots.py <episode folder> <frames folder> [number of frames]     puts the map shots of an episode into the finished pictures (runs by itself in video3d). Exit 3 = a server did not answer: start the job again later.
-Two kinds, both optional, times in seconds of the VIDEO:
+Three kinds, all optional, times in seconds of the VIDEO:
+  earth.json    a finished Google Earth shot with our character in it (earthshot.py), only for videos made in a chat with Ajiv
   sat.py        our own map (satmap.py): tilted satellite map, hatched countries, dive to a town
   mapcast.json  [{"t0":12.4,"t1":15.6,"scene":{...}}]   the free tool mapcast (github.com/21prnv/mapcast, MIT, read on 2026-12-31, fixed to one version): FLAG over a country, OLD PAPER map, countries COLOURED BY NUMBERS. Scene format: README of that repo; size, length and neutral borders are set here
 Test pictures on the runner: SAT_STILLS=12.4,14 python3 lab3d/satshots.py <episode folder> <any folder>"""
@@ -45,4 +46,6 @@ if __name__=="__main__":
     E,F=os.path.abspath(sys.argv[1]),os.path.abspath(sys.argv[2]); L=os.path.dirname(os.path.abspath(__file__)); os.makedirs(F,exist_ok=True); N=int(sys.argv[3]) if len(sys.argv)>3 else 0; rc=0
     if os.path.exists(E+"/sat.py"): rc=own(E,F,L,N)
     if not rc and os.path.exists(E+"/mapcast.json"): rc=cast(E,F,N)
+    if not rc and os.path.exists(E+"/earth.json"):
+        import earthshot; rc=earthshot.insert(E,F,N)
     sys.exit(rc)

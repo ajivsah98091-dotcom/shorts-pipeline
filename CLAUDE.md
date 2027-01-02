@@ -64,6 +64,9 @@ Ajiv, 2026-12-28: "Automate this too. As this is also connected to metricool": H
 ## Maps (since 2026-12-29)
 Ajiv, 2026-12-29, about animated maps in the videos: "Great suggestion implement it from next rendering". Tool `lab3d/map3d.py`, rules in `lab3d/GUIDE.md`, section MAPS: only where the place carries the story, 2 to 4 s, never the first picture, every coloured country with a source.
 
+## Google Earth with our characters (since 2027-01-02)
+Ajiv, 2027-01-02: "I want to use 3d google map and make 3d rendered video it then put characters or animations into it", "Implement this into our pipeline". Tool `lab3d/earthshot.py`, skill `.claude/skills/earth-motion`, rules in `lab3d/GUIDE.md`, section GOOGLE EARTH SHOT. Only in a chat with him, never in a scheduled task, never for clients or ads, Google credit always readable.
+
 ## Long videos (since 2026-12-29)
 Ajiv, 2026-12-29: "Every Saturday morning one long video on us vs eu ?", "Go with number one. Just schedule it", "Great review the script and schedule it". First one: "Why American Houses Are Made of Wood", US vs Europe YouTube, Saturday 2027-01-02 15:00 Berlin (moved from 01-09, Ajiv 2026-12-29 evening), made by its own scheduled task (29 December to 2 January, 04:37). Rules, tools and the STATUS line: `lab3d/GUIDE_LONG.md`. Later long videos need his yes to script and voice first.
 Ajiv, 2026-12-29 (evening): "Schedule long video too": one long Hindi video for mythical_Minds, the hunter of Shivratri, Saturday 2027-02-13 15:00 Berlin, made by its own scheduled task (1 to 10 February). STATUS line at the end of `lab3d/GUIDE_LONG.md`. 10,000 Futures posts only Monday, Wednesday, Friday from 2027-01-04.

@@ -6,7 +6,7 @@ import glob,json,os,sys
 E=sys.argv[1].rstrip("/"); R=lambda f: open(E+"/"+f).read() if os.path.exists(E+"/"+f) else ""; B=[]
 try: F=json.loads(R("spec.json") or "{}").get("fit",{})
 except ValueError as e: sys.exit(f"FIT GATE: spec.json cannot be read: {e}")
-S=R("scene.py"); has=dict(map=bool(R("sat.py") or R("mapcast.json") or "map3d" in S or "earth3d" in S),speaker="speak3d" in S and ".talk(" in S)
+S=R("scene.py"); has=dict(map=bool(R("sat.py") or R("mapcast.json") or R("earth.json") or "map3d" in S or "earth3d" in S),speaker="speak3d" in S and ".talk(" in S)
 for k in("map","speaker"):
     v=str(F.get(k,"")).strip(); y=v.lower().startswith("yes")
     if not(y or v.lower().startswith("no")): B.append(f'"{k}": no decision in spec.json "fit"')

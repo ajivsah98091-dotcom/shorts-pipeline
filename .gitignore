@@ -13,3 +13,5 @@ hf/*/render.log
 kit/anim/
 .env
 *.key
+# Google Earth pictures and camera files never go into this public repo
+earth_raw/
