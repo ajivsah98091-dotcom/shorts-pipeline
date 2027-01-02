@@ -1,0 +1,7 @@
+job=short-02-nails-r1 ep=short_02_nails result=PASS rc=0 frames=1100/1100
+https://github.com/ajivsah98091-dotcom/shorts-pipeline/releases/download/short-02-nails-r1/final.mp4
+AUDIBLE: 116 of 127 sounds can be heard; HARD TO HEAR: step_grass 18.2 s (-5 dB), step_grass 19.5 s (-6 dB), step_grass 20.0 s (-1 dB), wood_light 30.1 s (-1 dB), wood_light 30.8 s (-2 dB), wood 34.4 s (-1 dB), wood 35.4 s (-5 dB), hammer 35.5 s (-1 dB), plank 35.6 s (-3 dB), plank 35.7 s (-3 dB), wood 35.9 s (-3 dB) -> louder, 0.1 to 0.3 s into a pause of the voice if the picture allows it, or leave it out
+SOUND: 127 sounds, 18 places, no music; quietest second without the voice -33 dB; seconds with only the background: 25.8-28.1
+QA3D: PASS video 45.8s voice 45.7s last word 45.3s size 59 MB captions 52 words matched 0.97
+MOTION: 8 planned cuts, voice shift +0 ms (match 0.90)
+LOOK AT: 4.12 s jump; 5.21 s jump; 9.38 s jump; 11.21 s jump beside a cut; 15.38 s jump; 17.88 s jump; 20.33 s jump beside a cut; 22.25 s jump; 29.42 s jump; 31.62 s jump; 33.00 s jump; 36.46 s jump beside a cut; 38.88 s jump; 43.67 s jump
