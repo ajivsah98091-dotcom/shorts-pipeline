@@ -14,7 +14,29 @@ for v__,f__ in cb: me=bpy.data.meshes.new("wire"); me.from_pydata([tuple(a) for 
 mark([0,1,2,3]); sunny(-118,15,e=4.5,col=(1,.56,.30),sky=.95); softsky(); day(jump(2.9,2.9,2.3,2.6),sun=jump(1.5,1.5,1.4,1.4)); fill((-.8,2.6,2.5),(0,.5,1.0),55,1.0,(1,.72,.42)); fill((.8,3.6,2.2),(0,2,1.0),40,1.0,(1,.72,.42)); see()
 # ---------- the man: work shirt, trousers, hair tied up under an old cloth; only from behind, hands, feet ----------
 shm=ph.tex(["cotton_jersey","rough_linen"],.35,tint=(.34,.42,.46),name="wshirt"); trm=ph.tex(["denim_fabric","rough_linen"],.35,tint=(.34,.29,.24),name="wtrou"); gam=ph.tex(["rough_linen","cotton_jersey"],.25,tint=(.72,.20,.12),name="gamcha")
-keep(); m_,mr=man("WORK",age=.5,weight=.42,muscle=.78,height=.6,tone=(.100,.093,.079),rough=.62,once=True); wrap(m_,mr,"trou",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.022,trm,folds=.008,zmin=.10,zmax=1.18,low=.10); wrap(m_,mr,"shirt",{"spine_01","spine_02","spine_03","pelvis","thigh_l","thigh_r","clavicle_l","clavicle_r","upperarm_l","upperarm_r","neck_01"},.034,shm,folds=.007,zmin=.915,zmax=1.64,low=.10,extra=lambda c:abs(c.x)<.40,hidx=lambda c:c.z<1.38 and abs(c.x)<.34)
+keep(); m_,mr=man("WORK",age=.5,weight=.42,muscle=.78,height=.6,tone=(.100,.093,.079),rough=.62,once=True); wrap(m_,mr,"trou",{"pelvis","thigh_l","thigh_r","spine_01","calf_l","calf_r"},.022,trm,folds=.008,zmin=.10,zmax=1.18,low=.10); wrap(m_,mr,"shirt",{"spine_01","spine_02","spine_03","pelvis","thigh_l","thigh_r","clavicle_l","clavicle_r","upperarm_l","upperarm_r","neck_01"},.034,shm,folds=.010,zmin=.86,zmax=1.64,low=.10,extra=lambda c:abs(c.x)<.40,hidx=lambda c:c.z<1.38 and abs(c.x)<.34)
+def loosen(o,top=1.44,full=1.22,ease=.022,skirt=.030):
+    """a tight shirt becomes a loose one: below the armpits it hangs as one smooth tube, not along the body, and it moves with the hips"""
+    me=o.data; zmin=min(v.co.z for v in me.vertices); T=[v for v in me.vertices if v.co.z<top+.02 and abs(v.co.x)<.27]; nb=14; h=(top-zmin)/nb; R=[]
+    for i in range(nb+1):
+        z=zmin+h*i; q=[v.co for v in T if abs(v.co.z-z)<max(h,.03)]; xs=sorted(abs(c.x) for c in q); ys=sorted(c.y for c in q); R.append((xs[int(len(xs)*.97)],ys[int(len(ys)*.02)],ys[int(len(ys)*.98)]))
+    lo=[max(r[k]*(1 if k!=1 else -1) for r in R[:7]) for k in range(3)]                                                             # hips: the widest place counts, the cloth falls straight down from there
+    def at_(z):
+        u=min(nb-1e-4,max(0,(z-zmin)/h)); i=int(u); f=u-i; r=[R[i][k]*(1-f)+R[i+1][k]*f for k in range(3)]; w=max(0,min(1,(1.20-z)/.18)); return max(r[0],lo[0]*w+r[0]*(1-w)),min(r[1],-lo[1]*w+r[1]*(1-w)),max(r[2],lo[2]*w+r[2]*(1-w))
+    G={g.name:g.index for g in o.vertex_groups}; dead=[]
+    for v in T:
+        z=v.co.z; rx,y0,y1=at_(z); cy=(y0+y1)/2; ry=(y1-y0)/2; k=max(0,min(1,(top-z)/(top-full))); k=k*k*(3-2*k); e=ease+skirt*max(0,min(1,(1.20-z)/.28)); a=math.hypot(v.co.x/rx,(v.co.y-cy)/ry)
+        if z<1.02 and a<.62: dead.append(v.index); continue
+        if a>.05: d=(1/a-1)*k; n=Vector((v.co.x/rx,(v.co.y-cy)/ry,0)).normalized(); v.co.x+=v.co.x*d+n.x*e*k; v.co.y+=(v.co.y-cy)*d+n.y*e*k
+        if z<1.12:
+            q=max(0,min(1,(1.12-z)/.10))
+            for s_ in "lr":
+                g=G.get("thigh_"+s_)
+                if g is None: continue
+                w=next((x.weight for x in v.groups if x.group==g),0)
+                if w: o.vertex_groups["thigh_"+s_].add([v.index],w*(1-.82*q),"REPLACE"); o.vertex_groups["pelvis"].add([v.index],w*.82*q,"ADD")
+    bm=bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm,geom=[bm.verts[i] for i in dead],context="VERTS"); low=[v for v in bm.verts if v.co.z<top and abs(v.co.x)<.27]; [bmesh.ops.smooth_vert(bm,verts=low,factor=.5,use_axis_x=True,use_axis_y=True,use_axis_z=False) for _ in range(5)]; bm.to_mesh(me); bm.free(); print("LOOSE",len(T),"away",len(dead),[tuple(round(x,2) for x in r) for r in R[::4]])
+loosen(next(o for o in S.objects if o.name.startswith("shirt")))
 MS=figs(m_,mr,"M",(0,1,2,3)); cast(MS); only(mr,[99]); keep(); v,vr=poet(); only(vr,[99]); see()
 def dressM(r,f,front=.0):
     jata_down(m_,r,f=f,front=front,length=.34,n=230,seed=71); h0,h1,ax_,bk,sd,c=head_axes(r,f); V_=[];F_=[]
@@ -27,7 +49,7 @@ def can(name):
 # 0 he walks up to the door, the can on his shoulder
 walk.walk(MS[0],N,speed=.62,x0=-.10,y0=-3.55,face=180,step=.44,lean=10,stoop=8,amp=.7); A=Actor(MS[0]); [(A.rot("upperarm_r",f,(walk.Y,34),(walk.X,-122)),A.rot("lowerarm_r",f,(walk.X,-62)),A.rot("neck_01",f,(walk.X,12),(walk.Y,-12))) for f in range(1,N+1)]; A.curl("r",40); dressM(MS[0],mid(0)); S.frame_set(mid(0)); s5=bonepos(MS[0],"upperarm_r"); c0=can("CAN0"); c0.location=s5+Vector((.01,.22,.185)); c0.rotation_euler=(math.radians(90),0,math.radians(10)); fixto(c0,MS[0],"spine_03"); h9=empty("H9",(s5.x+.02,s5.y+.06,s5.z+.30)); fixto(h9,MS[0],"spine_03"); A.grip("r",h9); mark([0])
 # 1 at the door: one hand knocks, the other holds the old lota
-A=Actor(MS[1],ground=.0); hk,hl=empty("HK"),empty("HL"); A.grip("r",hk); A.grip("l",hl); A.curl("r",78); A.curl("l",58); WX,WY=.10,-.98; KN=[33.25-T0,33.50-T0,33.75-T0]
+A=Actor(MS[1],ground=.0); hk,hl=empty("HK"),empty("HL"); A.grip("r",hk); A.grip("l",hl); A.curl("r",96); A.curl("l",58); WX,WY=.10,-.98; KN=[33.25-T0,33.50-T0,33.75-T0]
 def fn(f,t): r=tr(t,(t0(1)-.2,0),(t0(1)+.45,1),(34.1-T0,1),(34.8-T0,.1)); kk=max([math.exp(-((t-k)/.045)**2) for k in KN]); at(hk,f,(WX+.22+.02*r,WY+.26+.40*r+.055*kk-.03,1.02+.36*r)); at(hl,f,(WX-.32,WY+.16,.92)); A.pose(f,WX,WY,180,spread=-2,drop=.03,feet=((.05,0,2),(-.07,0,2)),bend=(6,6+.8*math.sin(t*1.7),5),neck=6,head=(8,0,0),armL=(40,14,-46,10),armR=(38,44,-66,8))
 each(fn); dressM(MS[1],mid(1)); S.frame_set(mid(1)); p=bonepos(MS[1],"middle_02_l"); l1=lota("LOTA1",br,(p.x-.072,p.y+.01,p.z-.203)); l1.rotation_euler=(0,.08,2.4); fixto(l1,MS[1],"hand_l"); mark([1])
 # 2 one moment: the door opens from inside; the hand of the house stops on the handle (seen from the room)
