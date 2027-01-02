@@ -7,4 +7,6 @@ export JOB=long-mm-02-p5-r1; bash "$REPO/lab3d/real/part.sh" long_mm_02_p5 clip:
 # p6 = 863
 export JOB=long-mm-02-p6-r1; bash "$REPO/lab3d/real/part.sh" long_mm_02_p6 clip:ugna-p6a-c1:197 "face:poet_1:48:1120,560,1420:1090,540,1280:dust=110:gain=.95" clip:ugna-p6b-c1:33:1 clip:ugna-p6b-c1:94:34:lift "face:poet_night:46:1090,700,760:1080,710,680:flick=.06:gain=1.25:dust=10" clip:ugna-p6b-c1:128:128:lift clip:ugna-p6c-c1:101:1:lift clip:ugna-p6c-c1:87:102 clip:ugna-p6c-c1:32:189:lift clip:ugna-p6c-c1:97:221:shade:760,230,1130,885
 # p7 = 978 (ugna-p1c-c1: look for the best 70 pictures with the two rotis and the lota, all in one shot)
-export JOB=long-mm-02-p7-r1; bash "$REPO/lab3d/real/part.sh" long_mm_02_p7 "face:poet_light:49:1080,470,1000:1075,455,880:dust=60" clip:ugna-p7a-c1:288 clip:ugna-p7b-c1:313 clip:ugna-p1c-c1:70:40:memory clip:ugna-p7c-c1:258
+export JOB=long-mm-02-p7-r1; bash "$REPO/lab3d/real/part.sh" long_mm_02_p7 "face:poet_light:49:1080,470,1000:1075,455,880:dust=60" clip:ugna-p7a-c1:288 clip:ugna-p7b-c1:313 clip:ugna-p1c-c1:70:40:memory clip:ugna-p7c-c2:258
+# after p7: join (jobs/long-mm-02-join-r1.sh), then music (jobs/long-mm-02-withmusic-r1.sh, as jobs/long-01-withmusic-r3.sh with folder long_mm_02_ugna)
+CRF=19 bash ~/kit/join_long.sh long-mm-02-p1-r1 long-mm-02-p2-r2 long-mm-02-p3-r2 long-mm-02-p4-r3 long-mm-02-p5-r2 long-mm-02-p6-r1 long-mm-02-p7-r1
